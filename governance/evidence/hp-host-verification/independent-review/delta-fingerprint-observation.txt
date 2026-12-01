@@ -1,0 +1,13 @@
+Independent reviewer delta: cross-OS fingerprint observation (Linux sandbox is NOT an authorized host; source_identity()
+only, no tests run in the sandbox for this delta review).
+
+Algorithm sha256-path-bytes-gitindex-mode-v3 (local-run schema 0.4), Linux-6.1.155 x86_64, Python 3.14.8, core.fileMode=true:
+  9b6f0a92858fecc37216f8f82a5badb485bb0974 dirty=False e7f0bacca8f1525dc12a7a8eb65bf92283add22dd9bde52060186e680a3bcf06
+  bd629012d6de140f5048a8e48dd9e66d9ef68021 dirty=False 1d979d6962d1858be6f2a00a3e4c017ee061c3f090e32a5bcd17176bbdf24e14
+
+HP Windows, this delta review (hp-9b6f0a9/gates/20261201T035735Z-6384c25230ca, before and after):
+  9b6f0a92858fecc37216f8f82a5badb485bb0974 dirty=False e7f0bacca8f1525dc12a7a8eb65bf92283add22dd9bde52060186e680a3bcf06
+HP Windows, author EVID-HP-002 (runs/amd003-bd62901-1, both manifests):
+  bd629012d6de140f5048a8e48dd9e66d9ef68021 dirty=False 1d979d6962d1858be6f2a00a3e4c017ee061c3f090e32a5bcd17176bbdf24e14
+
+Result: identical for both commits. HP system core.autocrlf=true, clone core.fileMode=false.
