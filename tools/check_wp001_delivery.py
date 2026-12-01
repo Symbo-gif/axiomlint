@@ -72,9 +72,31 @@ def snapshot(root: Path) -> dict:
     }
 
 
-def ratified_amendment_records(root: Path) -> set[str]:
-    active = load_json(checked_file(root, ACTIVE))
-    return {row["approval_record"] for row in active.get("amendments", [])}
+AUTHORITY_SCHEMA = "schemas/supersession-authority.schema.json"
+DECISIONS = "governance/registers/decisions.json"
+
+
+def supersession_scope(root: Path, authority: str, cache: dict[str, dict]) -> dict[str, dict]:
+    """Per-file scope granted by one authorizing decision record.
+
+    The record must validate as a supersession authority and be the evidence
+    of an APPROVED decision in the register with the same id. Only the files
+    it lists, at the digests it lists, are in scope (review F-1).
+    """
+    if authority not in cache:
+        record = load_json(checked_file(root, authority))
+        validate(record, load_json(root / AUTHORITY_SCHEMA))
+        decisions = load_json(checked_file(root, DECISIONS))
+        if not any(row["id"] == record["id"] and row["status"] == "APPROVED"
+                   and authority in row["evidence"] for row in decisions):
+            raise InvalidRecord(f"{authority}: no APPROVED register decision cites this record")
+        scope: dict[str, dict] = {}
+        for item in record["superseded_files"]:
+            if item["path"] in scope:
+                raise InvalidRecord(f"{authority}: lists {item['path']} twice")
+            scope[item["path"]] = item
+        cache[authority] = scope
+    return cache[authority]
 
 
 def compare_snapshot(root: Path, manifest: dict, current: dict) -> list[str]:
@@ -82,8 +104,9 @@ def compare_snapshot(root: Path, manifest: dict, current: dict) -> list[str]:
 
     The file set must still match exactly. A file whose bytes differ from the
     S1 snapshot passes only if a supersession entry binds both the S1 and the
-    current digest and names a ratified amendment approval record. Entries
-    that match nothing are reported, so the list cannot drift.
+    current digest, and its authority record (an APPROVED delegated decision)
+    lists that exact file at those exact digests. Entries or scope rows that
+    match nothing are reported, so neither list can drift.
     """
     errors: list[str] = []
     header = ("schema_version", "kind", "omits")
@@ -101,7 +124,8 @@ def compare_snapshot(root: Path, manifest: dict, current: dict) -> list[str]:
         if entry["path"] in by_path:
             errors.append(f"Duplicate S1 supersession entry: {entry['path']}")
         by_path[entry["path"]] = entry
-    authorities = ratified_amendment_records(root)
+    scopes: dict[str, dict] = {}
+    used: set[tuple[str, str]] = set()
     frozen = {row["path"]: row for row in manifest["files"]}
     for row in current["files"]:
         old = frozen[row["path"]]
@@ -116,10 +140,24 @@ def compare_snapshot(root: Path, manifest: dict, current: dict) -> list[str]:
             errors.append(f"S1 supersession does not bind the S1 bytes: {row['path']}")
         elif (entry["current_sha256"], entry["current_bytes"]) != (row["sha256"], row["bytes"]):
             errors.append(f"Stale S1 supersession entry, current bytes differ: {row['path']}")
-        elif entry["authority"] not in authorities:
-            errors.append(f"S1 supersession lacks ratified amendment authority: {row['path']}")
+        else:
+            try:
+                granted = supersession_scope(root, entry["authority"], scopes).get(row["path"])
+            except (InvalidRecord, OSError, KeyError, ValueError) as exc:
+                errors.append(f"S1 supersession authority invalid for {row['path']}: {exc}")
+                continue
+            if granted is None:
+                errors.append(f"S1 supersession not in the authorizing record's scope: {row['path']}")
+            elif (granted["s1_sha256"], granted["current_sha256"]) != (old["sha256"], row["sha256"]):
+                errors.append(f"S1 supersession digests differ from the authorizing record: {row['path']}")
+            else:
+                used.add((entry["authority"], row["path"]))
     for path in sorted(by_path):
         errors.append(f"S1 supersession entry names a file outside the snapshot: {path}")
+    for authority, scope in sorted(scopes.items()):
+        for path in sorted(scope):
+            if (authority, path) not in used:
+                errors.append(f"Authorizing record scope has no matching supersession: {path}")
     return errors
 
 

@@ -45,9 +45,11 @@
       "governance/charter/AMD-003-hp-verification-host.md",
       "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.md",
       "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.json",
-      "governance/evidence/hp-host-verification/README.md"
+      "governance/evidence/hp-host-verification/README.md",
+      "governance/reviews/AMD-003-independent-review.md",
+      "governance/evidence/hp-host-verification/independent-review/hp-5b82057/launcher/gate_clean.stdout.txt"
     ],
-    "disposition": "Principal approved the host change and isolated installs in APR-005. Still open: independent check that HP evidence and the new portable fingerprint (sha256-path-bytes-gitview-mode-v2) are sound, and a laptop-versus-HP fingerprint comparison for the same commit once the laptop is reachable. Must be VERIFIED by a separate context before WP-002 closure; not verified by the author",
+    "disposition": "Principal approved the host change and isolated installs in APR-005. HP portion independently verified by the separate reviewer at 5b82057 (review commit f020419, PASS-WITH-FINDINGS): fresh-clone --require-clean gate 255/255, verifier PASS, preserved author runs byte-verified, v2 fingerprint sound for clean trees and equal on HP and a Linux clone. Still open: laptop-versus-HP fingerprint comparison for the same commit once the laptop is reachable, and independent verification of the review-finding remediation (FIND-AMD3-001..007), including the v3 fingerprint (sha256-path-bytes-gitindex-mode-v3). Overall status stays APPROVED, not VERIFIED, and blocks WP-002 closure",
     "blocking_gate": "WP-002",
     "approval_ref": "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.md"
   }

@@ -1,6 +1,7 @@
 """Author delivery guards, not an independent S2 review."""
 
 import copy
+import hashlib
 import json
 import shutil
 import sys
@@ -16,6 +17,9 @@ from check_wp001_delivery import (
     MANIFEST, RECORD, SUPERSESSIONS, check, compare_snapshot, expected_paths, snapshot,
 )
 from seal_wp001_handoff import validate_run_pair, write_new, write_snapshot
+
+DEC008 = "governance/decisions/DEC-008-amd003-control-changes.json"
+APR005 = "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.json"
 
 
 class DeliveryArtifactTests(unittest.TestCase):
@@ -138,14 +142,70 @@ class DeliveryArtifactTests(unittest.TestCase):
     def write_supersessions(self, value):
         (self.root / SUPERSESSIONS).write_text(json.dumps(value), encoding="utf-8")
 
-    def test_every_supersession_binds_s1_bytes_and_ratified_authority(self):
+    def test_every_supersession_binds_s1_bytes_and_dec008_scope(self):
         frozen = {r["path"]: r for r in load_json(self.root / MANIFEST)["files"]}
-        active = load_json(self.root / "governance/charter/ACTIVE-BASELINE.json")
-        records = {row["approval_record"] for row in active["amendments"]}
-        for entry in self.supersessions()["entries"]:
+        dec = load_json(self.root / DEC008)
+        scope = {item["path"]: item for item in dec["superseded_files"]}
+        entries = self.supersessions()["entries"]
+        self.assertEqual(len(entries), 8)
+        self.assertEqual(sorted(scope), sorted(e["path"] for e in entries))
+        for entry in entries:
+            self.assertEqual(entry["authority"], DEC008)
             self.assertEqual(entry["s1_sha256"], frozen[entry["path"]]["sha256"])
             self.assertNotEqual(entry["s1_sha256"], entry["current_sha256"])
-            self.assertIn(entry["authority"], records)
+            self.assertEqual((scope[entry["path"]]["s1_sha256"], scope[entry["path"]]["current_sha256"]),
+                             (entry["s1_sha256"], entry["current_sha256"]))
+        self.assertEqual(dec["decision_mode"], "DELEGATED_DECISION_UNDER_AMD-002")
+
+    def test_amendment_approval_is_not_supersession_authority(self):
+        value = self.supersessions()
+        value["entries"][0]["authority"] = APR005
+        self.write_supersessions(value)
+        self.assertTrue(any("supersession authority invalid" in e for e in check(self.root)))
+
+    def write_ninth_entry(self, authority):
+        frozen = {r["path"]: r for r in load_json(self.root / MANIFEST)["files"]}
+        path = "governance/standards/claim-glossary.md"
+        with (self.root / path).open("ab") as stream:
+            stream.write(b"\nUnreviewed change\n")
+        data = (self.root / path).read_bytes()
+        value = self.supersessions()
+        value["entries"].append({
+            "path": path, "s1_sha256": frozen[path]["sha256"], "s1_bytes": frozen[path]["bytes"],
+            "current_sha256": hashlib.sha256(data).hexdigest(), "current_bytes": len(data),
+            "authority": authority, "reason": "fixture: not in any decision's scope",
+        })
+        self.write_supersessions(value)
+        return path
+
+    def test_ninth_file_outside_dec008_scope_is_rejected(self):
+        path = self.write_ninth_entry(DEC008)
+        self.assertIn(f"S1 supersession not in the authorizing record's scope: {path}", check(self.root))
+
+    def test_ninth_file_citing_apr005_is_rejected(self):
+        self.write_ninth_entry(APR005)
+        self.assertTrue(any("supersession authority invalid" in e for e in check(self.root)))
+
+    def test_authority_record_must_be_cited_by_approved_register_decision(self):
+        rows = load_json(self.root / "governance/registers/decisions.json")
+        for row in rows:
+            if row["id"] == "DEC-008":
+                row["evidence"] = [e for e in row["evidence"] if e != DEC008]
+        (self.root / "governance/registers/decisions.json").write_text(json.dumps(rows), encoding="utf-8")
+        self.assertTrue(any("no APPROVED register decision cites this record" in e
+                            for e in check(self.root)))
+
+    def test_authority_record_digest_mismatch_is_rejected(self):
+        dec = load_json(self.root / DEC008)
+        dec["superseded_files"][0]["current_sha256"] = "0" * 64
+        (self.root / DEC008).write_text(json.dumps(dec), encoding="utf-8")
+        self.assertTrue(any("digests differ from the authorizing record" in e for e in check(self.root)))
+
+    def test_unused_scope_row_is_reported(self):
+        dec = load_json(self.root / DEC008)
+        dec["superseded_files"].append({"path": "LICENSE", "s1_sha256": "1" * 64, "current_sha256": "2" * 64})
+        (self.root / DEC008).write_text(json.dumps(dec), encoding="utf-8")
+        self.assertIn("Authorizing record scope has no matching supersession: LICENSE", check(self.root))
 
     def test_s1_snapshot_bytes_are_never_rewritten(self):
         frozen = load_json(self.root / MANIFEST)
@@ -206,7 +266,7 @@ class DeliveryArtifactTests(unittest.TestCase):
         value = self.supersessions()
         value["entries"][0]["authority"] = "governance/approvals/APR-004-wp002-activation.md"
         self.write_supersessions(value)
-        self.assertTrue(any("lacks ratified amendment authority" in e for e in check(self.root)))
+        self.assertTrue(any("supersession authority invalid" in e for e in check(self.root)))
 
     def test_snapshot_file_set_change_still_fails(self):
         (self.root / "governance/standards/new-standard.md").write_text("x\n", encoding="utf-8")

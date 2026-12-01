@@ -119,5 +119,24 @@
     "disposition": "Prospective only. No Windows supported-platform claim (DEFER-006 open), no specific tool adopted, no system-wide install, no package or gate closure; principal did not review AMD-003 text line by line (APR-005 binding basis)",
     "blocking_gate": "G0",
     "approval_ref": "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.md"
+  },
+  {
+    "id": "DEC-008",
+    "category": "DECISION",
+    "status": "APPROVED",
+    "severity": "NA",
+    "owner": "/root orchestrator context (disclosed delegate under AMD-002/DEC-004)",
+    "summary": "Delegated decision: post-closure supersession of exactly eight WP-001 S1 files for AMD-003 portability, and D1/D2 blocking scoped to the named package plus its transitive dependents",
+    "requirements": [
+      "REQ-GOV-003"
+    ],
+    "evidence": [
+      "governance/decisions/DEC-008-amd003-control-changes.md",
+      "governance/decisions/DEC-008-amd003-control-changes.json",
+      "governance/reviews/AMD-003-independent-review.md"
+    ],
+    "disposition": "Replaces APR-005 as authority for both control changes (review F-1). Checker binds each supersession to this record's per-file scope. Not approved: any closure, S1-S4 order, independence or evidence-tier change, other frozen files",
+    "blocking_gate": "G0",
+    "approval_ref": "governance/decisions/DEC-008-amd003-control-changes.md"
   }
 ]

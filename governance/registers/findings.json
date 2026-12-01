@@ -6,7 +6,9 @@
     "severity": "D3",
     "owner": "Michael Maillet",
     "summary": "S1 self-check found umask-dependent source fingerprints across byte-identical fresh checkouts",
-    "requirements": ["REQ-EVID-003"],
+    "requirements": [
+      "REQ-EVID-003"
+    ],
     "evidence": [
       "tests/test_gate.py",
       "governance/sessions/WP-001-S1.md",
@@ -25,7 +27,10 @@
     "severity": "D2",
     "owner": "Computer implementation author under APR-002",
     "summary": "Independent readiness review reproduced phase-freezing ratification and ordering fixtures that break lawful S1-exit verification",
-    "requirements": ["REQ-GOV-001", "REQ-GOV-003"],
+    "requirements": [
+      "REQ-GOV-001",
+      "REQ-GOV-003"
+    ],
     "evidence": [
       "governance/readiness/WP-001/round-1/review.md",
       "governance/readiness/WP-001/round-1/decision.json",
@@ -47,7 +52,9 @@
     "severity": "D4",
     "owner": "Michael Maillet",
     "summary": "Keyword-type co-occurrence omits composite keywords: minItems/items (array), required/properties/additionalProperties (object)",
-    "requirements": ["REQ-EVID-003"],
+    "requirements": [
+      "REQ-EVID-003"
+    ],
     "evidence": [
       "governance/audits/WP-001/S3-delta-review-independent.md",
       "governance/execution/WP-001/S3/delta-review-record.json"
@@ -55,5 +62,110 @@
     "disposition": "CARRIED D4 under explicit principal authority (grant in next-session activation). Bounded scope: composite keywords in check_schema (minItems, items, required, properties, additionalProperties). Expiry: WP-005 schema-engine migration or later authorized remediation round. Compensating controls: all 15 published schemas declare type, so there is no live bypass; regression suite pins scalar-keyword rule. Retained OPEN without claim of fix or independent verification",
     "blocking_gate": "WP-005",
     "approval_ref": "governance/audits/WP-001/S3-delta-review-independent.md"
+  },
+  {
+    "id": "FIND-AMD3-001",
+    "category": "FINDING",
+    "status": "OPEN",
+    "severity": "D2",
+    "owner": "Michael Maillet",
+    "summary": "Review F-1: post-closure supersessions and closed-package blocking scope cited APR-005 beyond its ratified scope; checker accepted any amendment record for any frozen file",
+    "requirements": [],
+    "evidence": [
+      "governance/reviews/AMD-003-independent-review.md"
+    ],
+    "disposition": "Author remediation: DEC-008 (delegated decision by /root) is the authority; check_wp001_delivery requires per-file scope from an APPROVED authorizing record and rejects APR-005 or out-of-scope files. Fix not yet independently verified; no D2 carry",
+    "blocking_gate": "WP-002",
+    "approval_ref": ""
+  },
+  {
+    "id": "FIND-AMD3-002",
+    "category": "FINDING",
+    "status": "OPEN",
+    "severity": "D3",
+    "owner": "Michael Maillet",
+    "summary": "Review F-2: create_exclusive_nofollow followed a dangling final symlink on Windows",
+    "requirements": [],
+    "evidence": [
+      "governance/reviews/AMD-003-independent-review.md"
+    ],
+    "disposition": "Author remediation: lstat rejects any existing final name, including dangling links, before the create on every platform; put()-onto-symlink tests use a real link or a mocked lstat, never a skip. Same-user lstat/create race remains on Windows. Pending independent verification",
+    "blocking_gate": "WP-002",
+    "approval_ref": ""
+  },
+  {
+    "id": "FIND-AMD3-003",
+    "category": "FINDING",
+    "status": "OPEN",
+    "severity": "D3",
+    "owner": "Michael Maillet",
+    "summary": "Review F-3: blocks_package ignored packages depending on the gate-named package",
+    "requirements": [],
+    "evidence": [
+      "governance/reviews/AMD-003-independent-review.md"
+    ],
+    "disposition": "Author remediation per DEC-008: a WP-NNN gate blocks that package and every transitive dependent; non-WP gates block all; tests in both directions. Pending independent verification",
+    "blocking_gate": "WP-003",
+    "approval_ref": ""
+  },
+  {
+    "id": "FIND-AMD3-004",
+    "category": "FINDING",
+    "status": "OPEN",
+    "severity": "D4",
+    "owner": "Michael Maillet",
+    "summary": "Review F-4: standards wording on the v2 fingerprint mode source did not match the code",
+    "requirements": [],
+    "evidence": [
+      "governance/reviews/AMD-003-independent-review.md"
+    ],
+    "disposition": "Author remediation: tracked files now always use the index mode (new algorithm sha256-path-bytes-gitindex-mode-v3, local-run schema 0.4; v2/0.3 schema kept for history) and the standard describes it. Pending independent verification",
+    "blocking_gate": "WP-002",
+    "approval_ref": ""
+  },
+  {
+    "id": "FIND-AMD3-005",
+    "category": "FINDING",
+    "status": "DEFERRED",
+    "severity": "D4",
+    "owner": "Michael Maillet",
+    "summary": "Review F-5: host-absolute link skip also applies on the laptop",
+    "requirements": [],
+    "evidence": [
+      "governance/reviews/AMD-003-independent-review.md"
+    ],
+    "disposition": "Covered by DEFER-012; no further action in this remediation",
+    "blocking_gate": "WP-004",
+    "approval_ref": ""
+  },
+  {
+    "id": "FIND-AMD3-006",
+    "category": "FINDING",
+    "status": "OPEN",
+    "severity": "D4",
+    "owner": "Michael Maillet",
+    "summary": "Review F-6: HP launcher checked out a branch name, HEAD guard skipped without -Commit, console logs had CR CR LF",
+    "requirements": [],
+    "evidence": [
+      "governance/reviews/AMD-003-independent-review.md"
+    ],
+    "disposition": "Author remediation: hp-run-v2.ps1 requires a 40-hex -Commit, checks it out detached and runs nothing unless HEAD equals it; local_check folds CRLF in the console relay only, raw logs unchanged. Original hp-run.ps1 bytes kept as evidence. Pending independent verification",
+    "blocking_gate": "WP-002",
+    "approval_ref": ""
+  },
+  {
+    "id": "FIND-AMD3-007",
+    "category": "FINDING",
+    "status": "OPEN",
+    "severity": "D4",
+    "owner": "Michael Maillet",
+    "summary": "Review F-7 (reviewer self-disclosure): one gate run on the Linux sandbox, which is not an AMD-003 host",
+    "requirements": [],
+    "evidence": [
+      "governance/reviews/AMD-003-independent-review.md"
+    ],
+    "disposition": "Noted; that run was deleted and no evidence depends on it",
+    "blocking_gate": "WP-002",
+    "approval_ref": ""
   }
 ]

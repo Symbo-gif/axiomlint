@@ -3,6 +3,8 @@
 POSIX uses O_NOFOLLOW/O_NONBLOCK. Windows has neither, so the final path
 component is checked with lstat for symlinks and reparse points before a
 binary-mode open, and the opened handle is compared with that lstat identity.
+Exclusive creation rejects any existing final name, including a dangling link,
+before creating.
 This narrows but does not eliminate a same-user race; parents must be trusted.
 """
 
@@ -48,8 +50,18 @@ def open_read_nofollow(path: Path, *, require_regular_before_open: bool = False)
 
 
 def create_exclusive_nofollow(path: Path, mode: int) -> int:
-    """Create-exclusive binary write descriptor; never follows a final symlink.
+    """Create-exclusive binary write descriptor that never writes through a link.
 
-    An existing name, including a link, fails with FileExistsError everywhere.
+    Any existing final name, including a dangling symlink or reparse point, is
+    rejected with FileExistsError before the create. This matters on Windows:
+    without O_NOFOLLOW, O_CREAT|O_EXCL on a dangling symlink creates the link's
+    target. POSIX additionally refuses it in the kernel via O_EXCL/O_NOFOLLOW.
+    On Windows a same-user race between the lstat and the create remains.
     """
+    try:
+        os.lstat(path)
+    except FileNotFoundError:
+        pass
+    else:
+        raise FileExistsError(errno.EEXIST, "Name already exists; links are never followed", str(path))
     return os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | _NOFOLLOW | _BINARY, mode)

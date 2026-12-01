@@ -22,8 +22,8 @@ from axiomlint.evidence.store import canonical_json, sha256  # noqa: E402
 from axiomlint.schema import load_json, validate  # noqa: E402
 
 
-SOURCE_IDENTITY_ALGORITHM = "sha256-path-bytes-gitview-mode-v2"
-LOCAL_RUN_SCHEMA_VERSION = "0.3"
+SOURCE_IDENTITY_ALGORITHM = "sha256-path-bytes-gitindex-mode-v3"
+LOCAL_RUN_SCHEMA_VERSION = "0.4"
 REGULAR, EXECUTABLE = 0o100644, 0o100755
 
 
@@ -67,16 +67,20 @@ def git_tracks_filemode(root: Path) -> bool:
 
 
 def git_view_mode(path: Path, indexed: int | None, filemode: bool) -> int:
-    """Mode Git itself would record for this worktree file.
+    """Mode Git records for this file (algorithm v3).
 
-    With core.fileMode=true (POSIX), Git reads the user-executable bit from the
-    worktree. With core.fileMode=false (Windows), Git keeps the index mode for
-    tracked files and records new files as non-executable. Umask-dependent
-    read/write bits are never part of source identity.
+    Tracked files always use their index mode, whatever core.fileMode says, so
+    the same index gives the same fingerprint on every host. A worktree-only
+    chmod of a tracked file shows up in the dirty flag, not the fingerprint.
+    Untracked files use the user-executable bit only where core.fileMode=true
+    (POSIX), and are non-executable otherwise, as Git would add them.
+    Umask-dependent read/write bits are never part of source identity.
     """
+    if indexed is not None:
+        return indexed
     if filemode:
         return EXECUTABLE if path.stat().st_mode & 0o100 else REGULAR
-    return indexed if indexed is not None else REGULAR
+    return REGULAR
 
 
 def tree_digest(entries: list[tuple[bytes, int, bytes]]) -> str:
@@ -157,6 +161,11 @@ def command_inventory(python: str) -> list[tuple[str, list[str]]]:
     ]
 
 
+def console_text(raw: bytes) -> str:
+    """Child output for console relay only: UTF-8, CRLF folded to LF."""
+    return raw.decode("utf-8", errors="replace").replace("\r\n", "\n")
+
+
 def invoke(name: str, argv: list[str], root: Path, directory: Path | None,
            timeout: float = 120) -> dict:
     started = time.monotonic()
@@ -178,11 +187,13 @@ def invoke(name: str, argv: list[str], root: Path, directory: Path | None,
         (directory / f"{name}.stdout.log").write_bytes(stdout)
         (directory / f"{name}.stderr.log").write_bytes(stderr)
     print(f"{name}: {status} exit={code} ({elapsed:.3f}s)")
-    # Relay raw outputs so the local operator sees failures and actual test counts.
+    # Relay outputs so the local operator sees failures and actual test counts.
+    # The raw logs above keep exact bytes; the console copy drops the child's CR
+    # so a Windows text-mode stream does not turn CRLF into CR CR LF.
     if stdout:
-        print(stdout.decode("utf-8", errors="replace"), end="")
+        print(console_text(stdout), end="")
     if stderr:
-        print(stderr.decode("utf-8", errors="replace"), end="", file=sys.stderr)
+        print(console_text(stderr), end="", file=sys.stderr)
     return {
         "name": name, "argv": argv, "exit_code": code, "status": status,
         "wall_seconds": elapsed, "stdout_sha256": sha256(stdout),

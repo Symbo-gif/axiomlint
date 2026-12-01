@@ -20,7 +20,11 @@ from local_check import (  # noqa: E402
 # Pinned schema per supported manifest version. 0.2 runs (POSIX st_mode
 # algorithm) remain byte-verifiable as history but cannot be compared with the
 # current source, because their fingerprint algorithm is no longer computed.
-SCHEMAS = {"0.2": "schemas/local-run-0.2.schema.json", LOCAL_RUN_SCHEMA_VERSION: "schemas/local-run.schema.json"}
+SCHEMAS = {
+    "0.2": "schemas/local-run-0.2.schema.json",
+    "0.3": "schemas/local-run-0.3.schema.json",
+    LOCAL_RUN_SCHEMA_VERSION: "schemas/local-run.schema.json",
+}
 
 
 def verify(directory: Path, root: Path = ROOT, check_current: bool = False) -> list[str]:

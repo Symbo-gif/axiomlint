@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:axiomlint:governance:supersession-authority:0.1",
+  "title": "Delegated decision that authorizes named post-closure supersessions, file by file",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "id", "decision", "decision_mode", "decided_by", "recorded_by",
+               "delegation_basis", "conversation", "decision_text", "basis_review",
+               "superseded_files", "not_approved", "signature_claim"],
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "id": {"type": "string", "pattern": "^DEC-[0-9]{3}$"},
+    "decision": {"const": "APPROVED"},
+    "decision_mode": {"const": "DELEGATED_DECISION_UNDER_AMD-002"},
+    "decided_by": {"type": "string", "minLength": 1},
+    "recorded_by": {"type": "string", "minLength": 1},
+    "delegation_basis": {"const": "governance/decisions/delegated-authority.json"},
+    "conversation": {"type": "string", "minLength": 1},
+    "decision_text": {"type": "string", "minLength": 1},
+    "basis_review": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "commit"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+      }
+    },
+    "superseded_files": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["path", "s1_sha256", "current_sha256"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "s1_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "current_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "not_approved": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "signature_claim": {"const": "NO_ELECTRONIC_SIGNATURE_ASSERTED"}
+  }
+}

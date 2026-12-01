@@ -61,6 +61,31 @@ class RunVerifierTests(unittest.TestCase):
         )
         self.save()
 
+    def use_historical_0_3(self):
+        schema = (ROOT / "schemas/local-run-0.3.schema.json").read_bytes()
+        (self.directory / "manifest.schema.json").write_bytes(schema)
+        self.manifest.update(
+            schema_version="0.3", source_identity_algorithm="sha256-path-bytes-gitview-mode-v2",
+            manifest_schema_sha256=sha256(schema),
+        )
+        self.save()
+
+    def test_historical_0_3_run_remains_byte_verifiable(self):
+        self.use_historical_0_3()
+        self.assertEqual(verify(self.directory), [])
+
+    def test_historical_0_3_run_cannot_claim_current_source_match(self):
+        self.use_historical_0_3()
+        self.assertTrue(any("Historical source identity algorithm" in p
+                            for p in verify(self.directory, check_current=True)))
+
+    def test_preserved_hp_0_3_runs_still_verify(self):
+        base = ROOT / "governance/evidence/hp-host-verification/runs/amd003-a561db0-1/gates"
+        runs = sorted(p for p in base.iterdir() if p.is_dir())
+        self.assertEqual(len(runs), 2)
+        for run in runs:
+            self.assertEqual(verify(run), [], run.name)
+
     def test_historical_0_2_run_remains_byte_verifiable(self):
         self.use_historical_0_2()
         self.assertEqual(verify(self.directory), [])

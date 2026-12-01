@@ -1,8 +1,13 @@
+import contextlib
+import errno
 import os
+import stat
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
+from axiomlint import fsio
 from axiomlint.evidence.store import ArtifactStore, IntegrityError, canonical_json, sha256
 
 
@@ -58,6 +63,54 @@ class StoreTests(unittest.TestCase):
             self.store.get(digest)
         with self.assertRaises(IntegrityError):
             self.store.put(b"expected")
+
+    def dangling_link_or_mock(self, name: Path, target: Path):
+        """Create a real dangling symlink, or, where the OS refuses symlink
+        creation (unprivileged Windows), make lstat report one at that name.
+        Either way the test runs; nothing is skipped."""
+        try:
+            name.symlink_to(target)
+            return contextlib.nullcontext()
+        except OSError:
+            real_lstat = os.lstat
+            fake = os.stat_result((stat.S_IFLNK | 0o777, 0, 0, 1, 0, 0, 0, 0, 0, 0))
+
+            def lstat(path, *args, **kwargs):
+                return fake if Path(path) == name else real_lstat(path, *args, **kwargs)
+            return patch.object(fsio.os, "lstat", side_effect=lstat)
+
+    def test_put_onto_dangling_symlink_never_creates_target(self):
+        content = b"payload"
+        digest = sha256(content)
+        outside = Path(self.tmp.name) / "outside-target"
+        with self.dangling_link_or_mock(self.root / digest, outside):
+            with self.assertRaises(IntegrityError):
+                self.store.put(content)
+        self.assertFalse(outside.exists())
+
+    def test_exclusive_create_checks_lstat_before_open(self):
+        name = self.root / ("a" * 64)
+        fake = os.stat_result((stat.S_IFLNK | 0o777, 0, 0, 1, 0, 0, 0, 0, 0, 0))
+        with patch.object(fsio.os, "lstat", return_value=fake), \
+                patch.object(fsio.os, "open") as opened:
+            with self.assertRaises(FileExistsError) as caught:
+                fsio.create_exclusive_nofollow(name, 0o444)
+            opened.assert_not_called()
+        self.assertEqual(caught.exception.errno, errno.EEXIST)
+
+    def test_exclusive_create_without_kernel_nofollow_still_refuses_link(self):
+        content = b"windows-path"
+        digest = sha256(content)
+        outside = Path(self.tmp.name) / "outside-windows"
+        with patch.object(fsio, "_NOFOLLOW", 0), \
+                self.dangling_link_or_mock(self.root / digest, outside):
+            with self.assertRaises(IntegrityError):
+                self.store.put(content)
+        self.assertFalse(outside.exists())
+
+    def test_exclusive_create_of_new_name_still_works(self):
+        digest = self.store.put(b"fresh")
+        self.assertEqual(self.store.get(digest), b"fresh")
 
     def test_symlink_store_parent_fails(self):
         real = Path(self.tmp.name) / "real"

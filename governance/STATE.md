@@ -42,14 +42,19 @@ Constitutional gate G0 remains BLOCKED (requires accepted WP-001, WP-002, and WP
 - `FIND-S2-001` (D3): VERIFIED.
 - `FIND-S2-002` (D4): VERIFIED.
 - `FIND-S3-001` (D4): OPEN, CARRIED to WP-005 under principal authority.
-- `DEV-003` (D2): APPROVED by APR-005, not VERIFIED; blocks WP-002 closure until a
-  separate context verifies the HP host evidence and the portable fingerprint.
+- `DEV-003` (D2): APPROVED by APR-005, not VERIFIED. HP portion independently verified
+  (review `f020419`); laptop comparison and remediation verification still open; blocks WP-002 closure.
 - `EVID-HP-001`: author HP host gate at `a561db0`, 255 tests, PASS (`governance/evidence/hp-host-verification/README.md`).
+- Independent review of `5b82057` (`governance/reviews/AMD-003-independent-review.md`, commit `f020419`):
+  PASS-WITH-FINDINGS. Findings registered as `FIND-AMD3-001`..`007`; author remediation
+  applied, pending independent verification. `FIND-AMD3-001` (D2) blocks WP-002 closure.
+- `DEC-008`: delegated decision by the `/root` context authorizing exactly the eight WP-001 S1
+  supersessions and dependency-aware D1/D2 blocking; replaces APR-005 as their authority.
 - `DEC-007`: AMD-003/APR-005 ratification. `TCB-004`, `TOOL-003`: HP host and
   PowerShell launcher, PENDING.
 - WP-001 S1 snapshot files changed after closure are listed with both digests in
-  `governance/execution/WP-001/S1/post-closure-supersessions.json`; the S1
-  snapshot itself is not rewritten.
+  `governance/execution/WP-001/S1/post-closure-supersessions.json`, each within the
+  per-file scope of DEC-008; the S1 snapshot itself is not rewritten.
 - All testing remains local on an authorized host (laptop or HP desktop); no
   hosted CI or remote model calls. Gate runs make no network calls; the HP host
   only clones the exact pushed commit before a run.

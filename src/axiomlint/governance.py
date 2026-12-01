@@ -10,7 +10,7 @@ from axiomlint.schema import InvalidRecord, check_schema, load_json, validate
 
 # Historical acceptance manifests stay valid against the exact schema they were
 # produced under; new runs use the current pinned schema. No manifest is rewritten.
-LOCAL_RUN_SCHEMAS = {"0.2": "local-run-0.2", "0.3": "local-run"}
+LOCAL_RUN_SCHEMAS = {"0.2": "local-run-0.2", "0.3": "local-run-0.3", "0.4": "local-run"}
 
 REGISTERS = (
     "decisions", "deviations", "risks", "assumptions", "findings", "tools", "tcb",
@@ -20,14 +20,34 @@ REGISTERS = (
 PACKAGE_GATE = re.compile(r"WP-[0-9]{3}")
 
 
-def blocks_package(record: dict[str, Any], package: str) -> bool:
-    """A record whose gate names a different package does not block this one.
+def package_ancestors(packages: dict[str, dict[str, Any]], package: str) -> set[str]:
+    """Every package that ``package`` depends on, directly or transitively.
 
-    Every other gate value (G0-G8, S1_EXIT, ...) keeps blocking every closed
-    package, so the default stays fail-closed.
+    Iterative and cycle-safe; unknown dependencies are kept so a dangling
+    reference still counts (they are reported separately).
+    """
+    seen: set[str] = set()
+    stack = list(packages.get(package, {}).get("dependencies", []))
+    while stack:
+        dep = stack.pop()
+        if dep in seen:
+            continue
+        seen.add(dep)
+        stack.extend(packages.get(dep, {}).get("dependencies", []))
+    return seen
+
+
+def blocks_package(record: dict[str, Any], package: str, ancestors: set[str]) -> bool:
+    """Whether an open D1/D2 record blocks closing ``package`` (DEC-008).
+
+    A gate naming a package (exact ``WP-NNN``) blocks that package and every
+    package that depends on it transitively, so dependent work stops too.
+    Every other gate value (G0-G8, S1_EXIT, malformed) blocks every package.
     """
     gate = record.get("blocking_gate", "")
-    return not (PACKAGE_GATE.fullmatch(gate) and gate != package)
+    if not PACKAGE_GATE.fullmatch(gate):
+        return True
+    return gate == package or gate in ancestors
 
 
 def check(root: Path) -> list[str]:
@@ -216,7 +236,7 @@ def check(root: Path) -> list[str]:
                         fail(f"{pid}: invalid acceptance manifest: {exc}")
             if any(
                 r["severity"] in ("D1", "D2") and r["status"] not in ("VERIFIED", "REJECTED")
-                and blocks_package(r, pid)
+                and blocks_package(r, pid, package_ancestors(wps, pid))
                 for key in ("findings", "deviations") for r in ledgers[key]
             ):
                 fail(f"{pid}: blocking finding/deviation unresolved")

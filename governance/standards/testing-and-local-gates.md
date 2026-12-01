@@ -24,12 +24,16 @@ coverage tool and recorded numerator/denominator.
 The source fingerprint includes untracked nonignored files and paths using
 Git's NUL-delimited listing. Hash names, bytes and Git's user-executable mode;
 do not conflate umask-dependent read/write bits with source changes. The
-current algorithm `sha256-path-bytes-gitview-mode-v2` (local-run schema 0.3)
-takes the mode Git records: the index mode for tracked files, and for untracked
-files the filesystem bit only where `core.fileMode` is true. Paths are
+current algorithm `sha256-path-bytes-gitindex-mode-v3` (local-run schema 0.4)
+takes the index mode for every tracked file, whatever `core.fileMode` says; a
+worktree-only chmod of a tracked file shows in the dirty flag, not the
+fingerprint. Untracked files use the filesystem bit only where `core.fileMode`
+is true. The earlier `sha256-path-bytes-gitview-mode-v2` (schema 0.3) read the
+worktree bit for tracked files when `core.fileMode` was true; for clean trees
+the two give the same digest. Paths are
 forward-slash and line endings are hashed as checked-out bytes, so a host with
 different checkout settings yields a different, not equal, fingerprint.
-Historical 0.2 manifests keep their own schema and are never rewritten. Full host
+Historical 0.2 and 0.3 manifests keep their own schema and are never rewritten. Full host
 permission policy is separate environment/security evidence. Refuse symlinks.
 Bind outputs to commit plus exact
 tree digest and dirty state. Recheck source identity after commands; mutation

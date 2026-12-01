@@ -9,7 +9,7 @@
       "s1_bytes": 996,
       "current_sha256": "4ffea0fdab6d666447029434438c91b686e6f9e79326bcd3a08bdea6e0067e7b",
       "current_bytes": 1404,
-      "authority": "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.json",
+      "authority": "governance/decisions/DEC-008-amd003-control-changes.json",
       "reason": "AMD-003 ratified by APR-005 is added under a new amendments list (schema 0.2); the APR-001 targets and approval record are unchanged"
     },
     {
@@ -18,7 +18,7 @@
       "s1_bytes": 3026,
       "current_sha256": "5bffc76fa7bb24c4cb8326c4c13bfeb02aa8d1dcb21c97d2ee084ad76e0b9e3b",
       "current_bytes": 3454,
-      "authority": "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.json",
+      "authority": "governance/decisions/DEC-008-amd003-control-changes.json",
       "reason": "Derived authority view now lists AMD-003 in the constitution and the APR-005 isolated-install boundary"
     },
     {
@@ -27,17 +27,17 @@
       "s1_bytes": 1266,
       "current_sha256": "16109b1a6716635af09f670fd589495b02f0ab22cef9e8ca8dcc5a6acbcba539",
       "current_bytes": 2002,
-      "authority": "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.json",
+      "authority": "governance/decisions/DEC-008-amd003-control-changes.json",
       "reason": "Adds the observed HP verification host toolchain (CPython 3.14.0, Git for Windows 2.51.2) without clearing any license"
     },
     {
       "path": "governance/standards/testing-and-local-gates.md",
       "s1_sha256": "0545bf629e00c3d7b7a01bc3c05ada8da1b7979383564e5bebd0a7b9064b94d6",
       "s1_bytes": 2680,
-      "current_sha256": "8e18cab54c9896b0b376a52836c2a4728d638a9ddc8b97e67acb3014be865bfa",
-      "current_bytes": 3443,
-      "authority": "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.json",
-      "reason": "Authorized verification hosts per AMD-003 and the portable source fingerprint sha256-path-bytes-gitview-mode-v2 (local-run schema 0.3)"
+      "current_sha256": "a3b558880c056dde9ff0657ba123d2a0d1c507731c1537b035c1afe55b2950f4",
+      "current_bytes": 3726,
+      "authority": "governance/decisions/DEC-008-amd003-control-changes.json",
+      "reason": "Authorized verification hosts per AMD-003 and the portable source fingerprint sha256-path-bytes-gitindex-mode-v3 (local-run schema 0.4; earlier v2/0.3 kept for history)"
     },
     {
       "path": "src/axiomlint/authority.py",
@@ -45,35 +45,35 @@
       "s1_bytes": 3167,
       "current_sha256": "3f764c48697e6a91f1794a6ae1a613d8195445fcc24e373100a1c07bd7d3b4e4",
       "current_bytes": 5268,
-      "authority": "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.json",
+      "authority": "governance/decisions/DEC-008-amd003-control-changes.json",
       "reason": "Checks later amendments (AMD-003) against an actual principal approval record bound to exact bytes"
     },
     {
       "path": "src/axiomlint/governance.py",
       "s1_sha256": "7301dcfe53a18935a1fefd5023c3eeb08a90d3c5f177e0a5d106131594f0ea5d",
       "s1_bytes": 9449,
-      "current_sha256": "1882938107237a9d2b88b10c5ef3686c52d8613d22c4eb4ac1fa12b12929d636",
-      "current_bytes": 10435,
-      "authority": "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.json",
-      "reason": "Historical local-run 0.2 manifests stay valid under their own schema; an open D1/D2 that names a later package no longer reopens a closed one"
+      "current_sha256": "1fe471e04ebb01b34caf0547f42f0a59b9222e9984a266de9cefaf254bf2e776",
+      "current_bytes": 11247,
+      "authority": "governance/decisions/DEC-008-amd003-control-changes.json",
+      "reason": "Historical local-run 0.2/0.3 manifests stay valid under their own schema; an open D1/D2 naming a package blocks that package and every package depending on it, while every non-package gate blocks all (DEC-008)"
     },
     {
       "path": "tests/test_wp_001_delivery.py",
       "s1_sha256": "f753f25bf57042a8b36f1e5e88b58e1b9e93d886f34e08ef9c38839eb5f603ae",
       "s1_bytes": 7708,
-      "current_sha256": "70b299359fd6e8deb82c193b505fe6650c2963457555a8803450b33eefb05f51",
-      "current_bytes": 12195,
-      "authority": "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.json",
-      "reason": "Snapshot tests now check the supersession list instead of byte equality, with negative cases for unlisted, stale, unknown, duplicate and unratified entries"
+      "current_sha256": "1bccbcbc01563f114ff2032373a348246f5f0eafcbbfb787486ca9aef00b8f57",
+      "current_bytes": 15461,
+      "authority": "governance/decisions/DEC-008-amd003-control-changes.json",
+      "reason": "Snapshot tests now check the supersession list and DEC-008 scope instead of byte equality, with negative cases for unlisted, stale, unknown, duplicate, out-of-scope and unauthorized entries"
     },
     {
       "path": "tools/check_wp001_delivery.py",
       "s1_sha256": "ae945fe61ad80724379fa101c97500d27cb8ddaea2aad70a0fd99411dfe0f198",
       "s1_bytes": 5635,
-      "current_sha256": "dffbe3c7808a05d26bb5473ef01ba40626bcbb97283df1ab7d73068bde2400fa",
-      "current_bytes": 8377,
-      "authority": "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.json",
-      "reason": "Forward-slash snapshot paths on Windows, and ratified post-closure supersessions instead of strict byte equality"
+      "current_sha256": "7224dcdb811934f2de0a2af57dfeb672b40352bd4db4b123ddce743289aa0bd5",
+      "current_bytes": 10382,
+      "authority": "governance/decisions/DEC-008-amd003-control-changes.json",
+      "reason": "Forward-slash snapshot paths on Windows, and post-closure supersessions accepted only within the per-file scope of an APPROVED authorizing decision record (DEC-008)"
     }
   ]
 }

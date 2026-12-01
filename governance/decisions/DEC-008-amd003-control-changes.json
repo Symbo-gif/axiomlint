@@ -1,0 +1,67 @@
+{
+  "schema_version": "0.1",
+  "id": "DEC-008",
+  "decision": "APPROVED",
+  "decision_mode": "DELEGATED_DECISION_UNDER_AMD-002",
+  "decided_by": "/root orchestrator context of conversation 65871d7d-a719-4d05-90b4-eec92002e7cc (disclosed delegate; separate from the AMD-003 author context and the independent reviewer)",
+  "recorded_by": "Computer assistant, AMD-003 author context /root/host_amendment_author (transcription only)",
+  "delegation_basis": "governance/decisions/delegated-authority.json",
+  "conversation": "https://www.perplexity.ai/computer/tasks/65871d7d-a719-4d05-90b4-eec92002e7cc",
+  "decision_text": "Delegated decision under AMD-002/DEC-004 by the /root orchestrator context of conversation 65871d7d-a719-4d05-90b4-eec92002e7cc, which is separate from the AMD-003 author context and from the independent reviewer. Approved: (1) post-closure supersession of exactly the eight listed WP-001 S1 files, each bound to its S1 and current SHA-256, solely to implement AMD-003 host portability; no other frozen file may be superseded under this decision; (2) scoping of open D1/D2 blocking to the package named in blocking_gate plus every package that transitively depends on it (per F-3); all non-WP gate values continue to block every package. Not approved: any closure, any change to S1-S4 order, independence or evidence tiers. Basis: AMD-003 portability need and review f020419.",
+  "basis_review": {
+    "path": "governance/reviews/AMD-003-independent-review.md",
+    "commit": "f0204196ffdcbac15dd9518c4db557741735c203"
+  },
+  "superseded_files": [
+    {
+      "path": "governance/charter/ACTIVE-BASELINE.json",
+      "s1_sha256": "7111b3c1da901902945ec39acebf40529161890e0184e649b47e1776e1d1fe19",
+      "current_sha256": "4ffea0fdab6d666447029434438c91b686e6f9e79326bcd3a08bdea6e0067e7b"
+    },
+    {
+      "path": "governance/decisions/authority-map.md",
+      "s1_sha256": "ecadcb6894764351ff5ba6a983494a041cb7ed2e1e26ba8d3597d9f09326f6ad",
+      "current_sha256": "5bffc76fa7bb24c4cb8326c4c13bfeb02aa8d1dcb21c97d2ee084ad76e0b9e3b"
+    },
+    {
+      "path": "governance/licenses/foundation-materials.json",
+      "s1_sha256": "fc27b9186d294e967ded890170e9de76a55ab3a7abafc6efeed742a8f074cc2b",
+      "current_sha256": "16109b1a6716635af09f670fd589495b02f0ab22cef9e8ca8dcc5a6acbcba539"
+    },
+    {
+      "path": "governance/standards/testing-and-local-gates.md",
+      "s1_sha256": "0545bf629e00c3d7b7a01bc3c05ada8da1b7979383564e5bebd0a7b9064b94d6",
+      "current_sha256": "a3b558880c056dde9ff0657ba123d2a0d1c507731c1537b035c1afe55b2950f4"
+    },
+    {
+      "path": "src/axiomlint/authority.py",
+      "s1_sha256": "c85389234f2eb5925d810cd056e76b31c780ebe333adfe7a353a4456769a684d",
+      "current_sha256": "3f764c48697e6a91f1794a6ae1a613d8195445fcc24e373100a1c07bd7d3b4e4"
+    },
+    {
+      "path": "src/axiomlint/governance.py",
+      "s1_sha256": "7301dcfe53a18935a1fefd5023c3eeb08a90d3c5f177e0a5d106131594f0ea5d",
+      "current_sha256": "1fe471e04ebb01b34caf0547f42f0a59b9222e9984a266de9cefaf254bf2e776"
+    },
+    {
+      "path": "tests/test_wp_001_delivery.py",
+      "s1_sha256": "f753f25bf57042a8b36f1e5e88b58e1b9e93d886f34e08ef9c38839eb5f603ae",
+      "current_sha256": "1bccbcbc01563f114ff2032373a348246f5f0eafcbbfb787486ca9aef00b8f57"
+    },
+    {
+      "path": "tools/check_wp001_delivery.py",
+      "s1_sha256": "ae945fe61ad80724379fa101c97500d27cb8ddaea2aad70a0fd99411dfe0f198",
+      "current_sha256": "7224dcdb811934f2de0a2af57dfeb672b40352bd4db4b123ddce743289aa0bd5"
+    }
+  ],
+  "not_approved": [
+    "PACKAGE_STAGE_OR_GATE_CLOSURE",
+    "S1_S4_ORDER_CHANGE",
+    "INDEPENDENCE_CHANGE",
+    "EVIDENCE_TIER_CHANGE",
+    "SUPERSESSION_OF_ANY_OTHER_FROZEN_FILE",
+    "DEV-003_VERIFICATION",
+    "MATERIAL_RISK_ACCEPTANCE"
+  ],
+  "signature_claim": "NO_ELECTRONIC_SIGNATURE_ASSERTED"
+}

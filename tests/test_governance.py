@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from axiomlint.governance import check
+from axiomlint.governance import blocks_package, check, package_ancestors
 from axiomlint.schema import load_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -217,6 +217,34 @@ class GovernanceTests(unittest.TestCase):
                 self.mutate("governance/registers/deviations.json",
                             lambda rows: rows[-1].update(blocking_gate=gate))
                 self.assert_problem("blocking finding/deviation unresolved")
+
+    def test_open_d2_on_a_dependency_blocks_the_dependent_closed_package(self):
+        def depend(rows):
+            rows[0]["dependencies"] = ["WP-036"]
+        self.mutate("governance/work-packages/index.json", depend)
+        self.mutate("governance/registers/deviations.json",
+                    lambda rows: rows[-1].update(blocking_gate="WP-036"))
+        self.assert_problem("WP-001: blocking finding/deviation unresolved")
+
+    def test_dependency_scoping_is_transitive_and_one_directional(self):
+        packages = {
+            "WP-001": {"dependencies": []},
+            "WP-002": {"dependencies": ["WP-001"]},
+            "WP-003": {"dependencies": ["WP-002"]},
+            "WP-004": {"dependencies": ["WP-003", "WP-009"]},
+        }
+        record = {"blocking_gate": "WP-002"}
+        self.assertEqual(package_ancestors(packages, "WP-004"), {"WP-001", "WP-002", "WP-003", "WP-009"})
+        self.assertTrue(blocks_package(record, "WP-002", package_ancestors(packages, "WP-002")))
+        self.assertTrue(blocks_package(record, "WP-003", package_ancestors(packages, "WP-003")))
+        self.assertTrue(blocks_package(record, "WP-004", package_ancestors(packages, "WP-004")))
+        self.assertFalse(blocks_package(record, "WP-001", package_ancestors(packages, "WP-001")))
+        for gate in ("G0", "S1_EXIT", "", "wp-002"):
+            self.assertTrue(blocks_package({"blocking_gate": gate}, "WP-001", set()))
+
+    def test_dependency_walk_survives_cycles(self):
+        packages = {"WP-001": {"dependencies": ["WP-002"]}, "WP-002": {"dependencies": ["WP-001"]}}
+        self.assertEqual(package_ancestors(packages, "WP-001"), {"WP-001", "WP-002"})
 
     def test_schema_keyword_escape_fails(self):
         self.mutate("schemas/project.schema.json", lambda x: x.update(**{"anyOf": [{}]}))

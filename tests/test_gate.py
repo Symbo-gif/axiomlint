@@ -17,13 +17,14 @@ sys.path.insert(0, str(ROOT / "tools"))
 from hygiene_check import check as hygiene_check
 from local_check import (
     EXECUTABLE, LOCAL_RUN_SCHEMA_VERSION, POSIX_PATH, REGULAR, SOURCE_IDENTITY_ALGORITHM,
-    child_environment, command_inventory, git_tracks_filemode, git_view_mode, index_modes,
+    child_environment, command_inventory, console_text, git_tracks_filemode, git_view_mode, index_modes,
     invoke, same_path, source_identity, tree_digest,
 )
 import local_check
 
 # SHA-256 of the exact local-run 0.2 schema bytes pinned before AMD-003.
 HISTORICAL_LOCAL_RUN_0_2_SHA256 = "1462261e123749549ae20e5c84db9eeea4e7554c616db2c256aa4ba504954904"
+HISTORICAL_LOCAL_RUN_0_3_SHA256 = "d54e03fa768ab83d8eafc5d4f63aeab3eba30b526b33354f43a8eb09852b1e2d"
 import run_tests
 
 
@@ -99,11 +100,30 @@ class GateTests(unittest.TestCase):
         self.assertEqual(before, after)
 
     def make_executable_as_git_sees_it(self, git):
-        # POSIX Git (core.fileMode=true) reads the worktree bit; Windows Git keeps the index mode.
-        if git_tracks_filemode(self.root):
-            (self.root / "source.py").chmod(0o755)
+        # Record +x in the index (what v3 hashes for tracked files); also set the
+        # worktree bit so a later `git add` on a fileMode=true host keeps it.
+        (self.root / "source.py").chmod(0o755)
+        git("update-index", "--chmod=+x", "source.py")
+
+    def test_worktree_only_chmod_of_tracked_file_is_dirty_not_a_new_fingerprint(self):
+        self.make_git()
+        before = source_identity(self.root)
+        (self.root / "source.py").chmod(0o755)
+        after = source_identity(self.root)
+        self.assertEqual(before[2], after[2])
+        # Where Git tracks the bit, the change is still visible as dirty state.
+        self.assertEqual(after[1], git_tracks_filemode(self.root) and os.name != "nt")
+
+    def test_untracked_executable_uses_worktree_bit_only_when_git_tracks_it(self):
+        self.make_git()
+        (self.root / "new.sh").write_bytes(b"echo\n")
+        before = source_identity(self.root)[2]
+        (self.root / "new.sh").chmod(0o755)
+        after = source_identity(self.root)[2]
+        if git_tracks_filemode(self.root) and os.name != "nt":
+            self.assertNotEqual(before, after)
         else:
-            git("update-index", "--chmod=+x", "source.py")
+            self.assertEqual(before, after)
 
     def test_executable_bit_changes_source_identity(self):
         git = self.make_git()
@@ -144,14 +164,17 @@ class GateTests(unittest.TestCase):
     def test_git_view_mode_rules(self):
         path = self.root / "plain"
         path.write_bytes(b"")
-        self.assertEqual(git_view_mode(path, EXECUTABLE, filemode=False), EXECUTABLE)
-        self.assertEqual(git_view_mode(path, REGULAR, filemode=False), REGULAR)
+        for filemode in (False, True):
+            self.assertEqual(git_view_mode(path, EXECUTABLE, filemode=filemode), EXECUTABLE)
+            self.assertEqual(git_view_mode(path, REGULAR, filemode=filemode), REGULAR)
+        self.assertEqual(git_view_mode(path, None, filemode=False), REGULAR)
+        self.assertEqual(git_view_mode(path, None, filemode=True), REGULAR)
+        path.chmod(0o755)
+        # Tracked: the index wins even where the worktree bit differs.
+        self.assertEqual(git_view_mode(path, REGULAR, filemode=True), REGULAR)
         self.assertEqual(git_view_mode(path, None, filemode=False), REGULAR)
         if os.name != "nt":
-            path.chmod(0o755)
-            self.assertEqual(git_view_mode(path, REGULAR, filemode=True), EXECUTABLE)
-            path.chmod(0o644)
-        self.assertEqual(git_view_mode(path, EXECUTABLE, filemode=True), REGULAR)
+            self.assertEqual(git_view_mode(path, None, filemode=True), EXECUTABLE)
 
     def test_non_file_index_mode_fails_closed(self):
         git = self.make_git()
@@ -196,6 +219,11 @@ class GateTests(unittest.TestCase):
         self.assertTrue(same_path(str(self.root.resolve()).replace("\\", "/"), self.root))
         self.assertFalse(same_path(str(self.root / "nested"), self.root))
 
+    def test_console_relay_folds_crlf_but_raw_log_keeps_bytes(self):
+        self.assertEqual(console_text(b"COUNTS a=1\r\nnext\r\n"), "COUNTS a=1\nnext\n")
+        self.assertEqual(console_text(b"lone\rcr\n"), "lone\rcr\n")
+        self.assertEqual(console_text(b"\xff\n"), "\ufffd\n")
+
     def test_manifest_constants_match_pinned_schemas(self):
         current = json.loads((ROOT / "schemas/local-run.schema.json").read_text(encoding="utf-8"))
         props = current["properties"]
@@ -204,6 +232,12 @@ class GateTests(unittest.TestCase):
         historical = (ROOT / "schemas/local-run-0.2.schema.json").read_bytes()
         self.assertEqual(hashlib.sha256(historical).hexdigest(), HISTORICAL_LOCAL_RUN_0_2_SHA256)
         self.assertNotEqual(SOURCE_IDENTITY_ALGORITHM, "sha256-path-bytes-gitmode-v1")
+        self.assertNotEqual(SOURCE_IDENTITY_ALGORITHM, "sha256-path-bytes-gitview-mode-v2")
+        v03 = ROOT / "schemas/local-run-0.3.schema.json"
+        self.assertEqual(hashlib.sha256(v03.read_bytes()).hexdigest(), HISTORICAL_LOCAL_RUN_0_3_SHA256)
+        old = json.loads(v03.read_text(encoding="utf-8"))["properties"]
+        self.assertEqual((old["schema_version"]["const"], old["source_identity_algorithm"]["const"]),
+                         ("0.3", "sha256-path-bytes-gitview-mode-v2"))
 
     def test_source_symlink_fails(self):
         self.make_git()
