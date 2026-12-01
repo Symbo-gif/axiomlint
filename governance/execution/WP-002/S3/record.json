@@ -56,10 +56,10 @@
   "closure_table": "governance/findings/WP-002/closure-table.md",
   "requirement_changes": "governance/execution/WP-002/S3/requirement-changes.json",
   "handoff": "governance/execution/WP-002/S3/handoff.md",
-  "author_delivery": "COMPLETE_AWAITING_INDEPENDENT_S3_DELTA_REVIEW",
+  "author_delivery": "ROUND_2_COMPLETE_AWAITING_INDEPENDENT_S3_ROUND_2_DELTA_REVIEW",
   "formal_session_status": "IN_PROGRESS",
-  "independent_delta_review": "NOT_PERFORMED",
-  "finding_verification": "PENDING_SEPARATE_CONTEXT",
+  "independent_delta_review": "ROUND_1_PERFORMED_PASS_WITH_FINDINGS (governance/audits/WP-002/S3-delta-review-independent.md, commit 0acb2a0949009a722bf7089217caeb09fced048f); ROUND_2_NOT_PERFORMED",
+  "finding_verification": "FIND-WP002-S2-001..010 VERIFIED citing the round-1 delta review (001/002/005/007 with notes); FIND-WP002-S3D-001..003 PENDING_SEPARATE_CONTEXT",
   "package_closure": "NOT_GRANTED",
   "flags_for_delta_review": [
     "The DEC-013 authority seal (governance/execution/WP-001/S1/authority-seal.json) was first-use-bound by the author context",
@@ -104,7 +104,8 @@
     "governance/evidence/wp002-s3-hp/runs/wp002-s3-dev1-29259aa",
     "governance/evidence/wp002-s3-hp/runs/wp002-s3-dev2-ec8af24",
     "governance/evidence/wp002-s3-hp/runs/wp002-s3-repro1-690e190",
-    "governance/evidence/wp002-s3-hp/runs/wp002-s3-repro2-f119f33"
+    "governance/evidence/wp002-s3-hp/runs/wp002-s3-repro2-f119f33",
+    "governance/evidence/wp002-s3-hp/runs/wp002-s3-clean1-b28b2f2"
   ],
   "hp_runs_note": "dev1 and repro1 are failed runs and are retained; the final clean run is retained in a later evidence commit",
   "residual_risks": [
@@ -121,5 +122,56 @@
     "NO_G0_CLAIM",
     "NO_STANDARDS_COMPLIANCE_OR_CERTIFICATION_CLAIM",
     "SANDBOX_RUNS_ARE_NOT_EVIDENCE"
-  ]
+  ],
+  "round_2": {
+    "entry_commit": "0acb2a0949009a722bf7089217caeb09fced048f",
+    "entry_note": "Round-1 independent delta review commit from review/WP-002-S3-delta, merged into the branch of record as a fast-forward (no rebase, no force)",
+    "delta_review_round_1": "governance/audits/WP-002/S3-delta-review-independent.md",
+    "scope_authorization": "governance/approvals/APR-008-wp002-s3-round2-scope.md",
+    "decisions": [
+      "governance/decisions/DEC-014-s3d002-oracle-scope.md",
+      "governance/decisions/DEC-015-non-normative-clauses.md"
+    ],
+    "commits": [
+      {
+        "commit": "5ba3e7debf4b615875f8a5f256b59e521dc8cfb5",
+        "summary": "S3D-001..003 remediation: decision-backed clause dispositions and clause change control, append-only oracle, per-version timeout and stop-rule tables; register DEC-014/015 and S3D findings; S2-001..010 VERIFIED"
+      },
+      {
+        "commit": "0ad204d3eab0b44b476687b00daf0bdd9b8d4a39",
+        "summary": "retain dev run wp002-s3r2-dev1-5ba3e7d; add round-2 pre-fix reproduction script"
+      }
+    ],
+    "exit_commit_note": "The final round-2 commit is the commit that adds this round_2 object; the clean HP run retained in the following evidence commit identifies it and its source fingerprint",
+    "findings_addressed": [
+      "FIND-WP002-S3D-001",
+      "FIND-WP002-S3D-002",
+      "FIND-WP002-S3D-003"
+    ],
+    "finding_status": "PENDING independent round-2 delta review",
+    "clause_inventory_baselines": {
+      "0.1": "governance/requirements/baselines/clause-inventory-0.1.json (sha256 56694f9b..., the b28b2f2 bytes)",
+      "0.2": "governance/requirements/clause-inventory.json (sha256 18cb81335c57a52d1d4eec282f96f3130adad0b5fe0bc24145b4dfb645e00f31)",
+      "history": "governance/requirements/clause-inventory-history.json"
+    },
+    "hp_runs": [
+      "governance/evidence/wp002-s3-hp/runs/wp002-s3r2-dev1-5ba3e7d",
+      "governance/evidence/wp002-s3-hp/runs/wp002-s3r2-repro1-0ad204d"
+    ],
+    "hp_runs_note": "dev1: briefs 0, WP-002 tests 0 (196), gate 0 (474 tests, tests step 158.0 s), exclusive. repro1: exit 0, all five probes REPRODUCED_PRE_FIX_AND_ABSENT_POST_FIX against b28b2f2. The clean run is retained in a later evidence commit",
+    "repro_command": [
+      "python",
+      "governance/evidence/wp002-s3-hp/prefix_repro_round2.py",
+      "OLD_ROOT",
+      "NEW_ROOT",
+      "OUT_JSON"
+    ],
+    "frozen_files": "requirements-and-baselines.md, src/axiomlint/governance.py, tests/test_wp_001_delivery.py, tools/check_wp001_delivery.py, the DEC-008/011/013 records and the authority seal are unchanged in round 2",
+    "residual_risks": [
+      "Any well-formed new sealed authority added in a single commit passes the append-only oracle; its legitimacy rests on the APPROVED register row the checker requires and on review",
+      "History rewriting, force push and shallow clones are outside what the oracle can see; it fails closed without full history",
+      "DEC-015 binds the 20 dispositions to the round-2 inventory digest; whether a future decision is correct is not machine-checkable"
+    ],
+    "sandbox_disclosure": "Sandbox use was limited to py_compile and data-generation scripts that imported traceability.row_digest; none of it is evidence (APR-006)"
+  }
 }

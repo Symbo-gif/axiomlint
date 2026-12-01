@@ -139,5 +139,26 @@
     "disposition": "Same author context and host user, not independent verification; failed runs retained",
     "blocking_gate": "G1",
     "approval_ref": ""
+  },
+  {
+    "id": "EVID-WP002-S3-002",
+    "category": "EVIDENCE",
+    "status": "PENDING",
+    "severity": "NA",
+    "owner": "Michael Maillet",
+    "summary": "Author HP Windows host runs for WP-002 S3 round 2 from fresh clones: DEVELOPMENT PASS at 5ba3e7d (474 tests, tests step 158.0 s, exclusive) and pre-fix reproduction of FIND-WP002-S3D-001..003 against b28b2f2 (all five probes reproduced pre-fix and absent post-fix). The --require-clean run on the final round-2 commit is retained in the following evidence commit",
+    "requirements": [
+      "REQ-EVID-003",
+      "REQ-LOCAL-001"
+    ],
+    "evidence": [
+      "governance/evidence/wp002-s3-hp/README.md",
+      "governance/evidence/wp002-s3-hp/runs/wp002-s3r2-dev1-5ba3e7d/gates/20261201T055437Z-3a1553ef6316/manifest.json",
+      "governance/evidence/wp002-s3-hp/runs/wp002-s3r2-repro1-0ad204d/repro.json",
+      "governance/evidence/wp002-s3-hp/prefix_repro_round2.py"
+    ],
+    "disposition": "Same author context and host user, not independent verification; failed runs retained",
+    "blocking_gate": "G1",
+    "approval_ref": ""
   }
 ]

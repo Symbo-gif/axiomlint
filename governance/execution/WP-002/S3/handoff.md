@@ -1,6 +1,6 @@
 # WP-002 S3 remediation author delivery and handoff to the independent delta review
 
-Status: AUTHOR DELIVERY COMPLETE, AWAITING INDEPENDENT S3 DELTA REVIEW. This handoff does not approve anything. It does not verify findings, exit S3, close the package, grant readiness or claim G0 or compliance. The author is not independent and approved none of its own scope. `governance/audits/WP-002/S3-delta-review.md` is for a separate reviewer context and is not written here.
+Status: ROUND 2 AUTHOR DELIVERY COMPLETE, AWAITING INDEPENDENT S3 ROUND-2 DELTA REVIEW. Round 1 was reviewed independently (`governance/audits/WP-002/S3-delta-review-independent.md`, commit `0acb2a0`, PASS-WITH-FINDINGS). This handoff does not approve anything. It does not verify findings, exit S3, close the package, grant readiness or claim G0 or compliance. The author is not independent and approved none of its own scope. A round-2 delta review is for a separate reviewer context and is not written here.
 
 - Branch of record: `wp/WP-002-S1-rebased-9b6f0a9`.
 - Entry: S2 audit commit `522a969`, merged as a fast-forward with no rebase and no force.
@@ -8,7 +8,29 @@ Status: AUTHOR DELIVERY COMPLETE, AWAITING INDEPENDENT S3 DELTA REVIEW. This han
 - Finding-by-finding table: `governance/findings/WP-002/closure-table.md`.
 - Machine record: `record.json`.
 
-## Flags for the delta review
+## Round 2 (FIND-WP002-S3D-001..003)
+
+- Entry: delta review commit `0acb2a0`, merged as a fast-forward (no rebase, no force).
+- Scope: APR-008 (round-2 mail, transcribed), DEC-014 (S3D-002 scope: unfrozen oracle and seal files and tests only) and DEC-015 (the 20 NON_NORMATIVE clauses in normative sections, bound to inventory digest `18cb8133…`).
+- Commits: `5ba3e7d` (remediation and registers), `0ad204d` (dev run evidence and `prefix_repro_round2.py`), then the final round-2 commit that adds this text, followed by the clean-run evidence commit.
+- Register changes: FIND-WP002-S2-001..010 VERIFIED citing the review (001/002/005/007 with notes); FIND-WP002-S3D-001..003 registered PENDING; DEC-014 and DEC-015 APPROVED rows.
+- Unchanged: the frozen files listed below, `tools/check_wp001_delivery.py`, the DEC-008/011/013 records and the authority seal.
+
+Flags for the round-2 reviewer:
+1. **DEC-015's wording was proposed by the author** and approved as worded by the /root orchestrator context. The checker now requires an APPROVED decision row whose evidence names the clause and a recorded inventory digest. It cannot judge whether the decision is right.
+2. **Append-only cuts both ways.** A well-formed new sealed authority, with its record and seal row added in one commit, passes the oracle without any oracle edit (C12). Its legitimacy rests on the checker's APPROVED-row requirement and on review. Rewrites of any committed row, record or genesis constant fail (C12 rewrite, C03b, C03c).
+3. **Clause change control** reuses the requirement history checker with a separate label (`clause-change-control:`). Baseline 0.1 keeps the `b28b2f2` bytes; 0.2 is DRAFT with 20 MODIFIED entries (`decision_ref` only).
+4. **verify_local_run tables** for 0.2-0.4 record no timeout and no stop rule, because those schemas predate DEC-011. A version missing from either table fails closed.
+
+| Run | Commit | briefs | WP-002 tests | gate | Note |
+|---|---|---|---|---|---|
+| `wp002-s3r2-dev1-5ba3e7d` | `5ba3e7d` | 0 | 0 (196 OK) | 0 (474 OK, tests step 158.0 s) | Exclusive, no overlap |
+| `wp002-s3r2-repro1-0ad204d` | `0ad204d` vs `b28b2f2` | n/a | n/a | n/a | Exit 0: all 5 probes REPRODUCED_PRE_FIX_AND_ABSENT_POST_FIX |
+| clean run | final round-2 commit | | | | `--require-clean` and `verify_local_run.py --check-current-source`, retained in the following evidence commit |
+
+Sandbox use in round 2 was limited to py_compile and data-generation scripts that imported `traceability.row_digest`. None of it is evidence (APR-006).
+
+## Round 1 flags for the delta review
 
 1. **The authority seal was first-use-bound by the author context.** The seal is `governance/execution/WP-001/S1/authority-seal.json`, under DEC-013. It records the bytes of DEC-008, DEC-011 and DEC-013 as the author found or wrote them in commit `ec8af24`. The reviewer should confirm them against git history:
    - DEC-008 and DEC-011 were unchanged since they were added;
@@ -24,7 +46,7 @@ Status: AUTHOR DELIVERY COMPLETE, AWAITING INDEPENDENT S3 DELTA REVIEW. This han
 | Condition | How it is met | Test |
 |---|---|---|
 | (1) A seal mismatch is a hard error, reported alongside the others, never a warning | `seal_errors()` adds its messages to the same error list that every other check uses. Any entry makes the checker fail. | `SealTests.test_seal_mismatch_is_reported_alongside_other_errors`, `test_in_place_widening_of_an_authority_fails_on_the_seal` |
-| (2) The seal is covered by the 005 git-history oracle | `SEAL` is pinned in `PinnedDigestTests`, and `GitHistoryTests` requires a single adding commit for the seal and for each record | `test_seal_matches_known_good_digest`, `test_records_and_seal_have_a_single_adding_commit` |
+| (2) The seal is covered by the 005 git-history oracle | Round 1: `SEAL` pinned in `PinnedDigestTests`, and `GitHistoryTests` required a single adding commit for the seal and each record. Round 2 (S3D-002): the seal's genesis bytes at `ec8af24` are pinned, and every committed seal version must extend it append-only; each sealed record has a single adding commit and matches its row | Round 1: `test_seal_matches_known_good_digest`, `test_records_and_seal_have_a_single_adding_commit`. Round 2: `GenesisPinTests`, `AppendOnlySealTests`, `ReviewerScenarioTests` |
 
 ## Changed files (relative to `522a969`)
 
@@ -67,7 +89,7 @@ These are unchanged: `governance/standards/requirements-and-baselines.md` (byte-
 | WP-002-AC-03 ambiguous requirements are flagged, not inferred | The wider wording check (007) flags them, and AMB-020..023 are opened as REQUIRED human decisions. Traceability stays INCONCLUSIVE. | PENDING |
 | WP-002-AC-04 a replaced baseline keeps its prior version and decision history | The 0.2 DRAFT was updated under its recorded replacement rule. The S2-reviewed bytes are retained, and the change list is appended. | PENDING |
 
-## Command outcomes (HP, AMD-003; guard exclusive)
+## Round 1 command outcomes (HP, AMD-003; guard exclusive)
 
 | Run | Commit | briefs | WP-002 tests | gate | Note |
 |---|---|---|---|---|---|
@@ -90,6 +112,6 @@ Raw stdout and stderr, exit codes, launcher copies and digests, environment and 
 
 ## Outstanding obligations and next-stage decision
 
-- A separate reviewer context must write `governance/audits/WP-002/S3-delta-review.md` for the final S3 head. It should verify or reopen each FIND-WP002-S2-001..010, starting with the seal flag above.
-- Human decisions are needed on AMB-020..023 (and the earlier AMB-001..019) before dependent work on those rows.
+- Round 1 was reviewed in `governance/audits/WP-002/S3-delta-review-independent.md` (commit `0acb2a0`). A separate reviewer context must now review round 2 for the final round-2 head and verify or reopen FIND-WP002-S3D-001..003.
+- Human decisions are needed on AMB-001..023 before dependent work on those rows.
 - S4 must not start until the delta review is clean. This author makes no S3 exit decision.

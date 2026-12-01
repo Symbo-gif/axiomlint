@@ -1,0 +1,144 @@
+{
+  "old_root": "C:\\Users\\there\\AppData\\Local\\Temp\\axiomlint-runs\\wp002-s3r2-repro1-0ad204d\\old",
+  "new_root": "C:\\Users\\there\\AppData\\Local\\Temp\\axiomlint-runs\\wp002-s3r2-repro1-0ad204d\\new",
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "results": [
+    {
+      "finding": "FIND-WP002-S3D-001",
+      "probe_id": "001a",
+      "probe": "dynamic: S3 delta review case K02, CL-100 relabelled NON_NORMATIVE with reason 'background'; traceability reports nothing about CL-100 or the inventory",
+      "old": {
+        "present": true,
+        "flagged": [],
+        "new_errors": [],
+        "verdict_before": "INCONCLUSIVE",
+        "verdict_after": "INCONCLUSIVE"
+      },
+      "new": {
+        "present": false,
+        "flagged": [
+          "clause-coverage: NON_NORMATIVE CL-100 in normative section 'Sandbox and hostile-code policy' needs an APPROVED decision register ID as decision_ref, not ''",
+          "clause-change-control: clause-inventory.json differs from the current baseline digest; record the change",
+          "clause-change-control: CL-100 row changed without a MODIFIED entry"
+        ],
+        "new_errors": [
+          "clause-coverage: NON_NORMATIVE CL-100 in normative section 'Sandbox and hostile-code policy' needs an APPROVED decision register ID as decision_ref, not ''",
+          "clause-change-control: clause-inventory.json differs from the current baseline digest; record the change",
+          "clause-change-control: CL-100 row changed without a MODIFIED entry"
+        ],
+        "verdict_before": "INCONCLUSIVE",
+        "verdict_after": "FAIL"
+      },
+      "verdict": "REPRODUCED_PRE_FIX_AND_ABSENT_POST_FIX"
+    },
+    {
+      "finding": "FIND-WP002-S3D-001",
+      "probe_id": "001b",
+      "probe": "dynamic: S3 delta review case K05, CL-100 NOT_CARRIED with decision_ref README.md; traceability reports nothing about CL-100 or the inventory",
+      "old": {
+        "present": true,
+        "flagged": [],
+        "new_errors": [],
+        "verdict_before": "INCONCLUSIVE",
+        "verdict_after": "INCONCLUSIVE"
+      },
+      "new": {
+        "present": false,
+        "flagged": [
+          "clause-coverage: NOT_CARRIED CL-100 in normative section 'Sandbox and hostile-code policy' needs an APPROVED decision register ID as decision_ref, not 'README.md'",
+          "clause-change-control: clause-inventory.json differs from the current baseline digest; record the change",
+          "clause-change-control: CL-100 row changed without a MODIFIED entry"
+        ],
+        "new_errors": [
+          "clause-coverage: NOT_CARRIED CL-100 in normative section 'Sandbox and hostile-code policy' needs an APPROVED decision register ID as decision_ref, not 'README.md'",
+          "clause-change-control: clause-inventory.json differs from the current baseline digest; record the change",
+          "clause-change-control: CL-100 row changed without a MODIFIED entry"
+        ],
+        "verdict_before": "INCONCLUSIVE",
+        "verdict_after": "FAIL"
+      },
+      "verdict": "REPRODUCED_PRE_FIX_AND_ABSENT_POST_FIX"
+    },
+    {
+      "finding": "FIND-WP002-S3D-002",
+      "probe_id": "002",
+      "probe": "dynamic: S3 delta review case C12, a legitimate new sealed authority (rollback of tests/test_wp_001_delivery.py to its DEC-008 bytes) committed in a later commit; the tree's own oracle fails",
+      "old": {
+        "present": true,
+        "checker_rc": 0,
+        "checker_tail": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\n",
+        "oracle_rc": 1,
+        "oracle_tests": [
+          "test_wp_002_s3_oracle"
+        ],
+        "oracle_tail": "back (most recent call last):\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\tmpmz00xb6l\\clone\\tests\\test_wp_002_s3_oracle.py\", line 69, in test_seal_lists_exactly_the_pinned_records_at_their_digests\n    self.assertEqual({r[\"path\"]: r[\"sha256\"] for r in seal[\"records\"]}, AUTHORITY_RECORDS)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'gov[386 chars]f11f', 'governance/decisions/DEC-912-repro.jso[66 chars]ad3'} != {'gov[386 chars]f11f'}\nDiff is 930 characters long. Set self.maxDiff to None to see it.\n\n======================================================================\nFAIL: test_seal_matches_known_good_digest (test_wp_002_s3_oracle.PinnedDigestTests.test_seal_matches_known_good_digest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\tmpmz00xb6l\\clone\\tests\\test_wp_002_s3_oracle.py\", line 65, in test_seal_matches_known_good_digest\n    self.assertEqual(digest(SEAL), SEAL_SHA256)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'ff56b22023d0129b4c68c200792ff9e41f539d1ca2dc8c33deacd0a4be0be199' != 'ba488ae880e46d6d474ebf92568b2628a0b268d2d1b48b1f260adfb8811141a9'\n- ff56b22023d0129b4c68c200792ff9e41f539d1ca2dc8c33deacd0a4be0be199\n+ ba488ae880e46d6d474ebf92568b2628a0b268d2d1b48b1f260adfb8811141a9\n\n\n----------------------------------------------------------------------\nRan 8 tests in 0.329s\n\nFAILED (failures=5)\n"
+      },
+      "new": {
+        "present": false,
+        "checker_rc": 0,
+        "checker_tail": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\n",
+        "oracle_rc": 0,
+        "oracle_tests": [
+          "test_wp_002_s3_oracle.GenesisPinTests",
+          "test_wp_002_s3_oracle.AppendOnlySealTests",
+          "test_wp_002_s3_oracle.ChainTests"
+        ],
+        "oracle_tail": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.652s\n\nOK\n"
+      },
+      "verdict": "REPRODUCED_PRE_FIX_AND_ABSENT_POST_FIX"
+    },
+    {
+      "finding": "FIND-WP002-S3D-003",
+      "probe_id": "003a",
+      "probe": "dynamic: a schema version present in SCHEMAS but missing from MAX_TIMEOUTS (simulated by removing the 0.5 entry); a resealed retained run with a 450 s tests step verifies",
+      "old": {
+        "present": true,
+        "errors": [],
+        "control_errors": [
+          "tests: STOP_RULE_EXCEEDED wall time 450.0 s is over the 300 s stop rule (DEC-011)"
+        ],
+        "schemas_without_timeout_entry": [
+          "0.2",
+          "0.3",
+          "0.4",
+          "0.5"
+        ]
+      },
+      "new": {
+        "present": false,
+        "errors": [
+          "No recorded timeout maximum or stop rule for schema version '0.5'"
+        ],
+        "control_errors": [
+          "tests: STOP_RULE_EXCEEDED wall time 450.0 s is over the 300 s stop rule (DEC-011)"
+        ],
+        "schemas_without_timeout_entry": [
+          "0.5"
+        ]
+      },
+      "verdict": "REPRODUCED_PRE_FIX_AND_ABSENT_POST_FIX"
+    },
+    {
+      "finding": "FIND-WP002-S3D-003",
+      "probe_id": "003b",
+      "probe": "dynamic: the gate's STOP_RULE_SECONDS raised to 1000 s; a resealed retained 0.5 run with a 450 s tests step verifies (the stop rule is read from the current gate)",
+      "old": {
+        "present": true,
+        "errors": [],
+        "control_errors": [
+          "tests: STOP_RULE_EXCEEDED wall time 450.0 s is over the 300 s stop rule (DEC-011)"
+        ]
+      },
+      "new": {
+        "present": false,
+        "errors": [
+          "tests: STOP_RULE_EXCEEDED wall time 450.0 s is over the 300 s stop rule (DEC-011)"
+        ],
+        "control_errors": [
+          "tests: STOP_RULE_EXCEEDED wall time 450.0 s is over the 300 s stop rule (DEC-011)"
+        ]
+      },
+      "verdict": "REPRODUCED_PRE_FIX_AND_ABSENT_POST_FIX"
+    }
+  ]
+}

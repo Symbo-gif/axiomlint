@@ -1,7 +1,7 @@
 # Current project state
 
 Constitution ratified. **WP-001 is CLOSED** under APR-003.
-**WP-002 is ACTIVE** under APR-004: S2 PASS-WITH-FINDINGS; S3 remediation author delivery complete, awaiting independent S3 delta review.
+**WP-002 is ACTIVE** under APR-004: S2 PASS-WITH-FINDINGS; S3 round-1 delta review PASS-WITH-FINDINGS (FIND-WP002-S2-001..010 VERIFIED); S3 round-2 author delivery complete, awaiting independent round-2 delta review.
 DEV-001 and DEV-002 are fully ratified and VERIFIED.
 AMD-003 (HP Windows desktop as an authorized local verification host) and
 isolated pinned tool installs were ratified by the principal in APR-005;
@@ -26,10 +26,15 @@ Constitutional gate G0 remains BLOCKED (requires accepted WP-001, WP-002, and WP
 ### WP-002: Requirements and standards crosswalk
 - **Status:** ACTIVE
 - **Scope Approval:** `governance/approvals/APR-004-wp002-activation.md` (APR-004)
-- **Active Stage:** S3 (Finding-only remediation): author delivery complete, awaiting the
-  independent S3 delta review. Formal S1/S3 exit, finding verification, readiness and closure are not claimed.
+- **Active Stage:** S3 (Finding-only remediation), round 2: author delivery complete, awaiting the
+  independent round-2 delta review. Formal S1/S3 exit, readiness and closure are not claimed.
 - **S2:** `governance/audits/WP-002/S2-report.md` (commit `522a969`), PASS-WITH-FINDINGS,
-  FIND-WP002-S2-001..010 (D2 x2, D3 x6, D4 x2), all PENDING independent verification.
+  FIND-WP002-S2-001..010 (D2 x2, D3 x6, D4 x2), VERIFIED citing the S3 delta review
+  (001/002/005/007 with notes).
+- **S3 delta review round 1:** `governance/audits/WP-002/S3-delta-review-independent.md` (commit `0acb2a0`),
+  PASS-WITH-FINDINGS; FIND-WP002-S3D-001 (D3), -002 (D4), -003 (D4) remediated in round 2, PENDING.
+- **S3 round-2 scope and decisions:** APR-008, DEC-014 (S3D-002 oracle scope), DEC-015 (20 NON_NORMATIVE
+  clauses in normative sections, bound to clause inventory digest `18cb8133…`)
 - **S3 scope and decisions:** APR-007, DEC-012 (DEV-004 accepted), DEC-013 (authority seal,
   fail-closed authority loading, rollback links; seal first-use-bound by the author context)
 - **S3 record, handoff and closure table:** `governance/execution/WP-002/S3/record.json`, `handoff.md`,

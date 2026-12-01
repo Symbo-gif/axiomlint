@@ -22,6 +22,7 @@ directory was deleted after each run was retrieved.
 | `wp002-s3-dev1-29259aa` | `29259aa` (part A, before DEC-013 record and seal) | dev | briefs 0, WP-002 tests 1, gate 1 (443 tests, 12 failures, 4 errors). Every failure comes from the part-B items that did not exist yet (DEC-013 JSON, seal, third checker link, oracle placeholders). Kept as a failed run. |
 | `wp002-s3-dev2-ec8af24` | `ec8af24` (part B) | dev | briefs 0, WP-002 tests 0 (165), gate 0 (443 tests, tests step 134.8 s), exclusive, no overlap |
 | `wp002-s3-clean1-b28b2f2` | `b28b2f2` (final S3 commit) | clean | briefs 0, WP-002 tests 0 (165), `--require-clean` gate 0 (ACCEPTANCE_CANDIDATE PASS, 443 tests, tests step 139.1 s, source tree `c38de446…`), `verify_local_run.py --check-current-source` 0 (`LOCAL_EVIDENCE=PASS; not independent approval`), exclusive, no overlap. Stored in the evidence commit after `b28b2f2`. |
+| `wp002-s3r2-dev1-5ba3e7d` | `5ba3e7d` (round 2 remediation) | dev | briefs 0, WP-002 tests 0 (196), gate 0 (474 tests, tests step 158.0 s), exclusive, no overlap |
 
 ## Pre-fix reproduction runs
 
@@ -39,3 +40,11 @@ is used as evidence.
 Probes 005, 006 and 010 are static: they inspect code or data instead of running a
 scenario, and are weaker for that reason. The S2 HP adversarial runs
 (`../wp002-s2-hp/`) remain the primary reproduction of the findings.
+
+## Round 2 pre-fix reproduction
+
+`prefix_repro_round2.py` reproduces each round-1 delta review finding (FIND-WP002-S3D-001..003) on `b28b2f2`, the tree the delta review read, and checks that the defect is absent on the round-2 head. Probes: 001a (K02 file-path decision ref), 001b (K05 NOT_CARRIED with an arbitrary file), 002 (the reviewer's C12 legitimate separate-commit authority), 003a (a schema version only in `SCHEMAS`) and 003b (the gate stop rule raised after a run). The launcher is kept as `repro-launcher.ps1`. Its `head.txt` and `env.txt` were written by PowerShell `Out-File` and are UTF-16.
+
+| Run | Commit | Result |
+|---|---|---|
+| `wp002-s3r2-repro1-0ad204d` | `0ad204d` vs `b28b2f2` | exit 0. All five: REPRODUCED_PRE_FIX_AND_ABSENT_POST_FIX (`repro.json`) |
