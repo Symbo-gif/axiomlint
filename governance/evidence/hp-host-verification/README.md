@@ -47,6 +47,8 @@ directories, each with its own manifest, schema snapshot and logs.
 | amd003-indep-20261201 / 20261201T033803Z-19b9ea6e92e8 | `5b82057`, reviewer's fresh clone | `--require-clean` (ACCEPTANCE_CANDIDATE) | 255 | PASS; independent reviewer run, recorded in `independent-review/` and `governance/reviews/AMD-003-independent-review.md` (commit `f020419`), not by the author |
 | amd003-bd62901-1 / 20261201T034856Z-d35b23e41408 | `bd62901` (remediation), fresh clone, clean, `hp-run-v2.ps1` | gate (DEVELOPMENT) | 274 | PASS |
 | amd003-bd62901-1 / 20261201T035028Z-903f132e8f5c | `bd62901`, same clone, clean | `--require-clean` (ACCEPTANCE_CANDIDATE) | 274 | PASS; verifier `LOCAL_EVIDENCE=PASS` with `--check-current-source`; `git status` afterwards empty |
+| amd003-dde1686-1 / 20261201T040315Z-99b65405b312 | `dde1686` (delta-review recording commit), fresh clone, clean, `hp-run-v2.ps1` | gate (DEVELOPMENT) | 274 | PASS |
+| amd003-dde1686-1 / 20261201T040504Z-eb91ceb8d0f3 | `dde1686`, same clone, clean | `--require-clean` (ACCEPTANCE_CANDIDATE) | 274 | PASS; verifier `LOCAL_EVIDENCE=PASS` with `--check-current-source`; `git status` afterwards empty |
 
 The baseline run kept the failures that motivated the portable gate: the
 forward-slash Git toplevel did not match the backslash path ("Project root must
@@ -106,6 +108,20 @@ The console logs from `hp-run-v2.ps1` contain no `\r\r\n` sequences (F-6).
 The author also computed v3, without running tests, on a fresh Linux clone of
 `bd62901` in the authoring sandbox, and got the same fingerprint. As before,
 that is an observation and not evidence.
+
+## Identities at `dde1686`
+
+Commit: `dde168628270f6d1a38a292785b1185ec9487f97`. It records the outcome of the
+independent delta review (`governance/reviews/AMD-003-delta-review.md`, commit
+`9c3db94`) in the registers, STATE and DEC-008 notes, and changes no code.
+Source fingerprint (v3, schema 0.4), both runs, before and after:
+`f533e146d305b663c7381ed554a466cd4dfaf851bd124a9a3f1a8843b3177966`.
+DEVELOPMENT manifest SHA-256:
+`b33ed08da1e863c5472b2bbe350114881d655df21d9a3363a301bed5771b71cb`.
+ACCEPTANCE_CANDIDATE manifest SHA-256:
+`cbf2d5c22d3efc14d49c1a28058bdee43b246618b72b6c44f86c2b2b9b8d34b1`.
+Tests: `COUNTS discovered=274 executed=274 skipped=0` in both runs. These are
+author runs, not independent verification.
 
 ## Limits
 

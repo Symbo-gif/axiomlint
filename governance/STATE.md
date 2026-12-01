@@ -48,6 +48,8 @@ Constitutional gate G0 remains BLOCKED (requires accepted WP-001, WP-002, and WP
 - `EVID-HP-001`: author HP host gate at `a561db0`, 255 tests, PASS (`governance/evidence/hp-host-verification/README.md`).
 - `EVID-HP-002`: author HP host gate at remediation commit `bd62901` with `hp-run-v2.ps1`, source identity
   `sha256-path-bytes-gitindex-mode-v3` (schema 0.4), 274 tests, PASS; not independent verification.
+- `EVID-HP-003`: author HP host gate at delta-review recording commit `dde1686`, 274 tests, PASS;
+  not independent verification.
 - Independent review of `5b82057` (`governance/reviews/AMD-003-independent-review.md`, commit `f020419`):
   PASS-WITH-FINDINGS. Findings registered as `FIND-AMD3-001`..`007`.
 - Independent delta review of the remediation (`governance/reviews/AMD-003-delta-review.md`,
