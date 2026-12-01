@@ -42,6 +42,8 @@ deleted afterwards.
 | `wp002-s1-entry-5b82057` | `5b82057` | dev | briefs PASS; WP-002 targeted suite BLOCKED (exit 1, no `test_wp_002_*.py`); gate PASS, 255 tests | Pre-change entry baseline; the BLOCKED targeted suite is the expected entry state |
 | `wp002-s1-dev1-8076a6e` | `8076a6e` | dev | briefs PASS; WP-002 targeted suite PASS (54 discovered, 54 executed, 0 skipped, 3.4 s); gate FAIL: governance, hygiene, syntax PASS; tests FAIL, 309 executed, 6 failures, step 110.212 s | Failed run, retained. The test step went over the 110 s stop limit (APR-006 ruling 5), so work stopped for a ruling. The 6 failures are all in `tests/test_governance.py` (`test_open_d2_*`). Those tests change `rows[-1]` of `deviations.json` and expect it to be a D2 deviation; the appended DEV-004 is D3, so the mutation no longer triggers the expected block |
 | `wp002-s1-dev2-27dfdfe` | `27dfdfe` (rebased on 9b6f0a9, DEC-010 fixes) | dev | briefs PASS; WP-002 targeted suite PASS (54 executed, 0 skipped, 3.6 s); gate FAIL: governance, hygiene, syntax PASS; tests TIMEOUT exit 124 at 120.023 s after 295 tests passed with 0 failures | Failed run, retained. Over the stop limit, so work stopped again for a ruling. The upstream author's HP gate run `20261201T040315Z-99b65405b312` (in `amd003-dde1686-1`, started 04:03:13Z, tests 108.3 s) ran at the same time as this one (started 04:03:25Z) |
+| `wp002-s1-dev3-f1ddad3` | `f1ddad3` (merge of main `bf5a8e2`) | dev | No tests ran: launcher stopped with `HEAD_MISMATCH expected=f1ddad3f actual=f1ddad3307f874cb45debb5c7ce6d99c13b6de24` | Author error, retained: an 8-character prefix with a typo was passed instead of the full SHA. Guard result `exclusive=True`, `overlap_during_run=False` |
+| `wp002-s1-dev4-f1ddad3` | `f1ddad3307f874cb45debb5c7ce6d99c13b6de24` | dev | briefs PASS; WP-002 targeted suite PASS (54 discovered, 54 executed, 0 skipped, 3.799 s); gate FAIL: governance PASS (traceability INCONCLUSIVE, 19 open AMB items), hygiene, syntax PASS; tests TIMEOUT exit 124 at 120.019 s, 324 of 330 tests reported ok, 0 failures | Failed run, retained. Quiet-host measurement after "HP QUIET": guard `exclusive=True` at 04:12:11Z and `overlap_during_run=False` at 04:14:21Z. Over the 110 s stop limit, so work stopped for a ruling |
 
 Entry baseline identities (from `runs/wp002-s1-entry-5b82057/gates/20261201T033932Z-31e6f9ce9f27/manifest.json`):
 source fingerprint `76de418c3047fbe1a556ab09739766ac66b7c639b2ca62cae2a63bacc805d2ba`
@@ -61,6 +63,18 @@ source fingerprint `f3d435ae285e6d147d606ac32c3eebfb32bb8b50faddbf5717793985d17c
 returned zip SHA-256 `19ad27ef9e5954bcdeeaf99cee46bee19aac2b15c9cfc64e7df6d2044f36c788`
 (the zip was compared and then removed; its unpacked contents are kept).
 The test step took 110.212 s (unittest reported 109.962 s), which is over the 110 s stop limit.
+
+Run `wp002-s1-dev4-f1ddad3` (`runs/wp002-s1-dev4-f1ddad3/gates/20261201T041220Z-fba1c65a5ae0/manifest.json`):
+source fingerprint `480dfc00c3337b7c953b58f91d1744c35b91b3114d22f2fabdbd72822ce24838`
+(before and after), DEVELOPMENT manifest SHA-256
+`6d80f4db9a588f5fa5608354db97aa77fe3a41a633827d2dd4c8f36dcf39a5df`, status FAIL,
+returned zip SHA-256 `a185b2466792b24643e0a4b3d76701021445fe1fecc49f56464735bea54d1eb4`
+(compared, then removed; unpacked contents kept). Launcher v2 SHA-256 is in
+`launcher.sha256.txt`. This is the first WP-002 S1 run with no overlap recorded, so
+under DEC-010 addendum 1 it is the one timing that counts for the stop rule: the
+test step hit the fixed 120 s timeout. The cut-off came while
+`test_wp_002_traceability` ran (`test_unsafe_evidence_path` was in progress); the 54
+WP-002 tests take 3.8 s alone, so the other 276 tests take about 116 s on this host now.
 
 ## Launcher v2 (DEC-010 addendum 1)
 
