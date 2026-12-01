@@ -1,0 +1,58 @@
+# WP-002 S1 HP host runs
+
+Retained author engineering observations from the HP OMEN Windows desktop, the
+verification host authorized by AMD-003/APR-005. They are not accepted
+benchmark results, human approvals, independent S2 audit reports or Windows
+supported-platform verification (DEFER-006). Raw bytes are preserved exactly as
+produced; `.gitattributes` here turns off line-ending conversion so CRLF logs
+keep their recorded digests. Failed and blocked runs are kept.
+
+## Launcher
+
+`hp-run-wp002.ps1` (proposed TOOL-004, derived from TOOL-003 `hp-run.ps1`).
+SHA-256 `75c839338cf7e53fa36128e30c99ab8d3b3d45e6c330538c9a825d46bb6b7455`,
+2600 bytes. Parameters: branch, expected commit, run id, mode (`dev` or
+`clean`). For each run it:
+
+1. refuses an existing `%TEMP%\axiomlint-runs\<run-id>` directory and records
+   its own SHA-256 and a byte copy (`launcher.sha256.txt`, `launcher.ps1`);
+2. runs `git -c http.sslBackend=openssl clone` into a fresh `scratch\ax`,
+   checks out the expected commit and stops with `HEAD_MISMATCH` if
+   `git rev-parse HEAD` differs;
+3. records Python, Git, Windows and PowerShell versions in `env.txt`;
+4. runs `python tools/check_session_briefs.py` (`briefs.*`),
+   `python tools/run_wp_tests.py WP-002` (`wptests.*`), then in `dev` mode
+   `python tools/local_check.py` (`gate.*`), or in `clean` mode
+   `python tools/local_check.py --require-clean` (`gate_clean.*`) followed by
+   `python tools/verify_local_run.py <run> --check-current-source`
+   (`verify.*`). Native stdout/stderr go to files, exit codes to
+   `exitcodes.txt`, and `git status --porcelain` afterwards to
+   `status_after.txt`;
+5. copies `artifacts/gates`, deletes the scratch clone (`cleanup.txt`), zips
+   the outputs and writes `DONE`.
+
+The zip is returned as base64 through the file-share connection, its SHA-256
+is compared, and it is unpacked under `runs/<run-id>/`. The HP run directory is
+deleted afterwards.
+
+## Run chronology
+
+| Run | Commit | Mode | Outcome | Interpretation |
+|---|---|---|---|---|
+| `wp002-s1-entry-5b82057` | `5b82057` | dev | briefs PASS; WP-002 targeted suite BLOCKED (exit 1, no `test_wp_002_*.py`); gate PASS, 255 tests | Pre-change entry baseline; the BLOCKED targeted suite is the expected entry state |
+
+Entry baseline identities (from `runs/wp002-s1-entry-5b82057/gates/20261201T033932Z-31e6f9ce9f27/manifest.json`):
+source fingerprint `76de418c3047fbe1a556ab09739766ac66b7c639b2ca62cae2a63bacc805d2ba`
+(before and after), DEVELOPMENT manifest SHA-256
+`398bcc16557c769f923c1586e24434eeba24f7b597b3feeacc15f3949643677c`,
+returned zip SHA-256 `40ea98c1f92c6e4f31d51b3810bb1f258ab7c967ceb14dc445d4fe2ce5eddeca`.
+Host strings: Python `3.14.0 ... [MSC v.1944 64 bit (AMD64)]`, platform
+`Windows-11-10.0.26300-SP0`, Git `2.51.2.windows.1`, PowerShell `5.1.26100.10068`.
+
+The full test step took 100.7 s against the gate's fixed 120 s per-command
+timeout (EVID-HP-001 observed about 76 s). New tests must therefore stay cheap.
+
+## Limits
+
+Same user, same author context, unsigned digests. A pass covers only the exact
+commit tested; the commit that adds this directory is re-verified separately.
