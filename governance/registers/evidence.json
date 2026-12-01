@@ -218,5 +218,24 @@
     "disposition": "Failed run preserved; not acceptance evidence. Fixture fixed in the following commit and the run repeated. Same author context, not independent verification",
     "blocking_gate": "G1",
     "approval_ref": ""
+  },
+  {
+    "id": "EVID-WP002-S4-004",
+    "category": "EVIDENCE",
+    "status": "PENDING",
+    "severity": "NA",
+    "owner": "Michael Maillet",
+    "summary": "Author HP Windows host --require-clean run wp002-s4-closure2-06e304c of the WP-002 closure-record commit 06e304c4e64d5b83088a1157475e4be6395dedaf (closure record 83af751 plus fixture fix) from a fresh clone: ACCEPTANCE_CANDIDATE PASS, 474 tests (0 skipped), tests step 180.5 s, exclusive, verify_local_run --check-current-source exit 0; manifest 14487af4c1e17669700e4d61a0831c1bec9c7e10ba150aa2a01a0490bac024a7",
+    "requirements": [
+      "REQ-EVID-003",
+      "REQ-LOCAL-001"
+    ],
+    "evidence": [
+      "governance/evidence/wp002-s4-hp/README.md",
+      "governance/evidence/wp002-s4-hp/runs/wp002-s4-closure2-06e304c/gates/20261201T115943Z-9799e31b225e/manifest.json"
+    ],
+    "disposition": "Closure-record verification run by the same author context, not independent verification; the acceptance manifest stays the 553dfc5 one (governance/closures/WP-002-manifest.json)",
+    "blocking_gate": "G1",
+    "approval_ref": ""
   }
 ]

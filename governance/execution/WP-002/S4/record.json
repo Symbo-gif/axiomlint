@@ -153,6 +153,33 @@
     "approval": "APR-012 (principal, 2026-12-01 06:49 EST; answered the question, did not read the files)",
     "accepted_candidate": "553dfc5446cd3ff9ab13e3e57e8b2e9d7000f14e",
     "manifest_sha256": "6b62ca65b2e5266040779b2bb96e746c7838675594c41f8123b2b0a514cceda8",
-    "closure_record_commit_note": "The closure-record commit that sets these fields cannot name itself; its HP run is recorded in the evidence commit after it and it needs separate independent verification"
+    "closure_record_commit_note": "Closure record 83af751e6f905bdeb07140b4738980654cb450cd plus fixture fix 06e304c4e64d5b83088a1157475e4be6395dedaf; HP-verified at 06e304c4e64d5b83088a1157475e4be6395dedaf (EVID-WP002-S4-004). This needs separate independent verification before the merge to main",
+    "closure_record_commit": "83af751e6f905bdeb07140b4738980654cb450cd",
+    "closure_record_runs": [
+      {
+        "run_id": "wp002-s4-closure1-83af751",
+        "commit": "83af751e6f905bdeb07140b4738980654cb450cd",
+        "gate_run": "20261201T115422Z-8210a9f09bcc",
+        "result": "FAIL",
+        "manifest_sha256": "dd16fe3d9756f36fb8155507da08ab8775e525320b6bab6710e674783d98ac27",
+        "note": "1 of 474 tests failed: test_multiple_active_packages_fail fixture assumed WP-002 ACTIVE; kept as EVID-WP002-S4-003",
+        "evidence": "governance/evidence/wp002-s4-hp/runs/wp002-s4-closure1-83af751/"
+      },
+      {
+        "run_id": "wp002-s4-closure2-06e304c",
+        "commit": "06e304c4e64d5b83088a1157475e4be6395dedaf",
+        "gate_run": "20261201T115943Z-9799e31b225e",
+        "result": "PASS",
+        "tests": 474,
+        "skipped": 0,
+        "tests_seconds": 180.5,
+        "exclusive": true,
+        "verify_exit": 0,
+        "manifest_sha256": "14487af4c1e17669700e4d61a0831c1bec9c7e10ba150aa2a01a0490bac024a7",
+        "source_tree_sha256": "7879bdc9004b5dd4c26b1154bf6a693adbf86a2f96f5887f4a9f1ee68ad53be9",
+        "evidence": "governance/evidence/wp002-s4-hp/runs/wp002-s4-closure2-06e304c/",
+        "register": "EVID-WP002-S4-004"
+      }
+    ]
   }
 }
