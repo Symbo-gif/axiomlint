@@ -134,9 +134,11 @@ No package install is needed. Replace RUN-ID with the run directory printed
 by the local gate. The intentionally defective example is just inventory input;
 its successful parse must never be mistaken for a clean review.
 
-## WP-002 status (S4 closure candidate)
+## WP-002 status (CLOSED, APR-012)
 
-WP-002 turned the plan into a requirement register of 226 rows (224 mandatory)
+WP-002 was closed by the principal (APR-012) at accepted candidate `553dfc5`
+(manifest `6b62ca65…ceda8`); its requirement baseline 0.2 and clause inventory 0.2
+are frozen. It turned the plan into a requirement register of 226 rows (224 mandatory)
 with source, rationale, verification method, owner and status;
 reverse links in `governance/requirements/traceability.json`; a 387-clause
 plan inventory (322 CARRIED, 65 NON_NORMATIVE, 20 of them in normative sections
@@ -152,8 +154,8 @@ to WP-004 by the principal's decision APR-011 (DEC-016's delegated authority sup
 ## Legitimate next actions
 
 The charter, AMD-001/AMD-002 and WP-001 closure are ratified (APR-001, APR-003).
-Next: the principal decides on WP-002 closure from its dossier and acceptance
-manifest; only then can WP-003 (threat model and trust case) be scoped and
-activated. Keep the four-session cycle (S1 build, independent S2, finding-only
+WP-002 is CLOSED (APR-012). Next: WP-003 (threat model and trust case) needs its
+own scope approval before activation. It is not activated, and G0 stays blocked
+until WP-003 is accepted. Keep the four-session cycle (S1 build, independent S2, finding-only
 S3 with an independent delta review, S4 closure); do not jump to backend
 implementations or benchmarks.

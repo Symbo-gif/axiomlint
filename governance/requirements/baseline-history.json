@@ -24,17 +24,18 @@
       "path": "governance/requirements/requirements.json",
       "sha256": "eedf90cd0ea902e029706f93746b1b4740fb112593d8e6d4f5657044b3338b35",
       "bytes": 192041,
-      "status": "DRAFT",
-      "source_commit": "",
+      "status": "APPROVED",
+      "source_commit": "553dfc5446cd3ff9ab13e3e57e8b2e9d7000f14e",
       "superseded_by": "",
       "owner": "Michael Maillet",
       "scope": "WP-002 S1 author derivation from every plan section; new rows DRAFT unless evidence cited; not approved; S3 finding-only remediation (APR-007) added and modified rows per FIND-WP002-S2-001/007/010; the S2-reviewed draft bytes are kept at governance/requirements/drafts/requirements-0.2-s2-reviewed.json",
-      "approval_ref": "",
-      "replacement_rule": "Becomes APPROVED only by a recorded S4/closure decision after independent S2; any edit before then updates this entry and the 0.1->0.2 change list",
+      "approval_ref": "governance/approvals/APR-012-wp002-closure.md",
+      "replacement_rule": "Becomes APPROVED only by a recorded S4/closure decision after independent S2; any edit before then updates this entry and the 0.1->0.2 change list. Frozen APPROVED at WP-002 closure (APR-012, accepted candidate 553dfc5); any later edit adds a new version that keeps these bytes",
       "decision_refs": [
         "governance/approvals/APR-006-wp002-s1-scope.md",
         "governance/approvals/APR-007-wp002-s3-scope.md",
-        "governance/audits/WP-002/S2-report.md"
+        "governance/audits/WP-002/S2-report.md",
+        "governance/approvals/APR-012-wp002-closure.md"
       ]
     }
   ],

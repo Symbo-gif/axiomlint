@@ -31,3 +31,13 @@
 ## Not approved
 
 WP-002 closure, S4 completion, verification of DEV-003, the AMB-004 carry to WP-034, G0, readiness, release, any standards-compliance claim, and any change to frozen files.
+
+## Basis of authority (appended at WP-002 closure; FIND-WP002-S4D-001)
+
+The question and binding-basis wording above ("Your charter forbids delegates from carrying a D2, so only you can decide this"; "only Michael may make that decision") understate the rule. `governance/standards/methodology.md` ("No D1/D2 carry") and the decision-route table in `governance/standards/amendments-and-exceptions.md` ("D1/D2 | No carry") forbid a D1/D2 carry for everyone, the principal included. The departure in APR-011 rests on the principal's reserved powers as constitutional owner: amendment, and acceptance of material residual risk. APR-011 is therefore recorded as a **principal exception** to the methodology's no-D2-carry rule, with these limits:
+
+- **Scope:** DEV-003 only. It sets no precedent for any other D1/D2 finding or deviation.
+- **Duration:** it ends at WP-004 closure. DEV-003 keeps blocking WP-004 closure until the laptop-versus-HP same-commit comparison is recorded and independently verified, or until the principal makes a new decision.
+- **Compensating evidence:** the independent cross-OS source-fingerprint matches between the Linux sandbox and the HP (AMD-003 independent review `f020419`, delta review `9c3db94`). The Linux sandbox is not a substitute for the laptop.
+
+This section is the recorder's description of the authority basis, as required by the independent S4 delta verification (`governance/audits/WP-002/S4-closure-verification-delta.md`, `624728c`). It does not change the quoted question, answer or option text, and the principal did not review it.

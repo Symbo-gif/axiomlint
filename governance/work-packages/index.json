@@ -22,7 +22,7 @@
   {
     "id": "WP-002",
     "title": "Requirements and standards crosswalk",
-    "status": "ACTIVE",
+    "status": "CLOSED",
     "owner": "Michael Maillet",
     "approval": "APPROVED",
     "approval_ref": "governance/approvals/APR-004-wp002-activation.md",
@@ -33,8 +33,10 @@
       "REQ-GOV-001"
     ],
     "declaration": "governance/work-packages/WP-002.md",
-    "acceptance_evidence": [],
-    "closure_approval_ref": ""
+    "acceptance_evidence": [
+      "governance/closures/WP-002-manifest.json"
+    ],
+    "closure_approval_ref": "governance/approvals/APR-012-wp002-closure.md"
   },
   {
     "id": "WP-003",

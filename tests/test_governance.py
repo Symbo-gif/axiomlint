@@ -128,13 +128,16 @@ class GovernanceTests(unittest.TestCase):
         config = load_json(self.root / "config/project.json")
         self.assertEqual(config["approval"], "APPROVED")
         packages = load_json(self.root / "governance/work-packages/index.json")
-        self.assertEqual([row["id"] for row in packages if row["status"] == "CLOSED"], ["WP-001"])
+        # WP-002 closed under APR-012.
+        self.assertEqual([row["id"] for row in packages if row["status"] == "CLOSED"], ["WP-001", "WP-002"])
 
-    def test_all_36_packages_present_and_wp002_active(self):
+    def test_all_36_packages_present_and_none_active_after_wp002_closure(self):
         packages = load_json(self.root / "governance/work-packages/index.json")
         self.assertEqual(len(packages), 36)
-        self.assertEqual([x["id"] for x in packages if x["status"] == "ACTIVE"], ["WP-002"])
-        self.assertEqual([x["id"] for x in packages if x["status"] == "CLOSED"], ["WP-001"])
+        # WP-002 closed under APR-012; WP-003 is next but not activated.
+        self.assertEqual([x["id"] for x in packages if x["status"] == "ACTIVE"], [])
+        self.assertEqual([x["id"] for x in packages if x["status"] == "CLOSED"], ["WP-001", "WP-002"])
+        self.assertEqual(next(x for x in packages if x["id"] == "WP-003")["status"], "PLANNED")
 
     def test_multiple_active_packages_fail(self):
         self.mutate("governance/work-packages/index.json", lambda x: x[2].update(

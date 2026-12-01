@@ -24,17 +24,18 @@
       "path": "governance/requirements/clause-inventory.json",
       "sha256": "18cb81335c57a52d1d4eec282f96f3130adad0b5fe0bc24145b4dfb645e00f31",
       "bytes": 146788,
-      "status": "DRAFT",
-      "source_commit": "",
+      "status": "APPROVED",
+      "source_commit": "553dfc5446cd3ff9ab13e3e57e8b2e9d7000f14e",
       "superseded_by": "",
       "owner": "Michael Maillet",
       "scope": "S3 round-2 baseline: the 20 NON_NORMATIVE clauses in normative sections cite DEC-015; no disposition, reason or clause text changed",
-      "approval_ref": "",
-      "replacement_rule": "Any later edit adds a new baseline version, keeps these bytes and declares every changed clause; a NOT_CARRIED clause or a NON_NORMATIVE clause in a normative section needs its own APPROVED decision naming the clause and a recorded inventory digest",
+      "approval_ref": "governance/approvals/APR-012-wp002-closure.md",
+      "replacement_rule": "Any later edit adds a new baseline version, keeps these bytes and declares every changed clause; a NOT_CARRIED clause or a NON_NORMATIVE clause in a normative section needs its own APPROVED decision naming the clause and a recorded inventory digest. Frozen APPROVED at WP-002 closure (APR-012, accepted candidate 553dfc5); any later edit adds a new version that keeps these bytes",
       "decision_refs": [
         "governance/approvals/APR-007-wp002-s3-scope.md",
         "governance/approvals/APR-008-wp002-s3-round2-scope.md",
-        "governance/decisions/DEC-015-non-normative-clauses.md"
+        "governance/decisions/DEC-015-non-normative-clauses.md",
+        "governance/approvals/APR-012-wp002-closure.md"
       ]
     }
   ],

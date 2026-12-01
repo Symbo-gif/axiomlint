@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased: WP-002 requirements and standards crosswalk (closure candidate)
+## Unreleased: WP-002 requirements and standards crosswalk (CLOSED, APR-012)
 
 - Requirement register 0.2 (226 rows, schema 0.2, 0.1 bytes kept) with source,
   rationale, verification method, owner, status and plan-section sources.
@@ -16,8 +16,8 @@
 - WP-001 S1 supersession chains with an authority seal and an append-only
   git-history oracle (DEC-011, DEC-013, DEC-014).
 - Not done: AMB-001..023 are open (carried to their owning packages); the
-  laptop comparison is carried to WP-004 by the principal's decision APR-011, which supersedes the delegated DEC-016; WP-002 closure awaits the
-  principal.
+  laptop comparison is carried to WP-004 by the principal's decision APR-011, which supersedes the delegated DEC-016; WP-002 closed by the
+  principal (APR-012) at `553dfc5`; requirement baseline 0.2 frozen; WP-003 not activated.
 
 ## 0.0.1.dev0
 

@@ -87,11 +87,11 @@
     "id": "SESSION-WP-002-S4",
     "package": "WP-002",
     "stage": "S4",
-    "status": "IN_PROGRESS",
+    "status": "CLOSED",
     "actor": "Computer documentation/closure author (WP-002 S4, same context as S1/S3)",
     "context_id": "/root/wp002_s1_author in conversation 65871d7d-a719-4d05-90b4-eec92002e7cc",
     "independent": false,
-    "commit": "",
+    "commit": "553dfc5446cd3ff9ab13e3e57e8b2e9d7000f14e",
     "reviewed_commit": "71e1a7315aaa79bc0defb725eeb8d7e0c8e25b71",
     "report": "governance/execution/WP-002/S4/handoff.md"
   }

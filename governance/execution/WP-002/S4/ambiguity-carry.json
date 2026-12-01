@@ -64,7 +64,7 @@
       "does_not_block": "WP-002 closure",
       "status": "OPEN_HUMAN_DECISION",
       "note": "REQ-TRACE-007 is a WP-002 row, but APR-006 ruling 4 already set SLSA v1.2 as the governing target and the crosswalk maps v1.1 as historical; the open item is only the principal's option to override. The first package that produces SLSA provenance is WP-034 (Security and supply-chain hardening), so the override decision is carried there and blocks its S1 entry. It does not block WP-002 closure",
-      "carry_confirmation": "PENDING: to be confirmed by the /root closure decision for WP-002 (requested by /root in the S4 closure-verification mail). Not confirmed by any decision record yet"
+      "carry_confirmation": "CONFIRMED by the /root orchestrator context of conversation 65871d7d-a719-4d05-90b4-eec92002e7cc in its closure-coordination role (delegate under AMD-002, separate from author and reviewers), recorded with WP-002 closure in governance/approvals/APR-012-wp002-closure.md"
     },
     {
       "id": "AMB-005",
@@ -352,5 +352,5 @@
       "note": ""
     }
   ],
-  "amb004_carry_status": "AMB-004 -> WP-034 is the S4 author's proposal, consistent with APR-006 ruling 4; it is to be confirmed by the /root closure decision when it is given (FIND-WP002-S4-001 review D4 note)"
+  "amb004_carry_status": "AMB-004 -> WP-034 confirmed by the /root closure-coordination decision (delegated under AMD-002), recorded in governance/approvals/APR-012-wp002-closure.md. It stays OPEN_HUMAN_DECISION and blocks WP-034 S1 entry"
 }

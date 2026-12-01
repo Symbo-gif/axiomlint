@@ -3,7 +3,7 @@
   "session_id": "SESSION-WP-002-S4",
   "package": "WP-002",
   "stage": "S4",
-  "status": "IN_PROGRESS",
+  "status": "CLOSED",
   "actor": "Documentation/closure author (WP-002 S1/S3/S4 subagent of /root)",
   "context_id": "/root/wp002_s1_author in conversation 65871d7d-a719-4d05-90b4-eec92002e7cc",
   "independent": false,
@@ -26,7 +26,8 @@
     "APR-009",
     "APR-010",
     "DEC-016 (authority superseded)",
-    "APR-011"
+    "APR-011",
+    "APR-012"
   ],
   "deviations_recorded": [
     "DEV-005"
@@ -91,11 +92,11 @@
     "evidence_id": "EVID-WP002-S4-002"
   },
   "status_effects": {
-    "s4": "IN_PROGRESS",
-    "wp002": "ACTIVE",
+    "s4": "CLOSED",
+    "wp002": "CLOSED",
     "gates": "BLOCKED",
-    "package_closure_granted": false,
-    "baseline_freeze_granted": false,
+    "package_closure_granted": true,
+    "baseline_freeze_granted": true,
     "g0_closure_granted": false,
     "wp003_activation_granted": false,
     "risk_acceptance_granted": false,
@@ -104,7 +105,9 @@
   },
   "candidate_commit": "553dfc5446cd3ff9ab13e3e57e8b2e9d7000f14e",
   "findings_raised_in_s4": [
-    "FIND-WP002-S4-001"
+    "FIND-WP002-S4-001",
+    "FIND-WP002-S4D-001",
+    "FIND-WP002-S4D-002"
   ],
   "closure_verification": {
     "report": "governance/audits/WP-002/S4-closure-verification.md",
@@ -136,5 +139,20 @@
       },
       "reason": "Closure verification 4db1fee NOT READY (FIND-WP002-S4-001); superseded by the candidate that records APR-011"
     }
-  ]
+  ],
+  "exit_commit": "553dfc5446cd3ff9ab13e3e57e8b2e9d7000f14e",
+  "closure_verification_delta": {
+    "report": "governance/audits/WP-002/S4-closure-verification-delta.md",
+    "commit": "624728c210915970bda98eeb5789c22281971e98",
+    "reviewer_context": "/root/wp002_s2_auditor in conversation 65871d7d-a719-4d05-90b4-eec92002e7cc",
+    "reviewed_candidate": "553dfc5446cd3ff9ab13e3e57e8b2e9d7000f14e",
+    "verdict": "READY"
+  },
+  "closure": {
+    "approval_ref": "governance/approvals/APR-012-wp002-closure.md",
+    "approval": "APR-012 (principal, 2026-12-01 06:49 EST; answered the question, did not read the files)",
+    "accepted_candidate": "553dfc5446cd3ff9ab13e3e57e8b2e9d7000f14e",
+    "manifest_sha256": "6b62ca65b2e5266040779b2bb96e746c7838675594c41f8123b2b0a514cceda8",
+    "closure_record_commit_note": "The closure-record commit that sets these fields cannot name itself; its HP run is recorded in the evidence commit after it and it needs separate independent verification"
+  }
 }

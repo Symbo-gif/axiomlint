@@ -68,13 +68,12 @@ The principal ratified the charter and AMD-001/AMD-002 in APR-001. Their exact
 reviewed bytes are preserved; historical DRAFT/PROPOSED labels in those snapshots
 do not supersede the active source-bound approval record.
 
-WP-001 is CLOSED (APR-003). WP-002 (Requirements and standards crosswalk) is the
-only active package: S1-S3 are recorded CLOSED (APR-010 and APR-009, the S1/S2
-exits recorded late as deviation DEV-005), and S4 documentation and closure is
-IN PROGRESS. Its closure candidate is described in
-[the WP-002 closure dossier](governance/closures/WP-002.md); closure itself
-needs the principal's approval and is not claimed. Later packages remain
-planned, and no phase gate is closed. This is not a claim that WP-003 through
+WP-001 is CLOSED (APR-003). WP-002 (Requirements and standards crosswalk) is
+CLOSED by the principal's approval APR-012 at accepted candidate `553dfc5`
+([closure dossier](governance/closures/WP-002.md)). Its requirement baseline 0.2
+is frozen, and AMB-001..023 stay open, owned by later packages. No package is
+active. WP-003 (threat model and trust case) is next but not activated, and
+gate G0 stays blocked until WP-003 is accepted. This is not a claim that WP-003 through
 WP-036 were executed or that a traced requirement is implemented.
 
 The name follows the attached plan and remains provisional. No legal clearance

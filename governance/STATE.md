@@ -1,13 +1,13 @@
 # Current project state
 
 Constitution ratified. **WP-001 is CLOSED** under APR-003.
-**WP-002 is ACTIVE** under APR-004: S2 PASS-WITH-FINDINGS; S3 round-1 delta review PASS-WITH-FINDINGS (FIND-WP002-S2-001..010 VERIFIED); S3 round-2 delta review PASS (FIND-WP002-S3D-001..003 VERIFIED); S1 and S2 exits recorded late under APR-010 (DEV-005, D4); S3 EXITED under APR-009 at `71e1a73`. S4 IN PROGRESS: the closure candidate dossier is `governance/closures/WP-002.md`, and closure is not approved. DEV-003 (laptop comparison) is carried to WP-004 by the principal's decision APR-011 (superseding the delegated DEC-016's authority) and no longer blocks WP-002. The S4 closure verification (`4db1fee`) was NOT READY because of FIND-WP002-S4-001 (D2). That finding is resolved by APR-011 and awaits independent confirmation.
+**WP-002 is CLOSED** under APR-012 (principal, 2026-12-01 06:49 EST) at accepted S4 candidate `553dfc5` (manifest `6b62ca65…ceda8`). S1 `b68b2ac`, S2 `522a969`, S3 `71e1a73` and S4 `553dfc5` are distinct. All findings are VERIFIED (FIND-WP002-S2-001..010, S3D-001..003, S4-001), and the D4 notes S4D-001/002 are PENDING verification of the closure record. The requirement baseline 0.2 and clause inventory 0.2 are frozen (APPROVED). AMB-001..023 stay open, owned by later packages. DEV-003 (laptop comparison) is carried to WP-004 by the principal's exception APR-011 and blocks WP-004 closure. The closure-record commit is verified separately before it merges to main.
 DEV-001 and DEV-002 are fully ratified and VERIFIED.
 AMD-003 (HP Windows desktop as an authorized local verification host) and
 isolated pinned tool installs were ratified by the principal in APR-005;
 DEV-003 records the mid-stage change to the WP-002 S1 boundary.
-WP-003 through WP-036 remain PLANNED.
-Constitutional gate G0 remains BLOCKED (requires accepted WP-001, WP-002, and WP-003).
+WP-003 through WP-036 remain PLANNED. WP-003 (threat model and trust case) is next, but it is not activated.
+Constitutional gate G0 remains BLOCKED: WP-001 and WP-002 are accepted, and WP-003 is not.
 
 ## Closed Work Packages
 
@@ -21,23 +21,23 @@ Constitutional gate G0 remains BLOCKED (requires accepted WP-001, WP-002, and WP
   - S3 (Remediation & Delta Review): `0b4dfbf54663bd129e92b2e4819eb63959326117` (delta review `governance/audits/WP-001/S3-delta-review-independent.md`; exit record `governance/execution/WP-001/S3/exit.md`)
   - S4 (Documentation & Closure): `b4626c6651bb2912674c3be1843e6a19cbc4ba25` (handoff `governance/execution/WP-001/S4/handoff.md`; dossier `governance/closures/WP-001.md`)
 
-## Active Work Package
-
 ### WP-002: Requirements and standards crosswalk
-- **Status:** ACTIVE
+- **Status:** CLOSED (under APR-012, `governance/approvals/APR-012-wp002-closure.md`)
+- **Acceptance Manifest:** `governance/closures/WP-002-manifest.json` (SHA-256 `6b62ca65b2e5266040779b2bb96e746c7838675594c41f8123b2b0a514cceda8`, author run `wp002-s4-clean2-553dfc5`; independent reproduction `governance/evidence/wp002-s4d-verify-hp/`)
+- **Four Distinct Session Commits:** S1 `b68b2ac90412d4c2c7e490aa90f6155d5951a66b`, S2 `522a9692cade171c4878d61673784d5712ffb9af`, S3 `71e1a7315aaa79bc0defb725eeb8d7e0c8e25b71`, S4 `553dfc5446cd3ff9ab13e3e57e8b2e9d7000f14e`
+- **Closure verification:** `governance/audits/WP-002/S4-closure-verification.md` (`4db1fee`, NOT READY), `S4-closure-verification-delta.md` (`624728c`, READY)
 - **Scope Approval:** `governance/approvals/APR-004-wp002-activation.md` (APR-004)
-- **Active Stage:** S4 IN_PROGRESS (documentation and closure candidate). Sessions S1 `b68b2ac`,
-  S2 `522a969` (both exits under APR-010, recorded late as DEV-005) and S3 `71e1a73` (APR-009) are CLOSED in
-  `governance/sessions/index.json`. Closure is not approved or claimed.
+- **Stages:** all four CLOSED in `governance/sessions/index.json` (S1/S2 exits under APR-010, recorded late as
+  DEV-005; S3 APR-009; S4 and package APR-012).
 - **S4 dossier, record, handoff and state report:** `governance/closures/WP-002.md`,
   `governance/execution/WP-002/S4/record.json`, `handoff.md`, `ambiguity-carry.json`,
   `governance/state-reports/WP-002-S4.md`. AMB-001..023 stay open, carried to their owning packages
-  (each blocks that package's S1 entry, not WP-002 closure).
+  (each blocks that package's S1 entry, not WP-002 closure). AMB-004 → WP-034 confirmed by /root (APR-012).
 - **S4 candidate 1:** `f123f02` (run `wp002-s4-clean1-f123f02`, manifest `b13514a1…bcb82`, EVID-WP002-S4-001).
   The independent closure verification `4db1fee` found it NOT READY (FIND-WP002-S4-001, D2), so it is superseded. Candidate 2
   `553dfc5` records APR-011. Its HP run `wp002-s4-clean2-553dfc5` was ACCEPTANCE_CANDIDATE PASS
   (474 tests, 173.6 s, exclusive), manifest `6b62ca65…ceda8` (`governance/closures/WP-002-manifest.json`, EVID-WP002-S4-002).
-  Closure needs independent confirmation of FIND-WP002-S4-001 and the principal's closure decision.
+  Candidate 2 was accepted by APR-012 after FIND-WP002-S4-001 was VERIFIED by the delta verification `624728c`.
 - **S2:** `governance/audits/WP-002/S2-report.md` (commit `522a969`), PASS-WITH-FINDINGS,
   FIND-WP002-S2-001..010 (D2 x2, D3 x6, D4 x2), VERIFIED citing the S3 delta review
   (001/002/005/007 with notes).
