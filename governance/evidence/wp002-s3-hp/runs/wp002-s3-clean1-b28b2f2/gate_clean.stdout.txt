@@ -1,0 +1,42 @@
+governance: PASS exit=0 (0.471s)
+{
+  "structural_check": "PASS",
+  "errors": [],
+  "traceability": "INCONCLUSIVE",
+  "traceability_errors": [],
+  "open_human_decisions": [
+    "AMB-001",
+    "AMB-002",
+    "AMB-003",
+    "AMB-004",
+    "AMB-005",
+    "AMB-006",
+    "AMB-007",
+    "AMB-008",
+    "AMB-009",
+    "AMB-010",
+    "AMB-011",
+    "AMB-012",
+    "AMB-013",
+    "AMB-014",
+    "AMB-015",
+    "AMB-016",
+    "AMB-017",
+    "AMB-018",
+    "AMB-019",
+    "AMB-020",
+    "AMB-021",
+    "AMB-022",
+    "AMB-023"
+  ],
+  "approval_or_closure": false
+}
+hygiene: PASS exit=0 (0.136s)
+Hygiene: PASS (not security certification)
+syntax: PASS exit=0 (0.167s)
+Compiled 45 source files without executing them
+tests: PASS exit=0 (139.116s)
+COUNTS discovered=443 executed=443 skipped=0
+RUN_DIRECTORY=C:\Users\there\AppData\Local\Temp\axiomlint-runs\wp002-s3-clean1-b28b2f2\scratch\ax\artifacts\gates\20261201T052724Z-1246525bc71d
+MANIFEST_SHA256=9a57a7ae6af081d3546851cceab60819de918196b2fe90b45c93f30057be7593
+LOCAL_GATE=PASS source_unchanged=True commit=b28b2f2451eee317bbd09f105613adedf6c70f1a dirty=False

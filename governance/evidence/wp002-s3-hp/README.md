@@ -21,7 +21,7 @@ directory was deleted after each run was retrieved.
 |---|---|---|---|
 | `wp002-s3-dev1-29259aa` | `29259aa` (part A, before DEC-013 record and seal) | dev | briefs 0, WP-002 tests 1, gate 1 (443 tests, 12 failures, 4 errors). Every failure comes from the part-B items that did not exist yet (DEC-013 JSON, seal, third checker link, oracle placeholders). Kept as a failed run. |
 | `wp002-s3-dev2-ec8af24` | `ec8af24` (part B) | dev | briefs 0, WP-002 tests 0 (165), gate 0 (443 tests, tests step 134.8 s), exclusive, no overlap |
-| clean run | final S3 commit | clean | retained in the next evidence commit (a run cannot be stored in the commit it verifies) |
+| `wp002-s3-clean1-b28b2f2` | `b28b2f2` (final S3 commit) | clean | briefs 0, WP-002 tests 0 (165), `--require-clean` gate 0 (ACCEPTANCE_CANDIDATE PASS, 443 tests, tests step 139.1 s, source tree `c38de446…`), `verify_local_run.py --check-current-source` 0 (`LOCAL_EVIDENCE=PASS; not independent approval`), exclusive, no overlap. Stored in the evidence commit after `b28b2f2`. |
 
 ## Pre-fix reproduction runs
 

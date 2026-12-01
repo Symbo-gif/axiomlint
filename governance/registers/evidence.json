@@ -123,7 +123,7 @@
     "status": "PENDING",
     "severity": "NA",
     "owner": "Michael Maillet",
-    "summary": "Author HP Windows host runs for WP-002 S3 from fresh clones: failed part-A development run at 29259aa, DEVELOPMENT PASS at ec8af24 (443 tests), and pre-fix reproduction of FIND-WP002-S2-001..010 against 522a969 (first attempt INCONCLUSIVE, retained; second all reproduced pre-fix and absent post-fix). The clean run of the final S3 commit is retained in the following evidence commit",
+    "summary": "Author HP Windows host runs for WP-002 S3 from fresh clones: failed part-A development run at 29259aa, DEVELOPMENT PASS at ec8af24 (443 tests), and pre-fix reproduction of FIND-WP002-S2-001..010 against 522a969 (first attempt INCONCLUSIVE, retained; second all reproduced pre-fix and absent post-fix). --require-clean ACCEPTANCE_CANDIDATE PASS at final S3 commit b28b2f2 (443 tests) with verify_local_run --check-current-source PASS",
     "requirements": [
       "REQ-EVID-003",
       "REQ-LOCAL-001"
@@ -132,7 +132,9 @@
       "governance/evidence/wp002-s3-hp/README.md",
       "governance/evidence/wp002-s3-hp/runs/wp002-s3-dev2-ec8af24/gates/20261201T051858Z-b158d64373da/manifest.json",
       "governance/evidence/wp002-s3-hp/runs/wp002-s3-repro2-f119f33/repro.json",
-      "governance/evidence/wp002-s3-hp/prefix_repro.py"
+      "governance/evidence/wp002-s3-hp/prefix_repro.py",
+      "governance/evidence/wp002-s3-hp/runs/wp002-s3-clean1-b28b2f2/gates/20261201T052724Z-1246525bc71d/manifest.json",
+      "governance/evidence/wp002-s3-hp/runs/wp002-s3-clean1-b28b2f2/verify.stdout.txt"
     ],
     "disposition": "Same author context and host user, not independent verification; failed runs retained",
     "blocking_gate": "G1",
