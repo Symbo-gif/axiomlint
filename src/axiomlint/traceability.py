@@ -26,12 +26,16 @@ AMBIGUITY = "governance/requirements/ambiguity-review.md"
 INDEX = "governance/work-packages/index.json"
 CONFIG = "config/project.json"
 CLAUSES = "governance/requirements/clause-inventory.json"
+CLAUSE_HISTORY = "governance/requirements/clause-inventory-history.json"
+DECISIONS = "governance/registers/decisions.json"
+DECISION_ID = re.compile(r"^DEC-[0-9]{3}$")
 CLAUSE_ALGORITHM = "plan-clauses-v1"
 SCHEMAS = {
     "requirement": "schemas/requirement.schema.json",
     "traceability": "schemas/traceability.schema.json",
     "history": "schemas/baseline-history.schema.json",
     "clauses": "schemas/clause-inventory.schema.json",
+    "clause_history": "schemas/clause-inventory-history.schema.json",
 }
 
 # Wording that cannot be tested without a further human decision. Matching is
@@ -230,11 +234,15 @@ def check_model(read_file: ReadFile, file_exists: FileExists, pinned_plan_sha256
     trace = load(TRACE, "traceability")
     history = load(HISTORY, "baseline history")
     inventory = load(CLAUSES, "clause inventory")
+    inv_bytes = read_file(CLAUSES)
+    clause_history = load(CLAUSE_HISTORY, "clause inventory history")
+    decisions = load(DECISIONS, "decision register")
     if plan_bytes is None:
         fail(f"malformed: plan missing ({PLAN})")
     if amb_bytes is None:
         fail(f"malformed: ambiguity review missing ({AMBIGUITY})")
-    if None in (plan_bytes, req_bytes, amb_bytes, requirements, packages, trace, history, inventory):
+    if None in (plan_bytes, req_bytes, amb_bytes, requirements, packages, trace, history, inventory,
+                clause_history, decisions):
         return Result(tuple(errors), ())
 
     try:
@@ -245,6 +253,9 @@ def check_model(read_file: ReadFile, file_exists: FileExists, pinned_plan_sha256
         validate(trace, schemas["traceability"], "$.traceability")
         validate(history, schemas["history"], "$.history")
         validate(inventory, schemas["clauses"], "$.clauses")
+        validate(clause_history, schemas["clause_history"], "$.clause_history")
+        if not isinstance(decisions, list) or not all(isinstance(d, dict) for d in decisions):
+            raise InvalidRecord("decision register must be an array of records")
         for wp in packages:
             if not isinstance(wp, dict) or not isinstance(wp.get("id"), str) or not isinstance(wp.get("requirements"), list):
                 raise InvalidRecord("work-package index rows need id and requirements")
@@ -406,8 +417,13 @@ def check_model(read_file: ReadFile, file_exists: FileExists, pinned_plan_sha256
     errors.extend(_check_history(history, requirements, req_bytes, read_file))
 
     # 8. Clause-level plan coverage (FIND-WP002-S2-001).
+    baseline_digests = {b["sha256"] for b in clause_history["baselines"]}
     errors.extend(_check_clauses(inventory, plan_clauses(plan_text), rows_by_heading, reqs,
-                                 pinned_plan_sha256, file_exists))
+                                 pinned_plan_sha256, file_exists, decisions, baseline_digests, read_file))
+
+    # 9. Clause inventory change control (FIND-WP002-S3D-001).
+    errors.extend(_check_history(clause_history, inventory["clauses"], inv_bytes, read_file,
+                                 path=CLAUSES, label="clause-change-control", rows_of=_inventory_rows))
 
     open_decisions = tuple(sorted(aid for aid, a in ambiguities.items() if a["status"] == "OPEN_HUMAN_DECISION"))
     return Result(tuple(errors), open_decisions)
@@ -415,14 +431,18 @@ def check_model(read_file: ReadFile, file_exists: FileExists, pinned_plan_sha256
 
 def _check_clauses(inventory: dict[str, Any], extracted: list[tuple[str, str]],
                    sections: dict[str, dict[str, Any]], reqs: dict[str, dict[str, Any]],
-                   pinned_plan_sha256: str, file_exists: FileExists) -> list[str]:
+                   pinned_plan_sha256: str, file_exists: FileExists, decisions: list[dict[str, Any]],
+                   baseline_digests: set[str], read_file: ReadFile) -> list[str]:
     """Every plan clause is listed, in order, with a disposition; nothing is dropped.
 
     The inventory must equal the clauses extracted from the pinned plan exactly.
     A CARRIED clause names requirements that exist and cite its heading; a
     NON_NORMATIVE clause gives a reason (and is the only option in a
-    non-normative section); a NOT_CARRIED clause needs a reason and an existing
-    decision record. Every mandatory requirement carries at least one clause.
+    non-normative section); a NOT_CARRIED clause needs a reason. A NOT_CARRIED
+    clause, and a NON_NORMATIVE clause in a normative section, must also cite an
+    APPROVED decision register row whose evidence names the clause ID and the
+    digest of a recorded clause inventory baseline (FIND-WP002-S3D-001). Every
+    mandatory requirement carries at least one clause.
     """
     errors: list[str] = []
     fail = errors.append
@@ -468,15 +488,42 @@ def _check_clauses(inventory: dict[str, Any], extracted: list[tuple[str, str]],
                 fail(f"clause-coverage: {kind} {cid} must list no requirement")
             if not row["reason"].strip():
                 fail(f"clause-coverage: {kind} {cid} gives no reason")
-            if kind == "NOT_CARRIED":
-                if not normative:
-                    fail(f"clause-coverage: {cid} is NOT_CARRIED but its section {heading!r} is not normative")
-                if not row["decision_ref"].strip() or not file_exists(row["decision_ref"]):
-                    fail(f"clause-coverage: NOT_CARRIED {cid} needs an existing decision record")
+            if kind == "NOT_CARRIED" and not normative:
+                fail(f"clause-coverage: {cid} is NOT_CARRIED but its section {heading!r} is not normative")
+            if normative:
+                problem = _decision_problem(row["decision_ref"], cid, decisions, baseline_digests, read_file)
+                if problem:
+                    fail(f"clause-coverage: {kind} {cid} in normative section {heading!r} {problem}")
     for rid, row in sorted(reqs.items()):
         if row["obligation"] == "MANDATORY" and rid not in carried:
             fail(f"clause-coverage: mandatory {rid} carries no plan clause")
     return errors
+
+
+def _decision_problem(ref: str, cid: str, decisions: list[dict[str, Any]],
+                      baseline_digests: set[str], read_file: ReadFile) -> str | None:
+    """Why ``ref`` does not authorize leaving clause ``cid`` uncarried, or None."""
+    if not DECISION_ID.fullmatch(ref):
+        return f"needs an APPROVED decision register ID as decision_ref, not {ref!r}"
+    rows = [d for d in decisions if d.get("id") == ref]
+    if len(rows) != 1 or rows[0].get("status") != "APPROVED":
+        return f"cites {ref}, which is not exactly one APPROVED decision register row"
+    pattern = re.compile(r"(?<![A-Za-z0-9-])" + re.escape(cid) + r"(?![0-9])")
+    for path in rows[0].get("evidence", []):
+        data = read_file(path) if isinstance(path, str) and _safe_relative(path) else None
+        if data is None:
+            continue
+        text = data.decode("utf-8", "replace")
+        if pattern.search(text) and any(digest in text for digest in baseline_digests):
+            return None
+    return (f"cites {ref}, whose evidence does not name {cid} together with the digest "
+            "of a recorded clause inventory baseline")
+
+
+def _inventory_rows(value: Any) -> list[dict[str, Any]]:
+    if not isinstance(value, dict) or not isinstance(value.get("clauses"), list):
+        raise InvalidRecord("prior clause inventory must be an object with a clauses array")
+    return value["clauses"]
 
 
 def _safe_relative(path: str) -> bool:
@@ -484,110 +531,123 @@ def _safe_relative(path: str) -> bool:
     return bool(path) and not p.is_absolute() and ".." not in p.parts and "\\" not in path and ":" not in path
 
 
+def _requirement_rows(value: Any) -> list[dict[str, Any]]:
+    if not isinstance(value, list):
+        raise InvalidRecord("prior baseline must be an array of records with string id")
+    return value
+
+
 def _check_history(history: dict[str, Any], requirements: list[dict[str, Any]],
-                   req_bytes: bytes, read_file: ReadFile) -> list[str]:
+                   req_bytes: bytes, read_file: ReadFile, path: str = REQUIREMENTS,
+                   label: str = "change-control", rows_of: Callable[[Any], list[dict[str, Any]]] = _requirement_rows,
+                   ) -> list[str]:
+    """Baseline change control for the requirement register or the clause inventory.
+
+    ``rows_of`` extracts the ID-keyed rows from a parsed baseline file; ``label``
+    prefixes every message so the two histories are told apart.
+    """
     errors: list[str] = []
     fail = errors.append
     baselines = history["baselines"]
     versions = [b["version"] for b in baselines]
     for version in _duplicates(versions):
-        fail(f"change-control: duplicate baseline version {version}")
+        fail(f"{label}: duplicate baseline version {version}")
     current = [b for b in baselines if b["status"] != "SUPERSEDED"]
     if len(current) != 1:
-        fail(f"change-control: expected exactly one current baseline, found {len(current)}")
+        fail(f"{label}: expected exactly one current baseline, found {len(current)}")
         return errors
     cur = current[0]
-    if cur["path"] != REQUIREMENTS:
-        fail(f"change-control: current baseline path must be {REQUIREMENTS}")
+    if cur["path"] != path:
+        fail(f"{label}: current baseline path must be {path}")
     if (hashlib.sha256(req_bytes).hexdigest(), len(req_bytes)) != (cur["sha256"], cur["bytes"]):
-        fail("change-control: requirements.json differs from the current baseline digest; record the change")
+        fail(f"{label}: {Path(path).name} differs from the current baseline digest; record the change")
     by_version = {b["version"]: b for b in baselines}
     prior_rows: dict[str, list[dict[str, Any]]] = {}
     for b in baselines:
         if b["status"] != "SUPERSEDED":
             continue
         if b["superseded_by"] not in by_version:
-            fail(f"change-control: baseline {b['version']} superseded by unknown {b['superseded_by']!r}")
+            fail(f"{label}: baseline {b['version']} superseded by unknown {b['superseded_by']!r}")
         if not b["decision_refs"]:
-            fail(f"change-control: superseded baseline {b['version']} has no decision history")
+            fail(f"{label}: superseded baseline {b['version']} has no decision history")
         data = read_file(b["path"])
         if data is None:
-            fail(f"change-control: prior baseline {b['version']} file {b['path']} is missing")
+            fail(f"{label}: prior baseline {b['version']} file {b['path']} is missing")
             continue
         if (hashlib.sha256(data).hexdigest(), len(data)) != (b["sha256"], b["bytes"]):
-            fail(f"change-control: prior baseline {b['version']} bytes differ from its recorded digest")
+            fail(f"{label}: prior baseline {b['version']} bytes differ from its recorded digest")
             continue
         try:
-            rows = parse_json(data)
+            rows = rows_of(parse_json(data))
             if not isinstance(rows, list) or not all(isinstance(r, dict) and isinstance(r.get("id"), str) for r in rows):
                 raise InvalidRecord("prior baseline must be an array of records with string id")
             prior_rows[b["version"]] = rows
         except InvalidRecord as exc:
-            fail(f"change-control: prior baseline {b['version']} unreadable: {exc}")
+            fail(f"{label}: prior baseline {b['version']} unreadable: {exc}")
     for ref in [r for b in baselines for r in b["decision_refs"]]:
         if read_file(ref) is None:
-            fail(f"change-control: decision record {ref} does not exist")
+            fail(f"{label}: decision record {ref} does not exist")
 
     retired_ever: set[str] = set()
     for t in history["transitions"]:
         retired_ever |= {c["id"] for c in t["changes"] if c["change"] == "RETIRED"}
     current_rows = {r["id"]: r for r in requirements}
     for rid in sorted(retired_ever & set(current_rows)):
-        fail(f"change-control: retired ID {rid} is reused")
+        fail(f"{label}: retired ID {rid} is reused")
 
     latest = [t for t in history["transitions"] if t["to_version"] == cur["version"]]
     if len(latest) != 1:
-        fail(f"change-control: expected one transition into current version {cur['version']}, found {len(latest)}")
+        fail(f"{label}: expected one transition into current version {cur['version']}, found {len(latest)}")
         return errors
     t = latest[0]
     if t["from_version"] not in prior_rows:
         if t["from_version"] in by_version and by_version[t["from_version"]]["status"] == "SUPERSEDED":
             return errors  # already reported above
-        fail(f"change-control: transition source {t['from_version']} is not a stored superseded baseline")
+        fail(f"{label}: transition source {t['from_version']} is not a stored superseded baseline")
         return errors
     if not t["decision_refs"]:
-        fail(f"change-control: transition {t['from_version']}->{t['to_version']} has no decision record")
+        fail(f"{label}: transition {t['from_version']}->{t['to_version']} has no decision record")
     prior = {r["id"]: r for r in prior_rows[t["from_version"]]}
     changes: dict[str, dict[str, Any]] = {}
     for c in t["changes"]:
         if c["id"] in changes:
-            fail(f"change-control: duplicate change entry for {c['id']}")
+            fail(f"{label}: duplicate change entry for {c['id']}")
         changes[c["id"]] = c
     for rid in sorted(set(prior) | set(current_rows) | set(changes)):
         old, new, c = prior.get(rid), current_rows.get(rid), changes.get(rid)
         kind = c["change"] if c else None
         if old is not None and new is None:
             if kind != "RETIRED":
-                fail(f"change-control: {rid} dropped from the baseline without a RETIRED entry")
+                fail(f"{label}: {rid} dropped from the baseline without a RETIRED entry")
             elif c["prior_sha256"] != row_digest(old):
-                fail(f"change-control: RETIRED {rid} does not bind the prior row digest")
+                fail(f"{label}: RETIRED {rid} does not bind the prior row digest")
         elif old is None and new is not None:
             if kind != "ADDED":
-                fail(f"change-control: {rid} added without an ADDED entry")
+                fail(f"{label}: {rid} added without an ADDED entry")
             elif c["current_sha256"] != row_digest(new):
-                fail(f"change-control: ADDED {rid} does not bind the current row digest")
+                fail(f"{label}: ADDED {rid} does not bind the current row digest")
         elif old is not None and new is not None:
             if row_digest(old) == row_digest(new):
                 if c is not None:
-                    fail(f"change-control: unchanged {rid} has a stale {kind} entry")
+                    fail(f"{label}: unchanged {rid} has a stale {kind} entry")
                 continue
             if kind != "MODIFIED":
                 what = "title changed" if old.get("title") != new.get("title") else "row changed"
-                fail(f"change-control: {rid} {what} without a MODIFIED entry")
+                fail(f"{label}: {rid} {what} without a MODIFIED entry")
                 continue
             if (c["prior_sha256"], c["current_sha256"]) != (row_digest(old), row_digest(new)):
-                fail(f"change-control: MODIFIED {rid} does not bind prior and current row digests")
+                fail(f"{label}: MODIFIED {rid} does not bind prior and current row digests")
             removed = sorted(set(old.get("evidence", [])) - set(new.get("evidence", [])))
             declared = {e["path"] for e in c["evidence_removed"] if e["reason"].strip()}
-            for path in removed:
-                if path not in declared:
-                    fail(f"deleted-evidence: {rid} dropped evidence {path} without a declared reason")
-            for path in sorted(declared - set(removed)):
-                fail(f"change-control: {rid} declares removal of {path}, which was not removed")
+            for evidence in removed:
+                if evidence not in declared:
+                    fail(f"deleted-evidence: {rid} dropped evidence {evidence} without a declared reason")
+            for evidence in sorted(declared - set(removed)):
+                fail(f"{label}: {rid} declares removal of {evidence}, which was not removed")
         else:
-            fail(f"change-control: change entry for {rid}, which is in neither baseline")
+            fail(f"{label}: change entry for {rid}, which is in neither baseline")
         if c is not None and kind in ("ADDED", "MODIFIED", "RETIRED") and not c["reason"].strip():
-            fail(f"change-control: {kind} {rid} has no reason")
+            fail(f"{label}: {kind} {rid} has no reason")
     return errors
 
 

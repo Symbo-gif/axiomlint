@@ -1,0 +1,213 @@
+{
+  "schema_version": "0.1",
+  "kind": "CLAUSE_INVENTORY_BASELINE_HISTORY",
+  "baselines": [
+    {
+      "version": "0.1",
+      "path": "governance/requirements/baselines/clause-inventory-0.1.json",
+      "sha256": "56694f9b391cde6ad9d429bbbcf1a008b395e5fea27a1bda1e6e87205645b355",
+      "bytes": 146648,
+      "status": "SUPERSEDED",
+      "source_commit": "b28b2f2451eee317bbd09f105613adedf6c70f1a",
+      "superseded_by": "0.2",
+      "owner": "Michael Maillet",
+      "scope": "S3 round-1 clause inventory (387 clauses: 322 CARRIED, 65 NON_NORMATIVE) as reviewed by the independent S3 delta review at 0acb2a0; written by the author under APR-007",
+      "approval_ref": "",
+      "replacement_rule": "Replaced only by an inventory baseline that keeps these bytes and declares every ADDED/MODIFIED/RETIRED clause ID",
+      "decision_refs": [
+        "governance/approvals/APR-007-wp002-s3-scope.md",
+        "governance/audits/WP-002/S3-delta-review-independent.md"
+      ]
+    },
+    {
+      "version": "0.2",
+      "path": "governance/requirements/clause-inventory.json",
+      "sha256": "18cb81335c57a52d1d4eec282f96f3130adad0b5fe0bc24145b4dfb645e00f31",
+      "bytes": 146788,
+      "status": "DRAFT",
+      "source_commit": "",
+      "superseded_by": "",
+      "owner": "Michael Maillet",
+      "scope": "S3 round-2 baseline: the 20 NON_NORMATIVE clauses in normative sections cite DEC-015; no disposition, reason or clause text changed",
+      "approval_ref": "",
+      "replacement_rule": "Any later edit adds a new baseline version, keeps these bytes and declares every changed clause; a NOT_CARRIED clause or a NON_NORMATIVE clause in a normative section needs its own APPROVED decision naming the clause and a recorded inventory digest",
+      "decision_refs": [
+        "governance/approvals/APR-007-wp002-s3-scope.md",
+        "governance/approvals/APR-008-wp002-s3-round2-scope.md",
+        "governance/decisions/DEC-015-non-normative-clauses.md"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "from_version": "0.1",
+      "to_version": "0.2",
+      "decision_refs": [
+        "governance/approvals/APR-008-wp002-s3-round2-scope.md",
+        "governance/decisions/DEC-015-non-normative-clauses.md"
+      ],
+      "changes": [
+        {
+          "id": "CL-001",
+          "change": "MODIFIED",
+          "prior_sha256": "74fc85a8e6b30ca67e268bb4a9c12fb6ddcecfd90b73d8d38e9f55d2ff8405d3",
+          "current_sha256": "6af192403ac2c390d085960b5f576f2b5049812b7d81a87f3f83e4da9b3a93a7",
+          "reason": "decision_ref set to DEC-015, the APPROVED decision that accepts this NON_NORMATIVE disposition in a normative section (FIND-WP002-S3D-001); disposition and reason unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "CL-020",
+          "change": "MODIFIED",
+          "prior_sha256": "33876e6a4c8006dda55ed9cd6fb46f1d5ca8b1435647a0521a55fbaf5fc03e89",
+          "current_sha256": "cf1309165e6173a2bfb3723d9b42127a9b703f86ae608fe24b45c81296498292",
+          "reason": "decision_ref set to DEC-015, the APPROVED decision that accepts this NON_NORMATIVE disposition in a normative section (FIND-WP002-S3D-001); disposition and reason unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "CL-021",
+          "change": "MODIFIED",
+          "prior_sha256": "4c987bce2e5da5554f8ee0494a4a4600cf08162d02c495478f5b69e307d1a61a",
+          "current_sha256": "1224fdb1e41e72259e838d96326e4519351995c7ff9d4ecfacbfcb8381ad6321",
+          "reason": "decision_ref set to DEC-015, the APPROVED decision that accepts this NON_NORMATIVE disposition in a normative section (FIND-WP002-S3D-001); disposition and reason unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "CL-031",
+          "change": "MODIFIED",
+          "prior_sha256": "b6ef22b9f02f9fc199896abe54058bb20389107d25ba16b7c4d78fd7097774f2",
+          "current_sha256": "2461e0a898c8ac52f5949f5f6486fc3e98dbad9159bfbd29235a3a3e75ab78ec",
+          "reason": "decision_ref set to DEC-015, the APPROVED decision that accepts this NON_NORMATIVE disposition in a normative section (FIND-WP002-S3D-001); disposition and reason unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "CL-032",
+          "change": "MODIFIED",
+          "prior_sha256": "397629933dbbcaec928afec81d1fdc31d795ebb70117f2862573effea2455870",
+          "current_sha256": "f877a05a52db81e5658344ade3fd8a96f89aa88daf809ae9afe1b07f689647c5",
+          "reason": "decision_ref set to DEC-015, the APPROVED decision that accepts this NON_NORMATIVE disposition in a normative section (FIND-WP002-S3D-001); disposition and reason unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "CL-046",
+          "change": "MODIFIED",
+          "prior_sha256": "086191149d97b619a4dd9dc0156492fac3b4b02b22e2748bff2580a0359fbab9",
+          "current_sha256": "df51dcea3f4f16067adf9dbce844c8a53b484dda21845e6bc8be50403cf18a6f",
+          "reason": "decision_ref set to DEC-015, the APPROVED decision that accepts this NON_NORMATIVE disposition in a normative section (FIND-WP002-S3D-001); disposition and reason unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "CL-056",
+          "change": "MODIFIED",
+          "prior_sha256": "cd639f6ecf3527a6ab4059514a0935b655f228db2c4a9d9f6f3855c98e64083b",
+          "current_sha256": "751b7f19fdafb09a7aa40e9f60216cc1ade0c9aea17fe88a839b7e2a14c3077c",
+          "reason": "decision_ref set to DEC-015, the APPROVED decision that accepts this NON_NORMATIVE disposition in a normative section (FIND-WP002-S3D-001); disposition and reason unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "CL-063",
+          "change": "MODIFIED",
+          "prior_sha256": "033e18e741012d77c5e39acc830ff20c47aceccdf6a14a3242de7a52a51b6736",
+          "current_sha256": "5230859cc67911f9f3c5dc9a0e3aa928251d154eed83201874bbb08024c83862",
+          "reason": "decision_ref set to DEC-015, the APPROVED decision that accepts this NON_NORMATIVE disposition in a normative section (FIND-WP002-S3D-001); disposition and reason unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "CL-064",
+          "change": "MODIFIED",
+          "prior_sha256": "a94bf6908235511ec34fadd41cc2c45f53c415f98f7b11e1bf4a45e83e6b06d3",
+          "current_sha256": "416928cc6d94e830a0f857ea70d2e7463af7554004dd2fc789a4337011142f70",
+          "reason": "decision_ref set to DEC-015, the APPROVED decision that accepts this NON_NORMATIVE disposition in a normative section (FIND-WP002-S3D-001); disposition and reason unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "CL-089",
+          "change": "MODIFIED",
+          "prior_sha256": "f32651ca25f1f79385272ec216cc41aff7ce723557fd47a0795ac5398a4d2c16",
+          "current_sha256": "ecfc4e83724f9e6f0f3e6c3cba161b3dcf856d6f70520dfe7e78917ae11eed68",
+          "reason": "decision_ref set to DEC-015, the APPROVED decision that accepts this NON_NORMATIVE disposition in a normative section (FIND-WP002-S3D-001); disposition and reason unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "CL-092",
+          "change": "MODIFIED",
+          "prior_sha256": "e66cb7b81599869445c4dbda0631a557af77db89f15e4d01a4a6da535eae36dc",
+          "current_sha256": "754af0151a9b27e3622e0b39a06aad98651dafabe456b3caa8a98d201c3ad408",
+          "reason": "decision_ref set to DEC-015, the APPROVED decision that accepts this NON_NORMATIVE disposition in a normative section (FIND-WP002-S3D-001); disposition and reason unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "CL-099",
+          "change": "MODIFIED",
+          "prior_sha256": "65a8210fb7e3f8fda4aa52e6d20772050a9148faf4c22a24f019861eacc70674",
+          "current_sha256": "9f36d416133eff6ae5e4d26b83708f0496651a31892d71796aaf9e7294ee4d9d",
+          "reason": "decision_ref set to DEC-015, the APPROVED decision that accepts this NON_NORMATIVE disposition in a normative section (FIND-WP002-S3D-001); disposition and reason unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "CL-106",
+          "change": "MODIFIED",
+          "prior_sha256": "ef49a00979aa423b8e923c96c8c2b8e9bb367f9ecd9e4b89e29d6949f48b947b",
+          "current_sha256": "73fd723477574c902e74a1df9e24bee7c5b6fcf04539e612fc0bc4936a31139e",
+          "reason": "decision_ref set to DEC-015, the APPROVED decision that accepts this NON_NORMATIVE disposition in a normative section (FIND-WP002-S3D-001); disposition and reason unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "CL-110",
+          "change": "MODIFIED",
+          "prior_sha256": "18beb10871d79fa21d099650fed766361a2ef2e249fc12e7ae710fff294f4519",
+          "current_sha256": "ead678ad16516b8a4167d5a130aef5465ff5c7bf0c9433365ed01aee63504ad2",
+          "reason": "decision_ref set to DEC-015, the APPROVED decision that accepts this NON_NORMATIVE disposition in a normative section (FIND-WP002-S3D-001); disposition and reason unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "CL-113",
+          "change": "MODIFIED",
+          "prior_sha256": "c4542e5c4b95f67f9b8c119b4eaa047e161ed62072a5f294c92325aea1e55234",
+          "current_sha256": "a63c501189afcf8f29eb43682b31210ef2b531745e008f22243e74d46066eaf5",
+          "reason": "decision_ref set to DEC-015, the APPROVED decision that accepts this NON_NORMATIVE disposition in a normative section (FIND-WP002-S3D-001); disposition and reason unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "CL-128",
+          "change": "MODIFIED",
+          "prior_sha256": "cbb545da92a9ea97ec41fcc19597f475a2d4f6f4ba4fd4fee09483d50e0a3d7f",
+          "current_sha256": "610deb63839ac99c789260c17acac1d20667ee5181c6c3528cae141a36e6ad45",
+          "reason": "decision_ref set to DEC-015, the APPROVED decision that accepts this NON_NORMATIVE disposition in a normative section (FIND-WP002-S3D-001); disposition and reason unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "CL-170",
+          "change": "MODIFIED",
+          "prior_sha256": "501b3c768b9b57982685f0cde96636bedbe0ceb41ab3825790fcb0ceee2340b6",
+          "current_sha256": "eeb0539c6e3bc4a764e16bbe51af26539985e715d26bd486395671a0f41cde68",
+          "reason": "decision_ref set to DEC-015, the APPROVED decision that accepts this NON_NORMATIVE disposition in a normative section (FIND-WP002-S3D-001); disposition and reason unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "CL-187",
+          "change": "MODIFIED",
+          "prior_sha256": "939b5b35eb036c1a8d49f89e713401f51832c91d5d12f75f7825c1e1f7a649e3",
+          "current_sha256": "22bfbe602b7d140f843788aec78744b2f708cff82eb6c05d35b9fb2594efb71b",
+          "reason": "decision_ref set to DEC-015, the APPROVED decision that accepts this NON_NORMATIVE disposition in a normative section (FIND-WP002-S3D-001); disposition and reason unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "CL-192",
+          "change": "MODIFIED",
+          "prior_sha256": "0410dd16c1812fdb5b7d8d241a3debc8b6d8e40de9b83d31ea26606f489cfcfd",
+          "current_sha256": "683f4788247584fec966831ef84c5c4511ed817e7b4a3197eb17a5b2487ada0a",
+          "reason": "decision_ref set to DEC-015, the APPROVED decision that accepts this NON_NORMATIVE disposition in a normative section (FIND-WP002-S3D-001); disposition and reason unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "CL-270",
+          "change": "MODIFIED",
+          "prior_sha256": "532f6c253421ef7ea403808298aada4ba393fd3e9166a6617ffaeb76c73a8218",
+          "current_sha256": "7035c20f1e03ed6714eab39989367a43eafa9622352a8267f4c03cefbfe38e7f",
+          "reason": "decision_ref set to DEC-015, the APPROVED decision that accepts this NON_NORMATIVE disposition in a normative section (FIND-WP002-S3D-001); disposition and reason unchanged",
+          "evidence_removed": []
+        }
+      ]
+    }
+  ]
+}

@@ -236,5 +236,41 @@
     "disposition": "Remediates FIND-WP002-S2-002, -005 (seal part) and -006 only. The seal is first-use-bound by the author context; flagged for S3 delta review. Not approved: other frozen-file edits, S3 closure, readiness, G0",
     "blocking_gate": "G1",
     "approval_ref": "governance/decisions/DEC-013-authority-seal-and-rollback.md"
+  },
+  {
+    "id": "DEC-014",
+    "category": "DECISION",
+    "status": "APPROVED",
+    "severity": "NA",
+    "owner": "/root orchestrator context of conversation 65871d7d-a719-4d05-90b4-eec92002e7cc (delegate under AMD-002, separate from author and S3 delta reviewer)",
+    "summary": "Delegated scope ruling for FIND-WP002-S3D-002: changes limited to the unfrozen oracle/seal files and tests; if a frozen file must change, stop and ask",
+    "requirements": [
+      "REQ-GOV-003"
+    ],
+    "evidence": [
+      "governance/decisions/DEC-014-s3d002-oracle-scope.md",
+      "governance/approvals/APR-008-wp002-s3-round2-scope.md"
+    ],
+    "disposition": "Scopes FIND-WP002-S3D-002 only. Not approved: any frozen-file edit, S3 exit, readiness, closure, G0",
+    "blocking_gate": "G1",
+    "approval_ref": "governance/decisions/DEC-014-s3d002-oracle-scope.md"
+  },
+  {
+    "id": "DEC-015",
+    "category": "DECISION",
+    "status": "APPROVED",
+    "severity": "NA",
+    "owner": "/root orchestrator context of conversation 65871d7d-a719-4d05-90b4-eec92002e7cc (delegate under AMD-002, separate from author and S3 delta reviewer)",
+    "summary": "Delegated decision: the 20 NON_NORMATIVE dispositions in normative plan sections (CL-001, 020, 021, 031, 032, 046, 056, 063, 064, 089, 092, 099, 106, 110, 113, 128, 170, 187, 192, 270) are accepted, bound to clause inventory baseline 0.2 (sha256 18cb81335c57a52d1d4eec282f96f3130adad0b5fe0bc24145b4dfb645e00f31); any later such or NOT_CARRIED disposition needs its own APPROVED decision naming the clause",
+    "requirements": [
+      "REQ-TRACE-002",
+      "REQ-TRACE-003"
+    ],
+    "evidence": [
+      "governance/decisions/DEC-015-non-normative-clauses.md"
+    ],
+    "disposition": "Disposes the 20 clauses named only (FIND-WP002-S3D-001 data). Basis: governance/audits/WP-002/S3-delta-review-independent.md at 0acb2a0. Not approved: any other clause disposition, S3 exit, readiness, closure, G0",
+    "blocking_gate": "WP-002",
+    "approval_ref": "governance/decisions/DEC-015-non-normative-clauses.md"
   }
 ]

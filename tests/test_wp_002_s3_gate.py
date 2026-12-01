@@ -4,6 +4,9 @@ FIND-WP002-S2-008: a 0.5 manifest is judged by the timeout it recorded,
 bounded by a per-schema-version maximum fixed by DEC-011, not by the verifying
 checkout's constants. FIND-WP002-S2-009: the DEC-011 300 s stop rule is
 enforced by the gate (STOP_RULE_EXCEEDED, FAIL, exit 1) and by the verifier.
+FIND-WP002-S3D-003: every supported schema version has explicit timeout and
+stop-rule entries in the verifier (a missing entry fails closed), and the
+verifier's stop rule is keyed by schema version, not read from the gate.
 Fixtures are synthetic; nothing here runs the real gate. Author tests.
 """
 
@@ -25,7 +28,7 @@ from local_check import (  # noqa: E402
     COMMAND_TIMEOUTS, LOCAL_RUN_SCHEMA_VERSION, SOURCE_IDENTITY_ALGORITHM, STOP_RULE_SECONDS,
     command_inventory, stop_rule_breaches,
 )
-from verify_local_run import MAX_TIMEOUTS, verify  # noqa: E402
+from verify_local_run import MAX_TIMEOUTS, SCHEMAS, STOP_RULES, verify  # noqa: E402
 
 RETAINED_0_5_PASS = (
     "governance/evidence/wp002-s1-hp/runs/wp002-s1-dev5-1b971d0/gates/20261201T042616Z-259e5cd80a28",
@@ -85,7 +88,9 @@ class GateEnforcementTests(unittest.TestCase):
         self.assertIn("LOCAL_GATE=PASS", out)
 
 
-class VerifierTests(unittest.TestCase):
+class VerifierFixture(unittest.TestCase):
+    """Synthetic 0.5 run directory; holds no tests of its own."""
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.directory = Path(self.tmp.name)
@@ -118,6 +123,8 @@ class VerifierTests(unittest.TestCase):
         (self.directory / "manifest.sha256").write_text(sha256(content) + "\n")
         return verify(self.directory)
 
+
+class VerifierTests(VerifierFixture):
     def test_fixture_passes(self):
         self.assertEqual(self.verify(), [])
 
@@ -160,3 +167,42 @@ class VerifierTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class VersionTableTests(VerifierFixture):
+    """FIND-WP002-S3D-003: no schema version verifies without decided limits."""
+
+    def test_every_schema_version_has_timeout_and_stop_rule_entries(self):
+        self.assertEqual(set(SCHEMAS), set(MAX_TIMEOUTS))
+        self.assertEqual(set(SCHEMAS), set(STOP_RULES))
+
+    def test_0_5_stop_rule_is_the_dec_011_rule(self):
+        self.assertEqual(STOP_RULES["0.5"], {"tests": 300})
+
+    def test_schema_version_without_a_timeout_entry_fails_closed(self):
+        with mock.patch.dict(verify_local_run.MAX_TIMEOUTS, clear=False):
+            del verify_local_run.MAX_TIMEOUTS[LOCAL_RUN_SCHEMA_VERSION]
+            errors = self.verify()
+        self.assertTrue(any("No recorded timeout maximum or stop rule" in e for e in errors), errors)
+
+    def test_schema_version_without_a_stop_rule_entry_fails_closed(self):
+        with mock.patch.dict(verify_local_run.STOP_RULES, clear=False):
+            del verify_local_run.STOP_RULES[LOCAL_RUN_SCHEMA_VERSION]
+            errors = self.verify()
+        self.assertTrue(any("No recorded timeout maximum or stop rule" in e for e in errors), errors)
+
+    def test_command_missing_from_the_version_maximum_fails_closed(self):
+        reduced = {k: v for k, v in MAX_TIMEOUTS[LOCAL_RUN_SCHEMA_VERSION].items() if k != "tests"}
+        with mock.patch.dict(verify_local_run.MAX_TIMEOUTS, {LOCAL_RUN_SCHEMA_VERSION: reduced}):
+            errors = self.verify()
+        self.assertTrue(any("tests: no recorded timeout maximum" in e for e in errors), errors)
+
+    def test_raising_the_gate_stop_rule_does_not_rejudge_a_run(self):
+        # The S2-008 pattern for the stop rule: a later gate constant must not
+        # change the verdict on a retained run.
+        self.tests_row()["wall_seconds"] = 450.0
+        with mock.patch.dict(local_check.STOP_RULE_SECONDS, {"tests": 1000}):
+            self.assertTrue(any("STOP_RULE_EXCEEDED" in e for e in self.verify()))
+
+    def test_verifier_does_not_import_the_gate_stop_rule(self):
+        self.assertFalse(hasattr(verify_local_run, "STOP_RULE_SECONDS"))

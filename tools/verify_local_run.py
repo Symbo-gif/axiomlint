@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from axiomlint.evidence.store import sha256  # noqa: E402
 from axiomlint.schema import InvalidRecord, load_json, validate  # noqa: E402
 from local_check import (  # noqa: E402
-    LOCAL_RUN_SCHEMA_VERSION, SOURCE_IDENTITY_ALGORITHM, STOP_RULE_SECONDS, command_inventory,
+    LOCAL_RUN_SCHEMA_VERSION, SOURCE_IDENTITY_ALGORITHM, command_inventory,
     source_identity,
 )
 
@@ -26,8 +26,25 @@ from local_check import (  # noqa: E402
 # checks that recorded value against a per-schema-version maximum fixed by
 # decision, not against the verifying checkout's constants, so retained runs
 # keep verifying after a later timeout change (FIND-WP002-S2-008).
+#
+# Every supported schema version has an explicit entry in MAX_TIMEOUTS and in
+# STOP_RULES; a version missing from either is a hard error, so adding a schema
+# without deciding its limits fails closed (FIND-WP002-S3D-003). None in
+# MAX_TIMEOUTS means the version records no per-command timeout, so there is
+# nothing to bound. The stop rule is likewise fixed per schema version by
+# decision and is not read from the current gate constant, so a later change to
+# the gate's stop rule does not re-judge retained runs.
 MAX_TIMEOUTS = {
+    "0.2": None,  # no recorded timeouts (fixed 120 s gate, pre-DEC-011)
+    "0.3": None,
+    "0.4": None,
     "0.5": {"governance": 120, "hygiene": 120, "syntax": 120, "tests": 600},  # DEC-011
+}
+STOP_RULES = {
+    "0.2": {},  # runs predate the DEC-011 stop rule
+    "0.3": {},
+    "0.4": {},
+    "0.5": {"tests": 300},  # DEC-011
 }
 SCHEMAS = {
     "0.2": "schemas/local-run-0.2.schema.json",
@@ -55,6 +72,9 @@ def verify(directory: Path, root: Path = ROOT, check_current: bool = False) -> l
         version = manifest.get("schema_version") if isinstance(manifest, dict) else None
         if version not in SCHEMAS:
             raise InvalidRecord(f"Unsupported local-run schema version {version!r}")
+        if version not in MAX_TIMEOUTS or version not in STOP_RULES:
+            raise InvalidRecord(f"No recorded timeout maximum or stop rule for schema version {version!r}")
+        maximums, stop_rule = MAX_TIMEOUTS[version], STOP_RULES[version]
         pinned = root / SCHEMAS[version]
         validate(manifest, load_json(pinned))
         snapshot = directory / "manifest.schema.json"
@@ -87,16 +107,18 @@ def verify(directory: Path, root: Path = ROOT, check_current: bool = False) -> l
                 errors.append(f"{name}: command argv mismatch")
             if command["exit_code"] != 0 or command["status"] != "PASS":
                 errors.append(f"{name}: unsuccessful command")
-            if version in MAX_TIMEOUTS:
+            if maximums is not None:
+                if name not in maximums:
+                    raise InvalidRecord(f"{name}: no recorded timeout maximum for schema {version}")
                 timeout = command["timeout_seconds"]
-                limit = MAX_TIMEOUTS[version][name]
+                limit = maximums[name]
                 if timeout > limit:
                     errors.append(f"{name}: recorded timeout {timeout!r} s exceeds the {limit} s maximum for schema {version}")
                 elif command["wall_seconds"] > timeout:
                     errors.append(f"{name}: wall time exceeds the recorded timeout")
-                if name in STOP_RULE_SECONDS and command["wall_seconds"] > STOP_RULE_SECONDS[name]:
-                    errors.append(f"{name}: STOP_RULE_EXCEEDED wall time {command['wall_seconds']} s is over "
-                                  f"the {STOP_RULE_SECONDS[name]} s stop rule (DEC-011)")
+            if name in stop_rule and command["wall_seconds"] > stop_rule[name]:
+                errors.append(f"{name}: STOP_RULE_EXCEEDED wall time {command['wall_seconds']} s is over "
+                              f"the {stop_rule[name]} s stop rule (DEC-011)")
             for stream in ("stdout", "stderr"):
                 path = directory / f"{name}.{stream}.log"
                 if path.is_symlink() or not path.is_file():

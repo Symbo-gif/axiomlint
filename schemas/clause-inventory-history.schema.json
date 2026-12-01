@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:axiomlint:foundation:clause-inventory-history:0.1",
+  "title": "AxiomLint plan clause inventory baseline history",
+  "description": "Prior clause inventory baselines, digests, decision history and per-clause changes (FIND-WP002-S3D-001).",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "kind": {
+      "type": "string",
+      "const": "CLAUSE_INVENTORY_BASELINE_HISTORY"
+    },
+    "baselines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "SUPERSEDED",
+              "DRAFT",
+              "APPROVED"
+            ]
+          },
+          "source_commit": {
+            "type": "string",
+            "pattern": "^([0-9a-f]{40})?$"
+          },
+          "superseded_by": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "approval_ref": {
+            "type": "string"
+          },
+          "replacement_rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "decision_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "version",
+          "path",
+          "sha256",
+          "bytes",
+          "status",
+          "source_commit",
+          "superseded_by",
+          "owner",
+          "scope",
+          "approval_ref",
+          "replacement_rule",
+          "decision_refs"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "decision_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9-]*[0-9]$"
+                },
+                "change": {
+                  "type": "string",
+                  "enum": [
+                    "ADDED",
+                    "MODIFIED",
+                    "RETIRED"
+                  ]
+                },
+                "prior_sha256": {
+                  "type": "string",
+                  "pattern": "^([0-9a-f]{64})?$"
+                },
+                "current_sha256": {
+                  "type": "string",
+                  "pattern": "^([0-9a-f]{64})?$"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "evidence_removed": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "reason": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "reason"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 0
+                }
+              },
+              "required": [
+                "id",
+                "change",
+                "prior_sha256",
+                "current_sha256",
+                "reason",
+                "evidence_removed"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "from_version",
+          "to_version",
+          "decision_refs",
+          "changes"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "baselines",
+    "transitions"
+  ],
+  "additionalProperties": false
+}
