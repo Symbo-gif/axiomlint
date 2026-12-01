@@ -6,8 +6,12 @@
     "severity": "NA",
     "owner": "Michael Maillet",
     "summary": "Author clean-laptop verification: 106 tests, zero failures or skips; not independent audit",
-    "requirements": ["REQ-EVID-003"],
-    "evidence": ["governance/evidence/s1-author-verification/runs/20261020T165930Z-4e0d9add3254/manifest.json"],
+    "requirements": [
+      "REQ-EVID-003"
+    ],
+    "evidence": [
+      "governance/evidence/s1-author-verification/runs/20261020T165930Z-4e0d9add3254/manifest.json"
+    ],
     "disposition": "Raw run retained; independent verification and human acceptance pending",
     "blocking_gate": "G0",
     "approval_ref": ""
@@ -19,9 +23,34 @@
     "severity": "NA",
     "owner": "Michael Maillet",
     "summary": "Author fresh local clone: 106 tests, exact same commit and source fingerprint",
-    "requirements": ["REQ-EVID-003"],
-    "evidence": ["governance/evidence/s1-author-verification/runs/20261020T165931Z-1d88bcbe7f93/manifest.json"],
+    "requirements": [
+      "REQ-EVID-003"
+    ],
+    "evidence": [
+      "governance/evidence/s1-author-verification/runs/20261020T165931Z-1d88bcbe7f93/manifest.json"
+    ],
     "disposition": "Same laptop and author context; not independent environment, S2 or complete WP-004 acceptance",
+    "blocking_gate": "G1",
+    "approval_ref": ""
+  },
+  {
+    "id": "EVID-HP-001",
+    "category": "EVIDENCE",
+    "status": "PENDING",
+    "severity": "NA",
+    "owner": "Michael Maillet",
+    "summary": "Author HP Windows host gate at a561db0 from a fresh clone: DEVELOPMENT and --require-clean ACCEPTANCE_CANDIDATE runs PASS, 255 tests, zero failures or skips; verifier PASS with current source",
+    "requirements": [
+      "REQ-EVID-003",
+      "REQ-LOCAL-001"
+    ],
+    "evidence": [
+      "governance/evidence/hp-host-verification/README.md",
+      "governance/evidence/hp-host-verification/runs/amd003-a561db0-1/gates/20261201T032904Z-6633b9e64cc2/manifest.json",
+      "governance/evidence/hp-host-verification/runs/amd003-a561db0-1/gates/20261201T032747Z-f0da9f4520f6/manifest.json",
+      "governance/evidence/hp-host-verification/runs/baseline-main-20261130T231613/launcher/tests.stderr.txt"
+    ],
+    "disposition": "Raw runs and the failing pre-fix baseline retained; same author context and host user, not independent verification, not Windows supported-platform verification; laptop comparison pending under DEV-003",
     "blocking_gate": "G1",
     "approval_ref": ""
   }

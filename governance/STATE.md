@@ -44,6 +44,7 @@ Constitutional gate G0 remains BLOCKED (requires accepted WP-001, WP-002, and WP
 - `FIND-S3-001` (D4): OPEN, CARRIED to WP-005 under principal authority.
 - `DEV-003` (D2): APPROVED by APR-005, not VERIFIED; blocks WP-002 closure until a
   separate context verifies the HP host evidence and the portable fingerprint.
+- `EVID-HP-001`: author HP host gate at `a561db0`, 255 tests, PASS (`governance/evidence/hp-host-verification/README.md`).
 - `DEC-007`: AMD-003/APR-005 ratification. `TCB-004`, `TOOL-003`: HP host and
   PowerShell launcher, PENDING.
 - WP-001 S1 snapshot files changed after closure are listed with both digests in

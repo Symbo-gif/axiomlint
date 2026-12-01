@@ -44,7 +44,8 @@
     "evidence": [
       "governance/charter/AMD-003-hp-verification-host.md",
       "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.md",
-      "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.json"
+      "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.json",
+      "governance/evidence/hp-host-verification/README.md"
     ],
     "disposition": "Principal approved the host change and isolated installs in APR-005. Still open: independent check that HP evidence and the new portable fingerprint (sha256-path-bytes-gitview-mode-v2) are sound, and a laptop-versus-HP fingerprint comparison for the same commit once the laptop is reachable. Must be VERIFIED by a separate context before WP-002 closure; not verified by the author",
     "blocking_gate": "WP-002",
