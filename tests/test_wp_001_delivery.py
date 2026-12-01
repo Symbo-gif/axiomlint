@@ -150,12 +150,31 @@ class DeliveryArtifactTests(unittest.TestCase):
         self.assertEqual(len(entries), 8)
         self.assertEqual(sorted(scope), sorted(e["path"] for e in entries))
         for entry in entries:
-            self.assertEqual(entry["authority"], DEC008)
+            # A file superseded again later (DEC-011) keeps DEC-008 as its first chain link.
+            first = entry["chain"][0] if "chain" in entry else {
+                "authority": entry["authority"], "new_sha256": entry["current_sha256"]}
+            self.assertEqual(first["authority"], DEC008)
             self.assertEqual(entry["s1_sha256"], frozen[entry["path"]]["sha256"])
             self.assertNotEqual(entry["s1_sha256"], entry["current_sha256"])
             self.assertEqual((scope[entry["path"]]["s1_sha256"], scope[entry["path"]]["current_sha256"]),
-                             (entry["s1_sha256"], entry["current_sha256"]))
+                             (entry["s1_sha256"], first["new_sha256"]))
         self.assertEqual(dec["decision_mode"], "DELEGATED_DECISION_UNDER_AMD-002")
+
+    def test_dec011_chain_links_must_stay_unbroken(self):
+        value = self.supersessions()
+        entry = next(e for e in value["entries"] if e["path"] == "src/axiomlint/governance.py")
+        entry["chain"][1]["previous_sha256"] = "0" * 64
+        self.write_supersessions(value)
+        self.assertIn("S1 supersession chain is broken or skips a link: src/axiomlint/governance.py",
+                      check(self.root))
+
+    def test_dropping_the_dec008_link_is_rejected(self):
+        value = self.supersessions()
+        entry = next(e for e in value["entries"] if e["path"] == "src/axiomlint/governance.py")
+        del entry["chain"]
+        self.write_supersessions(value)
+        self.assertIn("Authorizing record scope has no matching supersession: src/axiomlint/governance.py",
+                      check(self.root))
 
     def test_amendment_approval_is_not_supersession_authority(self):
         value = self.supersessions()

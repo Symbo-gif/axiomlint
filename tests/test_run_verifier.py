@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from axiomlint.evidence.store import canonical_json, sha256
-from local_check import LOCAL_RUN_SCHEMA_VERSION, SOURCE_IDENTITY_ALGORITHM, command_inventory
+from local_check import COMMAND_TIMEOUTS, LOCAL_RUN_SCHEMA_VERSION, SOURCE_IDENTITY_ALGORITHM, command_inventory
 from verify_local_run import verify
 
 
@@ -22,7 +22,8 @@ class RunVerifierTests(unittest.TestCase):
             (self.directory / f"{name}.stderr.log").write_bytes(b"")
             commands.append({
                 "name": name, "argv": argv, "exit_code": 0, "status": "PASS",
-                "wall_seconds": 0.1, "stdout_sha256": sha256(stdout),
+                "wall_seconds": 0.1, "timeout_seconds": COMMAND_TIMEOUTS[name],
+                "stdout_sha256": sha256(stdout),
                 "stderr_sha256": sha256(b""), "stdout_bytes": len(stdout), "stderr_bytes": 0,
             })
         self.manifest = {
@@ -53,6 +54,8 @@ class RunVerifierTests(unittest.TestCase):
         self.assertEqual(verify(self.directory), [])
 
     def use_historical_0_2(self):
+        for command in self.manifest["commands"]:
+            command.pop("timeout_seconds")
         schema = (ROOT / "schemas/local-run-0.2.schema.json").read_bytes()
         (self.directory / "manifest.schema.json").write_bytes(schema)
         self.manifest.update(
@@ -62,6 +65,8 @@ class RunVerifierTests(unittest.TestCase):
         self.save()
 
     def use_historical_0_3(self):
+        for command in self.manifest["commands"]:
+            command.pop("timeout_seconds")
         schema = (ROOT / "schemas/local-run-0.3.schema.json").read_bytes()
         (self.directory / "manifest.schema.json").write_bytes(schema)
         self.manifest.update(

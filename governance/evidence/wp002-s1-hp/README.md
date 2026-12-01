@@ -44,6 +44,7 @@ deleted afterwards.
 | `wp002-s1-dev2-27dfdfe` | `27dfdfe` (rebased on 9b6f0a9, DEC-010 fixes) | dev | briefs PASS; WP-002 targeted suite PASS (54 executed, 0 skipped, 3.6 s); gate FAIL: governance, hygiene, syntax PASS; tests TIMEOUT exit 124 at 120.023 s after 295 tests passed with 0 failures | Failed run, retained. Over the stop limit, so work stopped again for a ruling. The upstream author's HP gate run `20261201T040315Z-99b65405b312` (in `amd003-dde1686-1`, started 04:03:13Z, tests 108.3 s) ran at the same time as this one (started 04:03:25Z) |
 | `wp002-s1-dev3-f1ddad3` | `f1ddad3` (merge of main `bf5a8e2`) | dev | No tests ran: launcher stopped with `HEAD_MISMATCH expected=f1ddad3f actual=f1ddad3307f874cb45debb5c7ce6d99c13b6de24` | Author error, retained: an 8-character prefix with a typo was passed instead of the full SHA. Guard result `exclusive=True`, `overlap_during_run=False` |
 | `wp002-s1-dev4-f1ddad3` | `f1ddad3307f874cb45debb5c7ce6d99c13b6de24` | dev | briefs PASS; WP-002 targeted suite PASS (54 discovered, 54 executed, 0 skipped, 3.799 s); gate FAIL: governance PASS (traceability INCONCLUSIVE, 19 open AMB items), hygiene, syntax PASS; tests TIMEOUT exit 124 at 120.019 s, 324 of 330 tests reported ok, 0 failures | Failed run, retained. Quiet-host measurement after "HP QUIET": guard `exclusive=True` at 04:12:11Z and `overlap_during_run=False` at 04:14:21Z. Over the 110 s stop limit, so work stopped for a ruling |
+| `wp002-s1-diag1-921ea44` | `921ea449413eab15bdba0cec8822f8337ccad2eb` (same code as f1ddad3) | diagnostic (DEC-011 item 1) | No gate. `time_tests.py` ran the full suite once in the gate's child environment: 330 tests, 0 failures, 0 errors, 116.07 s | Diagnostic only, not gate evidence. Guard `exclusive=True` at 04:18:45Z, `overlap_during_run=False` at 04:20:45Z. Per-module times are in `timing.json` |
 
 Entry baseline identities (from `runs/wp002-s1-entry-5b82057/gates/20261201T033932Z-31e6f9ce9f27/manifest.json`):
 source fingerprint `76de418c3047fbe1a556ab09739766ac66b7c639b2ca62cae2a63bacc805d2ba`
@@ -75,6 +76,33 @@ under DEC-010 addendum 1 it is the one timing that counts for the stop rule: the
 test step hit the fixed 120 s timeout. The cut-off came while
 `test_wp_002_traceability` ran (`test_unsafe_evidence_path` was in progress); the 54
 WP-002 tests take 3.8 s alone, so the other 276 tests take about 116 s on this host now.
+
+## Diagnostic timing run (DEC-011 item 1)
+
+`hp-diag-timing.ps1` is launcher v2 with its brief, package and gate steps
+swapped for one timing step. It copies `time_tests.py` from the HP launcher folder into the
+run output and records its SHA-256. The retained copy is
+`runs/wp002-s1-diag1-921ea44/time_tests.py`
+(`d126d892417691e1ced8ffd1d710528aaaa7cec0fd7dfb175ceb6e28ba0e78dc`). The
+launcher SHA-256 is `35bd2b31d61964b71b633ab3fd726e03e1d88339acfa2f3ab799c68dabe9e529`, and
+the returned zip SHA-256 is `cc6c629211e6c038de7cda3cde355b824bff3fcf6b2c802a7a88dc5ab7cea848`
+(compared, then removed; unpacked contents kept).
+
+| Module | Tests | Seconds |
+|---|---|---|
+| `test_session_briefs` | 29 | 32.37 |
+| `test_wp_001_delivery` | 43 | 28.20 |
+| `test_governance` | 31 | 21.26 |
+| `test_wp_001_ratification` | 23 | 13.50 |
+| `test_gate` | 40 | 8.62 |
+| `test_amd_003_authority` | 13 | 8.28 |
+| `test_wp_002_traceability` | 35 | 2.12 |
+| `test_wp_002_baseline` | 19 | 1.11 |
+| other five modules | 97 | 0.59 |
+
+In-process probes on the same clone: `governance.check` took 0.25, 0.19 and
+0.20 s, and `check_traceability` took 0.099, 0.080 and 0.080 s. Traceability
+is not where the time goes, so the DEC-011 item 2 optimisation was not used.
 
 ## Launcher v2 (DEC-010 addendum 1)
 

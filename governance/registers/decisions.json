@@ -178,5 +178,25 @@
     "disposition": "Amends APR-006 ruling 5 only as stated. DEV-004 severity unchanged. No supersession: test_governance.py is outside the WP-001 S1 snapshot. Not approved: timeout change, options (a)/(c), any S2, readiness, closure or G0 claim",
     "blocking_gate": "G1",
     "approval_ref": "governance/decisions/DEC-010-test-governance-copy-scope.md"
+  },
+  {
+    "id": "DEC-011",
+    "category": "DECISION",
+    "status": "APPROVED",
+    "severity": "NA",
+    "owner": "/root orchestrator context (disclosed delegate under AMD-002/DEC-004)",
+    "summary": "Delegated decision: local gate tests timeout raised to 600 s and recorded per command (local-run schema 0.5, verified), stop rule 300 s on guard-exclusive runs; addendum 1: governance.py LOCAL_RUN_SCHEMAS entries only; addendum 2: append-only WP-001 S1 supersession chains (DEC-008 then DEC-011) for governance.py, check_wp001_delivery.py and test_wp_001_delivery.py",
+    "requirements": [
+      "REQ-LOCAL-001",
+      "REQ-GOV-003"
+    ],
+    "evidence": [
+      "governance/decisions/DEC-011-timeout-and-supersession-chain.md",
+      "governance/decisions/DEC-011-timeout-and-supersession-chain.json",
+      "governance/evidence/wp002-s1-hp/README.md"
+    ],
+    "disposition": "Supersedes the stop thresholds of APR-006 ruling 5 and DEC-010 ruling 3 only. Narrow exception to APR-006 ruling 2 limited to the LOCAL_RUN_SCHEMAS entries. DEC-008 not rewritten. Item 2 (traceability optimisation) authorized but not used: diagnostic run shows check_traceability about 0.08 s per call. Not approved: other timeouts, other governance.py changes, other frozen files, any S2, readiness, closure or G0 claim",
+    "blocking_gate": "G1",
+    "approval_ref": "governance/decisions/DEC-011-timeout-and-supersession-chain.md"
   }
 ]

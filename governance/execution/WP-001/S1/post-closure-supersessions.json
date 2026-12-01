@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "kind": "WP001_S1_POST_CLOSURE_SUPERSESSIONS",
   "snapshot": "governance/execution/WP-001/S1/artifacts.json",
   "entries": [
@@ -52,28 +52,70 @@
       "path": "src/axiomlint/governance.py",
       "s1_sha256": "7301dcfe53a18935a1fefd5023c3eeb08a90d3c5f177e0a5d106131594f0ea5d",
       "s1_bytes": 9449,
-      "current_sha256": "1fe471e04ebb01b34caf0547f42f0a59b9222e9984a266de9cefaf254bf2e776",
-      "current_bytes": 11247,
-      "authority": "governance/decisions/DEC-008-amd003-control-changes.json",
-      "reason": "Historical local-run 0.2/0.3 manifests stay valid under their own schema; an open D1/D2 naming a package blocks that package and every package depending on it, while every non-package gate blocks all (DEC-008)"
+      "current_sha256": "99e47d0874985a27df5929e460e36c5d945354d3c7632b31abb159d07e2a5508",
+      "current_bytes": 11271,
+      "authority": "governance/decisions/DEC-011-timeout-and-supersession-chain.json",
+      "reason": "DEC-011 addendum 1: LOCAL_RUN_SCHEMAS maps 0.4 to local-run-0.4 and 0.5 to local-run; nothing else changes",
+      "chain": [
+        {
+          "authority": "governance/decisions/DEC-008-amd003-control-changes.json",
+          "previous_authority": "governance/execution/WP-001/S1/artifacts.json",
+          "previous_sha256": "7301dcfe53a18935a1fefd5023c3eeb08a90d3c5f177e0a5d106131594f0ea5d",
+          "new_sha256": "1fe471e04ebb01b34caf0547f42f0a59b9222e9984a266de9cefaf254bf2e776"
+        },
+        {
+          "authority": "governance/decisions/DEC-011-timeout-and-supersession-chain.json",
+          "previous_authority": "governance/decisions/DEC-008-amd003-control-changes.json",
+          "previous_sha256": "1fe471e04ebb01b34caf0547f42f0a59b9222e9984a266de9cefaf254bf2e776",
+          "new_sha256": "99e47d0874985a27df5929e460e36c5d945354d3c7632b31abb159d07e2a5508"
+        }
+      ]
     },
     {
       "path": "tests/test_wp_001_delivery.py",
       "s1_sha256": "f753f25bf57042a8b36f1e5e88b58e1b9e93d886f34e08ef9c38839eb5f603ae",
       "s1_bytes": 7708,
-      "current_sha256": "1bccbcbc01563f114ff2032373a348246f5f0eafcbbfb787486ca9aef00b8f57",
-      "current_bytes": 15461,
-      "authority": "governance/decisions/DEC-008-amd003-control-changes.json",
-      "reason": "Snapshot tests now check the supersession list and DEC-008 scope instead of byte equality, with negative cases for unlisted, stale, unknown, duplicate, out-of-scope and unauthorized entries"
+      "current_sha256": "8addba0c2e81ebe40a4fc2f90a435f3370b7cce1a073ab5eae30a28d81d4ddac",
+      "current_bytes": 16539,
+      "authority": "governance/decisions/DEC-011-timeout-and-supersession-chain.json",
+      "reason": "DEC-011 addendum 2: DEC-008 scope test reads the first chain link; negative tests for a broken chain and a dropped DEC-008 link",
+      "chain": [
+        {
+          "authority": "governance/decisions/DEC-008-amd003-control-changes.json",
+          "previous_authority": "governance/execution/WP-001/S1/artifacts.json",
+          "previous_sha256": "f753f25bf57042a8b36f1e5e88b58e1b9e93d886f34e08ef9c38839eb5f603ae",
+          "new_sha256": "1bccbcbc01563f114ff2032373a348246f5f0eafcbbfb787486ca9aef00b8f57"
+        },
+        {
+          "authority": "governance/decisions/DEC-011-timeout-and-supersession-chain.json",
+          "previous_authority": "governance/decisions/DEC-008-amd003-control-changes.json",
+          "previous_sha256": "1bccbcbc01563f114ff2032373a348246f5f0eafcbbfb787486ca9aef00b8f57",
+          "new_sha256": "8addba0c2e81ebe40a4fc2f90a435f3370b7cce1a073ab5eae30a28d81d4ddac"
+        }
+      ]
     },
     {
       "path": "tools/check_wp001_delivery.py",
       "s1_sha256": "ae945fe61ad80724379fa101c97500d27cb8ddaea2aad70a0fd99411dfe0f198",
       "s1_bytes": 5635,
-      "current_sha256": "7224dcdb811934f2de0a2af57dfeb672b40352bd4db4b123ddce743289aa0bd5",
-      "current_bytes": 10382,
-      "authority": "governance/decisions/DEC-008-amd003-control-changes.json",
-      "reason": "Forward-slash snapshot paths on Windows, and post-closure supersessions accepted only within the per-file scope of an APPROVED authorizing decision record (DEC-008)"
+      "current_sha256": "82da82a70f8c8a4b967fbead38d577131f7a6a9ff9a4585430f94aa2bab48a43",
+      "current_bytes": 14269,
+      "authority": "governance/decisions/DEC-011-timeout-and-supersession-chain.json",
+      "reason": "DEC-011 addendum 2: append-only supersession chains (schema 0.2) and enumeration of every approved supersession authority",
+      "chain": [
+        {
+          "authority": "governance/decisions/DEC-008-amd003-control-changes.json",
+          "previous_authority": "governance/execution/WP-001/S1/artifacts.json",
+          "previous_sha256": "ae945fe61ad80724379fa101c97500d27cb8ddaea2aad70a0fd99411dfe0f198",
+          "new_sha256": "7224dcdb811934f2de0a2af57dfeb672b40352bd4db4b123ddce743289aa0bd5"
+        },
+        {
+          "authority": "governance/decisions/DEC-011-timeout-and-supersession-chain.json",
+          "previous_authority": "governance/decisions/DEC-008-amd003-control-changes.json",
+          "previous_sha256": "7224dcdb811934f2de0a2af57dfeb672b40352bd4db4b123ddce743289aa0bd5",
+          "new_sha256": "82da82a70f8c8a4b967fbead38d577131f7a6a9ff9a4585430f94aa2bab48a43"
+        }
+      ]
     }
   ]
 }

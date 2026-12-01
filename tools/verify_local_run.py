@@ -14,15 +14,19 @@ sys.path.insert(0, str(ROOT / "src"))
 from axiomlint.evidence.store import sha256  # noqa: E402
 from axiomlint.schema import InvalidRecord, load_json, validate  # noqa: E402
 from local_check import (  # noqa: E402
-    LOCAL_RUN_SCHEMA_VERSION, SOURCE_IDENTITY_ALGORITHM, command_inventory, source_identity,
+    COMMAND_TIMEOUTS, LOCAL_RUN_SCHEMA_VERSION, SOURCE_IDENTITY_ALGORITHM, command_inventory,
+    source_identity,
 )
 
 # Pinned schema per supported manifest version. 0.2 runs (POSIX st_mode
 # algorithm) remain byte-verifiable as history but cannot be compared with the
 # current source, because their fingerprint algorithm is no longer computed.
+# Manifests before 0.5 carry no per-command timeout (the gate used a fixed
+# 120 s); from 0.5 each row records it and it must equal COMMAND_TIMEOUTS.
 SCHEMAS = {
     "0.2": "schemas/local-run-0.2.schema.json",
     "0.3": "schemas/local-run-0.3.schema.json",
+    "0.4": "schemas/local-run-0.4.schema.json",
     LOCAL_RUN_SCHEMA_VERSION: "schemas/local-run.schema.json",
 }
 
@@ -77,6 +81,12 @@ def verify(directory: Path, root: Path = ROOT, check_current: bool = False) -> l
                 errors.append(f"{name}: command argv mismatch")
             if command["exit_code"] != 0 or command["status"] != "PASS":
                 errors.append(f"{name}: unsuccessful command")
+            if version == LOCAL_RUN_SCHEMA_VERSION:
+                timeout = command["timeout_seconds"]
+                if timeout != COMMAND_TIMEOUTS[name]:
+                    errors.append(f"{name}: timeout {timeout!r} s differs from the gate's {COMMAND_TIMEOUTS[name]} s")
+                elif command["wall_seconds"] > timeout:
+                    errors.append(f"{name}: wall time exceeds the recorded timeout")
             for stream in ("stdout", "stderr"):
                 path = directory / f"{name}.{stream}.log"
                 if path.is_symlink() or not path.is_file():

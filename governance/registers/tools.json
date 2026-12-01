@@ -46,17 +46,18 @@
     "status": "PENDING",
     "severity": "NA",
     "owner": "Michael Maillet",
-    "summary": "WP-002 S1 HP run launchers hp-run-wp002.ps1 (v1) and hp-run-wp002-v2.ps1 (v1 plus the DEC-010 addendum host-exclusivity guard): fresh clone of a pushed commit under %TEMP%\\axiomlint-runs, runs the brief, package and gate commands, zips logs",
+    "summary": "WP-002 S1 HP run launchers hp-run-wp002.ps1 (v1), hp-run-wp002-v2.ps1 (v1 plus the DEC-010 addendum host-exclusivity guard) and the DEC-011 diagnostic hp-diag-timing.ps1 with time_tests.py: fresh clone of a pushed commit under %TEMP%\\axiomlint-runs, runs the brief, package and gate commands (or the per-test timing wrapper), zips logs",
     "requirements": [
       "REQ-EVID-003"
     ],
     "evidence": [
       "governance/evidence/wp002-s1-hp/hp-run-wp002.ps1",
       "governance/evidence/wp002-s1-hp/hp-run-wp002-v2.ps1",
+      "governance/evidence/wp002-s1-hp/hp-diag-timing.ps1",
       "governance/evidence/wp002-s1-hp/README.md",
       "governance/decisions/DEC-010-test-governance-copy-scope.md"
     ],
-    "disposition": "Launcher only; its outputs never substitute for the gate manifest or the run verifier. v2 refuses to start while another run directory is active (under 30 minutes old, no DONE file), records stale ones without deleting them, and records overlap seen at the end of the run",
+    "disposition": "Launcher only; its outputs never substitute for the gate manifest or the run verifier. v2 refuses to start while another run directory is active (under 30 minutes old, no DONE file), records stale ones without deleting them, and records overlap seen at the end of the run. The diagnostic launcher's timing output is diagnostic only, never gate evidence (DEC-011 item 1)",
     "blocking_gate": "G1",
     "approval_ref": ""
   }

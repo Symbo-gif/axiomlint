@@ -1,0 +1,236 @@
+{
+ "kind": "DIAGNOSTIC_NOT_GATE_EVIDENCE",
+ "total_seconds": 116.0732581000193,
+ "tests_run": 330,
+ "failures": 0,
+ "errors": 0,
+ "skipped": 0,
+ "in_process_probes_seconds": {
+  "governance.check": [
+   0.25412479997612536,
+   0.1946934000006877,
+   0.1951439999975264
+  ],
+  "check_traceability": [
+   0.0993394999532029,
+   0.07983330002753064,
+   0.08013429999118671
+  ]
+ },
+ "modules": {
+  "test_session_briefs": {
+   "tests": 29,
+   "seconds": 32.37255799997365
+  },
+  "test_wp_001_delivery": {
+   "tests": 43,
+   "seconds": 28.201868499978445
+  },
+  "test_governance": {
+   "tests": 31,
+   "seconds": 21.26245470001595
+  },
+  "test_wp_001_ratification": {
+   "tests": 23,
+   "seconds": 13.496529199997894
+  },
+  "test_gate": {
+   "tests": 40,
+   "seconds": 8.616470500070136
+  },
+  "test_amd_003_authority": {
+   "tests": 13,
+   "seconds": 8.284162399824709
+  },
+  "test_wp_002_traceability": {
+   "tests": 35,
+   "seconds": 2.120165500091389
+  },
+  "test_wp_002_baseline": {
+   "tests": 19,
+   "seconds": 1.1100659000803716
+  },
+  "test_run_verifier": {
+   "tests": 23,
+   "seconds": 0.2679823999060318
+  },
+  "test_wp_001_authority": {
+   "tests": 12,
+   "seconds": 0.19503129995428026
+  },
+  "test_intake_cli": {
+   "tests": 16,
+   "seconds": 0.05090449989074841
+  },
+  "test_store": {
+   "tests": 17,
+   "seconds": 0.04392590012867004
+  },
+  "test_schema": {
+   "tests": 29,
+   "seconds": 0.03133150009671226
+  }
+ },
+ "slowest_tests": [
+  [
+   "test_session_briefs.SessionBriefTests.test_removed_declaration_navigation_rejected",
+   2.114435700001195
+  ],
+  [
+   "test_session_briefs.SessionBriefTests.test_changed_original_acceptance_rejected",
+   2.0695535999839194
+  ],
+  [
+   "test_session_briefs.SessionBriefTests.test_skipped_predecessor_rejected",
+   2.0505196999874897
+  ],
+  [
+   "test_session_briefs.SessionBriefTests.test_tampered_brief_rejected",
+   2.0399201000109315
+  ],
+  [
+   "test_session_briefs.SessionBriefTests.test_changed_profile_source_rejected",
+   2.036561899993103
+  ],
+  [
+   "test_session_briefs.SessionBriefTests.test_stage_reordering_rejected",
+   2.0365073999855667
+  ],
+  [
+   "test_session_briefs.SessionBriefTests.test_rehashed_tampering_still_rejected",
+   2.0276713999919593
+  ],
+  [
+   "test_session_briefs.SessionBriefTests.test_duplicate_id_rejected",
+   2.0228786999941804
+  ],
+  [
+   "test_session_briefs.SessionBriefTests.test_changed_protocol_rejected",
+   2.0035706000053324
+  ],
+  [
+   "test_session_briefs.SessionBriefTests.test_complete_draft_catalogue_valid",
+   1.9823086999822408
+  ],
+  [
+   "test_session_briefs.SessionBriefTests.test_each_stage_contains_its_own_specific_actions",
+   1.6363710000296123
+  ],
+  [
+   "test_session_briefs.SessionBriefTests.test_original_acceptance_retained_all_144",
+   1.636068099993281
+  ],
+  [
+   "test_governance.GovernanceTests.test_open_d2_on_a_stage_gate_blocks_every_closed_package",
+   1.3450536000309512
+  ],
+  [
+   "test_gate.GateTests.test_current_hygiene_passes",
+   1.2517670000088401
+  ],
+  [
+   "test_governance.GovernanceTests.test_premature_package_closure_fails",
+   1.1692968999850564
+  ],
+  [
+   "test_governance.GovernanceTests.test_self_audit_closed_fails",
+   1.0014549000188708
+  ],
+  [
+   "test_wp_001_delivery.DeliveryArtifactTests.test_ninth_file_outside_dec008_scope_is_rejected",
+   0.9895523999584839
+  ],
+  [
+   "test_wp_001_delivery.DeliveryArtifactTests.test_ninth_file_citing_apr005_is_rejected",
+   0.9373285999754444
+  ],
+  [
+   "test_wp_001_delivery.DeliveryArtifactTests.test_complete_author_delivery_is_consistent_not_approved",
+   0.934307900024578
+  ],
+  [
+   "test_wp_001_delivery.DeliveryArtifactTests.test_amendment_approval_is_not_supersession_authority",
+   0.9324430999695323
+  ],
+  [
+   "test_session_briefs.SessionBriefTests.test_s2_is_not_given_product_edit_authority",
+   0.9204743999871425
+  ],
+  [
+   "test_wp_001_delivery.DeliveryArtifactTests.test_missing_supersession_record_fails_closed",
+   0.9196605000179261
+  ],
+  [
+   "test_wp_001_delivery.DeliveryArtifactTests.test_authority_record_digest_mismatch_is_rejected",
+   0.9092184000182897
+  ],
+  [
+   "test_wp_001_delivery.DeliveryArtifactTests.test_authority_record_must_be_cited_by_approved_register_decision",
+   0.9077793000033125
+  ],
+  [
+   "test_wp_001_delivery.DeliveryArtifactTests.test_changed_glossary_invalidates_author_snapshot",
+   0.9049563999869861
+  ],
+  [
+   "test_wp_001_delivery.DeliveryArtifactTests.test_duplicate_criterion_fails",
+   0.8998203999944963
+  ],
+  [
+   "test_wp_001_delivery.DeliveryArtifactTests.test_changed_project_license_fails",
+   0.894486200006213
+  ],
+  [
+   "test_wp_001_delivery.DeliveryArtifactTests.test_unratified_authority_fails",
+   0.8936492000357248
+  ],
+  [
+   "test_wp_001_delivery.DeliveryArtifactTests.test_unlisted_change_to_snapshot_file_fails",
+   0.8919741999707185
+  ],
+  [
+   "test_wp_001_delivery.DeliveryArtifactTests.test_manifest_cannot_omit_a_required_artifact",
+   0.88813300000038
+  ],
+  [
+   "test_wp_001_delivery.DeliveryArtifactTests.test_duplicate_entry_fails",
+   0.8876521000056528
+  ],
+  [
+   "test_wp_001_delivery.DeliveryArtifactTests.test_entry_outside_snapshot_fails",
+   0.8870446000364609
+  ],
+  [
+   "test_wp_001_delivery.DeliveryArtifactTests.test_snapshot_file_set_change_still_fails",
+   0.8867610999732278
+  ],
+  [
+   "test_wp_001_delivery.DeliveryArtifactTests.test_further_change_after_supersession_is_stale",
+   0.8857777999946848
+  ],
+  [
+   "test_wp_001_delivery.DeliveryArtifactTests.test_entry_for_unchanged_file_is_stale",
+   0.8837088999571279
+  ],
+  [
+   "test_wp_001_delivery.DeliveryArtifactTests.test_frozen_brief_is_not_silently_rewritten",
+   0.8835569999646395
+  ],
+  [
+   "test_governance.GovernanceTests.test_s1_exit_does_not_waive_open_d2_package_closure_block",
+   0.8831547999870963
+  ],
+  [
+   "test_wp_001_delivery.DeliveryArtifactTests.test_unused_scope_row_is_reported",
+   0.8749059000401758
+  ],
+  [
+   "test_wp_001_delivery.DeliveryArtifactTests.test_wrong_s1_binding_fails",
+   0.8723262999556027
+  ],
+  [
+   "test_wp_001_delivery.DeliveryArtifactTests.test_missing_license_policy_fails",
+   0.8633267999975942
+  ]
+ ]
+}

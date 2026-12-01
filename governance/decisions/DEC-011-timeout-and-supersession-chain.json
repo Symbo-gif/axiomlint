@@ -1,0 +1,39 @@
+{
+ "schema_version": "0.1",
+ "id": "DEC-011",
+ "decision": "APPROVED",
+ "decision_mode": "DELEGATED_DECISION_UNDER_AMD-002",
+ "decided_by": "/root orchestrator context of conversation 65871d7d-a719-4d05-90b4-eec92002e7cc (disclosed delegate; separate from the WP-002 S1 author context)",
+ "recorded_by": "Computer assistant, WP-002 S1 author context /root/wp002_s1_author (transcription only)",
+ "delegation_basis": "governance/decisions/delegated-authority.json",
+ "conversation": "https://www.perplexity.ai/computer/tasks/65871d7d-a719-4d05-90b4-eec92002e7cc",
+ "decision_text": "DEC-011 addenda 1 and 2 (full text in governance/decisions/DEC-011-timeout-and-supersession-chain.md): second post-closure supersession, chained append-only after DEC-008, of exactly three WP-001 S1 files. src/axiomlint/governance.py: only the LOCAL_RUN_SCHEMAS map entries (\"0.4\": \"local-run-0.4\", \"0.5\": \"local-run\"), a narrow exception to APR-006 ruling 2. tools/check_wp001_delivery.py and tests/test_wp_001_delivery.py: verifiable supersession chains in which each link binds previous authority, previous digest and new digest. Each chain's first link is DEC-008 at its recorded current digest (governance.py 1fe471e04ebb01b34caf0547f42f0a59b9222e9984a266de9cefaf254bf2e776, check_wp001_delivery.py 7224dcdb811934f2de0a2af57dfeb672b40352bd4db4b123ddce743289aa0bd5, test_wp_001_delivery.py 1bccbcbc01563f114ff2032373a348246f5f0eafcbbfb787486ca9aef00b8f57); DEC-008 is not rewritten. Not approved: any other frozen file, any other governance.py change, any closure, S2, readiness or G0 claim.",
+ "basis_review": {
+  "path": "governance/evidence/wp002-s1-hp/README.md",
+  "commit": "921ea449413eab15bdba0cec8822f8337ccad2eb"
+ },
+ "superseded_files": [
+  {
+   "path": "src/axiomlint/governance.py",
+   "s1_sha256": "7301dcfe53a18935a1fefd5023c3eeb08a90d3c5f177e0a5d106131594f0ea5d",
+   "current_sha256": "99e47d0874985a27df5929e460e36c5d945354d3c7632b31abb159d07e2a5508"
+  },
+  {
+   "path": "tools/check_wp001_delivery.py",
+   "s1_sha256": "ae945fe61ad80724379fa101c97500d27cb8ddaea2aad70a0fd99411dfe0f198",
+   "current_sha256": "82da82a70f8c8a4b967fbead38d577131f7a6a9ff9a4585430f94aa2bab48a43"
+  },
+  {
+   "path": "tests/test_wp_001_delivery.py",
+   "s1_sha256": "f753f25bf57042a8b36f1e5e88b58e1b9e93d886f34e08ef9c38839eb5f603ae",
+   "current_sha256": "8addba0c2e81ebe40a4fc2f90a435f3370b7cce1a073ab5eae30a28d81d4ddac"
+  }
+ ],
+ "not_approved": [
+  "Any other WP-001 S1 snapshot file",
+  "Any governance.py change beyond the LOCAL_RUN_SCHEMAS entries",
+  "Rewriting DEC-008",
+  "Any S2, readiness, closure, G0 or standards-compliance claim"
+ ],
+ "signature_claim": "NO_ELECTRONIC_SIGNATURE_ASSERTED"
+}

@@ -73,6 +73,11 @@ def snapshot(root: Path) -> dict:
 
 
 AUTHORITY_SCHEMA = "schemas/supersession-authority.schema.json"
+# Supersession list schemas by version; 0.1 bytes are kept as history (DEC-011).
+SUPERSESSION_SCHEMAS = {
+    "0.1": "schemas/wp001-supersessions-0.1.schema.json",
+    "0.2": "schemas/wp001-supersessions.schema.json",
+}
 DECISIONS = "governance/registers/decisions.json"
 
 
@@ -99,14 +104,69 @@ def supersession_scope(root: Path, authority: str, cache: dict[str, dict]) -> di
     return cache[authority]
 
 
+def load_all_authorities(root: Path, scopes: dict[str, dict]) -> list[str]:
+    errors: list[str] = []
+    schema = load_json(root / AUTHORITY_SCHEMA)
+    for row in load_json(checked_file(root, DECISIONS)):
+        if row.get("status") != "APPROVED":
+            continue
+        for path in row.get("evidence", []):
+            if not path.endswith(".json") or path in scopes:
+                continue
+            try:
+                record = load_json(checked_file(root, path))
+                validate(record, schema)
+            except (InvalidRecord, OSError, ValueError):
+                continue  # not a supersession authority record
+            try:
+                supersession_scope(root, path, scopes)
+            except (InvalidRecord, OSError, KeyError, ValueError) as exc:
+                errors.append(f"S1 supersession authority invalid: {path}: {exc}")
+    return errors
+
+
+def chain_links(entry: dict) -> list[dict]:
+    """Links of an entry's supersession chain, oldest first.
+
+    An entry without a chain is a single link from the S1 snapshot to its
+    authority (the 0.1 form). With a chain (DEC-011 addendum 2), every link
+    binds the previous authority, the previous digest and the new digest.
+    """
+    if "chain" in entry:
+        return entry["chain"]
+    return [{"authority": entry["authority"], "previous_authority": MANIFEST,
+             "previous_sha256": entry["s1_sha256"], "new_sha256": entry["current_sha256"]}]
+
+
+def chain_problem(entry: dict, links: list[dict]) -> str | None:
+    """Structural defect of an append-only chain, or None if it is well formed."""
+    first, last = links[0], links[-1]
+    if (first["previous_authority"], first["previous_sha256"]) != (MANIFEST, entry["s1_sha256"]):
+        return "does not start at the S1 snapshot bytes"
+    for before, link in zip(links, links[1:]):
+        if (link["previous_authority"], link["previous_sha256"]) != (before["authority"], before["new_sha256"]):
+            return "is broken or skips a link"
+    authorities = [link["authority"] for link in links]
+    if len(set(authorities)) != len(authorities):
+        return "repeats an authority"
+    digests = [entry["s1_sha256"], *(link["new_sha256"] for link in links)]
+    if len(set(digests)) != len(digests):
+        return "is cyclic or has a no-op link"
+    if (last["authority"], last["new_sha256"]) != (entry["authority"], entry["current_sha256"]):
+        return "does not end at the entry's authority and current bytes"
+    return None
+
+
 def compare_snapshot(root: Path, manifest: dict, current: dict) -> list[str]:
     """The S1 snapshot stays byte-frozen; later changes need a ratified entry each.
 
     The file set must still match exactly. A file whose bytes differ from the
     S1 snapshot passes only if a supersession entry binds both the S1 and the
     current digest, and its authority record (an APPROVED delegated decision)
-    lists that exact file at those exact digests. Entries or scope rows that
-    match nothing are reported, so neither list can drift.
+    lists that exact file at those exact digests. A file superseded more than
+    once carries an append-only chain; each link must be granted by its own
+    authority. Entries or scope rows that match nothing are reported, so
+    neither list can drift.
     """
     errors: list[str] = []
     header = ("schema_version", "kind", "omits")
@@ -117,7 +177,10 @@ def compare_snapshot(root: Path, manifest: dict, current: dict) -> list[str]:
     entries: list[dict] = []
     if (root / SUPERSESSIONS).exists():
         record = load_json(checked_file(root, SUPERSESSIONS))
-        validate(record, load_json(root / "schemas/wp001-supersessions.schema.json"))
+        version = record.get("schema_version") if isinstance(record, dict) else None
+        if version not in SUPERSESSION_SCHEMAS:
+            raise InvalidRecord(f"Unsupported S1 supersession schema version {version!r}")
+        validate(record, load_json(root / SUPERSESSION_SCHEMAS[version]))
         entries = record["entries"]
     by_path: dict[str, dict] = {}
     for entry in entries:
@@ -141,19 +204,33 @@ def compare_snapshot(root: Path, manifest: dict, current: dict) -> list[str]:
         elif (entry["current_sha256"], entry["current_bytes"]) != (row["sha256"], row["bytes"]):
             errors.append(f"Stale S1 supersession entry, current bytes differ: {row['path']}")
         else:
-            try:
-                granted = supersession_scope(root, entry["authority"], scopes).get(row["path"])
-            except (InvalidRecord, OSError, KeyError, ValueError) as exc:
-                errors.append(f"S1 supersession authority invalid for {row['path']}: {exc}")
+            links = chain_links(entry)
+            problem = chain_problem(entry, links)
+            if problem:
+                errors.append(f"S1 supersession chain {problem}: {row['path']}")
                 continue
-            if granted is None:
-                errors.append(f"S1 supersession not in the authorizing record's scope: {row['path']}")
-            elif (granted["s1_sha256"], granted["current_sha256"]) != (old["sha256"], row["sha256"]):
-                errors.append(f"S1 supersession digests differ from the authorizing record: {row['path']}")
-            else:
-                used.add((entry["authority"], row["path"]))
+            # Each link must be granted by its own authority at the S1 digest and
+            # that link's new digest; an earlier authority's scope row is used
+            # only because a later link in this path's chain consumes it.
+            for link in links:
+                try:
+                    granted = supersession_scope(root, link["authority"], scopes).get(row["path"])
+                except (InvalidRecord, OSError, KeyError, ValueError) as exc:
+                    errors.append(f"S1 supersession authority invalid for {row['path']}: {exc}")
+                    break
+                if granted is None:
+                    errors.append(f"S1 supersession not in the authorizing record's scope: {row['path']}")
+                    break
+                if (granted["s1_sha256"], granted["current_sha256"]) != (old["sha256"], link["new_sha256"]):
+                    errors.append(f"S1 supersession digests differ from the authorizing record: {row['path']}")
+                    break
+                used.add((link["authority"], row["path"]))
     for path in sorted(by_path):
         errors.append(f"S1 supersession entry names a file outside the snapshot: {path}")
+    # Every APPROVED decision record that is a supersession authority is in
+    # play, even if no entry cites it, so dropping (skipping) its link from a
+    # chain leaves its scope row unused and fails (DEC-011 addendum 2).
+    errors.extend(load_all_authorities(root, scopes))
     for authority, scope in sorted(scopes.items()):
         for path in sorted(scope):
             if (authority, path) not in used:

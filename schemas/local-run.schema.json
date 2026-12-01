@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:axiomlint:foundation:local-run:0.4",
+  "$id": "urn:axiomlint:foundation:local-run:0.5",
   "title": "AxiomLint foundation local-run",
   "type": "object",
   "properties": {
     "schema_version": {
-      "const": "0.4"
+      "const": "0.5"
     },
     "source_identity_algorithm": {
       "const": "sha256-path-bytes-gitindex-mode-v3"
@@ -104,6 +104,10 @@
             "type": "number",
             "minimum": 0
           },
+          "timeout_seconds": {
+            "type": "number",
+            "minimum": 1
+          },
           "stdout_sha256": {
             "type": "string",
             "minLength": 1,
@@ -129,6 +133,7 @@
           "exit_code",
           "status",
           "wall_seconds",
+          "timeout_seconds",
           "stdout_sha256",
           "stderr_sha256",
           "stdout_bytes",

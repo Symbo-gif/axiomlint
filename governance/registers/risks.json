@@ -70,15 +70,16 @@
     "status": "OPEN",
     "severity": "D3",
     "owner": "Michael Maillet",
-    "summary": "The local gate test step runs close to its fixed 120 s timeout on the HP host (100.7 s at the WP-002 S1 entry baseline, 110.2 s at run wp002-s1-dev1-8076a6e)",
+    "summary": "The local gate test step on the HP host outgrew the original fixed 120 s timeout (100.7 s at the WP-002 S1 entry baseline under overlap; 120.019 s TIMEOUT on guard-exclusive run wp002-s1-dev4-f1ddad3; 116.07 s for 330 tests in diagnostic run wp002-s1-diag1-921ea44)",
     "requirements": [
       "REQ-LOCAL-001"
     ],
     "evidence": [
       "governance/evidence/wp002-s1-hp/README.md",
-      "governance/decisions/DEC-010-test-governance-copy-scope.md"
+      "governance/decisions/DEC-010-test-governance-copy-scope.md",
+      "governance/decisions/DEC-011-timeout-and-supersession-chain.md"
     ],
-    "disposition": "APR-006 ruling 5 and DEC-010: stop and report if the test step exceeds 110 s; the timeout is not changed. WP-002 tests use an in-memory view; test_governance copies leave out unreferenced raw run logs (DEC-010)",
+    "disposition": "DEC-011: tests timeout 600 s, recorded in each local-run 0.5 command row and checked by verify_local_run; stop and report if a guard-exclusive tests step exceeds 300 s. Earlier 110 s rule (APR-006 ruling 5, DEC-010) superseded. Cost is in pre-existing suites (session briefs, WP-001 delivery, governance, ratification); the margin should be re-measured as packages add tests",
     "blocking_gate": "G1",
     "approval_ref": ""
   }

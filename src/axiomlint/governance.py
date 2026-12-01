@@ -10,7 +10,7 @@ from axiomlint.schema import InvalidRecord, check_schema, load_json, validate
 
 # Historical acceptance manifests stay valid against the exact schema they were
 # produced under; new runs use the current pinned schema. No manifest is rewritten.
-LOCAL_RUN_SCHEMAS = {"0.2": "local-run-0.2", "0.3": "local-run-0.3", "0.4": "local-run"}
+LOCAL_RUN_SCHEMAS = {"0.2": "local-run-0.2", "0.3": "local-run-0.3", "0.4": "local-run-0.4", "0.5": "local-run"}
 
 REGISTERS = (
     "decisions", "deviations", "risks", "assumptions", "findings", "tools", "tcb",

@@ -23,7 +23,11 @@ from axiomlint.schema import load_json, validate  # noqa: E402
 
 
 SOURCE_IDENTITY_ALGORITHM = "sha256-path-bytes-gitindex-mode-v3"
-LOCAL_RUN_SCHEMA_VERSION = "0.4"
+LOCAL_RUN_SCHEMA_VERSION = "0.5"
+# Per-command timeout in seconds, recorded in each 0.5 manifest row and checked
+# by verify_local_run (DEC-011). Runs under schemas 0.2-0.4 used a fixed 120 s.
+DEFAULT_TIMEOUT_SECONDS = 120
+COMMAND_TIMEOUTS = {"governance": 120, "hygiene": 120, "syntax": 120, "tests": 600}
 REGULAR, EXECUTABLE = 0o100644, 0o100755
 
 
@@ -167,7 +171,7 @@ def console_text(raw: bytes) -> str:
 
 
 def invoke(name: str, argv: list[str], root: Path, directory: Path | None,
-           timeout: float = 120) -> dict:
+           timeout: float = DEFAULT_TIMEOUT_SECONDS) -> dict:
     started = time.monotonic()
     try:
         result = subprocess.run(
@@ -196,7 +200,7 @@ def invoke(name: str, argv: list[str], root: Path, directory: Path | None,
         print(console_text(stderr), end="", file=sys.stderr)
     return {
         "name": name, "argv": argv, "exit_code": code, "status": status,
-        "wall_seconds": elapsed, "stdout_sha256": sha256(stdout),
+        "wall_seconds": elapsed, "timeout_seconds": timeout, "stdout_sha256": sha256(stdout),
         "stderr_sha256": sha256(stderr), "stdout_bytes": len(stdout), "stderr_bytes": len(stderr),
     }
 
@@ -222,7 +226,7 @@ def main(argv: list[str] | None = None) -> int:
     if directory is not None:
         directory.mkdir(parents=True, exist_ok=False)
     commands = [
-        invoke(name, command, ROOT, directory)
+        invoke(name, command, ROOT, directory, COMMAND_TIMEOUTS[name])
         for name, command in command_inventory(sys.executable)
     ]
     try:
