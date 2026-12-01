@@ -1,0 +1,20 @@
+Independent reviewer cross-OS fingerprint observation (sandbox; NOT an authorized verification host; not DEV-003 evidence by itself).
+
+Host: Linux-6.1.155-x86_64-with-glibc2.43, Python 3.14.8, core.fileMode=true, fresh `git clone https://github.com/Symbo-gif/axiomlint`.
+Computed with tools/local_check.py source_identity() (sha256-path-bytes-gitview-mode-v2):
+
+  5b820578af66f542c3468f9d68d7e228b6426c11 dirty=False 76de418c3047fbe1a556ab09739766ac66b7c639b2ca62cae2a63bacc805d2ba
+  a561db05136f8c8f6c7735e8902de7ac53661a05 dirty=False 8ebe1e6e64f50a9d6795447661b491c87037827980ae670d2e77bd9a02de134e
+
+HP Windows (this review, gates/20261201T033803Z-19b9ea6e92e8/manifest.json, before and after):
+  5b820578af66f542c3468f9d68d7e228b6426c11 dirty=False 76de418c3047fbe1a556ab09739766ac66b7c639b2ca62cae2a63bacc805d2ba
+HP Windows (author, runs/amd003-a561db0-1, both manifests):
+  a561db05136f8c8f6c7735e8902de7ac53661a05 dirty=False 8ebe1e6e64f50a9d6795447661b491c87037827980ae670d2e77bd9a02de134e
+
+Result: identical for both commits. HP core.autocrlf=true (system gitconfig) and core.fileMode=false (clone .git/config);
+the root .gitattributes `* text=auto eol=lf` keeps checked-out bytes identical to Linux.
+
+Reviewer process disclosure: before computing the fingerprint, the reviewer also ran
+`python3 tools/local_check.py --require-clean` once in this sandbox (255 tests, PASS, fingerprint 76de418c...).
+The sandbox is not an AMD-003 authorized host, so that run is a reviewer procedural deviation; its run directory
+was deleted and is not offered or counted as evidence.

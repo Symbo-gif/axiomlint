@@ -1,0 +1,5 @@
+clone=0
+checkout=0
+gate_clean=0
+verify=0
+scratch_exists_after_delete=False

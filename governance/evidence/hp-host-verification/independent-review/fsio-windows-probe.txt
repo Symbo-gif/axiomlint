@@ -1,0 +1,31 @@
+Independent reviewer probe on the HP host (Windows 11, Python 3.14.0), 2026-12-01, outside any repository clone,
+in a fresh tempfile.mkdtemp() directory. Not project test code; it reproduces the exact os.open flags that
+src/axiomlint/fsio.py create_exclusive_nofollow() uses on Windows (O_NOFOLLOW is absent there, so _NOFOLLOW == 0).
+
+--- script ---
+import os,tempfile,pathlib
+d=pathlib.Path(tempfile.mkdtemp(prefix='axl-rev-'))
+l=d/'link'; t=d/'target-missing'
+try:
+    os.symlink(t,l); print('symlink_created')
+except OSError as e: print('symlink_error',e)
+try:
+    fd=os.open(l, os.O_WRONLY|os.O_CREAT|os.O_EXCL|getattr(os,'O_BINARY',0), 0o444); os.close(fd); print('OPEN_SUCCEEDED target_exists=',t.exists())
+except FileExistsError as e: print('FileExistsError',e)
+except OSError as e: print('OSError',e)
+import shutil
+for p in (l,t):
+    try: os.remove(p)
+    except OSError: pass
+shutil.rmtree(d,ignore_errors=True); print('cleaned',not d.exists())
+
+--- stdout (exit 0) ---
+symlink_created
+OPEN_SUCCEEDED target_exists= True
+cleaned False
+
+--- note ---
+"cleaned False": the created target carried the read-only attribute (mode 0o444), so cleanup needed a second
+PowerShell step that cleared attributes and removed %TEMP%\axl-rev-obs_c3zo; remaining axl-rev-* dirs = 0.
+Conclusion: on Windows, O_CREAT|O_EXCL follows a dangling final symlink and creates its target instead of
+raising FileExistsError, contrary to the create_exclusive_nofollow() docstring.
