@@ -1,5 +1,8 @@
+import functools
 import json
+import os
 import shutil
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,18 +11,107 @@ from axiomlint.governance import blocks_package, check, package_ancestors
 from axiomlint.schema import load_json
 
 ROOT = Path(__file__).resolve().parents[1]
+_NAME_IGNORE = shutil.ignore_patterns(".git", "artifacts", "__pycache__", ".venv")
+# The open D2 deviation the blocking tests mutate, located by ID, never by position (DEC-010).
+D2_DEVIATION = "DEV-003"
+
+
+def _in_runs_area(rel: str) -> bool:
+    parts = rel.split("/")
+    return parts[:2] == ["governance", "evidence"] and "runs" in parts[2:-1]
+
+
+@functools.lru_cache(maxsize=1)
+def _kept_run_paths() -> frozenset:
+    """Run-log files named by any governance/config JSON record, plus their parent folders.
+
+    Bulk raw logs under governance/evidence/**/runs/ are not copied for these
+    tests (DEC-010), except files a record references, which the check may read.
+    """
+    found: set[str] = set()
+
+    def walk(value):
+        if isinstance(value, str):
+            if value.startswith("governance/evidence/") and _in_runs_area(value):
+                found.add(value)
+        elif isinstance(value, list):
+            for item in value:
+                walk(item)
+        elif isinstance(value, dict):
+            for item in value.values():
+                walk(item)
+
+    for top in ("governance", "config"):
+        for path in (ROOT / top).rglob("*.json"):
+            rel = path.relative_to(ROOT).as_posix()
+            if not _in_runs_area(rel):
+                walk(json.loads(path.read_text(encoding="utf-8")))
+    kept = set(found)
+    for rel in found:
+        parts = rel.split("/")
+        kept.update("/".join(parts[:i]) for i in range(1, len(parts)))
+    return frozenset(kept)
+
+
+def copy_excludes(rel: str) -> bool:
+    """True if the governance test copy leaves out this repository-relative path."""
+    parts = rel.split("/")
+    if any(_NAME_IGNORE("", [part]) for part in parts):
+        return True
+    return _in_runs_area(rel) and rel not in _kept_run_paths()
+
+
+def _copy_ignore(directory, names):
+    ignored = set(_NAME_IGNORE(directory, names))
+    rel = Path(directory).relative_to(ROOT).as_posix()
+    if rel.startswith("governance/evidence/"):
+        ignored.update(n for n in names if copy_excludes(f"{rel}/{n}"))
+    return ignored
 
 
 class GovernanceTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name) / "repo"
-        shutil.copytree(ROOT, self.root, ignore=shutil.ignore_patterns(
-            ".git", "artifacts", "__pycache__", ".venv",
-        ))
+        shutil.copytree(ROOT, self.root, ignore=_copy_ignore)
 
     def tearDown(self):
         self.tmp.cleanup()
+
+    def d2(self, rows):
+        row = next(r for r in rows if r["id"] == D2_DEVIATION)
+        self.assertEqual(row["severity"], "D2")
+        return row
+
+    def test_copy_exclusion_hides_no_governance_input(self):
+        """Every file the check opens in the real repository is also in the copy (DEC-010)."""
+        opened = []
+        active = [True]
+
+        def hook(event, args):
+            if active[0] and event == "open" and isinstance(args[0], (str, bytes, os.PathLike)):
+                opened.append(os.path.abspath(os.fsdecode(args[0])))
+
+        sys.addaudithook(hook)
+        try:
+            check(ROOT)
+        finally:
+            active[0] = False
+        inside = [Path(p) for p in opened if Path(p).is_relative_to(ROOT)]
+        self.assertTrue(inside)
+        hidden = [p.relative_to(ROOT).as_posix() for p in inside if copy_excludes(p.relative_to(ROOT).as_posix())]
+        self.assertEqual(hidden, [])
+        for rel in _kept_run_paths():
+            self.assertTrue((self.root / rel).exists(), rel)
+
+    def test_copy_exclusion_drops_unreferenced_run_logs(self):
+        runs = [p for p in (ROOT / "governance/evidence").rglob("*")
+                if p.is_file() and _in_runs_area(p.relative_to(ROOT).as_posix())]
+        dropped = [p for p in runs if copy_excludes(p.relative_to(ROOT).as_posix())]
+        self.assertTrue(dropped)
+        for path in dropped:
+            self.assertFalse((self.root / path.relative_to(ROOT)).exists(), path)
+        self.assertFalse(copy_excludes("governance/registers/deviations.json"))
 
     def mutate(self, path, fn):
         target = self.root / path
@@ -208,14 +300,14 @@ class GovernanceTests(unittest.TestCase):
 
     def test_open_d2_naming_the_closed_package_still_blocks_it(self):
         self.mutate("governance/registers/deviations.json",
-                    lambda rows: rows[-1].update(blocking_gate="WP-001"))
+                    lambda rows: self.d2(rows).update(blocking_gate="WP-001"))
         self.assert_problem("blocking finding/deviation unresolved")
 
     def test_open_d2_on_a_stage_gate_blocks_every_closed_package(self):
         for gate in ("G0", "G1", "S1_EXIT", "wp-002", "WP-002 "):
             with self.subTest(gate=gate):
                 self.mutate("governance/registers/deviations.json",
-                            lambda rows: rows[-1].update(blocking_gate=gate))
+                            lambda rows: self.d2(rows).update(blocking_gate=gate))
                 self.assert_problem("blocking finding/deviation unresolved")
 
     def test_open_d2_on_a_dependency_blocks_the_dependent_closed_package(self):
@@ -223,7 +315,7 @@ class GovernanceTests(unittest.TestCase):
             rows[0]["dependencies"] = ["WP-036"]
         self.mutate("governance/work-packages/index.json", depend)
         self.mutate("governance/registers/deviations.json",
-                    lambda rows: rows[-1].update(blocking_gate="WP-036"))
+                    lambda rows: self.d2(rows).update(blocking_gate="WP-036"))
         self.assert_problem("WP-001: blocking finding/deviation unresolved")
 
     def test_dependency_scoping_is_transitive_and_one_directional(self):

@@ -61,6 +61,14 @@ returned zip SHA-256 `19ad27ef9e5954bcdeeaf99cee46bee19aac2b15c9cfc64e7df6d2044f
 (the zip was compared and then removed; its unpacked contents are kept).
 The test step took 110.212 s (unittest reported 109.962 s), which is over the 110 s stop limit.
 
+## Rebase onto 9b6f0a9
+
+Under DEC-010 the work was rebased from 5b82057 onto `gov/amd-003-hp-host`
+head 9b6f0a9. Runs before the rebase name pre-rebase commits: `wp002-s1-entry-5b82057`
+(5b82057, still in upstream history) and `wp002-s1-dev1-8076a6e` (8076a6e, reachable
+through branch `archive/wp002-s1-pre-rebase-5552cd9`). After the rebase, the same
+author changes sit in different commits; later runs name those.
+
 ## Limits
 
 Same user, same author context, unsigned digests. A pass covers only the exact

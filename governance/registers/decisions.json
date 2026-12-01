@@ -158,5 +158,24 @@
     "disposition": "S1 scope only. Not approved: S2, readiness, closure, any G0 claim, any standards-compliance claim, edits to frozen files",
     "blocking_gate": "G0",
     "approval_ref": "governance/approvals/APR-006-wp002-s1-scope.md"
+  },
+  {
+    "id": "DEC-010",
+    "category": "DECISION",
+    "status": "APPROVED",
+    "severity": "NA",
+    "owner": "Michael Maillet",
+    "summary": "Delegated decision: test_governance locates the D2 deviation by ID; its repository copy may exclude unreferenced raw run logs under governance/evidence/**/runs/ and artifacts/, with a test proving no check input is hidden; 120 s timeout and 110 s stop rule unchanged",
+    "requirements": [
+      "REQ-LOCAL-001"
+    ],
+    "evidence": [
+      "governance/decisions/DEC-010-test-governance-copy-scope.md",
+      "tests/test_governance.py",
+      "governance/evidence/wp002-s1-hp/README.md"
+    ],
+    "disposition": "Amends APR-006 ruling 5 only as stated. DEV-004 severity unchanged. No supersession: test_governance.py is outside the WP-001 S1 snapshot. Not approved: timeout change, options (a)/(c), any S2, readiness, closure or G0 claim",
+    "blocking_gate": "G1",
+    "approval_ref": "governance/decisions/DEC-010-test-governance-copy-scope.md"
   }
 ]
