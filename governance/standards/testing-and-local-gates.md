@@ -1,6 +1,9 @@
 # Local verification standard
 
-Default tests execute on the user's laptop only. No hosted CI, automated
+Default tests execute only on an authorized local verification host (AMD-003):
+the user's laptop, or the HP Windows desktop from a fresh per-run scratch clone
+of the exact pushed commit. Each host is recorded in the manifest; evidence from
+one host does not show equivalence with the other. No hosted CI, automated
 remote scan, network API, container pull, dependency resolver, model server,
 or solver invocation is part of the foundation gate.
 
@@ -20,7 +23,13 @@ coverage tool and recorded numerator/denominator.
 
 The source fingerprint includes untracked nonignored files and paths using
 Git's NUL-delimited listing. Hash names, bytes and Git's user-executable mode;
-do not conflate umask-dependent read/write bits with source changes. Full host
+do not conflate umask-dependent read/write bits with source changes. The
+current algorithm `sha256-path-bytes-gitview-mode-v2` (local-run schema 0.3)
+takes the mode Git records: the index mode for tracked files, and for untracked
+files the filesystem bit only where `core.fileMode` is true. Paths are
+forward-slash and line endings are hashed as checked-out bytes, so a host with
+different checkout settings yields a different, not equal, fingerprint.
+Historical 0.2 manifests keep their own schema and are never rewritten. Full host
 permission policy is separate environment/security evidence. Refuse symlinks.
 Bind outputs to commit plus exact
 tree digest and dirty state. Recheck source identity after commands; mutation
@@ -44,7 +53,8 @@ verified, not merely a schema-valid CLOSED string.
 ## Explicit deferrals
 
 Full JSON Schema engine, official SARIF schema, Linux fresh-checkout replay,
-Windows checks, package build/install, locked dependency environment, Nix/OCI,
+Windows supported-platform verification (the HP host gate is host evidence only),
+package build/install, locked dependency environment, Nix/OCI,
 format/lint/type/coverage, secrets/SCA/SBOM/signing, hostile-runner probes and
 all backend conformance remain tracked future work. Unavailable checks are
 DEFERRED, never silently counted as passing.

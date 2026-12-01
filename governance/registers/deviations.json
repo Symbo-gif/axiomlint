@@ -32,5 +32,22 @@
     "disposition": "Fully ratified by principal (Michael Maillet) in APR-003: project workflow ratified as local-only testing and verification checks; GitHub utilized strictly for remote source control without hosted actions; resolved for G0 passage",
     "blocking_gate": "G0",
     "approval_ref": "governance/approvals/APR-003-wp001-closure-and-deviations.md"
+  },
+  {
+    "id": "DEV-003",
+    "category": "DEVIATION",
+    "status": "APPROVED",
+    "severity": "D2",
+    "owner": "Michael Maillet",
+    "summary": "WP-002 S1 verification host and install boundary changed mid-stage: APR-004 said laptop-only with no package installs; laptop offline, HP Windows desktop used under AMD-003",
+    "requirements": [],
+    "evidence": [
+      "governance/charter/AMD-003-hp-verification-host.md",
+      "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.md",
+      "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.json"
+    ],
+    "disposition": "Principal approved the host change and isolated installs in APR-005. Still open: independent check that HP evidence and the new portable fingerprint (sha256-path-bytes-gitview-mode-v2) are sound, and a laptop-versus-HP fingerprint comparison for the same commit once the laptop is reachable. Must be VERIFIED by a separate context before WP-002 closure; not verified by the author",
+    "blocking_gate": "WP-002",
+    "approval_ref": "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.md"
   }
 ]

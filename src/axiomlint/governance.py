@@ -8,10 +8,26 @@ from typing import Any
 from axiomlint.authority import check_ratification
 from axiomlint.schema import InvalidRecord, check_schema, load_json, validate
 
+# Historical acceptance manifests stay valid against the exact schema they were
+# produced under; new runs use the current pinned schema. No manifest is rewritten.
+LOCAL_RUN_SCHEMAS = {"0.2": "local-run-0.2", "0.3": "local-run"}
+
 REGISTERS = (
     "decisions", "deviations", "risks", "assumptions", "findings", "tools", "tcb",
     "corpus", "waivers", "evidence", "exclusions", "releases", "deferred-validations",
 )
+
+PACKAGE_GATE = re.compile(r"WP-[0-9]{3}")
+
+
+def blocks_package(record: dict[str, Any], package: str) -> bool:
+    """A record whose gate names a different package does not block this one.
+
+    Every other gate value (G0-G8, S1_EXIT, ...) keeps blocking every closed
+    package, so the default stays fail-closed.
+    """
+    gate = record.get("blocking_gate", "")
+    return not (PACKAGE_GATE.fullmatch(gate) and gate != package)
 
 
 def check(root: Path) -> list[str]:
@@ -185,7 +201,10 @@ def check(root: Path) -> list[str]:
                 if ref(path, f"{pid} acceptance"):
                     try:
                         manifest = load_json(root / path)
-                        validate(manifest, schemas["local-run"])
+                        version = manifest.get("schema_version") if isinstance(manifest, dict) else None
+                        if version not in LOCAL_RUN_SCHEMAS:
+                            raise InvalidRecord(f"Unsupported local-run schema version {version!r}")
+                        validate(manifest, schemas[LOCAL_RUN_SCHEMAS[version]])
                         if (
                             manifest["status"] != "PASS" or manifest["dirty"]
                             or manifest["kind"] != "ACCEPTANCE_CANDIDATE"
@@ -197,6 +216,7 @@ def check(root: Path) -> list[str]:
                         fail(f"{pid}: invalid acceptance manifest: {exc}")
             if any(
                 r["severity"] in ("D1", "D2") and r["status"] not in ("VERIFIED", "REJECTED")
+                and blocks_package(r, pid)
                 for key in ("findings", "deviations") for r in ledgers[key]
             ):
                 fail(f"{pid}: blocking finding/deviation unresolved")

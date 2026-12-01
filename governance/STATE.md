@@ -3,6 +3,9 @@
 Constitution ratified. **WP-001 is CLOSED** under APR-003.
 **WP-002 is ACTIVE** (S1 IN PROGRESS) under APR-004.
 DEV-001 and DEV-002 are fully ratified and VERIFIED.
+AMD-003 (HP Windows desktop as an authorized local verification host) and
+isolated pinned tool installs were ratified by the principal in APR-005;
+DEV-003 records the mid-stage change to the WP-002 S1 boundary.
 WP-003 through WP-036 remain PLANNED.
 Constitutional gate G0 remains BLOCKED (requires accepted WP-001, WP-002, and WP-003).
 
@@ -26,6 +29,9 @@ Constitutional gate G0 remains BLOCKED (requires accepted WP-001, WP-002, and WP
 - **Active Stage:** S1 (Implementation) IN PROGRESS
 - **Declaration:** `governance/work-packages/WP-002.md`
 - **Brief:** `governance/session-briefs/WP-002/S1.md`
+- **Boundary change:** APR-004's laptop-only, no-install boundary is amended by
+  AMD-003/APR-005 (`governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.md`).
+  No WP-002 stage exit follows from it.
 
 ## Registers and Evidence Summary
 
@@ -36,4 +42,13 @@ Constitutional gate G0 remains BLOCKED (requires accepted WP-001, WP-002, and WP
 - `FIND-S2-001` (D3): VERIFIED.
 - `FIND-S2-002` (D4): VERIFIED.
 - `FIND-S3-001` (D4): OPEN, CARRIED to WP-005 under principal authority.
-- All testing remains strictly local; no network, hosted CI, or remote model calls.
+- `DEV-003` (D2): APPROVED by APR-005, not VERIFIED; blocks WP-002 closure until a
+  separate context verifies the HP host evidence and the portable fingerprint.
+- `DEC-007`: AMD-003/APR-005 ratification. `TCB-004`, `TOOL-003`: HP host and
+  PowerShell launcher, PENDING.
+- WP-001 S1 snapshot files changed after closure are listed with both digests in
+  `governance/execution/WP-001/S1/post-closure-supersessions.json`; the S1
+  snapshot itself is not rewritten.
+- All testing remains local on an authorized host (laptop or HP desktop); no
+  hosted CI or remote model calls. Gate runs make no network calls; the HP host
+  only clones the exact pushed commit before a run.

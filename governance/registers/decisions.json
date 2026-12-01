@@ -48,7 +48,9 @@
     "severity": "NA",
     "owner": "Michael Maillet",
     "summary": "User explicitly granted conditional decision delegation within existing governance; not charter ratification",
-    "requirements": ["REQ-GOV-003"],
+    "requirements": [
+      "REQ-GOV-003"
+    ],
     "evidence": [
       "governance/decisions/DEC-004-delegated-authority.md",
       "governance/decisions/delegated-authority.json"
@@ -64,7 +66,10 @@
     "severity": "NA",
     "owner": "Michael Maillet",
     "summary": "Actual principal ratification of the exact charter, AMD-001 and AMD-002; prospective activation only",
-    "requirements": ["REQ-GOV-003", "REQ-LOCAL-001"],
+    "requirements": [
+      "REQ-GOV-003",
+      "REQ-LOCAL-001"
+    ],
     "evidence": [
       "governance/approvals/APR-001-constitutional-ratification.json",
       "governance/charter/ACTIVE-BASELINE.json",
@@ -81,7 +86,10 @@
     "severity": "NA",
     "owner": "Independent readiness reviewer context independent_wp_001_s1_readiness_decision_mvheckh1",
     "summary": "Actual separate-context ordinary S1 exit approval for implementation commit 846b0dcbae94b0eb268fe10571c395c90a4f1228, subject to bounded recording and independent later-head verification",
-    "requirements": ["REQ-GOV-001", "REQ-GOV-003"],
+    "requirements": [
+      "REQ-GOV-001",
+      "REQ-GOV-003"
+    ],
     "evidence": [
       "governance/readiness/WP-001/round-3/review.md",
       "governance/readiness/WP-001/round-3/decision.json",
@@ -92,5 +100,24 @@
     "disposition": "Records unchanged actual reviewer decision SHA256 364665f10a5202f5225550312e72eabe3bb935869287b2a8ce6d690c34d78338 under ratified AMD-002; does not create or widen authority. READINESS-WP001-001 independently verified. Actual later metadata head requires independent checks before transition completion/S2 entry. No S2 execution, package/G0 closure, inherited deviation/finding waiver or material-risk acceptance",
     "blocking_gate": "S1_EXIT",
     "approval_ref": "governance/readiness/WP-001/round-3/decision.json"
+  },
+  {
+    "id": "DEC-007",
+    "category": "DECISION",
+    "status": "APPROVED",
+    "severity": "NA",
+    "owner": "Michael Maillet",
+    "summary": "Actual principal ratification of AMD-003 (HP Windows desktop as an authorized local verification host) and authorization of isolated pinned tool installs",
+    "requirements": [
+      "REQ-LOCAL-001"
+    ],
+    "evidence": [
+      "governance/charter/AMD-003-hp-verification-host.md",
+      "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.json",
+      "governance/charter/ACTIVE-BASELINE.json"
+    ],
+    "disposition": "Prospective only. No Windows supported-platform claim (DEFER-006 open), no specific tool adopted, no system-wide install, no package or gate closure; principal did not review AMD-003 text line by line (APR-005 binding basis)",
+    "blocking_gate": "G0",
+    "approval_ref": "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.md"
   }
 ]

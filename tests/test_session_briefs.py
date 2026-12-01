@@ -52,40 +52,40 @@ class SessionBriefTests(unittest.TestCase):
     def test_each_stage_contains_its_own_specific_actions(self):
         for row in self.catalog["briefs"]:
             number = int(row["package"][-3:])
-            content = (self.root / row["path"]).read_text()
+            content = (self.root / row["path"]).read_text(encoding="utf-8")
             for action in PROFILES[number][STAGES[row["stage"]][2]]:
                 self.assertIn(action, content)
 
     def test_original_acceptance_retained_all_144(self):
         for row in self.catalog["briefs"]:
-            contract = contract_text((self.root / row["declaration"]).read_text())
-            self.assertIn(field(contract, "Acceptance evidence"), (self.root / row["path"]).read_text())
+            contract = contract_text((self.root / row["declaration"]).read_text(encoding="utf-8"))
+            self.assertIn(field(contract, "Acceptance evidence"), (self.root / row["path"]).read_text(encoding="utf-8"))
 
     def test_no_findings_still_requires_independent_s3(self):
         for number in range(1, 37):
-            content = self.brief(number, "S3").read_text()
+            content = self.brief(number, "S3").read_text(encoding="utf-8")
             self.assertIn("no-change closure table", content)
             self.assertIn("independent delta", content)
 
     def test_s2_is_not_given_product_edit_authority(self):
         for number in range(1, 37):
-            content = self.brief(number, "S2").read_text()
+            content = self.brief(number, "S2").read_text(encoding="utf-8")
             self.assertIn("READ_ONLY_PRODUCT", content)
             self.assertIn("not permission for the reviewer to edit", content)
 
     def test_experiments_require_review_before_execution(self):
         for number in range(30, 34):
             for stage in STAGES:
-                content = self.brief(number, stage).read_text()
+                content = self.brief(number, stage).read_text(encoding="utf-8")
                 self.assertIn("EXP-E2 before any EXP-E3", content)
                 self.assertIn("cannot retroactively supply EXP-E2", content)
 
     def test_calibration_order_conflict_explicit(self):
-        self.assertIn("Calibration entry decision:", self.brief(25).read_text())
-        self.assertIn("cannot satisfy calibrated G5", self.brief(25).read_text())
+        self.assertIn("Calibration entry decision:", self.brief(25).read_text(encoding="utf-8"))
+        self.assertIn("cannot satisfy calibrated G5", self.brief(25).read_text(encoding="utf-8"))
 
     def test_lean_trust_policy_not_only_text_blacklist(self):
-        content = self.brief(19).read_text()
+        content = self.brief(19).read_text(encoding="utf-8")
         self.assertIn("transitive axiom", content)
         self.assertIn("native_decide/bv_decide", content)
         self.assertIn("kernel-only baseline", content)
@@ -128,7 +128,7 @@ class SessionBriefTests(unittest.TestCase):
 
     def test_rehashed_tampering_still_rejected(self):
         path = self.brief()
-        path.write_text(path.read_text() + "\nUnauthorized drift\n")
+        path.write_text(path.read_text(encoding="utf-8") + "\nUnauthorized drift\n", encoding="utf-8", newline="")
         self.catalog["briefs"][0]["sha256"] = digest(path.read_bytes())
         self.save_catalog()
         self.assertTrue(any("deterministic" in item or "drift" in item for item in check(self.root)))
@@ -145,9 +145,9 @@ class SessionBriefTests(unittest.TestCase):
 
     def test_changed_original_acceptance_rejected(self):
         path = self.root / "governance/work-packages/WP-001.md"
-        path.write_text(path.read_text().replace(
+        path.write_text(path.read_text(encoding="utf-8").replace(
             "**Acceptance evidence:**", "**Acceptance evidence:** Unapproved relaxation;", 1,
-        ))
+        ), encoding="utf-8", newline="")
         self.assertTrue(any("source contract changed" in item for item in check(self.root)))
 
     def test_catalogue_path_escape_rejected(self):
@@ -166,7 +166,10 @@ class SessionBriefTests(unittest.TestCase):
 
     def test_removed_declaration_navigation_rejected(self):
         path = self.root / "governance/work-packages/WP-001.md"
-        path.write_text(path.read_text().split("<!-- BEGIN GENERATED SESSION BRIEF LINKS -->")[0])
+        path.write_text(
+            path.read_text(encoding="utf-8").split("<!-- BEGIN GENERATED SESSION BRIEF LINKS -->")[0],
+            encoding="utf-8", newline="",
+        )
         self.assertTrue(any("navigation drift" in item for item in check(self.root)))
 
     def test_render_is_deterministic_without_mutating_live_register(self):

@@ -12,7 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from axiomlint.schema import InvalidRecord, load_json, validate
-from check_wp001_delivery import MANIFEST, RECORD, check, expected_paths, snapshot
+from check_wp001_delivery import (
+    MANIFEST, RECORD, SUPERSESSIONS, check, compare_snapshot, expected_paths, snapshot,
+)
 from seal_wp001_handoff import validate_run_pair, write_new, write_snapshot
 
 
@@ -124,7 +126,91 @@ class DeliveryArtifactTests(unittest.TestCase):
 
     def test_author_manifest_itself_is_excluded_from_its_byte_list(self):
         self.assertNotIn(MANIFEST, expected_paths(self.root))
-        self.assertEqual(snapshot(self.root), load_json(self.root / MANIFEST))
+        self.assertNotIn(SUPERSESSIONS, expected_paths(self.root))
+        frozen = load_json(self.root / MANIFEST)
+        current = snapshot(self.root)
+        self.assertEqual([r["path"] for r in current["files"]], [r["path"] for r in frozen["files"]])
+        self.assertEqual(compare_snapshot(self.root, frozen, current), [])
+
+    def supersessions(self):
+        return load_json(self.root / SUPERSESSIONS)
+
+    def write_supersessions(self, value):
+        (self.root / SUPERSESSIONS).write_text(json.dumps(value), encoding="utf-8")
+
+    def test_every_supersession_binds_s1_bytes_and_ratified_authority(self):
+        frozen = {r["path"]: r for r in load_json(self.root / MANIFEST)["files"]}
+        active = load_json(self.root / "governance/charter/ACTIVE-BASELINE.json")
+        records = {row["approval_record"] for row in active["amendments"]}
+        for entry in self.supersessions()["entries"]:
+            self.assertEqual(entry["s1_sha256"], frozen[entry["path"]]["sha256"])
+            self.assertNotEqual(entry["s1_sha256"], entry["current_sha256"])
+            self.assertIn(entry["authority"], records)
+
+    def test_s1_snapshot_bytes_are_never_rewritten(self):
+        frozen = load_json(self.root / MANIFEST)
+        superseded = {e["path"] for e in self.supersessions()["entries"]}
+        self.assertIn("governance/charter/ACTIVE-BASELINE.json", superseded)
+        self.assertNotEqual(snapshot(self.root), frozen)
+
+    def test_unlisted_change_to_snapshot_file_fails(self):
+        value = self.supersessions()
+        value["entries"] = [e for e in value["entries"]
+                            if e["path"] != "governance/charter/ACTIVE-BASELINE.json"]
+        self.write_supersessions(value)
+        self.assertIn("S1 snapshot file changed without a ratified supersession: "
+                      "governance/charter/ACTIVE-BASELINE.json", check(self.root))
+
+    def test_missing_supersession_record_fails_closed(self):
+        (self.root / SUPERSESSIONS).unlink()
+        self.assertTrue(any("without a ratified supersession" in e for e in check(self.root)))
+
+    def test_further_change_after_supersession_is_stale(self):
+        entry = self.supersessions()["entries"][0]
+        with (self.root / entry["path"]).open("ab") as stream:
+            stream.write(b"\n")
+        self.assertIn(f"Stale S1 supersession entry, current bytes differ: {entry['path']}",
+                      check(self.root))
+
+    def test_entry_for_unchanged_file_is_stale(self):
+        value = self.supersessions()
+        row = next(r for r in load_json(self.root / MANIFEST)["files"] if r["path"] == "LICENSE")
+        value["entries"].append({
+            "path": "LICENSE", "s1_sha256": row["sha256"], "s1_bytes": row["bytes"],
+            "current_sha256": row["sha256"], "current_bytes": row["bytes"],
+            "authority": value["entries"][0]["authority"], "reason": "fixture",
+        })
+        self.write_supersessions(value)
+        self.assertIn("Stale S1 supersession entry for unchanged file: LICENSE", check(self.root))
+
+    def test_entry_outside_snapshot_fails(self):
+        value = self.supersessions()
+        value["entries"].append(dict(value["entries"][0], path="tools/not-in-snapshot.py"))
+        self.write_supersessions(value)
+        self.assertIn("S1 supersession entry names a file outside the snapshot: "
+                      "tools/not-in-snapshot.py", check(self.root))
+
+    def test_duplicate_entry_fails(self):
+        value = self.supersessions()
+        value["entries"].append(dict(value["entries"][0]))
+        self.write_supersessions(value)
+        self.assertTrue(any("Duplicate S1 supersession" in e for e in check(self.root)))
+
+    def test_wrong_s1_binding_fails(self):
+        value = self.supersessions()
+        value["entries"][0]["s1_sha256"] = "0" * 64
+        self.write_supersessions(value)
+        self.assertTrue(any("does not bind the S1 bytes" in e for e in check(self.root)))
+
+    def test_unratified_authority_fails(self):
+        value = self.supersessions()
+        value["entries"][0]["authority"] = "governance/approvals/APR-004-wp002-activation.md"
+        self.write_supersessions(value)
+        self.assertTrue(any("lacks ratified amendment authority" in e for e in check(self.root)))
+
+    def test_snapshot_file_set_change_still_fails(self):
+        (self.root / "governance/standards/new-standard.md").write_text("x\n", encoding="utf-8")
+        self.assertIn("S1 artifact set/bytes/digests differ from the author snapshot", check(self.root))
 
 
 class HandoffPinGuardTests(unittest.TestCase):

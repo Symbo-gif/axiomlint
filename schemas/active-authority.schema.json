@@ -1,14 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:axiomlint:governance:active-authority:0.1",
+  "$id": "urn:axiomlint:governance:active-authority:0.2",
   "title": "Active source-bound constitutional authority",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "state", "approval_record", "approval_record_sha256",
                "ratified_source_commit", "snapshot_status_labels_are_historical",
-               "targets", "delegation_grant", "delegation_rule"],
+               "targets", "delegation_grant", "delegation_rule", "amendments"],
   "properties": {
-    "schema_version": {"const": "0.1"},
+    "schema_version": {"const": "0.2"},
     "state": {"const": "ACTIVE_RATIFIED_BASELINE"},
     "approval_record": {"const": "governance/approvals/APR-001-constitutional-ratification.json"},
     "approval_record_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
@@ -25,6 +25,20 @@
       }
     },
     "delegation_grant": {"const": "governance/decisions/delegated-authority.json"},
-    "delegation_rule": {"const": "governance/charter/AMD-002-delegated-decisions.md"}
+    "delegation_rule": {"const": "governance/charter/AMD-002-delegated-decisions.md"},
+    "amendments": {
+      "type": "array", "minItems": 0,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "path", "sha256", "approval_record", "approval_record_sha256"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^AMD-[0-9]{3}$"},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "approval_record": {"type": "string", "minLength": 1},
+          "approval_record_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    }
   }
 }

@@ -69,9 +69,19 @@ class StoreTests(unittest.TestCase):
 
     def test_fifo_artifact_rejected_without_blocking(self):
         digest = sha256(b"expected")
-        os.mkfifo(self.root / digest)
+        # Windows has no filesystem FIFO; a directory is its available nonregular object.
+        if hasattr(os, "mkfifo"):
+            os.mkfifo(self.root / digest)
+        else:
+            (self.root / digest).mkdir()
         with self.assertRaises(IntegrityError):
             self.store.get(digest)
+
+    def test_binary_roundtrip_preserves_newline_and_control_bytes(self):
+        content = b"line\r\nnext\n\x1a\x00end\r"
+        digest = self.store.put(content)
+        self.assertEqual((self.root / digest).read_bytes(), content)
+        self.assertEqual(self.store.get(digest), content)
 
     def test_canonical_order_and_unicode(self):
         self.assertEqual(

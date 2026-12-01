@@ -1,6 +1,7 @@
 # Local development and handoff
 
-Run commands from the laptop project root. No install is needed.
+Run commands from the project root on an authorized local verification host
+(AMD-003): the laptop, or the HP Windows desktop. No install is needed.
 
 ```sh
 python3 tools/local_check.py
@@ -10,6 +11,21 @@ PYTHONPATH=src python3 -m axiomlint status
 PYTHONPATH=src python3 -m axiomlint inventory examples/absolute.py
 PYTHONPATH=src python3 -m axiomlint governance check --root .
 ```
+
+On the HP Windows desktop (Windows PowerShell 5.1, Python 3.14 as `python`),
+use a fresh scratch clone of the exact pushed commit for every run, and send
+native output to files instead of the console:
+
+```powershell
+git -c http.sslBackend=openssl clone -q https://github.com/Symbo-gif/axiomlint ax
+cd ax; git checkout BRANCH
+python tools/local_check.py > gate.stdout.txt 2> gate.stderr.txt
+python tools/local_check.py --require-clean > clean.stdout.txt 2> clean.stderr.txt
+python tools/verify_local_run.py artifacts/gates/RUN-ID --check-current-source > verify.stdout.txt 2> verify.stderr.txt
+```
+
+Delete the scratch clone after copying `artifacts/gates` and the logs into the
+repository evidence tree.
 
 `inventory` is static metadata, not a defect detector. The deliberately faulty
 example must not receive a NO_FINDING or proof claim merely because parsing works.
@@ -44,8 +60,11 @@ report. This authoring session must not invent that review.
 
 ## Environment portability
 
-Implemented/tested environment is to be recorded from actual laptop runs.
+Implemented/tested environment is to be recorded from actual runs on an
+authorized host; each manifest names its Python, platform and machine.
 An author-run fresh local checkout passed the recorded suite; that is not an
-independent environment or S2 review. Windows, locked environments, Nix/OCI and
-package installation remain deferred. The optional pre-commit configuration uses a local
+independent environment or S2 review. Running the gate on the HP Windows host
+is not Windows supported-platform verification (DEFER-006). Locked environments,
+Nix/OCI and package installation remain deferred; isolated pinned tool installs
+are allowed only as AMD-003 describes. The optional pre-commit configuration uses a local
 hook but is not installed. No hosted workflow is present.

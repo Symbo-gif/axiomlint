@@ -22,6 +22,20 @@
       "license_context": "Installed copyright file has GPL-2 and multiple component notice sections",
       "evidence": "/usr/share/doc/git/copyright",
       "review_status": "NOTICE_CONTEXT_INSPECTED_NOT_FULL_LINKED_BINARY_AUDIT"
+    },
+    {
+      "name": "CPython and standard library (HP verification host, Windows)",
+      "observed_version": "3.14.0",
+      "license_context": "PSF terms and incorporated-software notices; Windows installer distribution not inspected",
+      "evidence": "https://docs.python.org/3/license.html",
+      "review_status": "INSTALLED_DISTRIBUTION_AUDIT_DEFERRED_WP004"
+    },
+    {
+      "name": "Git for Windows (HP verification host)",
+      "observed_version": "2.51.2.windows.1",
+      "license_context": "GPL-2 Git plus bundled MSYS2/MinGW components; installed notices not inspected",
+      "evidence": "governance/charter/AMD-003-hp-verification-host.md",
+      "review_status": "INSTALLED_DISTRIBUTION_AUDIT_DEFERRED_WP004"
     }
   ],
   "packaging": {
@@ -33,4 +47,3 @@
   "independent_review": "PENDING",
   "release_clearance": "NOT_GRANTED"
 }
-

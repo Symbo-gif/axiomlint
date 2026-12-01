@@ -50,7 +50,7 @@ def schema(name: str, body: dict, version: str = "0.1") -> None:
 
 
 def main() -> None:
-    text = (ROOT / "docs/reference/axiomlint-plan.md").read_text()
+    text = (ROOT / "docs/reference/axiomlint-plan.md").read_text(encoding="utf-8")
     source_digest = hashlib.sha256(text.encode()).hexdigest()
     id_field = string(pattern=r"^[A-Z][A-Z0-9-]*[0-9]$")
     links = array(string())

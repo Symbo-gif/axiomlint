@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import os
 import platform
+import shutil
 import subprocess
 import sys
 import time
@@ -21,44 +22,130 @@ from axiomlint.evidence.store import canonical_json, sha256  # noqa: E402
 from axiomlint.schema import load_json, validate  # noqa: E402
 
 
+SOURCE_IDENTITY_ALGORITHM = "sha256-path-bytes-gitview-mode-v2"
+LOCAL_RUN_SCHEMA_VERSION = "0.3"
+REGULAR, EXECUTABLE = 0o100644, 0o100755
+
+
 def git(root: Path, *args: str) -> bytes:
     return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.PIPE)
 
 
+def same_path(git_path: str, root: Path) -> bool:
+    """Compare Git's path spelling (forward slashes on Windows) with a Path."""
+    def norm(value: Path) -> str:
+        return os.path.normcase(os.path.normpath(str(value.resolve())))
+    return norm(Path(git_path)) == norm(root)
+
+
+def index_modes(root: Path) -> dict[bytes, int]:
+    """Git index modes for tracked paths; unmerged or non-file entries fail closed."""
+    modes: dict[bytes, int] = {}
+    for entry in git(root, "ls-files", "-s", "-z").split(b"\0"):
+        if not entry:
+            continue
+        meta, _, name = entry.partition(b"\t")
+        mode, _, stage = meta.split(b" ")
+        if stage != b"0":
+            raise ValueError(f"Unmerged index entry: {name!r}")
+        value = int(mode, 8)
+        if value not in (REGULAR, EXECUTABLE):
+            raise ValueError(f"Unsupported Git index mode {mode.decode()} for {name!r}")
+        modes[name] = value
+    return modes
+
+
+def git_tracks_filemode(root: Path) -> bool:
+    """Git's effective core.fileMode (default true); false on typical Windows clones."""
+    try:
+        value = git(root, "config", "--type=bool", "core.fileMode").decode().strip()
+    except subprocess.CalledProcessError as exc:
+        if exc.returncode == 1:  # unset: Git's documented default is true
+            return True
+        raise
+    return value == "true"
+
+
+def git_view_mode(path: Path, indexed: int | None, filemode: bool) -> int:
+    """Mode Git itself would record for this worktree file.
+
+    With core.fileMode=true (POSIX), Git reads the user-executable bit from the
+    worktree. With core.fileMode=false (Windows), Git keeps the index mode for
+    tracked files and records new files as non-executable. Umask-dependent
+    read/write bits are never part of source identity.
+    """
+    if filemode:
+        return EXECUTABLE if path.stat().st_mode & 0o100 else REGULAR
+    return indexed if indexed is not None else REGULAR
+
+
+def tree_digest(entries: list[tuple[bytes, int, bytes]]) -> str:
+    """Length-prefixed, unambiguous digest of (path, Git mode, content) entries."""
+    digest = hashlib.sha256()
+    for name, mode, content in sorted(entries):
+        digest.update(len(name).to_bytes(8, "big"))
+        digest.update(name)
+        digest.update(mode.to_bytes(4, "big"))
+        digest.update(len(content).to_bytes(8, "big"))
+        digest.update(hashlib.sha256(content).digest())
+    return digest.hexdigest()
+
+
 def source_identity(root: Path) -> tuple[str, bool, str]:
     commit = git(root, "rev-parse", "--verify", "HEAD").decode().strip()
-    if git(root, "rev-parse", "--show-toplevel").decode().strip() != str(root.resolve()):
+    if not same_path(git(root, "rev-parse", "--show-toplevel").decode().strip(), root):
         raise ValueError("Project root must be its own Git worktree")
     dirty = bool(git(root, "status", "--porcelain=v1", "--untracked-files=all"))
     names = sorted(set(git(root, "ls-files", "-c", "-o", "--exclude-standard", "-z").split(b"\0")) - {b""})
     if not names:
         raise ValueError("No source files")
-    digest = hashlib.sha256()
+    modes = index_modes(root)
+    filemode = git_tracks_filemode(root)
+    entries = []
     for name in names:
         path = root / os.fsdecode(name)
         if path.is_symlink():
             raise ValueError(f"Source symlink prohibited: {name!r}")
         if not path.is_file():
             raise ValueError(f"Source missing/nonregular: {name!r}")
-        # Git source mode tracks user-executable status, not umask-dependent read/write bits.
-        # Full host access permissions belong to environment/security evidence, not source identity.
-        content = path.read_bytes()
-        mode = 0o100755 if path.stat().st_mode & 0o100 else 0o100644
-        digest.update(len(name).to_bytes(8, "big"))
-        digest.update(name)
-        digest.update(mode.to_bytes(4, "big"))
-        digest.update(len(content).to_bytes(8, "big"))
-        digest.update(hashlib.sha256(content).digest())
-    return commit, dirty, digest.hexdigest()
+        # Paths are Git's forward-slash UTF-8 spelling on every OS; bytes are the
+        # worktree bytes actually tested; mode is Git's view, not host permissions.
+        entries.append((name, git_view_mode(path, modes.get(name), filemode), path.read_bytes()))
+    return commit, dirty, tree_digest(entries)
 
 
-def child_environment(root: Path) -> dict[str, str]:
-    # No HOME, token, credential, proxy, API key or model endpoint inheritance.
-    return {
-        "PATH": "/usr/local/bin:/usr/bin:/bin", "LANG": "C.UTF-8",
+POSIX_PATH = "/usr/local/bin:/usr/bin:/bin"
+WINDOWS_PASSTHROUGH = ("SYSTEMROOT", "WINDIR", "SYSTEMDRIVE", "COMSPEC", "PATHEXT", "TEMP", "TMP")
+
+
+def windows_path(python: str) -> str:
+    """Only the Python, Git and OS system directories; no user PATH inheritance."""
+    system_root = os.environ.get("SYSTEMROOT", r"C:\Windows")
+    folders = [os.path.dirname(python)]
+    found = shutil.which("git")
+    if found:
+        folders.append(os.path.dirname(os.path.abspath(found)))
+    folders += [os.path.join(system_root, "System32"), system_root]
+    unique: list[str] = []
+    for folder in folders:
+        if folder and os.path.normcase(folder) not in map(os.path.normcase, unique):
+            unique.append(folder)
+    return os.pathsep.join(unique)
+
+
+def child_environment(root: Path, windows: bool | None = None) -> dict[str, str]:
+    # No HOME/USERPROFILE, token, credential, proxy, API key or model endpoint inheritance.
+    windows = os.name == "nt" if windows is None else windows
+    env = {
+        "PATH": windows_path(sys.executable) if windows else POSIX_PATH, "LANG": "C.UTF-8",
         "LC_ALL": "C.UTF-8", "TZ": "UTC", "PYTHONHASHSEED": "0",
         "PYTHONDONTWRITEBYTECODE": "1", "PYTHONPATH": str(root / "src"),
+        "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8",
     }
+    if windows:
+        # Windows processes need these to start Python, Git and temp files; none is a credential.
+        env.update({name: os.environ[name] for name in WINDOWS_PASSTHROUGH if name in os.environ})
+    return env
 
 
 def command_inventory(python: str) -> list[tuple[str, list[str]]]:
@@ -136,8 +223,8 @@ def main(argv: list[str] | None = None) -> int:
     schema_path = ROOT / "schemas/local-run.schema.json"
     schema_bytes = schema_path.read_bytes()
     manifest = {
-        "schema_version": "0.2", "run_id": run_id,
-        "source_identity_algorithm": "sha256-path-bytes-gitmode-v1",
+        "schema_version": LOCAL_RUN_SCHEMA_VERSION, "run_id": run_id,
+        "source_identity_algorithm": SOURCE_IDENTITY_ALGORITHM,
         "manifest_schema_sha256": sha256(schema_bytes),
         "kind": "ACCEPTANCE_CANDIDATE" if args.require_clean else "DEVELOPMENT",
         "status": "PASS" if passed else "FAIL", "commit": commit, "dirty": dirty,
@@ -150,7 +237,7 @@ def main(argv: list[str] | None = None) -> int:
             "Trusted repository tests only; no subject-code sandbox or memory/PID/output isolation",
             "No hosted checks, network clients, dependency resolvers or model/solver calls invoked",
             "Child allowlist is hygiene, not enforcement preventing trusted tests from networking",
-            "Ruff/mypy/coverage/SCA/SBOM/Nix/OCI/Windows/formal backends deferred",
+            "Ruff/mypy/coverage/SCA/SBOM/Nix/OCI/formal backends deferred; Windows is an AMD-003 host, not a release platform claim",
             "Local unsigned digests do not provide authenticated malicious-host protection",
         ],
     }

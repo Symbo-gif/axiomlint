@@ -59,7 +59,9 @@
     "owner": "Michael Maillet",
     "summary": "Independent clean-environment reproduction remains deferred; author fresh local clone passed fe3be9d; owner package WP-004",
     "requirements": [],
-    "evidence": ["governance/evidence/s1-author-verification/runs/20261020T165931Z-1d88bcbe7f93/manifest.json"],
+    "evidence": [
+      "governance/evidence/s1-author-verification/runs/20261020T165931Z-1d88bcbe7f93/manifest.json"
+    ],
     "disposition": "Author local replay recorded; independent review, locked environment and full WP-004 criteria still required",
     "blocking_gate": "G1",
     "approval_ref": ""
@@ -72,8 +74,10 @@
     "owner": "Michael Maillet",
     "summary": "Windows supported-platform verification; owner package WP-004",
     "requirements": [],
-    "evidence": [],
-    "disposition": "Await maintainer decision or later package evidence",
+    "evidence": [
+      "governance/charter/AMD-003-hp-verification-host.md"
+    ],
+    "disposition": "Still deferred. Since AMD-003/APR-005 the HP Windows desktop is a verification host and the gate runs there, but that is host evidence for the exact commits tested, not supported-platform verification, packaging or WP-004 acceptance",
     "blocking_gate": "G1",
     "approval_ref": ""
   },
@@ -140,6 +144,22 @@
     "evidence": [],
     "disposition": "Await maintainer decision or later package evidence",
     "blocking_gate": "G0",
+    "approval_ref": ""
+  },
+  {
+    "id": "DEFER-012",
+    "category": "DEFERRED_VALIDATION",
+    "status": "DEFERRED",
+    "severity": "D4",
+    "owner": "Michael Maillet",
+    "summary": "Hygiene no longer resolves host-absolute document links (POSIX /..., drive C:/..., UNC); 63 laptop paths in governance/readiness/WP-001/round-1/review.md are unverifiable on any other host",
+    "requirements": [],
+    "evidence": [
+      "tools/hygiene_check.py",
+      "governance/charter/AMD-003-hp-verification-host.md"
+    ],
+    "disposition": "Recorded limitation of the portable gate: host-absolute links name files on the authoring machine and are skipped; repository-relative links remain checked. Historical review bytes are not edited. Revisit if a repository-relative mirror of the referenced laptop evidence is added",
+    "blocking_gate": "WP-004",
     "approval_ref": ""
   }
 ]

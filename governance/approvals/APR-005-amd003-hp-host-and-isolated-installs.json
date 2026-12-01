@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1",
+  "id": "APR-005",
+  "decision": "APPROVED",
+  "decision_mode": "ACTUAL_PRINCIPAL_USER_RESPONSE",
+  "principal": "Michael Maillet",
+  "recorder": "Computer assistant, not impersonating the principal",
+  "conversation": "https://www.perplexity.ai/computer/tasks/65871d7d-a719-4d05-90b4-eec92002e7cc",
+  "response_time": "2026-11-30T22:11-05:00",
+  "response_time_precision": "MINUTE",
+  "decisions": [
+    {
+      "question": "Your ratified AMD-001/APR-004 require all testing on your laptop, but pop-os is offline right now (only the HP is online). How should I proceed?",
+      "answer": "Use the HP PC",
+      "option_description": "Tests run on Windows via PowerShell; this adds Windows as a platform, which the docs currently mark as deferred"
+    },
+    {
+      "question": "Later WPs need Hypothesis, CrossHair, Z3, cvc5, SymPy, Lean and similar tools, but APR-004 says no package installs. Do you authorize installing these, isolated per project?",
+      "answer": "Yes, isolated installs",
+      "option_description": "Pinned versions go into a project venv or toolchain dir, never system-wide, and each one is recorded in the license and TCB registers"
+    }
+  ],
+  "baseline_commit": "cf594667c8c81f978baa8b8806c1cb4aaef70085",
+  "amendment": {
+    "id": "AMD-003",
+    "path": "governance/charter/AMD-003-hp-verification-host.md",
+    "sha256": "920b77becfad7a8105508e560e6569b8a4c04385957be1530184aedb50e6f546"
+  },
+  "principal_reviewed_amendment_text": false,
+  "binding_basis": "Q1 answer is the actual principal decision on AMD-003's substance; delegate-drafted text beyond the Q1/Q2 answers and existing ratified controls is not ratified and falls back to the stricter prior rule",
+  "scope": [
+    "HP_OMEN_WINDOWS_DESKTOP_AUTHORIZED_LOCAL_VERIFICATION_HOST",
+    "PER_RUN_SCRATCH_FRESH_CLONE_OF_EXACT_PUSHED_COMMIT",
+    "GITHUB_REMOTE_SOURCE_CONTROL_ONLY_NO_HOSTED_CI",
+    "ISOLATED_PINNED_TOOL_INSTALLS_PROJECT_VENV_OR_TOOLCHAIN_DIR_ONLY",
+    "EACH_INSTALL_RECORDED_IN_LICENSE_AND_TCB_REGISTERS"
+  ],
+  "not_approved": [
+    "WINDOWS_SUPPORTED_PLATFORM_CLAIM",
+    "SYSTEM_WIDE_INSTALLATION",
+    "SPECIFIC_TOOL_ADOPTION_OR_LICENSE_CLEARANCE",
+    "PACKAGE_STAGE_OR_GATE_CLOSURE",
+    "INDEPENDENT_AUDIT_OR_DEVIATION_VERIFICATION",
+    "MATERIAL_RISK_ACCEPTANCE",
+    "RELEASE_OR_HOSTED_CI"
+  ],
+  "signature_claim": "NO_ELECTRONIC_SIGNATURE_ASSERTED"
+}

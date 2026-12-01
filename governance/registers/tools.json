@@ -24,5 +24,20 @@
     "disposition": "Await maintainer decision or later package evidence",
     "blocking_gate": "G0",
     "approval_ref": ""
+  },
+  {
+    "id": "TOOL-003",
+    "category": "TOOL",
+    "status": "PENDING",
+    "severity": "NA",
+    "owner": "Michael Maillet",
+    "summary": "Windows PowerShell 5.1 on the HP host as the run launcher only (clone, invoke gate, collect logs); not part of the gate command inventory",
+    "requirements": [],
+    "evidence": [
+      "governance/charter/AMD-003-hp-verification-host.md"
+    ],
+    "disposition": "Launcher script and its outputs are preserved with each HP evidence run; no PowerShell result substitutes for the gate manifest",
+    "blocking_gate": "G1",
+    "approval_ref": ""
   }
 ]

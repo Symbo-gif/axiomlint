@@ -15,6 +15,8 @@ from axiomlint.schema import InvalidRecord, load_json, validate
 BASE = "governance/execution/WP-001/S1"
 RECORD = f"{BASE}/record.json"
 MANIFEST = f"{BASE}/artifacts.json"
+SUPERSESSIONS = f"{BASE}/post-closure-supersessions.json"
+ACTIVE = "governance/charter/ACTIVE-BASELINE.json"
 CRITERIA = [
     "Approved charter", "Authority map", "License policy", "Claim glossary",
     "Amendment rules", "Exception rules", "Initialized decision/risk/finding/session registers",
@@ -43,7 +45,7 @@ def expected_paths(root: Path) -> list[str]:
         "schemas/wp001-artifacts.schema.json", "schemas/wp001-handoff-pin.schema.json",
     }
     paths.update(f"governance/registers/{name}.json" for name in REGISTERS)
-    paths.update(str(path.relative_to(root)) for path in (root / "governance/standards").glob("*.md"))
+    paths.update(path.relative_to(root).as_posix() for path in (root / "governance/standards").glob("*.md"))
     for row in record["criteria"]:
         paths.update(row["artifacts"])
     # Live progress is not frozen forever by an author's S1 snapshot. The full
@@ -70,6 +72,57 @@ def snapshot(root: Path) -> dict:
     }
 
 
+def ratified_amendment_records(root: Path) -> set[str]:
+    active = load_json(checked_file(root, ACTIVE))
+    return {row["approval_record"] for row in active.get("amendments", [])}
+
+
+def compare_snapshot(root: Path, manifest: dict, current: dict) -> list[str]:
+    """The S1 snapshot stays byte-frozen; later changes need a ratified entry each.
+
+    The file set must still match exactly. A file whose bytes differ from the
+    S1 snapshot passes only if a supersession entry binds both the S1 and the
+    current digest and names a ratified amendment approval record. Entries
+    that match nothing are reported, so the list cannot drift.
+    """
+    errors: list[str] = []
+    header = ("schema_version", "kind", "omits")
+    if any(manifest.get(key) != current[key] for key in header) or (
+        [row["path"] for row in manifest["files"]] != [row["path"] for row in current["files"]]
+    ):
+        return ["S1 artifact set/bytes/digests differ from the author snapshot"]
+    entries: list[dict] = []
+    if (root / SUPERSESSIONS).exists():
+        record = load_json(checked_file(root, SUPERSESSIONS))
+        validate(record, load_json(root / "schemas/wp001-supersessions.schema.json"))
+        entries = record["entries"]
+    by_path: dict[str, dict] = {}
+    for entry in entries:
+        if entry["path"] in by_path:
+            errors.append(f"Duplicate S1 supersession entry: {entry['path']}")
+        by_path[entry["path"]] = entry
+    authorities = ratified_amendment_records(root)
+    frozen = {row["path"]: row for row in manifest["files"]}
+    for row in current["files"]:
+        old = frozen[row["path"]]
+        entry = by_path.pop(row["path"], None)
+        if (old["sha256"], old["bytes"]) == (row["sha256"], row["bytes"]):
+            if entry is not None:
+                errors.append(f"Stale S1 supersession entry for unchanged file: {row['path']}")
+            continue
+        if entry is None:
+            errors.append(f"S1 snapshot file changed without a ratified supersession: {row['path']}")
+        elif (entry["s1_sha256"], entry["s1_bytes"]) != (old["sha256"], old["bytes"]):
+            errors.append(f"S1 supersession does not bind the S1 bytes: {row['path']}")
+        elif (entry["current_sha256"], entry["current_bytes"]) != (row["sha256"], row["bytes"]):
+            errors.append(f"Stale S1 supersession entry, current bytes differ: {row['path']}")
+        elif entry["authority"] not in authorities:
+            errors.append(f"S1 supersession lacks ratified amendment authority: {row['path']}")
+    for path in sorted(by_path):
+        errors.append(f"S1 supersession entry names a file outside the snapshot: {path}")
+    return errors
+
+
 def check(root: Path = ROOT) -> list[str]:
     errors = governance_check(root)
     try:
@@ -91,8 +144,7 @@ def check(root: Path = ROOT) -> list[str]:
             errors.append("Project license bytes differ from material inventory")
         manifest = load_json(checked_file(root, MANIFEST))
         validate(manifest, load_json(root / "schemas/wp001-artifacts.schema.json"))
-        if manifest != snapshot(root):
-            errors.append("S1 artifact set/bytes/digests differ from the author snapshot")
+        errors.extend(compare_snapshot(root, manifest, snapshot(root)))
         # Current live states are validated by the normative governance checker,
         # not forced forever to this historical author's IN_PROGRESS snapshot.
     except (InvalidRecord, OSError, UnicodeError, KeyError, ValueError, StopIteration) as exc:

@@ -103,7 +103,7 @@ def main() -> int:
         print(problem, file=sys.stderr)
     if not problems:
         catalog = load_json(ROOT / BASE / "catalog.json")
-        words = [len((ROOT / row["path"]).read_text().split()) for row in catalog["briefs"]]
+        words = [len((ROOT / row["path"]).read_text(encoding="utf-8").split()) for row in catalog["briefs"]]
         print(f"SESSION_BRIEFS=PASS packages=36 briefs=144 stages=S1,S2,S3,S4 "
               f"words_min={min(words)} words_max={max(words)} approval=PENDING execution=UNCHANGED")
     return 1 if problems else 0

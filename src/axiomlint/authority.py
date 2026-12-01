@@ -56,6 +56,45 @@ def check_ratification(root: Path, config: dict) -> list[str]:
             errors.append("Principal differs from project maintainer")
         if config["amendment"] != record["targets"][1]["path"]:
             errors.append("Local-only amendment pointer mismatch")
+        errors.extend(check_amendments(root, config, active))
     except (InvalidRecord, OSError, UnicodeError, KeyError, TypeError, ValueError) as exc:
         errors.append(f"Ratification: {exc}")
+    return errors
+
+
+AMENDMENT_SCHEMA = "schemas/amendment-approval.schema.json"
+
+
+def check_amendments(root: Path, config: dict, active: dict) -> list[str]:
+    """Later amendments each need an actual principal record bound to exact bytes.
+
+    The APR-001 baseline targets stay unchanged; amendments ratified afterwards
+    are listed separately so no historical approval record is rewritten.
+    """
+    errors: list[str] = []
+    rows = active["amendments"]
+    seen: set[str] = set()
+    schema = load_json(checked_file(root, AMENDMENT_SCHEMA))
+    for row in rows:
+        try:
+            if row["id"] in seen or row["path"] in {t["path"] for t in active["targets"]}:
+                raise InvalidRecord(f"Duplicate amendment {row['id']}")
+            seen.add(row["id"])
+            content = checked_file(root, row["path"]).read_bytes()
+            if hashlib.sha256(content).hexdigest() != row["sha256"]:
+                errors.append(f"Ratified amendment digest mismatch: {row['path']}")
+            record_path = checked_file(root, row["approval_record"])
+            if hashlib.sha256(record_path.read_bytes()).hexdigest() != row["approval_record_sha256"]:
+                raise InvalidRecord(f"{row['id']} approval record digest mismatch")
+            record = load_json(record_path)
+            validate(record, schema)
+            if record["amendment"] != {"id": row["id"], "path": row["path"], "sha256": row["sha256"]}:
+                raise InvalidRecord(f"{row['id']} approval does not bind this amendment identity")
+            if record["principal"] != config["maintainer"]:
+                raise InvalidRecord(f"{row['id']} approver is not the principal")
+            # An amendment may never be approved by the delegate or an agent.
+            if record["decision_mode"] != "ACTUAL_PRINCIPAL_USER_RESPONSE":
+                raise InvalidRecord(f"{row['id']} is not an actual principal decision")
+        except (InvalidRecord, OSError, KeyError, TypeError) as exc:
+            errors.append(f"Ratification: {exc}")
     return errors

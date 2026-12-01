@@ -9,7 +9,7 @@ historical DRAFT/PROPOSED labels in the preserved source snapshots.
 | Level or role | Active rule |
 |---|---|
 | Principal | Michael Maillet, ultimate authority; actual ratification is recorded in APR-001 |
-| Constitution | Charter plus ratified AMD-001 and AMD-002; exact bytes/digests preserved |
+| Constitution | Charter plus ratified AMD-001 and AMD-002; AMD-003 ratified later by APR-005 and listed under `amendments`; exact bytes/digests preserved |
 | Standards | Evidence, safety, methodology and benchmark requirements below the constitution |
 | Declarations | Approved package/experiment contracts below standards |
 | Specifications | Versioned semantics and technical contracts below declarations |
@@ -36,7 +36,12 @@ historical DRAFT/PROPOSED labels in the preserved source snapshots.
   conditions; a routine delegation is not correspondence/release acceptance.
 - **Consequential external actions:** pushes/publication, payments, installations,
   remote source disclosure and signing credentials need separate exact-scope
-  authorization. No hosted CI; local-only checks remain mandatory.
+  authorization. No hosted CI; local-only checks remain mandatory. Pushing a
+  branch so the HP verification host can clone it is source control (AMD-003).
+- **Isolated tool installs:** APR-005 allows pinned installs only into a project
+  venv or toolchain directory, each recorded in the license and TCB registers
+  before use, and never during a gate run. System-wide installs still need a
+  separate exact-scope authorization.
 
 ## Disclosed approval identity
 

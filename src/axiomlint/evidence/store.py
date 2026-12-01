@@ -11,6 +11,8 @@ import stat
 from pathlib import Path
 from typing import Any
 
+from axiomlint.fsio import create_exclusive_nofollow, open_read_nofollow
+
 
 class IntegrityError(ValueError):
     """Corrupt content, unsafe path, or invalid digest."""
@@ -45,7 +47,7 @@ class ArtifactStore:
     def get(self, digest: str) -> bytes:
         path = self._path(digest)
         try:
-            fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            fd = open_read_nofollow(path)
             with os.fdopen(fd, "rb") as stream:
                 if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
                     raise IntegrityError("Artifact is not a regular file")
@@ -60,7 +62,7 @@ class ArtifactStore:
         digest = sha256(content)
         path = self._path(digest)
         try:
-            fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o444)
+            fd = create_exclusive_nofollow(path, 0o444)
         except FileExistsError:
             self.get(digest)
             return digest

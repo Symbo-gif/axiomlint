@@ -13,7 +13,14 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from axiomlint.evidence.store import sha256  # noqa: E402
 from axiomlint.schema import InvalidRecord, load_json, validate  # noqa: E402
-from local_check import command_inventory, source_identity  # noqa: E402
+from local_check import (  # noqa: E402
+    LOCAL_RUN_SCHEMA_VERSION, SOURCE_IDENTITY_ALGORITHM, command_inventory, source_identity,
+)
+
+# Pinned schema per supported manifest version. 0.2 runs (POSIX st_mode
+# algorithm) remain byte-verifiable as history but cannot be compared with the
+# current source, because their fingerprint algorithm is no longer computed.
+SCHEMAS = {"0.2": "schemas/local-run-0.2.schema.json", LOCAL_RUN_SCHEMA_VERSION: "schemas/local-run.schema.json"}
 
 
 def verify(directory: Path, root: Path = ROOT, check_current: bool = False) -> list[str]:
@@ -31,14 +38,18 @@ def verify(directory: Path, root: Path = ROOT, check_current: bool = False) -> l
         if not re.fullmatch(r"[0-9a-f]{64}", checksum) or sha256(content) != checksum:
             errors.append("Manifest checksum mismatch")
         manifest = load_json(manifest_path)
-        validate(manifest, load_json(root / "schemas/local-run.schema.json"))
+        version = manifest.get("schema_version") if isinstance(manifest, dict) else None
+        if version not in SCHEMAS:
+            raise InvalidRecord(f"Unsupported local-run schema version {version!r}")
+        pinned = root / SCHEMAS[version]
+        validate(manifest, load_json(pinned))
         snapshot = directory / "manifest.schema.json"
         if snapshot.is_symlink() or not snapshot.is_file():
             raise InvalidRecord("Missing or symlink schema snapshot")
         snapshot_bytes = snapshot.read_bytes()
         if sha256(snapshot_bytes) != manifest["manifest_schema_sha256"]:
             errors.append("Schema snapshot digest mismatch")
-        if snapshot_bytes != (root / "schemas/local-run.schema.json").read_bytes():
+        if snapshot_bytes != pinned.read_bytes():
             errors.append("Schema snapshot differs from supported pinned schema")
         if manifest["status"] != "PASS":
             errors.append("Run did not pass")
@@ -80,7 +91,9 @@ def verify(directory: Path, root: Path = ROOT, check_current: bool = False) -> l
                         errors.append("Empty, incomplete or all-skipped test execution")
                     elif manifest["kind"] == "ACCEPTANCE_CANDIDATE" and skipped != 0:
                         errors.append("Acceptance candidate test execution has skipped tests")
-        if check_current:
+        if check_current and manifest["source_identity_algorithm"] != SOURCE_IDENTITY_ALGORITHM:
+            errors.append("Historical source identity algorithm cannot be compared with current source")
+        elif check_current:
             commit, dirty, tree = source_identity(root)
             if (commit, dirty, tree) != (
                 manifest["commit"], manifest["dirty"], manifest["source_tree_sha256"],

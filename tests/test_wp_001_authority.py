@@ -19,7 +19,7 @@ class AuthorityRecordTests(unittest.TestCase):
         validate(self.record, self.schema)
 
     def test_authority_quote_is_not_an_invented_signature(self):
-        note = (ROOT / self.record["authority_evidence"]).read_text()
+        note = (ROOT / self.record["authority_evidence"]).read_text(encoding="utf-8")
         self.assertIn(self.record["user_statement"], note)
         self.assertIn("not an invented signature", note)
 
@@ -65,7 +65,7 @@ class AuthorityRecordTests(unittest.TestCase):
             validate({**self.record, "skip_s2": True}, self.schema)
 
     def test_author_review_is_labeled_not_s2(self):
-        content = (ROOT / "governance/reviews/WP-001-charter-adoption-review.md").read_text()
+        content = (ROOT / "governance/reviews/WP-001-charter-adoption-review.md").read_text(encoding="utf-8")
         self.assertIn("AUTHOR REVIEW, NOT INDEPENDENT S2", content)
 
     def test_delegation_does_not_break_governance_structure(self):

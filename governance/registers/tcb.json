@@ -37,5 +37,20 @@
     "disposition": "Await maintainer decision or later package evidence",
     "blocking_gate": "G0",
     "approval_ref": ""
+  },
+  {
+    "id": "TCB-004",
+    "category": "TCB",
+    "status": "PENDING",
+    "severity": "NA",
+    "owner": "Michael Maillet",
+    "summary": "HP OMEN Windows desktop verification host: Windows 11, Windows PowerShell 5.1, Python 3.14.0, Git 2.51.2 (Git for Windows); per-run scratch clone launcher",
+    "requirements": [],
+    "evidence": [
+      "governance/charter/AMD-003-hp-verification-host.md"
+    ],
+    "disposition": "Authorized as a verification host by APR-005; host integrity, toolchain provenance and license audit not performed. Isolated tool installs, when made, get their own TCB entries before use",
+    "blocking_gate": "G1",
+    "approval_ref": ""
   }
 ]

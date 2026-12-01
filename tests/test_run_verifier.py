@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from axiomlint.evidence.store import canonical_json, sha256
-from local_check import command_inventory
+from local_check import LOCAL_RUN_SCHEMA_VERSION, SOURCE_IDENTITY_ALGORITHM, command_inventory
 from verify_local_run import verify
 
 
@@ -26,8 +26,8 @@ class RunVerifierTests(unittest.TestCase):
                 "stderr_sha256": sha256(b""), "stdout_bytes": len(stdout), "stderr_bytes": 0,
             })
         self.manifest = {
-            "schema_version": "0.2", "run_id": "fixture-only", "kind": "DEVELOPMENT",
-            "source_identity_algorithm": "sha256-path-bytes-gitmode-v1",
+            "schema_version": LOCAL_RUN_SCHEMA_VERSION, "run_id": "fixture-only", "kind": "DEVELOPMENT",
+            "source_identity_algorithm": SOURCE_IDENTITY_ALGORITHM,
             "manifest_schema_sha256": sha256((ROOT / "schemas/local-run.schema.json").read_bytes()),
             "status": "PASS", "commit": "1" * 40, "dirty": False,
             "source_tree_sha256": "2" * 64, "source_tree_after_sha256": "2" * 64,
@@ -50,6 +50,45 @@ class RunVerifierTests(unittest.TestCase):
         (self.directory / "manifest.sha256").write_text(sha256(content) + "\n")
 
     def test_complete_fixture_passes_structural_integrity_only(self):
+        self.assertEqual(verify(self.directory), [])
+
+    def use_historical_0_2(self):
+        schema = (ROOT / "schemas/local-run-0.2.schema.json").read_bytes()
+        (self.directory / "manifest.schema.json").write_bytes(schema)
+        self.manifest.update(
+            schema_version="0.2", source_identity_algorithm="sha256-path-bytes-gitmode-v1",
+            manifest_schema_sha256=sha256(schema),
+        )
+        self.save()
+
+    def test_historical_0_2_run_remains_byte_verifiable(self):
+        self.use_historical_0_2()
+        self.assertEqual(verify(self.directory), [])
+
+    def test_historical_0_2_run_cannot_claim_current_source_match(self):
+        self.use_historical_0_2()
+        self.assertTrue(any("Historical source identity algorithm" in p
+                            for p in verify(self.directory, check_current=True)))
+
+    def test_historical_version_with_current_schema_snapshot_rejected(self):
+        self.use_historical_0_2()
+        current = (ROOT / "schemas/local-run.schema.json").read_bytes()
+        (self.directory / "manifest.schema.json").write_bytes(current)
+        self.assertTrue(any("Schema snapshot" in p for p in verify(self.directory)))
+
+    def test_current_version_with_old_algorithm_rejected(self):
+        self.manifest["source_identity_algorithm"] = "sha256-path-bytes-gitmode-v1"
+        self.save()
+        self.assertTrue(verify(self.directory))
+
+    def test_unknown_schema_version_rejected(self):
+        self.manifest["schema_version"] = "0.9"
+        self.save()
+        self.assertTrue(any("Unsupported local-run schema version" in p for p in verify(self.directory)))
+
+    def test_crlf_test_log_counts_are_read(self):
+        output = b"COUNTS discovered=3 executed=3 skipped=0\r\n"
+        self.set_test_counts(output, "ACCEPTANCE_CANDIDATE")
         self.assertEqual(verify(self.directory), [])
 
     def test_raw_log_corruption_detected(self):

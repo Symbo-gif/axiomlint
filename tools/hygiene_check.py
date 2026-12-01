@@ -11,6 +11,13 @@ sys.path.insert(0, str(ROOT / "src"))
 from axiomlint.schema import check_schema, load_json  # noqa: E402
 
 
+def host_absolute(target: str) -> bool:
+    """A host filesystem path (POSIX `/...`, Windows `C:/...`, UNC) is not a
+    repository link: it names a file on whichever machine authored the record,
+    so no checkout can verify it. Repository-relative links remain checked."""
+    return target.startswith(("/", "\\\\")) or bool(re.match(r"^[A-Za-z]:[\\/]", target))
+
+
 def check(root: Path) -> list[str]:
     errors: list[str] = []
     forbidden = [
@@ -20,7 +27,7 @@ def check(root: Path) -> list[str]:
     ]
     for path in forbidden:
         if path.exists():
-            errors.append(f"Hosted/pipeline configuration prohibited: {path.relative_to(root)}")
+            errors.append(f"Hosted/pipeline configuration prohibited: {path.relative_to(root).as_posix()}")
     schemas = list((root / "schemas").glob("*.schema.json"))
     if not schemas:
         errors.append("No schema files")
@@ -38,11 +45,11 @@ def check(root: Path) -> list[str]:
                 continue
             content = path.read_text(encoding="utf-8")
             for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", content):
-                if "://" in target or target.startswith("#"):
+                if "://" in target or target.startswith("#") or host_absolute(target):
                     continue
                 local = target.split("#", 1)[0]
                 if not (path.parent / local).exists():
-                    errors.append(f"{path.relative_to(root)}: broken link {target}")
+                    errors.append(f"{path.relative_to(root).as_posix()}: broken link {target}")
     return errors
 
 

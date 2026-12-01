@@ -66,9 +66,24 @@ class IntakeAndCliTests(unittest.TestCase):
             inventory(self.source)
 
     def test_fifo_source_rejected_without_blocking(self):
-        os.mkfifo(self.source)
+        # Windows has no filesystem FIFO; a directory is its available nonregular object.
+        if hasattr(os, "mkfifo"):
+            os.mkfifo(self.source)
+        else:
+            self.source.mkdir()
         with self.assertRaises(ValueError):
             inventory(self.source)
+
+    def test_directory_source_rejected_on_every_platform(self):
+        self.source.mkdir()
+        with self.assertRaises((ValueError, OSError)):
+            inventory(self.source)
+
+    def test_source_bytes_read_without_newline_translation(self):
+        self.source.write_bytes(b"def f() -> int:\r\n    return 1\r\n")
+        report = inventory(self.source)
+        from axiomlint.evidence.store import sha256
+        self.assertEqual(report["source_sha256"], sha256(b"def f() -> int:\r\n    return 1\r\n"))
 
     def test_execution_always_refuses(self):
         with self.assertRaises(ExecutionDisabled):

@@ -199,6 +199,25 @@ class GovernanceTests(unittest.TestCase):
         self.assert_problem("CLOSED without acceptance evidence")
         self.assert_problem("blocking finding/deviation unresolved")
 
+    def test_open_d2_for_a_later_package_does_not_reopen_closed_wp001(self):
+        rows = load_json(self.root / "governance/registers/deviations.json")
+        dev003 = next(r for r in rows if r["id"] == "DEV-003")
+        self.assertEqual((dev003["severity"], dev003["status"], dev003["blocking_gate"]),
+                         ("D2", "APPROVED", "WP-002"))
+        self.assertEqual(check(self.root), [])
+
+    def test_open_d2_naming_the_closed_package_still_blocks_it(self):
+        self.mutate("governance/registers/deviations.json",
+                    lambda rows: rows[-1].update(blocking_gate="WP-001"))
+        self.assert_problem("blocking finding/deviation unresolved")
+
+    def test_open_d2_on_a_stage_gate_blocks_every_closed_package(self):
+        for gate in ("G0", "G1", "S1_EXIT", "wp-002", "WP-002 "):
+            with self.subTest(gate=gate):
+                self.mutate("governance/registers/deviations.json",
+                            lambda rows: rows[-1].update(blocking_gate=gate))
+                self.assert_problem("blocking finding/deviation unresolved")
+
     def test_schema_keyword_escape_fails(self):
         self.mutate("schemas/project.schema.json", lambda x: x.update(**{"anyOf": [{}]}))
         self.assert_problem("Unsupported schema keywords")

@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "state": "ACTIVE_RATIFIED_BASELINE",
   "approval_record": "governance/approvals/APR-001-constitutional-ratification.json",
   "approval_record_sha256": "25b4a0f31271c5653301e948931aaa45b6a3219137006b954419b5b6f95fd585",
@@ -20,5 +20,14 @@
     }
   ],
   "delegation_grant": "governance/decisions/delegated-authority.json",
-  "delegation_rule": "governance/charter/AMD-002-delegated-decisions.md"
+  "delegation_rule": "governance/charter/AMD-002-delegated-decisions.md",
+  "amendments": [
+    {
+      "id": "AMD-003",
+      "path": "governance/charter/AMD-003-hp-verification-host.md",
+      "sha256": "920b77becfad7a8105508e560e6569b8a4c04385957be1530184aedb50e6f546",
+      "approval_record": "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.json",
+      "approval_record_sha256": "964c9c8c1804f0acdb5939c29df0f11d78099a7da35482ebde5fa25d9f635a17"
+    }
+  ]
 }

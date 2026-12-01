@@ -13,8 +13,10 @@ def inventory(path: Path) -> dict[str, Any]:
     """No source execution; not a hostile-input resource-isolated parser."""
     from axiomlint.evidence.store import sha256
 
-    # O_NOFOLLOW rejects the final symlink. Parent directories must be trusted.
-    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    from axiomlint.fsio import open_read_nofollow
+
+    # The final symlink is rejected on every platform. Parent directories must be trusted.
+    fd = open_read_nofollow(path, require_regular_before_open=True)
     with os.fdopen(fd, "rb") as stream:
         if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
             raise ValueError("Only regular files are accepted")
