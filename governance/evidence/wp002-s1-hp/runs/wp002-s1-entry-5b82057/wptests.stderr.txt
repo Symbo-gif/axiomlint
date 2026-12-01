@@ -1,0 +1,1 @@
+BLOCKED: WP-002 has no targeted executable tests (test_wp_002_*.py)
