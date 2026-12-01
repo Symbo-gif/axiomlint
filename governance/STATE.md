@@ -1,7 +1,7 @@
 # Current project state
 
 Constitution ratified. **WP-001 is CLOSED** under APR-003.
-**WP-002 is ACTIVE** under APR-004: S1 author delivery complete, awaiting independent S2.
+**WP-002 is ACTIVE** under APR-004: S2 PASS-WITH-FINDINGS; S3 remediation author delivery complete, awaiting independent S3 delta review.
 DEV-001 and DEV-002 are fully ratified and VERIFIED.
 AMD-003 (HP Windows desktop as an authorized local verification host) and
 isolated pinned tool installs were ratified by the principal in APR-005;
@@ -26,8 +26,14 @@ Constitutional gate G0 remains BLOCKED (requires accepted WP-001, WP-002, and WP
 ### WP-002: Requirements and standards crosswalk
 - **Status:** ACTIVE
 - **Scope Approval:** `governance/approvals/APR-004-wp002-activation.md` (APR-004)
-- **Active Stage:** S1 (Implementation): author delivery complete, awaiting independent S2.
-  Formal S1 exit, S2, readiness and closure are not claimed.
+- **Active Stage:** S3 (Finding-only remediation): author delivery complete, awaiting the
+  independent S3 delta review. Formal S1/S3 exit, finding verification, readiness and closure are not claimed.
+- **S2:** `governance/audits/WP-002/S2-report.md` (commit `522a969`), PASS-WITH-FINDINGS,
+  FIND-WP002-S2-001..010 (D2 x2, D3 x6, D4 x2), all PENDING independent verification.
+- **S3 scope and decisions:** APR-007, DEC-012 (DEV-004 accepted), DEC-013 (authority seal,
+  fail-closed authority loading, rollback links; seal first-use-bound by the author context)
+- **S3 record, handoff and closure table:** `governance/execution/WP-002/S3/record.json`, `handoff.md`,
+  `governance/findings/WP-002/closure-table.md`
 - **S1 scope and decisions:** APR-006, DEC-010, DEC-011 (with addenda 1 and 2)
 - **S1 record and handoff:** `governance/execution/WP-002/S1/record.json`, `handoff.md`
   (branch of record `wp/WP-002-S1-rebased-9b6f0a9`; S2 should start with DEC-011 addendum 2)

@@ -1,0 +1,125 @@
+{
+  "schema_version": "0.1",
+  "session_id": "SESSION-WP-002-S3",
+  "package": "WP-002",
+  "stage": "S3",
+  "actor": "Computer remediation author (WP-002 S1/S3 subagent of /root)",
+  "context_id": "/root/wp002_s1_author in conversation 65871d7d-a719-4d05-90b4-eec92002e7cc",
+  "independent": false,
+  "activity_boundary": "FINDINGS_ONLY",
+  "s2_auditor_context": "/root/wp002_s2_auditor",
+  "entry_commit": "522a9692cade171c4878d61673784d5712ffb9af",
+  "entry_note": "S2 audit commit from review/WP-002-S2, merged into the branch of record as a fast-forward (no rebase, no force); clean at entry",
+  "s2_reviewed_commit": "b68b2ac90412d4c2c7e490aa90f6155d5951a66b",
+  "branch_of_record": "wp/WP-002-S1-rebased-9b6f0a9",
+  "s3_commits": [
+    {
+      "commit": "29259aa7750b89b59a29f9e61b84350ba8b902b4",
+      "summary": "part A: remediation before the DEC-013 record and seal"
+    },
+    {
+      "commit": "ec8af24289aeb3586281946d2ac316e89bd46342",
+      "summary": "part B: DEC-013 JSON record, authority seal, third checker link, oracle digests"
+    },
+    {
+      "commit": "690e190e2d75433d32830a6d92535ae2acfe4d29",
+      "summary": "retain dev run 2; add pre-fix reproduction script"
+    },
+    {
+      "commit": "f119f33435f20bb1b3c3725b162895b94a2f3563",
+      "summary": "retain repro run 1 (INCONCLUSIVE); fix probe script"
+    }
+  ],
+  "exit_commit_note": "This record cannot contain its own commit hash. The final S3 commit is the commit that adds this file; the clean HP run retained in the following evidence commit identifies it and its source fingerprint",
+  "scope_authorization": "governance/approvals/APR-007-wp002-s3-scope.md",
+  "decisions": [
+    "governance/decisions/DEC-012-dev004-disposition.md",
+    "governance/decisions/DEC-013-authority-seal-and-rollback.md",
+    "governance/decisions/DEC-013-authority-seal-and-rollback.json"
+  ],
+  "frozen_brief": "governance/session-briefs/WP-002/S3.md",
+  "frozen_brief_sha256": "eb6041c480468fc7ede9fc5e58a24ca0cd29ecfb59c52b2bb9bd5dfc81c119b4",
+  "audit_report": "governance/audits/WP-002/S2-report.md",
+  "audit_findings": "governance/audits/WP-002/S2-findings.json",
+  "findings_addressed": [
+    "FIND-WP002-S2-001",
+    "FIND-WP002-S2-002",
+    "FIND-WP002-S2-003",
+    "FIND-WP002-S2-004",
+    "FIND-WP002-S2-005",
+    "FIND-WP002-S2-006",
+    "FIND-WP002-S2-007",
+    "FIND-WP002-S2-008",
+    "FIND-WP002-S2-009",
+    "FIND-WP002-S2-010"
+  ],
+  "closure_table": "governance/findings/WP-002/closure-table.md",
+  "requirement_changes": "governance/execution/WP-002/S3/requirement-changes.json",
+  "handoff": "governance/execution/WP-002/S3/handoff.md",
+  "author_delivery": "COMPLETE_AWAITING_INDEPENDENT_S3_DELTA_REVIEW",
+  "formal_session_status": "IN_PROGRESS",
+  "independent_delta_review": "NOT_PERFORMED",
+  "finding_verification": "PENDING_SEPARATE_CONTEXT",
+  "package_closure": "NOT_GRANTED",
+  "flags_for_delta_review": [
+    "The DEC-013 authority seal (governance/execution/WP-001/S1/authority-seal.json) was first-use-bound by the author context",
+    "Clause dispositions in governance/requirements/clause-inventory.json and the 61 added / 50 modified register rows are author judgement",
+    "The checker that guards the WP-001 S1 snapshot changed itself again (third chain link, DEC-013); the independent oracle is tests/test_wp_002_s3_oracle.py"
+  ],
+  "frozen_files": "governance/standards/requirements-and-baselines.md unchanged (APR-006, DEC-012); src/axiomlint/governance.py unchanged in S3",
+  "commands": [
+    [
+      "python",
+      "tools/check_session_briefs.py"
+    ],
+    [
+      "python",
+      "tools/run_wp_tests.py",
+      "WP-002"
+    ],
+    [
+      "python",
+      "tools/local_check.py"
+    ],
+    [
+      "python",
+      "tools/local_check.py",
+      "--require-clean"
+    ],
+    [
+      "python",
+      "tools/verify_local_run.py",
+      "artifacts/gates/RUN-ID",
+      "--check-current-source"
+    ],
+    [
+      "python",
+      "governance/evidence/wp002-s3-hp/prefix_repro.py",
+      "OLD_ROOT",
+      "NEW_ROOT",
+      "OUT_JSON"
+    ]
+  ],
+  "hp_runs": [
+    "governance/evidence/wp002-s3-hp/runs/wp002-s3-dev1-29259aa",
+    "governance/evidence/wp002-s3-hp/runs/wp002-s3-dev2-ec8af24",
+    "governance/evidence/wp002-s3-hp/runs/wp002-s3-repro1-690e190",
+    "governance/evidence/wp002-s3-hp/runs/wp002-s3-repro2-f119f33"
+  ],
+  "hp_runs_note": "dev1 and repro1 are failed runs and are retained; the final clean run is retained in a later evidence commit",
+  "residual_risks": [
+    "The untestable-wording lexicon cannot be complete (FIND-WP002-S2-007)",
+    "Clause extraction and dispositions depend on plan-clauses-v1 and author judgement (FIND-WP002-S2-001)",
+    "AMB-001..AMB-023 remain open human decisions, so traceability is INCONCLUSIVE, not PASS",
+    "Sandbox use was limited to py_compile, data-generation scripts and one ad-hoc check_model call; none of it is evidence (APR-006)"
+  ],
+  "constraints": [
+    "NO_HOSTED_CI",
+    "NO_SELF_APPROVED_READINESS",
+    "NO_INDEPENDENT_DELTA_REVIEW_CLAIM",
+    "NO_PACKAGE_OR_PHASE_CLOSURE",
+    "NO_G0_CLAIM",
+    "NO_STANDARDS_COMPLIANCE_OR_CERTIFICATION_CLAIM",
+    "SANDBOX_RUNS_ARE_NOT_EVIDENCE"
+  ]
+}

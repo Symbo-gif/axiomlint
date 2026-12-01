@@ -1,0 +1,41 @@
+# WP-002 S3 HP host runs
+
+These are the author's engineering observations from the HP OMEN Windows desktop,
+the verification host authorized by AMD-003/APR-005. They are not accepted
+benchmark results, human approvals, independent S3 delta reviews or Windows
+supported-platform verification (DEFER-006). Raw bytes are kept exactly as they
+were produced. The `.gitattributes` file here (copied from `../wp002-s1-hp/`)
+turns off line-ending conversion, so the CRLF logs keep their recorded digests.
+Failed and inconclusive runs are kept.
+
+## Gate runs
+
+The gate runs use the S1 launcher `../wp002-s1-hp/hp-run-wp002-v2.ps1`. Each run
+keeps a byte copy of the launcher and its SHA-256 (`launcher.ps1`,
+`launcher.sha256.txt`). Each run uses a fresh `%TEMP%\axiomlint-runs\<run-id>`
+directory and an `openssl` clone, and checks the expected HEAD. The host guard
+records `exclusivity.txt`; DEC-010 exit 4 means HOST_NOT_EXCLUSIVE. The scratch
+directory was deleted after each run was retrieved.
+
+| Run | Commit | Mode | Result |
+|---|---|---|---|
+| `wp002-s3-dev1-29259aa` | `29259aa` (part A, before DEC-013 record and seal) | dev | briefs 0, WP-002 tests 1, gate 1 (443 tests, 12 failures, 4 errors). Every failure comes from the part-B items that did not exist yet (DEC-013 JSON, seal, third checker link, oracle placeholders). Kept as a failed run. |
+| `wp002-s3-dev2-ec8af24` | `ec8af24` (part B) | dev | briefs 0, WP-002 tests 0 (165), gate 0 (443 tests, tests step 134.8 s), exclusive, no overlap |
+| clean run | final S3 commit | clean | retained in the next evidence commit (a run cannot be stored in the commit it verifies) |
+
+## Pre-fix reproduction runs
+
+`prefix_repro.py` reproduces each S2 finding on the S2-reviewed tree `522a969`
+and checks that the defect is absent on the remediated head. It runs from a
+fresh clone with a `git worktree` of `522a969`. The launcher used for each run
+is kept as `repro-launcher.ps1` in that run's directory. No timing in these runs
+is used as evidence.
+
+| Run | Commit | Result |
+|---|---|---|
+| `wp002-s3-repro1-690e190` | `690e190` | exit 1. Seven findings reproduced pre-fix and were absent post-fix. 002, 003 and 010 were INCONCLUSIVE because of defects in the probe script itself (wrong manifest path, unittest names resolved from the wrong directory, a substring that also matched the remediated wording). Kept as a failed run. |
+| `wp002-s3-repro2-f119f33` | `f119f33` | exit 0. All ten: REPRODUCED_PRE_FIX_AND_ABSENT_POST_FIX (`repro.json`) |
+
+Probes 005, 006 and 010 are static: they inspect code or data instead of running a
+scenario, and are weaker for that reason. The S2 HP adversarial runs
+(`../wp002-s2-hp/`) remain the primary reproduction of the findings.

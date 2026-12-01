@@ -1,0 +1,183 @@
+{
+  "old_root": "C:\\Users\\there\\AppData\\Local\\Temp\\axiomlint-runs\\wp002-s3-repro2-f119f33\\old",
+  "new_root": "C:\\Users\\there\\AppData\\Local\\Temp\\axiomlint-runs\\wp002-s3-repro2-f119f33\\new",
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "results": [
+    {
+      "finding": "FIND-WP002-S2-001",
+      "probe": "dynamic: drop the only register row carrying a mandatory plan clause (reverse links and history kept consistent); traceability reports no error",
+      "old": {
+        "present": true,
+        "baseline_errors": [],
+        "errors_after_drop": []
+      },
+      "new": {
+        "present": false,
+        "baseline_errors": [],
+        "errors_after_drop": [
+          "clause-coverage: CL-100 names unknown requirement REQ-SAFE-002",
+          "clause-coverage: CL-143 names unknown requirement REQ-SAFE-002",
+          "clause-coverage: CL-144 names unknown requirement REQ-SAFE-002"
+        ]
+      },
+      "verdict": "REPRODUCED_PRE_FIX_AND_ABSENT_POST_FIX"
+    },
+    {
+      "finding": "FIND-WP002-S2-002",
+      "probe": "dynamic: S2 case C03, widen DEC-008 in place to cover methodology.md; delivery checker reports no error",
+      "old": {
+        "present": true,
+        "errors": []
+      },
+      "new": {
+        "present": false,
+        "errors": [
+          "S1 authority record bytes differ from the seal (rewritten in place): governance/decisions/DEC-008-amd003-control-changes.json"
+        ]
+      },
+      "verdict": "REPRODUCED_PRE_FIX_AND_ABSENT_POST_FIX"
+    },
+    {
+      "finding": "FIND-WP002-S2-003",
+      "probe": "dynamic: S2 case C04, extra '9.9' map entry in governance.py with DEC-011 and the chain rewritten to match; the narrowness test passes",
+      "old": {
+        "present": true,
+        "test": "test_wp_002_dec011.GovernanceSchemaMapTests.test_governance_py_differs_from_dec008_bytes_only_in_the_map",
+        "rc": 0,
+        "tail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.007s\n\nOK\n"
+      },
+      "new": {
+        "present": false,
+        "test": "test_wp_002_s3_chain.GovernancePyNarrownessTests",
+        "rc": 1,
+        "tail": ".EF\n======================================================================\nERROR: test_detects_a_second_change (test_wp_002_s3_chain.GovernancePyNarrownessTests.test_detects_a_second_change)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\tmpij3lln1u\\repo\\tests\\test_wp_002_s3_chain.py\", line 305, in test_detects_a_second_change\n    i = lines.index(DEC011_MAP_LINE.encode(\"utf-8\"))\nValueError: list.index(x): x not in list\n\n======================================================================\nFAIL: test_only_the_approved_map_line_differs_from_dec008_bytes (test_wp_002_s3_chain.GovernancePyNarrownessTests.test_only_the_approved_map_line_differs_from_dec008_bytes)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\tmpij3lln1u\\repo\\tests\\test_wp_002_s3_chain.py\", line 287, in test_only_the_approved_map_line_differs_from_dec008_bytes\n    self.assertEqual(len(hits), 1, \"approved DEC-011 map line must appear exactly once\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 1 : approved DEC-011 map line must appear exactly once\n\n----------------------------------------------------------------------\nRan 3 tests in 0.008s\n\nFAILED (failures=1, errors=1)\n"
+      },
+      "verdict": "REPRODUCED_PRE_FIX_AND_ABSENT_POST_FIX"
+    },
+    {
+      "finding": "FIND-WP002-S2-004",
+      "probe": "dynamic: S2 case C06, schema-invalid JSON evidence with superseded_files on an APPROVED decision; delivery checker reports no error",
+      "old": {
+        "present": true,
+        "errors": [
+          "DEC-950: invalid repository reference ''"
+        ]
+      },
+      "new": {
+        "present": false,
+        "errors": [
+          "DEC-950: invalid repository reference ''",
+          "S1 supersession authority invalid: governance/decisions/DEC-950-repro.json: $: missing ['basis_review', 'conversation', 'decided_by', 'decision', 'decision_mode', 'decision_text', 'delegation_basis', 'not_approved', 'recorded_by', 'schema_version', 'signature_claim']"
+        ]
+      },
+      "verdict": "REPRODUCED_PRE_FIX_AND_ABSENT_POST_FIX"
+    },
+    {
+      "finding": "FIND-WP002-S2-005",
+      "probe": "static: no test module outside the delivery checker pins the checker's current digest",
+      "old": {
+        "present": true,
+        "checker_sha256": "82da82a70f8c8a4b967fbead38d577131f7a6a9ff9a4585430f94aa2bab48a43",
+        "independent_pinning_tests": []
+      },
+      "new": {
+        "present": false,
+        "checker_sha256": "e417632d9b0f420c10d3af7228f07f135df0577eda2792a482e655f9c011a7ae",
+        "independent_pinning_tests": [
+          "test_wp_002_s3_oracle.py"
+        ]
+      },
+      "verdict": "REPRODUCED_PRE_FIX_AND_ABSENT_POST_FIX"
+    },
+    {
+      "finding": "FIND-WP002-S2-006",
+      "probe": "static: the supersessions schema has no rollback field, so a restore to earlier approved bytes cannot be recorded",
+      "old": {
+        "present": true,
+        "supersessions_schema_version": "0.2"
+      },
+      "new": {
+        "present": false,
+        "supersessions_schema_version": "0.3"
+      },
+      "verdict": "REPRODUCED_PRE_FIX_AND_ABSENT_POST_FIX"
+    },
+    {
+      "finding": "FIND-WP002-S2-007",
+      "probe": "dynamic: vague_terms() misses S2 words (safe, rigorous, complete, calibrated, appropriately, acceptably); acceptance-field scanning is covered by tests, not this probe",
+      "old": {
+        "present": true,
+        "found": [
+          "adequate"
+        ],
+        "missing": [
+          "acceptably",
+          "appropriately",
+          "calibrated",
+          "complete",
+          "rigorous",
+          "safe"
+        ]
+      },
+      "new": {
+        "present": false,
+        "found": [
+          "acceptably",
+          "adequate",
+          "appropriately",
+          "calibrated",
+          "complete",
+          "rigorous",
+          "safe"
+        ],
+        "missing": []
+      },
+      "verdict": "REPRODUCED_PRE_FIX_AND_ABSENT_POST_FIX"
+    },
+    {
+      "finding": "FIND-WP002-S2-008",
+      "probe": "dynamic: S2 case T03, the retained 0.5 run fails verification once the gate constant changes to 900 s",
+      "old": {
+        "present": true,
+        "errors": [
+          "tests: timeout 600 s differs from the gate's 900 s"
+        ]
+      },
+      "new": {
+        "present": false,
+        "errors": []
+      },
+      "verdict": "REPRODUCED_PRE_FIX_AND_ABSENT_POST_FIX"
+    },
+    {
+      "finding": "FIND-WP002-S2-009",
+      "probe": "dynamic: S2 case T02, a resealed 0.5 manifest with a 450 s tests step verifies; the gate has no stop-rule status",
+      "old": {
+        "present": true,
+        "errors": [],
+        "gate_stop_rule": false
+      },
+      "new": {
+        "present": false,
+        "errors": [
+          "tests: STOP_RULE_EXCEEDED wall time 450.0 s is over the 300 s stop rule (DEC-011)"
+        ],
+        "gate_stop_rule": true
+      },
+      "verdict": "REPRODUCED_PRE_FIX_AND_ABSENT_POST_FIX"
+    },
+    {
+      "finding": "FIND-WP002-S2-010",
+      "probe": "static: REQ-FUNC-006 lists abstention reasons as a closed list ('records one reason from')",
+      "old": {
+        "present": true,
+        "statement": "Every abstention records one reason from: unsupported semantics, insufficient specification, conflicting evidence, timeout or untrusted execution."
+      },
+      "new": {
+        "present": false,
+        "statement": "Every abstention records at least one reason from the abstention-reason registry, which initially contains unsupported semantics, insufficient specification, conflicting evidence, timeout and untrusted execution; further reasons are added only by a recorded decision."
+      },
+      "verdict": "REPRODUCED_PRE_FIX_AND_ABSENT_POST_FIX"
+    }
+  ]
+}
