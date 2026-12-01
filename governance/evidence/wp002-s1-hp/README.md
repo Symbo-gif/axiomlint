@@ -62,6 +62,22 @@ returned zip SHA-256 `19ad27ef9e5954bcdeeaf99cee46bee19aac2b15c9cfc64e7df6d2044f
 (the zip was compared and then removed; its unpacked contents are kept).
 The test step took 110.212 s (unittest reported 109.962 s), which is over the 110 s stop limit.
 
+## Launcher v2 (DEC-010 addendum 1)
+
+`hp-run-wp002-v2.ps1` is v1 with a host-exclusivity guard added. Before
+cloning, it lists every other run directory under `%TEMP%\axiomlint-runs` and
+`%TEMP%\axiomlint-review`:
+
+- A directory with no `DONE` file and a write in the last 30 minutes is an
+  active run. The launcher refuses with `HOST_NOT_EXCLUSIVE` and exits 4.
+- An older directory with no `DONE` file is stale. It is recorded as
+  `STALE_NOT_DELETED` and left in place.
+
+At the end of the run, it records any other run directory written to during the
+run as `OVERLAP_DURING_RUN`. Everything goes to `exclusivity.txt`. Under the
+addendum, timings from a run that overlapped another run are not evidence for or
+against the stop rule.
+
 ## Host contention
 
 The HP host is shared with the AMD-003 author context. Its run manifests on this
