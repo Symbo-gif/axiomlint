@@ -53,5 +53,26 @@
     "disposition": "Raw runs and the failing pre-fix baseline retained; same author context and host user, not independent verification, not Windows supported-platform verification; laptop comparison pending under DEV-003",
     "blocking_gate": "G1",
     "approval_ref": ""
+  },
+  {
+    "id": "EVID-HP-002",
+    "category": "EVIDENCE",
+    "status": "PENDING",
+    "severity": "NA",
+    "owner": "Michael Maillet",
+    "summary": "Author HP Windows host gate at remediation commit bd62901 from a fresh clone with hp-run-v2.ps1: DEVELOPMENT and --require-clean ACCEPTANCE_CANDIDATE runs PASS, 274 tests, zero failures or skips; verifier PASS with current source; source identity v3, schema 0.4",
+    "requirements": [
+      "REQ-EVID-003",
+      "REQ-LOCAL-001"
+    ],
+    "evidence": [
+      "governance/evidence/hp-host-verification/README.md",
+      "governance/evidence/hp-host-verification/runs/amd003-bd62901-1/gates/20261201T035028Z-903f132e8f5c/manifest.json",
+      "governance/evidence/hp-host-verification/runs/amd003-bd62901-1/gates/20261201T034856Z-d35b23e41408/manifest.json",
+      "governance/evidence/hp-host-verification/runs/amd003-bd62901-1/launcher/verify.stdout.txt"
+    ],
+    "disposition": "Raw runs retained; same author context and host user, not independent verification of the FIND-AMD3 remediation or of the v3 algorithm, not Windows supported-platform verification",
+    "blocking_gate": "G1",
+    "approval_ref": ""
   }
 ]
