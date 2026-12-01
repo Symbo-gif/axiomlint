@@ -52,5 +52,25 @@
     "disposition": "Principal approved the host change and isolated installs in APR-005. HP portion independently verified by the separate reviewer at 5b82057 (review commit f020419, PASS-WITH-FINDINGS): fresh-clone --require-clean gate 255/255, verifier PASS, preserved author runs byte-verified, v2 fingerprint sound for clean trees and equal on HP and a Linux clone. Still open: laptop-versus-HP fingerprint comparison for the same commit once the laptop is reachable, and independent verification of the review-finding remediation (FIND-AMD3-001..007), including the v3 fingerprint (sha256-path-bytes-gitindex-mode-v3). Overall status stays APPROVED, not VERIFIED, and blocks WP-002 closure",
     "blocking_gate": "WP-002",
     "approval_ref": "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.md"
+  },
+  {
+    "id": "DEV-004",
+    "category": "DEVIATION",
+    "status": "OPEN",
+    "severity": "D3",
+    "owner": "Michael Maillet",
+    "summary": "WP-002 baseline rules (owner, scope, version, approval, replacement) live in governance/requirements/baseline-history.json and are enforced by src/axiomlint/traceability.py, not written into the frozen governance/standards/requirements-and-baselines.md",
+    "requirements": [
+      "REQ-GOV-005",
+      "REQ-TRACE-005"
+    ],
+    "evidence": [
+      "governance/approvals/APR-006-wp002-s1-scope.md",
+      "governance/requirements/baseline-history.json",
+      "src/axiomlint/traceability.py"
+    ],
+    "disposition": "Location deviation directed by APR-006 ruling 1; recorded for S2 scrutiny. Not approved as a closure deviation",
+    "blocking_gate": "G0",
+    "approval_ref": ""
   }
 ]

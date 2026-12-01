@@ -138,5 +138,25 @@
     "disposition": "Replaces APR-005 as authority for both control changes (review F-1). Checker binds each supersession to this record's per-file scope. Not approved: any closure, S1-S4 order, independence or evidence-tier change, other frozen files",
     "blocking_gate": "G0",
     "approval_ref": "governance/decisions/DEC-008-amd003-control-changes.md"
+  },
+  {
+    "id": "DEC-009",
+    "category": "DECISION",
+    "status": "APPROVED",
+    "severity": "NA",
+    "owner": "Michael Maillet",
+    "summary": "Principal approval of the WP-002 S1 file-level scope with six rulings: frozen requirements-and-baselines.md, governance.py untouched, schema 0.1 to 0.2 with prior bytes kept, SLSA v1.2 governing target, 110 s test-step stop rule, sandbox run not evidence",
+    "requirements": [
+      "REQ-GOV-005",
+      "REQ-TRACE-005",
+      "REQ-TRACE-007"
+    ],
+    "evidence": [
+      "governance/execution/WP-002/S1/declaration.md",
+      "governance/approvals/APR-006-wp002-s1-scope.md"
+    ],
+    "disposition": "S1 scope only. Not approved: S2, readiness, closure, any G0 claim, any standards-compliance claim, edits to frozen files",
+    "blocking_gate": "G0",
+    "approval_ref": "governance/approvals/APR-006-wp002-s1-scope.md"
   }
 ]

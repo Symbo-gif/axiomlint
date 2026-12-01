@@ -63,5 +63,22 @@
     "disposition": "Await maintainer decision or later package evidence",
     "blocking_gate": "G8",
     "approval_ref": ""
+  },
+  {
+    "id": "RISK-006",
+    "category": "RISK",
+    "status": "OPEN",
+    "severity": "D3",
+    "owner": "Michael Maillet",
+    "summary": "The local gate test step runs close to its fixed 120 s timeout on the HP host (100.7 s at the WP-002 S1 entry baseline); new tests could push it over",
+    "requirements": [
+      "REQ-LOCAL-001"
+    ],
+    "evidence": [
+      "governance/evidence/wp002-s1-hp/README.md"
+    ],
+    "disposition": "APR-006 ruling 5: stop and report if the test step exceeds 110 s; the timeout is not changed. WP-002 tests use an in-memory view instead of repository copies",
+    "blocking_gate": "G1",
+    "approval_ref": ""
   }
 ]

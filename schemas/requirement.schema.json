@@ -1,7 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:axiomlint:foundation:requirement:0.1",
+  "$id": "urn:axiomlint:foundation:requirement:0.2",
   "title": "AxiomLint foundation requirement",
+  "description": "Requirement record 0.2 (WP-002). Version 0.1 is kept as requirement-0.1.schema.json for the prior baseline.",
   "type": "object",
   "properties": {
     "id": {
@@ -51,6 +52,68 @@
         "minLength": 1
       },
       "minItems": 0
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "FUNCTIONAL",
+        "SECURITY",
+        "EVIDENCE",
+        "PRIVACY",
+        "ACCESSIBILITY",
+        "INTEROPERABILITY",
+        "REPRODUCIBILITY",
+        "PERFORMANCE",
+        "BENCHMARK",
+        "GOVERNANCE",
+        "LICENSING",
+        "SAFETY",
+        "SEMANTICS"
+      ]
+    },
+    "obligation": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "MANDATORY",
+        "OPTIONAL"
+      ]
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verification_method": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "TEST",
+        "INSPECTION",
+        "ANALYSIS",
+        "DEMONSTRATION",
+        "REVIEW"
+      ]
+    },
+    "acceptance": {
+      "type": "string",
+      "minLength": 1
+    },
+    "human_decision": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "NONE",
+        "REQUIRED"
+      ]
+    },
+    "source_sections": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
     }
   },
   "required": [
@@ -62,7 +125,14 @@
     "package",
     "status",
     "verification",
-    "evidence"
+    "evidence",
+    "category",
+    "obligation",
+    "statement",
+    "verification_method",
+    "acceptance",
+    "human_decision",
+    "source_sections"
   ],
   "additionalProperties": false
 }

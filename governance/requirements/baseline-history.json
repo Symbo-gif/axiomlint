@@ -1,0 +1,1370 @@
+{
+  "schema_version": "0.1",
+  "kind": "REQUIREMENT_BASELINE_HISTORY",
+  "baselines": [
+    {
+      "version": "0.1",
+      "path": "governance/requirements/baselines/requirements-0.1.json",
+      "sha256": "5ccae1428103cb91c74115066ec474858e95aae49a5c8e84a21beef1c92fb742",
+      "bytes": 7771,
+      "status": "SUPERSEDED",
+      "source_commit": "5b820578af66f542c3468f9d68d7e228b6426c11",
+      "superseded_by": "0.2",
+      "owner": "Michael Maillet",
+      "scope": "16 foundation seed requirements created during WP-001 bootstrap; not a full plan derivation",
+      "approval_ref": "governance/approvals/APR-001-constitutional-ratification.md",
+      "replacement_rule": "Replaced only by a WP-002 baseline that keeps these bytes, declares every ADDED/MODIFIED/RETIRED ID and passes the traceability check",
+      "decision_refs": [
+        "governance/approvals/APR-001-constitutional-ratification.md",
+        "governance/approvals/APR-004-wp002-activation.md"
+      ]
+    },
+    {
+      "version": "0.2",
+      "path": "governance/requirements/requirements.json",
+      "sha256": "cb7e7ca6736f1c786bea0a8c3c6c07486dc9f8da14b35b60401c2eee8af8b209",
+      "bytes": 133372,
+      "status": "DRAFT",
+      "source_commit": "",
+      "superseded_by": "",
+      "owner": "Michael Maillet",
+      "scope": "WP-002 S1 author derivation from every plan section; new rows DRAFT unless evidence cited; not approved",
+      "approval_ref": "",
+      "replacement_rule": "Becomes APPROVED only by a recorded S4/closure decision after independent S2; any edit before then updates this entry and the 0.1->0.2 change list",
+      "decision_refs": [
+        "governance/approvals/APR-006-wp002-s1-scope.md"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "from_version": "0.1",
+      "to_version": "0.2",
+      "decision_refs": [
+        "governance/approvals/APR-006-wp002-s1-scope.md"
+      ],
+      "changes": [
+        {
+          "id": "REQ-GOV-001",
+          "change": "MODIFIED",
+          "prior_sha256": "94d1fde2feb1d78a746b618f26dd1f82dd1f66a1793d252a4197411b8bf78cb6",
+          "current_sha256": "32ca686bc0e77bfad0547314f659446f6776c7a07a9a118a953f950548dc6df4",
+          "reason": "Schema 0.2 fields added (category, obligation, statement, verification_method, acceptance, human_decision, source_sections); 0.1 field values unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GOV-002",
+          "change": "MODIFIED",
+          "prior_sha256": "17f5abd60cf2911aaf55f4e0e80a4f2115799d910e6d1773673a1bfc047816f4",
+          "current_sha256": "988345a2203ffc5b5aa47440dce7486634cb75918bc0d34e61b4413d708ae9a6",
+          "reason": "Schema 0.2 fields added (category, obligation, statement, verification_method, acceptance, human_decision, source_sections); 0.1 field values unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GOV-003",
+          "change": "MODIFIED",
+          "prior_sha256": "7fd695a8b4b320902b348fb2454191149f7553913fe9d2eb91867ec11e0728da",
+          "current_sha256": "eebc0b8e08b30337d2199dd86e0f9ad27225991fe61d23e1084142d4f988a73b",
+          "reason": "Schema 0.2 fields added (category, obligation, statement, verification_method, acceptance, human_decision, source_sections); 0.1 field values unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-LOCAL-001",
+          "change": "MODIFIED",
+          "prior_sha256": "38a2727b8f5cb9f94656f3d3115cb97e41a423e2ed96c64a082e65d1616feabe",
+          "current_sha256": "7585b5f1dd78bbd622ad284b286b6ae78253acc2e0a95bfd331b3d07cd0bb438",
+          "reason": "Schema 0.2 fields added (category, obligation, statement, verification_method, acceptance, human_decision, source_sections); 0.1 field values unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-001",
+          "change": "MODIFIED",
+          "prior_sha256": "826ccfb02b8d939899be6c32805638c98be66d83583f57c6987737665e813061",
+          "current_sha256": "72a6385bab9f9407b7f79e5d338d141300cf11a4732bf65bd29468463498cc1c",
+          "reason": "Schema 0.2 fields added (category, obligation, statement, verification_method, acceptance, human_decision, source_sections); 0.1 field values unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-002",
+          "change": "MODIFIED",
+          "prior_sha256": "a2b6476e21bcc1cae4c51c480167b43b38d0ab8e6095b3c3b51577d591f70d35",
+          "current_sha256": "94ded6d7b555b506e1a7435a9610cd9d1248f3b2a4b6d581fef4447b32bebafe",
+          "reason": "Schema 0.2 fields added (category, obligation, statement, verification_method, acceptance, human_decision, source_sections); 0.1 field values unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-003",
+          "change": "MODIFIED",
+          "prior_sha256": "cbd8ca2ef5c727fb7509eca707a764f51d922e34c83d49d9b05e6b1ad22cb380",
+          "current_sha256": "1c90ecd69de5c76933ed5766532616754d609d9a02490f5a5470b4f85e560fb2",
+          "reason": "Schema 0.2 fields added (category, obligation, statement, verification_method, acceptance, human_decision, source_sections); 0.1 field values unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SAFE-001",
+          "change": "MODIFIED",
+          "prior_sha256": "fc572f4b76ef007cda0e089cfe7758f0fe5327d314b57f00b2f1b2ab59eb42ae",
+          "current_sha256": "3b8cda8cd2be5cd5a3b458a8cf23301dd6de3ab8918d4708ae2638fb5b1cf25f",
+          "reason": "Schema 0.2 fields added (category, obligation, statement, verification_method, acceptance, human_decision, source_sections); 0.1 field values unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-INTAKE-001",
+          "change": "MODIFIED",
+          "prior_sha256": "7c6bb7addeeec8f95527b5b3284ec53081a8c19c0e950a978ce8521a2d361ce7",
+          "current_sha256": "0bfb0c0566d773faa20fe6a923efcdd461176dc31d41520219ee1a9ab408cdd1",
+          "reason": "Schema 0.2 fields added (category, obligation, statement, verification_method, acceptance, human_decision, source_sections); 0.1 field values unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-CLAIM-001",
+          "change": "MODIFIED",
+          "prior_sha256": "575c839773580932051ba5a65f9ff0b793cd2e4fc6063ee6f69291f7285e7d97",
+          "current_sha256": "6e10eb324c462684b47c56733e834c9a70236910d964d4bdf9c09382c0c998aa",
+          "reason": "Schema 0.2 fields added (category, obligation, statement, verification_method, acceptance, human_decision, source_sections); 0.1 field values unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SEM-001",
+          "change": "MODIFIED",
+          "prior_sha256": "c41bb2afd9d043aa5d90dc54fc815dfd4634ac55d0348d99a3bd574776d83756",
+          "current_sha256": "08414dcc3c6a8911654d17753f0ce92702844dbedff2f611cf2f4f125b50f5b8",
+          "reason": "Schema 0.2 fields added (category, obligation, statement, verification_method, acceptance, human_decision, source_sections); 0.1 field values unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-PRIV-001",
+          "change": "MODIFIED",
+          "prior_sha256": "bc6df757e219837c2082c0a85e4176b825e5ad580593378296f7150d5287a982",
+          "current_sha256": "15bef57f3c68e26dbe2d840aaf88e4564c53b13407dddec90f1bf51c0081b502",
+          "reason": "Schema 0.2 fields added (category, obligation, statement, verification_method, acceptance, human_decision, source_sections); 0.1 field values unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-001",
+          "change": "MODIFIED",
+          "prior_sha256": "c15004657fe0962cb8f805ca975bb1332afadae9ba2f7086c56bc60b6f1f0c69",
+          "current_sha256": "222524843464b5a5b8a972d1f935b274563fc019ac34ac52519cbf20a711406e",
+          "reason": "Schema 0.2 fields added (category, obligation, statement, verification_method, acceptance, human_decision, source_sections); 0.1 field values unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-LIC-001",
+          "change": "MODIFIED",
+          "prior_sha256": "09241c78e5655d8b6f9baf858657dcb0e45985b96764ceffd4567a80b903a495",
+          "current_sha256": "6f9ad476c5ce471cc9f55b2adbe3162844028a5e032cea48be6769f385c5b434",
+          "reason": "Schema 0.2 fields added (category, obligation, statement, verification_method, acceptance, human_decision, source_sections); 0.1 field values unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ENV-001",
+          "change": "MODIFIED",
+          "prior_sha256": "b55d1eecd997d5890291cf8ff018374919b60f826659d1317eebf70eec369e85",
+          "current_sha256": "50f05811699e084011e456e57d8795a20b02bb7863631b4232afd3764b7264bb",
+          "reason": "Schema 0.2 fields added (category, obligation, statement, verification_method, acceptance, human_decision, source_sections); 0.1 field values unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-RELEASE-001",
+          "change": "MODIFIED",
+          "prior_sha256": "49895e407dcfa7f37362d4782d31e5f746fe10720964d1086c6b5118b3475034",
+          "current_sha256": "d30a9669520b532d7c5f5604ad0d495ab14138163825c9b4138b71d211e4cf9c",
+          "reason": "Schema 0.2 fields added (category, obligation, statement, verification_method, acceptance, human_decision, source_sections); 0.1 field values unchanged",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-FUNC-001",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "8842a5205d76d48a20baf8980502dfb3a1932be107b63cfc718dcea36cb14956",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-FUNC-002",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "8ade215afa29ef3f6e04c6a1b70757fa8e0af38ee0bf0ec61a496941f87a3c1f",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-FUNC-003",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "79666c9fd2408d708e93df46c5e204eae057ca08913b07aa28bf2057b37d0731",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-CLAIM-002",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "97b7613beee8de3021f78dd657d27f2bf0eada7244530367c7b4c120ae3e23c2",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-CLAIM-003",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "72e41b491c51d56b2f46b5057562ea842c944f34d15ae9eee6586d2b1e84c9b6",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-CLAIM-004",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "c4660db184b7751006a931d9e1759a2839782f28367440b54781183c4683164a",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-CLAIM-005",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "e1308b7c6cdb7311f065d966e153b181e92e2c970b589a04c6ccdeafd3c71b78",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-CLAIM-006",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "ef1df4c5492e6b0f4e9997026254331fd1918192fcaa8593ba1414089e42bb66",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-CLAIM-007",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "0781bd2bcee7b82ceea30a8fc25f3abb81e58121280d134597e7128bff1e5e82",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-CLAIM-008",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "d514ffefe3fa2aa7728a12dfa76ecb4717815095d63224d83c0f9c56b49ad6c4",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GOV-004",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "a2d1865f00b4d9fc77a84297ab0f10247f2b139465c911a5f72615b23f8ade4b",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GOV-005",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "b7234071a410c5e38b7dba1b939098f09cb5bfcf1cd8441689b6f271e281b46e",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SEC-001",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "ea264ca8973a3b295b5ce5a209325e0a8aca08969ec596e6161d7cf28007d8bf",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SEC-002",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "4be3cc27b9b928b5e85775801faec3675ab9622e28ea4ca9210e47dc1907940a",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-INTEROP-001",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "503fb9922defa2586e979886316c490d0f6c243277f8d04d437674245d4a5554",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-INTEROP-002",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "138a94ea5b5a08e3f1bdd392aa8404d4e1a426526bee116b360bda9e0ccbd857",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-FUNC-004",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "968175cd253c40c2235916cd6330cc916046dd9171eed282321cdd5135d3c96a",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-004",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "c097bb4cac55a15143499e7e4a075a274c3a03f92f6d8e8a41a3eedb3020a0ba",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-100",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "f0f186066f7ca179eb8eb0dc8e794d945a69ca0de3a376aa2dbcf85d7f83de86",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-101",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "ce6a6ebc632b813c46c3db6ea226195ebb2f7672becdfabd9716372820612668",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-102",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "ceb4a9bfe6f54fce74523f33cd4b8dbc628b20917da8cf9ba8a53a1ce4e07aa2",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-103",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "9b6b9f388c0c659cb45561c4358041cd44d658f530aac263f37b9a28451b6913",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-104",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "0e071864f5074ab3ed3afa54cd28fbed07d4a551282bf61900e24e0794dd007f",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-105",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "7d27b5415ad38d1c1d3454c533590f91463d141f3e44bac133246415e3204993",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-106",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "48999a22bcfb1ec6a79aec7e2640bb88a30807f2557b986b664f290d6088364d",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-005",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "22381da6eef7afde6899cbafbc40e202e1fa393718f4cd397eb3b872de43d952",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-REPRO-001",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "f7801bdf6e64d179035b1228483e24ce4076ad630078baffada2c663caf3a972",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-REPRO-002",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "5501c57a2e7a7d0440fc7659ef1e1f1941f37b190434a0dbda66b830fdb7ecd4",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-006",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "9a4a5bc3abd81b6dd7e1a1a99cc2af20ee787524a65f0258cf3fd0a95aa98007",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-007",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "831267debfd0dfb5644e4e0176d8eccaab95eeb2fb72b18ab3e4c4652e069d04",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-LIC-002",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "bacc9afc39df25b084844d838a9a10c8d5e5e8183ab92d2163a3e42ecdb1afd8",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-LIC-003",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "d2844eb5807d78f0a7ccd6c249af7a402c02189c7c7daffdc5343a119cad7a4b",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-LIC-004",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "af43328595b8c94df9a674b9ce2b6991cb378e69f7d4c6e12c5f7524df1e2c99",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-FUNC-005",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "7c3815c41af2abea0c93e3bbec4c2e0c5b5566f567e12e4d986a40101072e832",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-REPRO-003",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "a9a55532f004d9b7b72b063de0604252e0b81637e4d4cbe324628fcee5ab7ab5",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-LIC-005",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "8169d84ace5168517ca7b40e07142837e0510fc6a3a66fd69d131a6d6d55d0a0",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-INTEROP-003",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "aae5d6c0576d5f908257994b71af851530dc42e58351dcd85ceb635572df98cb",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-INTEROP-004",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "d089ecbaf5f6ede66266a8a5fca0bfca791e755d73e1c185c4e7787fcd95b517",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-REPRO-004",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "8433964d3c60c59889465ed27585ba326cd1d35b906812331e59476dc774621b",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-REPRO-005",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "04661030dde5a7059ba582e77b99b7c872554d92210dd6e18ec729a00700e427",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SEC-003",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "596ee316597ee950e6905b3ee351a265f4d0ed0b55b4f372fbc6e3e338ea728a",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SEM-002",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "08f961d5f84d8ac76940ce1fe520352abadddf54f74ce93e550bc9b4eff8a459",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SPEC-001",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "2f36bc7102a3e17ea79255ec963731668a11ab11c075f7eb1022b625f7bb6a84",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SPEC-002",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "f994b4ac00df93564c8823e093050b5492a86a76e48dd2a80dc01b832788c7fa",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SEC-004",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "236b57073c5633a9428263224bab90c4e505345de9e221721f09271881fcb031",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-008",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "329173e5930a2ae074c85d369ecb45c8f43cd4ff4a71f8f7bf2bcb31480ab2cd",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-009",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "3a3e150bfae7ad7edb496eee2dab74575fd0d5767e0fb74ff733b12f3d287b2d",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SAFE-002",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "01e6f9acf72ebb026716b54f36dff8e2319245aff3596973d0359bafd286ed0d",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SAFE-003",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "75414226fca475e79637abe2d99e5f1ad9783e85565b40ce83aec54b31f94aa4",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-002",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "d9bba1b6b1e3985ac3c967ee23d68b5d0e051d0186ee2e97decdcdbdd3ad8d6a",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-003",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "f1cdc88e7b27dabfabcb48fa6993a9e012a1315bd39b3ee6ccfecfd47fc8a9ae",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-004",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "8c41116cf1664396860845c041e3725d9b817d484ec33cb2de5bb84874b3d7da",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-FUNC-006",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "6f151f57e0902122cd13e59b7cb349f475c5848cea67fdaf3cbce03085b534a9",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-PERF-001",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "6eb2516af0784b8a3d9fb106032cb223e8592d31a0f4b1f09678b3eb4d67bb1f",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-PERF-002",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "312e5bea88f56f4dfc9f3535f8b2e3655db39bfef07a5fd469015bd546e301ae",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-PERF-003",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "09a9d7649fe37971dfe44832dcd0c63c610715369354266f760ec6458071549b",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-PRIV-002",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "21ac32a564e17295f5542f0868011d2f32c853d8a39e72622cce982ed8528fc7",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-PRIV-003",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "dd0337b5f6fd51797ef809f2fe98909203e80a8a8e06dee9af59e86214d719ca",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-LIC-006",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "c2ed71aad99d7f64fc6318c0360b5fcdabd87f8c4fc57a5ece274b2d559e7799",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-LIC-007",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "e3f548132add6ced1d304d4e703555a32c82731f12d133de7293a8f53f368506",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GOV-006",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "baf755eb61eddbcb215e92d3022c69f684ae68e09a21c373bde1cc7c5b426f8d",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-TEST-001",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "6259a7d0697c54ba102cbb822dfae3f2520dc51b083f52e3d7bbea0e8184e4c9",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-TEST-002",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "e8c4161ad410f9ad567dc92f62acfafd08908761d9b852bf2af3d5c869981555",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GOV-007",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "738bc9694f5d33f63d235f9eebffb3a0c5cb3dbfc46fffba997bf8ff029d1966",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GOV-008",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "cb2ee345ab6d7eadfabf4b6b4a020ed679c82d083da3c3ba7f6b1d657dabafdc",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GOV-009",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "81a9e872b9a9062249b2cff63d52f7388f3747ef0a4a7d68430a020c7a491e1a",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-TRACE-001",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "5154a647a219bfc63074b48d7253e7bb25af2ff2bb698bbbd413ba1d58d1386e",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-TRACE-002",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "21a73997b9df96b515d9bb8c63037ba43791f4635b292779d65269af09ccd63d",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-TRACE-003",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "80a25a46d042878cbf19115bfdd76bc37c0f0cbf4e6253cab6c5d3f1d8b6a8fc",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-TRACE-004",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "28243c3b4b8bfac7e4876da8112925eddeb714fa1bcab0ca484ffe771a7bc174",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-TRACE-005",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "8d631858d6a54cb28db2b929c34f69b12e23ed94721195356c309b49925121f0",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-TRACE-006",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "035330b1a0a7f0f82a000a3878f85571efa9a816af3bb2729c14954685c74866",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-TRACE-007",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "dab0c42c547eec09ac79ab8854037cd905df925e19f874fd752477e5a8d65dea",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SEC-005",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "847404972ecae4f963a8e9da8298b69eb8ce737dbc6673bccbd5ba615b0aa64c",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SEC-006",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "43053479d513f647c5c121b5537a45b2ba9f8db1baeebf26aff01e482d05b6d7",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SAFE-004",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "a8141f98f73b814684b9a18101666c6cc54141d390f44e75693ca47d985de456",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ENV-002",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "ae483fb506659a76a4ff0edc1911144ba065bb3bae2586d6080a01ce5160b608",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ENV-003",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "15d33e0fe21520bb50175f516efecce6122ff30ecb6c51651b10bd1540bc8156",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-LOCAL-002",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "768d2b96e415ee441e55f85c651876d9ac361cd2c6c705453636aeca881bed49",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-010",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "316fcd0ab8e4e0fd06e77412f52e8169106424751919adc02ca6e7ddfac9bfc6",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-011",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "90bcd966de756be1ca251c54c7ec8cb1b675ca38f8ddc44083b6f3118783c9e0",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SAFE-005",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "6c82a8c14cfb62ff31c1a9de9b4a225529426c8ff632953d08bf9c32078f23a4",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SAFE-006",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "f378033c4ba9930e9a71e178d3cb8956a01c2ce4de1a402b7df213503f6c5ff6",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-INTAKE-002",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "baac31036fdc090f6597666ec65f57479cbde175a9d80f0f4c14a8050f4b72ca",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-INTAKE-003",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "73b04024ac0449cd8ae8dfb175cdbea7988ed9bb552c324967d3d54689f79f48",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-FUNC-007",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "5c0847e4dca6ee7755256d0746043f37d841c8d58f164647143eaa8fb4762243",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-FUNC-008",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "6e5411f2d361292001980b0b2364d881380f95e7f38ac6c5d7d135864a6fe315",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-FUNC-009",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "5f829b605d0b0061436e982253775d442ce2d460839576cc61b667d667d0aaba",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-FUNC-010",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "57c58de9baf67420a6ea1036f144bf721bd5f0eb55f1b91fd8aa251a3aa20c5d",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SPEC-003",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "0b1e417a786edbe3e63f2878d612d411f5355de19d5bed963cc3b2bcdbd382c3",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SPEC-004",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "9639335a1eb2a259b79345eb4cfd8e986d8a172a60461ce02f2a9adbec8b6082",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-012",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "df74c0f9b0ca15d483f94f5a4484d8013427b55dd507889e3f9f0bfacb99f951",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-CLAIM-009",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "f20d77e5f0fb01e767324a0f9c1d382b0431a716c996847cc2f97e1d0527946e",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-013",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "54c6ec5caffb47269737130b795979903acc6a16c4c8498fef0c89032c9a0516",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SEM-003",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "0d91083755efab5978e4dcfd6fb26be922f11f39a4eb66a7f12f79dc9b55639c",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-014",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "5af8f6c0fd7a5df82b11850cac308d9f66539c5d9b36e1eb41ce6442c184f3ae",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-015",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "e400970d31bf12c4cfa8b9db5cc5e697ca10a1bddc60846792a6e4fa918fa9fa",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-016",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "8a1b18b9d0d3517bd20c1706f38440a6eec94973f20d0091f96c2f2b1b1ec3cd",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-017",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "05e9432e35ac868bc83c84507473e8ecfac3d9f276d37ef415389f31fdf81eb4",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-018",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "83546bc2edcd49e9e401298f5c7447daa102c39b89f9f10cf5281b0914a3dad5",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-LIC-008",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "71f89069bc0164768c2442f9baf8d0a7f9ddc062f37ebf7cf1ba0bcc6e640541",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SEM-004",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "456fc3ecf976b90753528921fd7ee987a6b79e0df759e570e26c5a18827b45fb",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SEM-005",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "1fa2995aeffb329ccce8864fc6722cd10a58e0916e00701e190080c8ab5e8ecb",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-019",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "373ec1cc843092d81e003548155987fc3fc48a149672621405be2f88c2281af6",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SEM-006",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "0d9a06479b9f9a7b26ed9733263b3b544fbf6a665bd77bfbf6948e68bfd9af1f",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SEM-007",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "a5ded8a5db60cb56f4d01268186399ba4a0773cbb9d641e0bcf20ee1839ec2bf",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-020",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "0722e76b531e247f460421741500c3bd2377033ed729b242f83f35c9e761a806",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GOV-010",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "65f621138c771eef16216d67c036250fc16c27c47905c18c0a5aa4e06e936357",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SEC-007",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "582585a08db911bdcfea00dc29b5c1730e3defb4264129b6cdf15671082a1e0b",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-FUNC-011",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "9d75f597bbfbd090085d112ee262740a72d0f49dcf687201373065426f3b9a86",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-FUNC-012",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "2488b2bc55a00026d4656fa3ebe4d005cba45c61061545ce0725634d5cf828d7",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-FUNC-013",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "3d12eb7e469361f44140543c0b8dc79bd02b946c6f8aaf7428057c9bdc6c209d",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-FUNC-014",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "cf529d66af7c0185503bd67b6626893371a2fa7507320c7a01c5a272ad05106c",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-005",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "9600df3efb1e676c4abf5e0b4d5eecfaf08181758da25c982bb0c279a4781ed2",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-006",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "9e60e3b4282df39c1abcd2432c67a4d1d36c5075de5ecfa0fce543b3245ff798",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-007",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "8c44f52091874835d0b62efd2cd6967aa4435e25a6aeca931e05a5256a52f760",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-008",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "6bd2bdd27ee13b40315c86cce01797befd14def38f27257e4cbf904646320c24",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-009",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "0a803e48830d66bcca7b7a81549412170e7bc103fff947810aaf79d4d436ebb4",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-010",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "82621c5408aa64e8f047e9a631500b2bde4128027ea5ed4dd63b1afccdc22484",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-011",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "407bd2465be18c92e9f1f9b7fb136501323241d13e76eea1376faa100d588bae",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-012",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "9d0a2d9785c8e06454e9e839c0b9358013318fa02013d50263d353c6112126b0",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-013",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "6382ea4472e592f2ef286ce16cebd155b53790b8b7ba817650c56af7e9f86150",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-014",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "48403dadc6a8c787376d7cbb6b8202344211fc60e8b79935eec67e2af1dece46",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-015",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "f9d7fc6718499b5e7c07c881a2c9bd2acc62a466a435fb5a07ceef30816c86b7",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SEC-008",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "c83ce733daec7862982b31db37c59d276e0e47d1aff3b6bce936d93b17617124",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SEC-009",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "38295a8783f4e260bd257cbdf4286715bd569d02d0beedf977ff8abc0d6cc749",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-SEC-010",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "6292e97238aa06e5a725f4e0834c36b8be189def113a2a73880c12a2941a3c1e",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-A11Y-001",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "3ca7dd9c9189d6b84ce9b8afb3d233600574acd385e07262693b5a0f93e19286",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-A11Y-002",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "4826a4c492044fe6fc643e985c7abde722d484d6eed15319d7e6b62daf2e732c",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-FUNC-015",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "8b9058458af76daa4a9b921923c713acfddaf260025f9979daecfd98a6179dd8",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-FUNC-016",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "44f55ca5006188cf937a9864fba8f75b20fbd19b915a7d2c77eb5d8e2ab2a0fb",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-RELEASE-002",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "a994aa04bbb0c34685cdd048889f1c8bb678c154e6e1d75eb76df50d52b0eada",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-RELEASE-003",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "4ad161881dccdb06a9b21fd072f47027ae8266fc2e5996b934cd121f6684dd78",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GOV-011",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "421c2442db48d256b7b9c8e5b5689191b7a45d5e86f8c3e463cfdfaa9b44d1af",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-016",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "eef7a89c02e79684cf8116f8ba33e74b2a88454cf41f809f1be69218ade943f0",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-017",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "19c1d8154f1a10ac569764cad74da521ca35b3ec0164446c590cbe7357fb26df",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-018",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "08b50e65850e31e9aa1a1bafcf0ff5f8a98120fca7689dfe96182d307643e4d9",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-019",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "56cd8b839ea291b3ca314a3fd90a88382885dca52e87eb7d557d8204ade2e244",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-020",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "ac66e0e86272490830589774f8dedf0070cdc19f80a6450aff2ca5b5d970dd82",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-021",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "5e5a594292848129ace006d3a80a4d0173f6ab7e25f13070b3c1657beb22e1c6",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GOV-012",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "25b2dce661e7720aa2adc4c7c93c44ec71e7c6c768e052c1026e2aa3a9f316b1",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-PRIV-004",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "6ca4316464598a782849801394673a461fc436c83d63efaa140886465260c460",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GOV-013",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "9a95c7f278fceb7a0e3a48bac128524781906cd307623690387b46f8d8516967",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GOV-014",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "b801d25775d0a9b24cba7c1eecfb3cf823cbe21111ec175b2681546e1e43ee36",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-CLAIM-010",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "0f35d109a323e4e76e3d1b6e4d2ab42ca40273af5c0a59d8b82b69fbec053351",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-REPRO-006",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "1ff293bf036b592db8da800f96a9487d41d72ee376150af5849f5a6fdb16e853",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GOV-015",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "7c5d6c480a6d0f7c3d3999b9e2a5d7a3a32b3b9d1709d38f1f24528ae34370c3",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-FUNC-017",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "687aaef130f911c1a853efcc62576d1fa140c1944f3aa6706d594bab433bf016",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GOV-016",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "b0926599aae01841d594f7a490cfb16315cba47eb731981db1a5602bdf88444a",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        }
+      ]
+    }
+  ]
+}
