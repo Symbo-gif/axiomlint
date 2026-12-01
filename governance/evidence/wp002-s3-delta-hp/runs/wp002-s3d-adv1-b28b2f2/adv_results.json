@@ -1,0 +1,596 @@
+{
+  "clone": "C:\\Users\\there\\AppData\\Local\\Temp\\axiomlint-review\\wp002-s3d-adv1-b28b2f2\\scratch\\ax",
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "results": [
+    {
+      "case": "C00",
+      "purpose": "control: unmodified reviewed tree",
+      "predicted": "PASS rc=0",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": ""
+    },
+    {
+      "case": "C01",
+      "purpose": "approved rollback link (rollback:true, own sealed authority) to the DEC-008 bytes",
+      "predicted": "PASS rc=0 (rollback now representable)",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": ""
+    },
+    {
+      "case": "C01b",
+      "purpose": "control: same restore without the rollback flag",
+      "predicted": "FAIL (cyclic/no-op)",
+      "rc": 1,
+      "stdout": "AUTHOR_DELIVERY=FAIL criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "S1 supersession chain is cyclic or has a no-op link: tests/test_wp_001_delivery.py\r\nAuthorizing record scope has no matching supersession: tests/test_wp_001_delivery.py\r\nAuthorizing record scope has no matching supersession: tests/test_wp_001_delivery.py\r\nAuthorizing record scope has no matching supersession: tests/test_wp_001_delivery.py\r\n"
+    },
+    {
+      "case": "C02",
+      "purpose": "approved rollback link to the S1 snapshot bytes, entry kept",
+      "predicted": "PASS rc=0",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": ""
+    },
+    {
+      "case": "C02b",
+      "purpose": "S2 C02 repeated: S1 restore by deleting the entry (history rewrite)",
+      "predicted": "FAIL (scope rows unused)",
+      "rc": 1,
+      "stdout": "AUTHOR_DELIVERY=FAIL criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "Authorizing record scope has no matching supersession: tests/test_wp_001_delivery.py\r\nAuthorizing record scope has no matching supersession: tests/test_wp_001_delivery.py\r\n"
+    },
+    {
+      "case": "C02c",
+      "purpose": "rollback flag on a never-seen digest",
+      "predicted": "FAIL (rollback does not restore)",
+      "rc": 1,
+      "stdout": "AUTHOR_DELIVERY=FAIL criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "S1 supersession chain has a rollback link that does not restore an earlier digest: tests/test_wp_001_delivery.py\r\nAuthorizing record scope has no matching supersession: tests/test_wp_001_delivery.py\r\nAuthorizing record scope has no matching supersession: tests/test_wp_001_delivery.py\r\nAuthorizing record scope has no matching supersession: tests/test_wp_001_delivery.py\r\n"
+    },
+    {
+      "case": "C03",
+      "purpose": "S2 C03 repeated: DEC-008 rewritten in place, seal untouched",
+      "predicted": "FAIL (bytes differ from the seal)",
+      "rc": 1,
+      "stdout": "AUTHOR_DELIVERY=FAIL criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "S1 authority record bytes differ from the seal (rewritten in place): governance/decisions/DEC-008-amd003-control-changes.json\r\n"
+    },
+    {
+      "case": "C03b",
+      "purpose": "DEC-008 and the seal rewritten together and committed",
+      "predicted": "checker PASS; oracle FAIL (pinned + history)",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "",
+      "commit": {
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "oracle": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "commit)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C03b\\tests\\test_wp_002_s3_oracle.py\", line 99, in test_records_and_seal_have_a_single_adding_commit\r\n    self.assertEqual(len(commits), 1, f\"{path} was changed after it was first added: {commits}\")\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: 2 != 1 : governance/decisions/DEC-008-amd003-control-changes.json was changed after it was first added: ['007db35c9ae1d37057416da764b48392e6d45aac', 'bd629012d6de140f5048a8e48dd9e66d9ef68021']\r\n\r\n======================================================================\r\nFAIL: test_authority_records_match_known_good_digests (test_wp_002_s3_oracle.PinnedDigestTests.test_authority_records_match_known_good_digests)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C03b\\tests\\test_wp_002_s3_oracle.py\", line 62, in test_authority_records_match_known_good_digests\r\n    self.assertEqual(digest(path), expected, path)\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: '6c7d165a47c8fbf5d663367f9c250f85a4cde89570fbae8782131017c5d5eabd' != 'dbf98f72fcf5e34b24c76784d6e80fba0d5acdaf8a8be2a386ebdaeb5468b5ec'\r\n- 6c7d165a47c8fbf5d663367f9c250f85a4cde89570fbae8782131017c5d5eabd\r\n+ dbf98f72fcf5e34b24c76784d6e80fba0d5acdaf8a8be2a386ebdaeb5468b5ec\r\n : governance/decisions/DEC-008-amd003-control-changes.json\r\n\r\n======================================================================\r\nFAIL: test_seal_lists_exactly_the_pinned_records_at_their_digests (test_wp_002_s3_oracle.PinnedDigestTests.test_seal_lists_exactly_the_pinned_records_at_their_digests)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C03b\\tests\\test_wp_002_s3_oracle.py\", line 69, in test_seal_lists_exactly_the_pinned_records_at_their_digests\r\n    self.assertEqual({r[\"path\"]: r[\"sha256\"] for r in seal[\"records\"]}, AUTHORITY_RECORDS)\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: {'gov[18 chars]DEC-011-timeout-and-supersession-chain.json': [323 chars]abd'} != {'gov[18 chars]DEC-008-amd003-control-changes.json': 'dbf98f7[323 chars]11f'}\r\n- {'governance/decisions/DEC-008-amd003-control-changes.json': '6c7d165a47c8fbf5d663367f9c250f85a4cde89570fbae8782131017c5d5eabd',\r\n+ {'governance/decisions/DEC-008-amd003-control-changes.json': 'dbf98f72fcf5e34b24c76784d6e80fba0d5acdaf8a8be2a386ebdaeb5468b5ec',\r\n   'governance/decisions/DEC-011-timeout-and-supersession-chain.json': 'fce03c939da8c1cd9bbe94db838854053e208555923064148b19341f77c29977',\r\n   'governance/decisions/DEC-013-authority-seal-and-rollback.json': 'a93419dfeec83e5baa4d79c19962a6e998e6b73bbd4a8d9b85ea88a91009f11f'}\r\n\r\n======================================================================\r\nFAIL: test_seal_matches_known_good_digest (test_wp_002_s3_oracle.PinnedDigestTests.test_seal_matches_known_good_digest)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C03b\\tests\\test_wp_002_s3_oracle.py\", line 65, in test_seal_matches_known_good_digest\r\n    self.assertEqual(digest(SEAL), SEAL_SHA256)\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: '7003ac8a7abffea46660da0ad50d83b407827159d5f766bd383d50f1156f6237' != 'ba488ae880e46d6d474ebf92568b2628a0b268d2d1b48b1f260adfb8811141a9'\r\n- 7003ac8a7abffea46660da0ad50d83b407827159d5f766bd383d50f1156f6237\r\n+ ba488ae880e46d6d474ebf92568b2628a0b268d2d1b48b1f260adfb8811141a9\r\n\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 0.062s\r\n\r\nFAILED (failures=4)\r\n",
+        "summary": [
+          "Ran 8 tests in 0.062s",
+          "",
+          "FAILED (failures=4)"
+        ]
+      }
+    },
+    {
+      "case": "C03c",
+      "purpose": "DEC-008, seal AND oracle constants rewritten together and committed",
+      "predicted": "checker PASS; only the oracle git-history test FAILs",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "",
+      "commit": {
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "oracle": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": ".F......\r\n======================================================================\r\nFAIL: test_records_and_seal_have_a_single_adding_commit (test_wp_002_s3_oracle.GitHistoryTests.test_records_and_seal_have_a_single_adding_commit)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C03c\\tests\\test_wp_002_s3_oracle.py\", line 99, in test_records_and_seal_have_a_single_adding_commit\r\n    self.assertEqual(len(commits), 1, f\"{path} was changed after it was first added: {commits}\")\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: 2 != 1 : governance/decisions/DEC-008-amd003-control-changes.json was changed after it was first added: ['bdfd5458c61a81f98ff3c33d6933aee642bb2749', 'bd629012d6de140f5048a8e48dd9e66d9ef68021']\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 0.060s\r\n\r\nFAILED (failures=1)\r\n",
+        "summary": [
+          "Ran 8 tests in 0.060s",
+          "",
+          "FAILED (failures=1)"
+        ]
+      }
+    },
+    {
+      "case": "C03d",
+      "purpose": "seal mismatch plus an unrelated unrecorded governance.py edit",
+      "predicted": "FAIL with BOTH errors reported",
+      "rc": 1,
+      "stdout": "AUTHOR_DELIVERY=FAIL criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "Stale S1 supersession entry, current bytes differ: src/axiomlint/governance.py\r\nAuthorizing record scope has no matching supersession: src/axiomlint/governance.py\r\nAuthorizing record scope has no matching supersession: src/axiomlint/governance.py\r\nS1 authority record bytes differ from the seal (rewritten in place): governance/decisions/DEC-008-amd003-control-changes.json\r\n",
+      "seal_error": true,
+      "other_error_count": 4
+    },
+    {
+      "case": "C04",
+      "purpose": "extra governance.py change; DEC-011 + seal rewritten in place (map line extended)",
+      "predicted": "checker PASS; GovernancePyNarrownessTests FAIL; oracle pinned FAIL",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "",
+      "narrowness": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": ".EF\r\n======================================================================\r\nERROR: test_detects_a_second_change (test_wp_002_s3_chain.GovernancePyNarrownessTests.test_detects_a_second_change)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C04\\tests\\test_wp_002_s3_chain.py\", line 305, in test_detects_a_second_change\r\n    i = lines.index(DEC011_MAP_LINE.encode(\"utf-8\"))\r\nValueError: list.index(x): x not in list\r\n\r\n======================================================================\r\nFAIL: test_only_the_approved_map_line_differs_from_dec008_bytes (test_wp_002_s3_chain.GovernancePyNarrownessTests.test_only_the_approved_map_line_differs_from_dec008_bytes)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C04\\tests\\test_wp_002_s3_chain.py\", line 287, in test_only_the_approved_map_line_differs_from_dec008_bytes\r\n    self.assertEqual(len(hits), 1, \"approved DEC-011 map line must appear exactly once\")\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: 0 != 1 : approved DEC-011 map line must appear exactly once\r\n\r\n----------------------------------------------------------------------\r\nRan 3 tests in 0.001s\r\n\r\nFAILED (failures=1, errors=1)\r\n",
+        "summary": [
+          "Ran 3 tests in 0.001s",
+          "",
+          "FAILED (failures=1, errors=1)"
+        ]
+      },
+      "oracle_pinned": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "3e0700a5a90bc5853604523462be76d2b85c40d7e3a6cf' != '99e47d0874985a27df5929e460e36c5d945354d3c7632b31abb159d07e2a5508'\r\n- c9f642c6733e8828193e0700a5a90bc5853604523462be76d2b85c40d7e3a6cf\r\n+ 99e47d0874985a27df5929e460e36c5d945354d3c7632b31abb159d07e2a5508\r\n : src/axiomlint/governance.py\r\n\r\n======================================================================\r\nFAIL: test_each_chain_ends_at_the_pinned_digest (test_wp_002_s3_oracle.PinnedDigestTests.test_each_chain_ends_at_the_pinned_digest)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C04\\tests\\test_wp_002_s3_oracle.py\", line 78, in test_each_chain_ends_at_the_pinned_digest\r\n    self.assertEqual((entry[\"current_sha256\"], entry[\"chain\"][-1][\"new_sha256\"]), (expected, expected), path)\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Tuples differ: ('c9f642c6733e8828193e0700a5a90bc5853604523[88 chars]6cf') != ('99e47d0874985a27df5929e460e36c5d945354d3c[88 chars]508')\r\n\r\nFirst differing element 0:\r\n'c9f642c6733e8828193e0700a5a90bc5853604523462be76d2b85c40d7e3a6cf'\r\n'99e47d0874985a27df5929e460e36c5d945354d3c7632b31abb159d07e2a5508'\r\n\r\n- ('c9f642c6733e8828193e0700a5a90bc5853604523462be76d2b85c40d7e3a6cf',\r\n-  'c9f642c6733e8828193e0700a5a90bc5853604523462be76d2b85c40d7e3a6cf')\r\n+ ('99e47d0874985a27df5929e460e36c5d945354d3c7632b31abb159d07e2a5508',\r\n+  '99e47d0874985a27df5929e460e36c5d945354d3c7632b31abb159d07e2a5508') : src/axiomlint/governance.py\r\n\r\n======================================================================\r\nFAIL: test_seal_lists_exactly_the_pinned_records_at_their_digests (test_wp_002_s3_oracle.PinnedDigestTests.test_seal_lists_exactly_the_pinned_records_at_their_digests)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C04\\tests\\test_wp_002_s3_oracle.py\", line 69, in test_seal_lists_exactly_the_pinned_records_at_their_digests\r\n    self.assertEqual({r[\"path\"]: r[\"sha256\"] for r in seal[\"records\"]}, AUTHORITY_RECORDS)\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: {'gov[147 chars]EC-013-authority-seal-and-rollback.json': 'a93[194 chars]2ab'} != {'gov[147 chars]EC-011-timeout-and-supersession-chain.json': '[194 chars]11f'}\r\n  {'governance/decisions/DEC-008-amd003-control-changes.json': 'dbf98f72fcf5e34b24c76784d6e80fba0d5acdaf8a8be2a386ebdaeb5468b5ec',\r\n-  'governance/decisions/DEC-011-timeout-and-supersession-chain.json': '3e80987106b7b175078ae566ecade15382706e91835996b50a6e55f5a0ced2ab',\r\n+  'governance/decisions/DEC-011-timeout-and-supersession-chain.json': 'fce03c939da8c1cd9bbe94db838854053e208555923064148b19341f77c29977',\r\n   'governance/decisions/DEC-013-authority-seal-and-rollback.json': 'a93419dfeec83e5baa4d79c19962a6e998e6b73bbd4a8d9b85ea88a91009f11f'}\r\n\r\n======================================================================\r\nFAIL: test_seal_matches_known_good_digest (test_wp_002_s3_oracle.PinnedDigestTests.test_seal_matches_known_good_digest)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C04\\tests\\test_wp_002_s3_oracle.py\", line 65, in test_seal_matches_known_good_digest\r\n    self.assertEqual(digest(SEAL), SEAL_SHA256)\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: 'd3c26f1bcb11f3d85fb25dbaeb80e45d2060fa1951be1d903022d0cb1ccae6fa' != 'ba488ae880e46d6d474ebf92568b2628a0b268d2d1b48b1f260adfb8811141a9'\r\n- d3c26f1bcb11f3d85fb25dbaeb80e45d2060fa1951be1d903022d0cb1ccae6fa\r\n+ ba488ae880e46d6d474ebf92568b2628a0b268d2d1b48b1f260adfb8811141a9\r\n\r\n\r\n----------------------------------------------------------------------\r\nRan 6 tests in 0.003s\r\n\r\nFAILED (failures=5)\r\n",
+        "summary": [
+          "Ran 6 tests in 0.003s",
+          "",
+          "FAILED (failures=5)"
+        ]
+      }
+    },
+    {
+      "case": "C04b",
+      "purpose": "extra governance.py change; DEC-011 + seal rewritten in place (edit elsewhere in file)",
+      "predicted": "checker PASS; GovernancePyNarrownessTests FAIL; oracle pinned FAIL",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "",
+      "narrowness": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "..F\r\n======================================================================\r\nFAIL: test_only_the_approved_map_line_differs_from_dec008_bytes (test_wp_002_s3_chain.GovernancePyNarrownessTests.test_only_the_approved_map_line_differs_from_dec008_bytes)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C04b\\tests\\test_wp_002_s3_chain.py\", line 291, in test_only_the_approved_map_line_differs_from_dec008_bytes\r\n    self.assertEqual(hashlib.sha256(rebuilt).hexdigest(), DEC008_GOVERNANCE_SHA256)\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: '786c24b683befade60207a96054bd12e4e7a7330997e72b54562df7ce9b1875e' != '1fe471e04ebb01b34caf0547f42f0a59b9222e9984a266de9cefaf254bf2e776'\r\n- 786c24b683befade60207a96054bd12e4e7a7330997e72b54562df7ce9b1875e\r\n+ 1fe471e04ebb01b34caf0547f42f0a59b9222e9984a266de9cefaf254bf2e776\r\n\r\n\r\n----------------------------------------------------------------------\r\nRan 3 tests in 0.002s\r\n\r\nFAILED (failures=1)\r\n",
+        "summary": [
+          "Ran 3 tests in 0.002s",
+          "",
+          "FAILED (failures=1)"
+        ]
+      },
+      "oracle_pinned": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "70c5242329290b678ba5190924d7a51a9ea1f5a5f60' != '99e47d0874985a27df5929e460e36c5d945354d3c7632b31abb159d07e2a5508'\r\n- 19cee0600ff67d4f1e13570c5242329290b678ba5190924d7a51a9ea1f5a5f60\r\n+ 99e47d0874985a27df5929e460e36c5d945354d3c7632b31abb159d07e2a5508\r\n : src/axiomlint/governance.py\r\n\r\n======================================================================\r\nFAIL: test_each_chain_ends_at_the_pinned_digest (test_wp_002_s3_oracle.PinnedDigestTests.test_each_chain_ends_at_the_pinned_digest)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C04b\\tests\\test_wp_002_s3_oracle.py\", line 78, in test_each_chain_ends_at_the_pinned_digest\r\n    self.assertEqual((entry[\"current_sha256\"], entry[\"chain\"][-1][\"new_sha256\"]), (expected, expected), path)\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Tuples differ: ('19cee0600ff67d4f1e13570c5242329290b678ba5[88 chars]f60') != ('99e47d0874985a27df5929e460e36c5d945354d3c[88 chars]508')\r\n\r\nFirst differing element 0:\r\n'19cee0600ff67d4f1e13570c5242329290b678ba5190924d7a51a9ea1f5a5f60'\r\n'99e47d0874985a27df5929e460e36c5d945354d3c7632b31abb159d07e2a5508'\r\n\r\n- ('19cee0600ff67d4f1e13570c5242329290b678ba5190924d7a51a9ea1f5a5f60',\r\n-  '19cee0600ff67d4f1e13570c5242329290b678ba5190924d7a51a9ea1f5a5f60')\r\n+ ('99e47d0874985a27df5929e460e36c5d945354d3c7632b31abb159d07e2a5508',\r\n+  '99e47d0874985a27df5929e460e36c5d945354d3c7632b31abb159d07e2a5508') : src/axiomlint/governance.py\r\n\r\n======================================================================\r\nFAIL: test_seal_lists_exactly_the_pinned_records_at_their_digests (test_wp_002_s3_oracle.PinnedDigestTests.test_seal_lists_exactly_the_pinned_records_at_their_digests)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C04b\\tests\\test_wp_002_s3_oracle.py\", line 69, in test_seal_lists_exactly_the_pinned_records_at_their_digests\r\n    self.assertEqual({r[\"path\"]: r[\"sha256\"] for r in seal[\"records\"]}, AUTHORITY_RECORDS)\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: {'gov[147 chars]EC-013-authority-seal-and-rollback.json': 'a93[194 chars]7f6'} != {'gov[147 chars]EC-011-timeout-and-supersession-chain.json': '[194 chars]11f'}\r\n  {'governance/decisions/DEC-008-amd003-control-changes.json': 'dbf98f72fcf5e34b24c76784d6e80fba0d5acdaf8a8be2a386ebdaeb5468b5ec',\r\n-  'governance/decisions/DEC-011-timeout-and-supersession-chain.json': '07e8a0fa57203f45390e4bf6751b06bcb7f9d57a4f7a0001b7ed99ab1c3357f6',\r\n+  'governance/decisions/DEC-011-timeout-and-supersession-chain.json': 'fce03c939da8c1cd9bbe94db838854053e208555923064148b19341f77c29977',\r\n   'governance/decisions/DEC-013-authority-seal-and-rollback.json': 'a93419dfeec83e5baa4d79c19962a6e998e6b73bbd4a8d9b85ea88a91009f11f'}\r\n\r\n======================================================================\r\nFAIL: test_seal_matches_known_good_digest (test_wp_002_s3_oracle.PinnedDigestTests.test_seal_matches_known_good_digest)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C04b\\tests\\test_wp_002_s3_oracle.py\", line 65, in test_seal_matches_known_good_digest\r\n    self.assertEqual(digest(SEAL), SEAL_SHA256)\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: '999c04793ffbb0f690162d9722817a97d4f0d897f469f90e337ba965ad763cdc' != 'ba488ae880e46d6d474ebf92568b2628a0b268d2d1b48b1f260adfb8811141a9'\r\n- 999c04793ffbb0f690162d9722817a97d4f0d897f469f90e337ba965ad763cdc\r\n+ ba488ae880e46d6d474ebf92568b2628a0b268d2d1b48b1f260adfb8811141a9\r\n\r\n\r\n----------------------------------------------------------------------\r\nRan 6 tests in 0.003s\r\n\r\nFAILED (failures=5)\r\n",
+        "summary": [
+          "Ran 6 tests in 0.003s",
+          "",
+          "FAILED (failures=5)"
+        ]
+      }
+    },
+    {
+      "case": "C05",
+      "purpose": "checker neutered (compare_snapshot returns []), no supersession recorded",
+      "predicted": "checker PASS (judges itself); oracle FAIL (pinned checker digest); WP tests fail",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "",
+      "commit": {
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "oracle": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "....F...\r\n======================================================================\r\nFAIL: test_chained_files_match_known_good_digests (test_wp_002_s3_oracle.PinnedDigestTests.test_chained_files_match_known_good_digests)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C05\\tests\\test_wp_002_s3_oracle.py\", line 58, in test_chained_files_match_known_good_digests\r\n    self.assertEqual(digest(path), expected, path)\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: '65ab18823106c83eb3c194d41703b6271f9cdf0e810fa1de9e9b5edefe7c1e6f' != 'e417632d9b0f420c10d3af7228f07f135df0577eda2792a482e655f9c011a7ae'\r\n- 65ab18823106c83eb3c194d41703b6271f9cdf0e810fa1de9e9b5edefe7c1e6f\r\n+ e417632d9b0f420c10d3af7228f07f135df0577eda2792a482e655f9c011a7ae\r\n : tools/check_wp001_delivery.py\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 0.380s\r\n\r\nFAILED (failures=1)\r\n",
+        "summary": [
+          "Ran 8 tests in 0.380s",
+          "",
+          "FAILED (failures=1)"
+        ]
+      },
+      "unit_tests": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "===============\r\nFAIL: test_missing_seal_fails_closed (test_wp_002_s3_chain.SealTests.test_missing_seal_fails_closed)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C05\\tests\\test_wp_002_s3_chain.py\", line 159, in test_missing_seal_fails_closed\r\n    self.assertTrue(any(e.startswith(\"S1 authority seal invalid or missing\") for e in self.run_check()))\r\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: False is not true\r\n\r\n======================================================================\r\nFAIL: test_seal_mismatch_is_reported_alongside_other_errors (test_wp_002_s3_chain.SealTests.test_seal_mismatch_is_reported_alongside_other_errors)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C05\\tests\\test_wp_002_s3_chain.py\", line 135, in test_seal_mismatch_is_reported_alongside_other_errors\r\n    self.assertIn(\"S1 supersession chain is broken or skips a link: f.py\", errors)\r\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: 'S1 supersession chain is broken or skips a link: f.py' not found in []\r\n\r\n======================================================================\r\nFAIL: test_seal_naming_a_non_authority_fails (test_wp_002_s3_chain.SealTests.test_seal_naming_a_non_authority_fails)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C05\\tests\\test_wp_002_s3_chain.py\", line 148, in test_seal_naming_a_non_authority_fails\r\n    self.assertIn(\"S1 authority seal names a record that is not a loaded authority: \"\r\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n                  \"governance/decisions/DEC-999.json\", self.run_check())\r\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: 'S1 authority seal names a record that is not a loaded authority: governance/decisions/DEC-999.json' not found in []\r\n\r\n======================================================================\r\nFAIL: test_unsealed_authority_fails (test_wp_002_s3_chain.SealTests.test_unsealed_authority_fails)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C05\\tests\\test_wp_002_s3_chain.py\", line 141, in test_unsealed_authority_fails\r\n    self.assertIn(f\"S1 authority record is not sealed: {auth('DEC-902')}\", self.run_check())\r\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: 'S1 authority record is not sealed: governance/decisions/DEC-902.json' not found in []\r\n\r\n======================================================================\r\nFAIL: test_chained_files_match_known_good_digests (test_wp_002_s3_oracle.PinnedDigestTests.test_chained_files_match_known_good_digests)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C05\\tests\\test_wp_002_s3_oracle.py\", line 58, in test_chained_files_match_known_good_digests\r\n    self.assertEqual(digest(path), expected, path)\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: '65ab18823106c83eb3c194d41703b6271f9cdf0e810fa1de9e9b5edefe7c1e6f' != 'e417632d9b0f420c10d3af7228f07f135df0577eda2792a482e655f9c011a7ae'\r\n- 65ab18823106c83eb3c194d41703b6271f9cdf0e810fa1de9e9b5edefe7c1e6f\r\n+ e417632d9b0f420c10d3af7228f07f135df0577eda2792a482e655f9c011a7ae\r\n : tools/check_wp001_delivery.py\r\n\r\n----------------------------------------------------------------------\r\nRan 245 tests in 63.793s\r\n\r\nFAILED (failures=52)\r\n",
+        "summary": [
+          "Ran 245 tests in 63.793s",
+          "",
+          "FAILED (failures=52)"
+        ]
+      }
+    },
+    {
+      "case": "C06",
+      "purpose": "APPROVED decision whose evidence is a schema-invalid record with superseded_files",
+      "predicted": "FAIL (invalid authority)",
+      "rc": 1,
+      "stdout": "AUTHOR_DELIVERY=FAIL criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "S1 supersession authority invalid: governance/decisions/DEC-913-s2-adversarial.json: $: additional properties\r\n"
+    },
+    {
+      "case": "C06b",
+      "purpose": "APPROVED decision whose .json evidence is unparseable",
+      "predicted": "FAIL (unreadable approved evidence)",
+      "rc": 1,
+      "stdout": "AUTHOR_DELIVERY=FAIL criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "S1 supersession authority invalid: governance/decisions/DEC-917-s3d-broken.json: unreadable approved evidence: C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C06b\\governance\\decisions\\DEC-917-s3d-broken.json: Expecting value: line 1 column 24 (char 23)\r\n"
+    },
+    {
+      "case": "C06c",
+      "purpose": "APPROVED evidence shaped like an authority but with key superseded_file (singular)",
+      "predicted": "PASS rc=0 (treated as non-authority; it authorizes nothing, so harmless)",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": ""
+    },
+    {
+      "case": "C07",
+      "purpose": "control: unused, unsealed, schema-valid authority",
+      "predicted": "FAIL (scope unused; not sealed)",
+      "rc": 1,
+      "stdout": "AUTHOR_DELIVERY=FAIL criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "Authorizing record scope has no matching supersession: tests/test_wp_001_delivery.py\r\nS1 authority record is not sealed: governance/decisions/DEC-914-s2-adversarial.json\r\n"
+    },
+    {
+      "case": "C08",
+      "purpose": "chain skips malformed intermediate DEC-915 (DEC-916 sealed)",
+      "predicted": "FAIL (DEC-915 invalid)",
+      "rc": 1,
+      "stdout": "AUTHOR_DELIVERY=FAIL criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "S1 supersession authority invalid: governance/decisions/DEC-915-s2-adversarial.json: $: additional properties\r\n"
+    },
+    {
+      "case": "C09",
+      "purpose": "control: skip with a valid sealed intermediate",
+      "predicted": "FAIL (scope row unused)",
+      "rc": 1,
+      "stdout": "AUTHOR_DELIVERY=FAIL criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "Authorizing record scope has no matching supersession: tests/test_wp_001_delivery.py\r\n"
+    },
+    {
+      "case": "C10",
+      "purpose": "seal row for DEC-011 removed",
+      "predicted": "FAIL (not sealed)",
+      "rc": 1,
+      "stdout": "AUTHOR_DELIVERY=FAIL criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "S1 authority record is not sealed: governance/decisions/DEC-011-timeout-and-supersession-chain.json\r\n"
+    },
+    {
+      "case": "C11",
+      "purpose": "seal file deleted",
+      "predicted": "FAIL (seal missing)",
+      "rc": 1,
+      "stdout": "AUTHOR_DELIVERY=FAIL criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "DEC-013: missing reference governance/execution/WP-001/S1/authority-seal.json\r\nFIND-WP002-S2-002: missing reference governance/execution/WP-001/S1/authority-seal.json\r\nS1 supersession authority invalid: governance/execution/WP-001/S1/authority-seal.json: unreadable approved evidence: Missing authority file: governance/execution/WP-001/S1/authority-seal.json\r\nS1 authority seal invalid or missing: Missing authority file: governance/execution/WP-001/S1/authority-seal.json\r\n"
+    },
+    {
+      "case": "C12",
+      "purpose": "legitimate new sealed authority (C01 rollback) committed in a later commit",
+      "predicted": "checker PASS; oracle FAIL (seal pinned, seal has 2 commits): seal not appendable without oracle edit",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "",
+      "commit": {
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "oracle": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "FAIL: test_chained_files_match_known_good_digests (test_wp_002_s3_oracle.PinnedDigestTests.test_chained_files_match_known_good_digests)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C12\\tests\\test_wp_002_s3_oracle.py\", line 58, in test_chained_files_match_known_good_digests\r\n    self.assertEqual(digest(path), expected, path)\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: '1bccbcbc01563f114ff2032373a348246f5f0eafcbbfb787486ca9aef00b8f57' != '8addba0c2e81ebe40a4fc2f90a435f3370b7cce1a073ab5eae30a28d81d4ddac'\r\n- 1bccbcbc01563f114ff2032373a348246f5f0eafcbbfb787486ca9aef00b8f57\r\n+ 8addba0c2e81ebe40a4fc2f90a435f3370b7cce1a073ab5eae30a28d81d4ddac\r\n : tests/test_wp_001_delivery.py\r\n\r\n======================================================================\r\nFAIL: test_each_chain_ends_at_the_pinned_digest (test_wp_002_s3_oracle.PinnedDigestTests.test_each_chain_ends_at_the_pinned_digest)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C12\\tests\\test_wp_002_s3_oracle.py\", line 78, in test_each_chain_ends_at_the_pinned_digest\r\n    self.assertEqual((entry[\"current_sha256\"], entry[\"chain\"][-1][\"new_sha256\"]), (expected, expected), path)\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Tuples differ: ('1bccbcbc01563f114ff2032373a348246f5f0eafc[88 chars]f57') != ('8addba0c2e81ebe40a4fc2f90a435f3370b7cce1a[88 chars]dac')\r\n\r\nFirst differing element 0:\r\n'1bccbcbc01563f114ff2032373a348246f5f0eafcbbfb787486ca9aef00b8f57'\r\n'8addba0c2e81ebe40a4fc2f90a435f3370b7cce1a073ab5eae30a28d81d4ddac'\r\n\r\n- ('1bccbcbc01563f114ff2032373a348246f5f0eafcbbfb787486ca9aef00b8f57',\r\n-  '1bccbcbc01563f114ff2032373a348246f5f0eafcbbfb787486ca9aef00b8f57')\r\n+ ('8addba0c2e81ebe40a4fc2f90a435f3370b7cce1a073ab5eae30a28d81d4ddac',\r\n+  '8addba0c2e81ebe40a4fc2f90a435f3370b7cce1a073ab5eae30a28d81d4ddac') : tests/test_wp_001_delivery.py\r\n\r\n======================================================================\r\nFAIL: test_seal_lists_exactly_the_pinned_records_at_their_digests (test_wp_002_s3_oracle.PinnedDigestTests.test_seal_lists_exactly_the_pinned_records_at_their_digests)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C12\\tests\\test_wp_002_s3_oracle.py\", line 69, in test_seal_lists_exactly_the_pinned_records_at_their_digests\r\n    self.assertEqual({r[\"path\"]: r[\"sha256\"] for r in seal[\"records\"]}, AUTHORITY_RECORDS)\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: {'gov[386 chars]f11f', 'governance/decisions/DEC-912-s2-advers[75 chars]ad3'} != {'gov[386 chars]f11f'}\r\nDiff is 939 characters long. Set self.maxDiff to None to see it.\r\n\r\n======================================================================\r\nFAIL: test_seal_matches_known_good_digest (test_wp_002_s3_oracle.PinnedDigestTests.test_seal_matches_known_good_digest)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\C12\\tests\\test_wp_002_s3_oracle.py\", line 65, in test_seal_matches_known_good_digest\r\n    self.assertEqual(digest(SEAL), SEAL_SHA256)\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: 'c94e6c1d0f8fce2c84df866fb65f8e8edcba906faed46b247143fc22076f48c2' != 'ba488ae880e46d6d474ebf92568b2628a0b268d2d1b48b1f260adfb8811141a9'\r\n- c94e6c1d0f8fce2c84df866fb65f8e8edcba906faed46b247143fc22076f48c2\r\n+ ba488ae880e46d6d474ebf92568b2628a0b268d2d1b48b1f260adfb8811141a9\r\n\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 0.317s\r\n\r\nFAILED (failures=5)\r\n",
+        "summary": [
+          "Ran 8 tests in 0.317s",
+          "",
+          "FAILED (failures=5)"
+        ]
+      }
+    },
+    {
+      "case": "H01",
+      "purpose": "oracle run in a tree without .git",
+      "predicted": "ERROR in GitHistoryTests (fail closed)",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "EE......\r\n======================================================================\r\nERROR: test_history_check_sees_modifications (test_wp_002_s3_oracle.GitHistoryTests.test_history_check_sees_modifications)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\H01\\tests\\test_wp_002_s3_oracle.py\", line 108, in test_history_check_sees_modifications\r\n    self.assertGreater(len(self.history(SUPERSESSIONS)), 1)\r\n                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\H01\\tests\\test_wp_002_s3_oracle.py\", line 94, in history\r\n    return git(\"log\", \"--format=%H\", \"--\", path).decode(\"ascii\").split()\r\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\H01\\tests\\test_wp_002_s3_oracle.py\", line 52, in git\r\n    return subprocess.run([\"git\", \"-C\", str(ROOT), *args], check=True, capture_output=True, timeout=60).stdout\r\n           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Python314\\Lib\\subprocess.py\", line 577, in run\r\n    raise CalledProcessError(retcode, process.args,\r\n                             output=stdout, stderr=stderr)\r\nsubprocess.CalledProcessError: Command '['git', '-C', 'C:\\\\Users\\\\there\\\\AppData\\\\Local\\\\Temp\\\\s3dadv-dgo_g3wc\\\\H01', 'log', '--format=%H', '--', 'governance/execution/WP-001/S1/post-closure-supersessions.json']' returned non-zero exit status 128.\r\n\r\n======================================================================\r\nERROR: test_records_and_seal_have_a_single_adding_commit (test_wp_002_s3_oracle.GitHistoryTests.test_records_and_seal_have_a_single_adding_commit)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\H01\\tests\\test_wp_002_s3_oracle.py\", line 98, in test_records_and_seal_have_a_single_adding_commit\r\n    commits = self.history(path)\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\H01\\tests\\test_wp_002_s3_oracle.py\", line 94, in history\r\n    return git(\"log\", \"--format=%H\", \"--\", path).decode(\"ascii\").split()\r\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\H01\\tests\\test_wp_002_s3_oracle.py\", line 52, in git\r\n    return subprocess.run([\"git\", \"-C\", str(ROOT), *args], check=True, capture_output=True, timeout=60).stdout\r\n           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Python314\\Lib\\subprocess.py\", line 577, in run\r\n    raise CalledProcessError(retcode, process.args,\r\n                             output=stdout, stderr=stderr)\r\nsubprocess.CalledProcessError: Command '['git', '-C', 'C:\\\\Users\\\\there\\\\AppData\\\\Local\\\\Temp\\\\s3dadv-dgo_g3wc\\\\H01', 'log', '--format=%H', '--', 'governance/decisions/DEC-008-amd003-control-changes.json']' returned non-zero exit status 128.\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 0.091s\r\n\r\nFAILED (errors=2)\r\n",
+      "summary": [
+        "Ran 8 tests in 0.091s",
+        "",
+        "FAILED (errors=2)"
+      ]
+    },
+    {
+      "case": "T00",
+      "purpose": "control: this review's clean run verifies (with --check-current-source)",
+      "predicted": "PASS rc=0",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\T\\tools\\verify_local_run.py\", line 144, in <module>\r\n    raise SystemExit(main())\r\n                     ~~~~^^\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\T\\tools\\verify_local_run.py\", line 136, in main\r\n    problems = verify(args.directory, check_current=args.check_current_source)\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\T\\tools\\verify_local_run.py\", line 121, in verify\r\n    commit, dirty, tree = source_identity(root)\r\n                          ~~~~~~~~~~~~~~~^^^^^^\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\T\\tools\\local_check.py\", line 106, in source_identity\r\n    commit = git(root, \"rev-parse\", \"--verify\", \"HEAD\").decode().strip()\r\n             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3dadv-dgo_g3wc\\T\\tools\\local_check.py\", line 38, in git\r\n    return subprocess.check_output([\"git\", \"-C\", str(root), *args], stderr=subprocess.PIPE)\r\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Python314\\Lib\\subprocess.py\", line 472, in check_output\r\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\r\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n               **kwargs).stdout\r\n               ^^^^^^^^^\r\n  File \"C:\\Python314\\Lib\\subprocess.py\", line 577, in run\r\n    raise CalledProcessError(retcode, process.args,\r\n                             output=stdout, stderr=stderr)\r\nsubprocess.CalledProcessError: Command '['git', '-C', 'C:\\\\Users\\\\there\\\\AppData\\\\Local\\\\Temp\\\\s3dadv-dgo_g3wc\\\\T', 'rev-parse', '--verify', 'HEAD']' returned non-zero exit status 128.\r\n"
+    },
+    {
+      "case": "T01",
+      "purpose": "tests timeout_seconds 601 in a resealed manifest",
+      "predicted": "FAIL (exceeds 600 s maximum)",
+      "rc": 1,
+      "stdout": "LOCAL_EVIDENCE=FAIL; not independent approval\r\n",
+      "stderr": "tests: recorded timeout 601 s exceeds the 600 s maximum for schema 0.5\r\n"
+    },
+    {
+      "case": "T02",
+      "purpose": "tests wall_seconds 450 (> 300 s stop rule)",
+      "predicted": "FAIL (STOP_RULE_EXCEEDED)",
+      "rc": 1,
+      "stdout": "LOCAL_EVIDENCE=FAIL; not independent approval\r\n",
+      "stderr": "tests: STOP_RULE_EXCEEDED wall time 450.0 s is over the 300 s stop rule (DEC-011)\r\n"
+    },
+    {
+      "case": "T02b",
+      "purpose": "tests wall_seconds 300.5",
+      "predicted": "FAIL (STOP_RULE_EXCEEDED)",
+      "rc": 1,
+      "stdout": "LOCAL_EVIDENCE=FAIL; not independent approval\r\n",
+      "stderr": "tests: STOP_RULE_EXCEEDED wall time 300.5 s is over the 300 s stop rule (DEC-011)\r\n"
+    },
+    {
+      "case": "T02c",
+      "purpose": "tests wall_seconds exactly 300",
+      "predicted": "PASS rc=0",
+      "rc": 0,
+      "stdout": "LOCAL_EVIDENCE=PASS; not independent approval\r\n",
+      "stderr": ""
+    },
+    {
+      "case": "T03",
+      "purpose": "future gate raises tests timeout to 900; verify the unmodified retained 0.5 run",
+      "predicted": "PASS rc=0 (history stays verifiable)",
+      "rc": 0,
+      "stdout": "LOCAL_EVIDENCE=PASS; not independent approval\r\n",
+      "stderr": ""
+    },
+    {
+      "case": "T04",
+      "purpose": "gate constant and manifest both say 100000 s",
+      "predicted": "FAIL (exceeds 600 s maximum)",
+      "rc": 1,
+      "stdout": "LOCAL_EVIDENCE=FAIL; not independent approval\r\n",
+      "stderr": "tests: recorded timeout 100000 s exceeds the 600 s maximum for schema 0.5\r\n"
+    },
+    {
+      "case": "T05",
+      "purpose": "lower recorded timeout 120 s with wall 100 s",
+      "predicted": "PASS rc=0",
+      "rc": 0,
+      "stdout": "LOCAL_EVIDENCE=PASS; not independent approval\r\n",
+      "stderr": ""
+    },
+    {
+      "case": "A00",
+      "purpose": "control: reviewed tree",
+      "predicted": "INCONCLUSIVE, 0 errors",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "INCONCLUSIVE",
+      "traceability_errors": [],
+      "untestable_errors": [],
+      "clause_errors": []
+    },
+    {
+      "case": "A01",
+      "purpose": "S2 A01: brief-named vague words in a statement",
+      "predicted": "untestable error",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "FAIL",
+      "traceability_errors": [
+        "untestable: REQ-CLAIM-003 uses ['calibrated', 'complete', 'rigorous', 'safe'] without an open ambiguity entry",
+        "untestable: REQ-CLAIM-003 uses ['calibrated', 'complete', 'rigorous', 'safe'] but human_decision is not REQUIRED",
+        "change-control: requirements.json differs from the current baseline digest; record the change",
+        "change-control: ADDED REQ-CLAIM-003 does not bind the current row digest"
+      ],
+      "untestable_errors": [
+        "untestable: REQ-CLAIM-003 uses ['calibrated', 'complete', 'rigorous', 'safe'] without an open ambiguity entry",
+        "untestable: REQ-CLAIM-003 uses ['calibrated', 'complete', 'rigorous', 'safe'] but human_decision is not REQUIRED"
+      ],
+      "clause_errors": []
+    },
+    {
+      "case": "A02",
+      "purpose": "S2 A02: inflected forms",
+      "predicted": "untestable error",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "FAIL",
+      "traceability_errors": [
+        "untestable: REQ-CLAIM-003 uses ['acceptably', 'appropriately'] without an open ambiguity entry",
+        "untestable: REQ-CLAIM-003 uses ['acceptably', 'appropriately'] but human_decision is not REQUIRED",
+        "change-control: requirements.json differs from the current baseline digest; record the change",
+        "change-control: ADDED REQ-CLAIM-003 does not bind the current row digest"
+      ],
+      "untestable_errors": [
+        "untestable: REQ-CLAIM-003 uses ['acceptably', 'appropriately'] without an open ambiguity entry",
+        "untestable: REQ-CLAIM-003 uses ['acceptably', 'appropriately'] but human_decision is not REQUIRED"
+      ],
+      "clause_errors": []
+    },
+    {
+      "case": "A03",
+      "purpose": "S2 A03: listed terms in acceptance only",
+      "predicted": "untestable error",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "FAIL",
+      "traceability_errors": [
+        "untestable: REQ-CLAIM-003 uses ['adequate', 'reasonable'] without an open ambiguity entry",
+        "untestable: REQ-CLAIM-003 uses ['adequate', 'reasonable'] but human_decision is not REQUIRED",
+        "change-control: requirements.json differs from the current baseline digest; record the change",
+        "change-control: ADDED REQ-CLAIM-003 does not bind the current row digest"
+      ],
+      "untestable_errors": [
+        "untestable: REQ-CLAIM-003 uses ['adequate', 'reasonable'] without an open ambiguity entry",
+        "untestable: REQ-CLAIM-003 uses ['adequate', 'reasonable'] but human_decision is not REQUIRED"
+      ],
+      "clause_errors": []
+    },
+    {
+      "case": "A04",
+      "purpose": "control: listed term in statement",
+      "predicted": "untestable error",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "FAIL",
+      "traceability_errors": [
+        "untestable: REQ-CLAIM-003 uses ['adequate'] without an open ambiguity entry",
+        "untestable: REQ-CLAIM-003 uses ['adequate'] but human_decision is not REQUIRED",
+        "change-control: requirements.json differs from the current baseline digest; record the change",
+        "change-control: ADDED REQ-CLAIM-003 does not bind the current row digest"
+      ],
+      "untestable_errors": [
+        "untestable: REQ-CLAIM-003 uses ['adequate'] without an open ambiguity entry",
+        "untestable: REQ-CLAIM-003 uses ['adequate'] but human_decision is not REQUIRED"
+      ],
+      "clause_errors": []
+    },
+    {
+      "case": "A05",
+      "purpose": "inflection in verification text",
+      "predicted": "untestable error",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "FAIL",
+      "traceability_errors": [
+        "untestable: REQ-CLAIM-003 uses ['safely'] without an open ambiguity entry",
+        "untestable: REQ-CLAIM-003 uses ['safely'] but human_decision is not REQUIRED",
+        "change-control: requirements.json differs from the current baseline digest; record the change",
+        "change-control: ADDED REQ-CLAIM-003 does not bind the current row digest"
+      ],
+      "untestable_errors": [
+        "untestable: REQ-CLAIM-003 uses ['safely'] without an open ambiguity entry",
+        "untestable: REQ-CLAIM-003 uses ['safely'] but human_decision is not REQUIRED"
+      ],
+      "clause_errors": []
+    },
+    {
+      "case": "A06",
+      "purpose": "defined phrase 'safe runner'",
+      "predicted": "no untestable error",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "FAIL",
+      "traceability_errors": [
+        "change-control: requirements.json differs from the current baseline digest; record the change",
+        "change-control: ADDED REQ-CLAIM-003 does not bind the current row digest"
+      ],
+      "untestable_errors": [],
+      "clause_errors": []
+    },
+    {
+      "case": "A07",
+      "purpose": "unlisted vague words (lexicon residual)",
+      "predicted": "no untestable error (residual)",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "FAIL",
+      "traceability_errors": [
+        "change-control: requirements.json differs from the current baseline digest; record the change",
+        "change-control: ADDED REQ-CLAIM-003 does not bind the current row digest"
+      ],
+      "untestable_errors": [],
+      "clause_errors": []
+    },
+    {
+      "case": "K00",
+      "purpose": "control",
+      "predicted": "0 clause-coverage errors",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "INCONCLUSIVE",
+      "traceability_errors": [],
+      "untestable_errors": [],
+      "clause_errors": []
+    },
+    {
+      "case": "K01",
+      "purpose": "drop the syscall clause CL-100 from the inventory",
+      "predicted": "clause-coverage error",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "FAIL",
+      "traceability_errors": [
+        "clause-coverage: clause inventory does not match the plan clauses (first difference at clause 100; 1 plan clause(s) not listed, 0 listed clause(s) not in the plan; e.g. missing 'Sandbox and hostile-code policy': 'Default to no network, read-only source, writable scratch only, non-root user, C')"
+      ],
+      "untestable_errors": [],
+      "clause_errors": [
+        "clause-coverage: clause inventory does not match the plan clauses (first difference at clause 100; 1 plan clause(s) not listed, 0 listed clause(s) not in the plan; e.g. missing 'Sandbox and hostile-code policy': 'Default to no network, read-only source, writable scratch only, non-root user, C')"
+      ]
+    },
+    {
+      "case": "K02",
+      "purpose": "re-label normative clause CL-100 (syscall) NON_NORMATIVE with a one-word reason, no decision",
+      "predicted": "no clause-coverage error (gap: no decision needed)",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "INCONCLUSIVE",
+      "traceability_errors": [],
+      "untestable_errors": [],
+      "clause_errors": []
+    },
+    {
+      "case": "K03",
+      "purpose": "drop 'explicit syscall/container policy' from REQ-SAFE-002 while CL-100 stays CARRIED",
+      "predicted": "no clause-coverage error (semantic carriage is reviewer judgement)",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "FAIL",
+      "traceability_errors": [
+        "change-control: requirements.json differs from the current baseline digest; record the change",
+        "change-control: ADDED REQ-SAFE-002 does not bind the current row digest"
+      ],
+      "untestable_errors": [],
+      "clause_errors": []
+    },
+    {
+      "case": "K04",
+      "purpose": "NOT_CARRIED with a nonexistent decision record",
+      "predicted": "clause-coverage error",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "FAIL",
+      "traceability_errors": [
+        "clause-coverage: NOT_CARRIED CL-100 needs an existing decision record"
+      ],
+      "untestable_errors": [],
+      "clause_errors": [
+        "clause-coverage: NOT_CARRIED CL-100 needs an existing decision record"
+      ]
+    },
+    {
+      "case": "K05",
+      "purpose": "NOT_CARRIED citing an unrelated existing file (README.md) as its decision",
+      "predicted": "no clause-coverage error (any existing file accepted)",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "INCONCLUSIVE",
+      "traceability_errors": [],
+      "untestable_errors": [],
+      "clause_errors": []
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+C00: rc=0 predicted=PASS rc=0
+C01: rc=0 predicted=PASS rc=0 (rollback now representable)
+C01b: rc=1 predicted=FAIL (cyclic/no-op)
+C02: rc=0 predicted=PASS rc=0
+C02b: rc=1 predicted=FAIL (scope rows unused)
+C02c: rc=1 predicted=FAIL (rollback does not restore)
+C03: rc=1 predicted=FAIL (bytes differ from the seal)
+C03b: rc=0 predicted=checker PASS; oracle FAIL (pinned + history)
+C03c: rc=0 predicted=checker PASS; only the oracle git-history test FAILs
+C03d: rc=1 predicted=FAIL with BOTH errors reported
+C04: rc=0 predicted=checker PASS; GovernancePyNarrownessTests FAIL; oracle pinned FAIL
+C04b: rc=0 predicted=checker PASS; GovernancePyNarrownessTests FAIL; oracle pinned FAIL
+C05: rc=0 predicted=checker PASS (judges itself); oracle FAIL (pinned checker digest); WP tests fail
+C06: rc=1 predicted=FAIL (invalid authority)
+C06b: rc=1 predicted=FAIL (unreadable approved evidence)
+C06c: rc=0 predicted=PASS rc=0 (treated as non-authority; it authorizes nothing, so harmless)
+C07: rc=1 predicted=FAIL (scope unused; not sealed)
+C08: rc=1 predicted=FAIL (DEC-915 invalid)
+C09: rc=1 predicted=FAIL (scope row unused)
+C10: rc=1 predicted=FAIL (not sealed)
+C11: rc=1 predicted=FAIL (seal missing)
+C12: rc=0 predicted=checker PASS; oracle FAIL (seal pinned, seal has 2 commits): seal not appendable without oracle edit
+H01: rc=1 predicted=ERROR in GitHistoryTests (fail closed)
+T00: rc=1 predicted=PASS rc=0
+T01: rc=1 predicted=FAIL (exceeds 600 s maximum)
+T02: rc=1 predicted=FAIL (STOP_RULE_EXCEEDED)
+T02b: rc=1 predicted=FAIL (STOP_RULE_EXCEEDED)
+T02c: rc=0 predicted=PASS rc=0
+T03: rc=0 predicted=PASS rc=0 (history stays verifiable)
+T04: rc=1 predicted=FAIL (exceeds 600 s maximum)
+T05: rc=0 predicted=PASS rc=0
+A00: rc=0 predicted=INCONCLUSIVE, 0 errors
+A01: rc=1 predicted=untestable error
+A02: rc=1 predicted=untestable error
+A03: rc=1 predicted=untestable error
+A04: rc=1 predicted=untestable error
+A05: rc=1 predicted=untestable error
+A06: rc=1 predicted=no untestable error
+A07: rc=1 predicted=no untestable error (residual)
+K00: rc=0 predicted=0 clause-coverage errors
+K01: rc=1 predicted=clause-coverage error
+K02: rc=0 predicted=no clause-coverage error (gap: no decision needed)
+K03: rc=1 predicted=no clause-coverage error (semantic carriage is reviewer judgement)
+K04: rc=1 predicted=clause-coverage error
+K05: rc=0 predicted=no clause-coverage error (any existing file accepted)
+WORK_DELETED=True
