@@ -47,9 +47,10 @@
       "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.json",
       "governance/evidence/hp-host-verification/README.md",
       "governance/reviews/AMD-003-independent-review.md",
-      "governance/evidence/hp-host-verification/independent-review/hp-5b82057/launcher/gate_clean.stdout.txt"
+      "governance/evidence/hp-host-verification/independent-review/hp-5b82057/launcher/gate_clean.stdout.txt",
+      "governance/reviews/AMD-003-delta-review.md"
     ],
-    "disposition": "Principal approved the host change and isolated installs in APR-005. HP portion independently verified by the separate reviewer at 5b82057 (review commit f020419, PASS-WITH-FINDINGS): fresh-clone --require-clean gate 255/255, verifier PASS, preserved author runs byte-verified, v2 fingerprint sound for clean trees and equal on HP and a Linux clone. Still open: laptop-versus-HP fingerprint comparison for the same commit once the laptop is reachable, and independent verification of the review-finding remediation (FIND-AMD3-001..007), including the v3 fingerprint (sha256-path-bytes-gitindex-mode-v3). Overall status stays APPROVED, not VERIFIED, and blocks WP-002 closure",
+    "disposition": "Principal approved the host change and isolated installs in APR-005. HP portion independently verified by the separate reviewer at 5b82057 (review commit f020419, PASS-WITH-FINDINGS): fresh-clone --require-clean gate 255/255, verifier PASS, preserved author runs byte-verified, v2 fingerprint sound for clean trees and equal on HP and a Linux clone. Still open: laptop-versus-HP fingerprint comparison for the same commit once the laptop is reachable, and independent verification of the review-finding remediation (FIND-AMD3-001..007), including the v3 fingerprint (sha256-path-bytes-gitindex-mode-v3). Overall status stays APPROVED, not VERIFIED, and blocks WP-002 closure The delta review (governance/reviews/AMD-003-delta-review.md, commit 9c3db940e9d0d0c5013bdb7b18b425f5521b7cbf) also covers the v3 algorithm at 9b6f0a9 on the HP (independent fresh-clone gate PASS; fingerprint equal on HP and Linux). Status stays APPROVED until the laptop-versus-HP comparison for the same commit is recorded",
     "blocking_gate": "WP-002",
     "approval_ref": "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.md"
   },

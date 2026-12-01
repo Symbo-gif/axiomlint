@@ -43,13 +43,20 @@ Constitutional gate G0 remains BLOCKED (requires accepted WP-001, WP-002, and WP
 - `FIND-S2-002` (D4): VERIFIED.
 - `FIND-S3-001` (D4): OPEN, CARRIED to WP-005 under principal authority.
 - `DEV-003` (D2): APPROVED by APR-005, not VERIFIED. HP portion independently verified
-  (review `f020419`); laptop comparison and remediation verification still open; blocks WP-002 closure.
+  (review `f020419`, and delta review `9c3db94` for v3 at `9b6f0a9`); laptop comparison still open;
+  blocks WP-002 closure.
 - `EVID-HP-001`: author HP host gate at `a561db0`, 255 tests, PASS (`governance/evidence/hp-host-verification/README.md`).
 - `EVID-HP-002`: author HP host gate at remediation commit `bd62901` with `hp-run-v2.ps1`, source identity
   `sha256-path-bytes-gitindex-mode-v3` (schema 0.4), 274 tests, PASS; not independent verification.
+- `EVID-HP-003`: author HP host gate at delta-review recording commit `dde1686`, 274 tests, PASS;
+  not independent verification.
 - Independent review of `5b82057` (`governance/reviews/AMD-003-independent-review.md`, commit `f020419`):
-  PASS-WITH-FINDINGS. Findings registered as `FIND-AMD3-001`..`007`; author remediation
-  applied, pending independent verification. `FIND-AMD3-001` (D2) blocks WP-002 closure.
+  PASS-WITH-FINDINGS. Findings registered as `FIND-AMD3-001`..`007`.
+- Independent delta review of the remediation (`governance/reviews/AMD-003-delta-review.md`,
+  commit `9c3db94`): PASS. `FIND-AMD3-001`..`004` and `-006` VERIFIED; `-007` closed as noted
+  (recorded VERIFIED, since the register has no CLOSED status); `-005` DEFERRED under DEFER-012.
+  `FIND-AMD3-001` no longer blocks WP-002 closure. Observation O-1 (DEC-008 decider independence,
+  D4, informational) is recorded in DEC-008; the principal may optionally confirm DEC-008.
 - `DEC-008`: delegated decision by the `/root` context authorizing exactly the eight WP-001 S1
   supersessions and dependency-aware D1/D2 blocking; replaces APR-005 as their authority.
 - `DEC-007`: AMD-003/APR-005 ratification. `TCB-004`, `TOOL-003`: HP host and

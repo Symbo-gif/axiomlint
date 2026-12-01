@@ -66,62 +66,70 @@
   {
     "id": "FIND-AMD3-001",
     "category": "FINDING",
-    "status": "OPEN",
+    "status": "VERIFIED",
     "severity": "D2",
     "owner": "Michael Maillet",
     "summary": "Review F-1: post-closure supersessions and closed-package blocking scope cited APR-005 beyond its ratified scope; checker accepted any amendment record for any frozen file",
     "requirements": [],
     "evidence": [
-      "governance/reviews/AMD-003-independent-review.md"
+      "governance/reviews/AMD-003-independent-review.md",
+      "governance/reviews/AMD-003-delta-review.md",
+      "governance/evidence/hp-host-verification/independent-review/hp-9b6f0a9/gates/20261201T035735Z-6384c25230ca/manifest.json"
     ],
-    "disposition": "Author remediation: DEC-008 (delegated decision by /root) is the authority; check_wp001_delivery requires per-file scope from an APPROVED authorizing record and rejects APR-005 or out-of-scope files. Fix not yet independently verified; no D2 carry",
+    "disposition": "Author remediation: DEC-008 (delegated decision by /root) is the authority; check_wp001_delivery requires per-file scope from an APPROVED authorizing record and rejects APR-005 or out-of-scope files. No D2 carry. Independently verified as RESOLVED by the delta review (governance/reviews/AMD-003-delta-review.md, commit 9c3db940e9d0d0c5013bdb7b18b425f5521b7cbf; HP fresh-clone --require-clean run 20261201T035735Z-6384c25230ca at 9b6f0a9, 274 tests, 0 skipped, verifier PASS); no longer blocks WP-002 closure",
     "blocking_gate": "WP-002",
-    "approval_ref": ""
+    "approval_ref": "governance/reviews/AMD-003-delta-review.md"
   },
   {
     "id": "FIND-AMD3-002",
     "category": "FINDING",
-    "status": "OPEN",
+    "status": "VERIFIED",
     "severity": "D3",
     "owner": "Michael Maillet",
     "summary": "Review F-2: create_exclusive_nofollow followed a dangling final symlink on Windows",
     "requirements": [],
     "evidence": [
-      "governance/reviews/AMD-003-independent-review.md"
+      "governance/reviews/AMD-003-independent-review.md",
+      "governance/reviews/AMD-003-delta-review.md",
+      "governance/evidence/hp-host-verification/independent-review/hp-9b6f0a9/gates/20261201T035735Z-6384c25230ca/manifest.json"
     ],
-    "disposition": "Author remediation: lstat rejects any existing final name, including dangling links, before the create on every platform; put()-onto-symlink tests use a real link or a mocked lstat, never a skip. Same-user lstat/create race remains on Windows. Pending independent verification",
+    "disposition": "Author remediation: lstat rejects any existing final name, including dangling links, before the create on every platform; put()-onto-symlink tests use a real link or a mocked lstat, never a skip. Same-user lstat/create race remains on Windows. Independently verified as RESOLVED by the delta review (governance/reviews/AMD-003-delta-review.md, commit 9c3db940e9d0d0c5013bdb7b18b425f5521b7cbf; HP fresh-clone --require-clean run 20261201T035735Z-6384c25230ca at 9b6f0a9, 274 tests, 0 skipped, verifier PASS)",
     "blocking_gate": "WP-002",
-    "approval_ref": ""
+    "approval_ref": "governance/reviews/AMD-003-delta-review.md"
   },
   {
     "id": "FIND-AMD3-003",
     "category": "FINDING",
-    "status": "OPEN",
+    "status": "VERIFIED",
     "severity": "D3",
     "owner": "Michael Maillet",
     "summary": "Review F-3: blocks_package ignored packages depending on the gate-named package",
     "requirements": [],
     "evidence": [
-      "governance/reviews/AMD-003-independent-review.md"
+      "governance/reviews/AMD-003-independent-review.md",
+      "governance/reviews/AMD-003-delta-review.md",
+      "governance/evidence/hp-host-verification/independent-review/hp-9b6f0a9/gates/20261201T035735Z-6384c25230ca/manifest.json"
     ],
-    "disposition": "Author remediation per DEC-008: a WP-NNN gate blocks that package and every transitive dependent; non-WP gates block all; tests in both directions. Pending independent verification",
+    "disposition": "Author remediation per DEC-008: a WP-NNN gate blocks that package and every transitive dependent; non-WP gates block all; tests in both directions. Independently verified as RESOLVED by the delta review (governance/reviews/AMD-003-delta-review.md, commit 9c3db940e9d0d0c5013bdb7b18b425f5521b7cbf; HP fresh-clone --require-clean run 20261201T035735Z-6384c25230ca at 9b6f0a9, 274 tests, 0 skipped, verifier PASS)",
     "blocking_gate": "WP-003",
-    "approval_ref": ""
+    "approval_ref": "governance/reviews/AMD-003-delta-review.md"
   },
   {
     "id": "FIND-AMD3-004",
     "category": "FINDING",
-    "status": "OPEN",
+    "status": "VERIFIED",
     "severity": "D4",
     "owner": "Michael Maillet",
     "summary": "Review F-4: standards wording on the v2 fingerprint mode source did not match the code",
     "requirements": [],
     "evidence": [
-      "governance/reviews/AMD-003-independent-review.md"
+      "governance/reviews/AMD-003-independent-review.md",
+      "governance/reviews/AMD-003-delta-review.md",
+      "governance/evidence/hp-host-verification/independent-review/hp-9b6f0a9/gates/20261201T035735Z-6384c25230ca/manifest.json"
     ],
-    "disposition": "Author remediation: tracked files now always use the index mode (new algorithm sha256-path-bytes-gitindex-mode-v3, local-run schema 0.4; v2/0.3 schema kept for history) and the standard describes it. Pending independent verification",
+    "disposition": "Author remediation: tracked files now always use the index mode (new algorithm sha256-path-bytes-gitindex-mode-v3, local-run schema 0.4; v2/0.3 schema kept for history) and the standard describes it. Independently verified as RESOLVED by the delta review (governance/reviews/AMD-003-delta-review.md, commit 9c3db940e9d0d0c5013bdb7b18b425f5521b7cbf; HP fresh-clone --require-clean run 20261201T035735Z-6384c25230ca at 9b6f0a9, 274 tests, 0 skipped, verifier PASS)",
     "blocking_gate": "WP-002",
-    "approval_ref": ""
+    "approval_ref": "governance/reviews/AMD-003-delta-review.md"
   },
   {
     "id": "FIND-AMD3-005",
@@ -132,40 +140,44 @@
     "summary": "Review F-5: host-absolute link skip also applies on the laptop",
     "requirements": [],
     "evidence": [
-      "governance/reviews/AMD-003-independent-review.md"
+      "governance/reviews/AMD-003-independent-review.md",
+      "governance/reviews/AMD-003-delta-review.md"
     ],
-    "disposition": "Covered by DEFER-012; no further action in this remediation",
+    "disposition": "Covered by DEFER-012; no further action in this remediation; delta review (governance/reviews/AMD-003-delta-review.md) confirms it stays DEFERRED under DEFER-012",
     "blocking_gate": "WP-004",
     "approval_ref": ""
   },
   {
     "id": "FIND-AMD3-006",
     "category": "FINDING",
-    "status": "OPEN",
+    "status": "VERIFIED",
     "severity": "D4",
     "owner": "Michael Maillet",
     "summary": "Review F-6: HP launcher checked out a branch name, HEAD guard skipped without -Commit, console logs had CR CR LF",
     "requirements": [],
     "evidence": [
-      "governance/reviews/AMD-003-independent-review.md"
+      "governance/reviews/AMD-003-independent-review.md",
+      "governance/reviews/AMD-003-delta-review.md",
+      "governance/evidence/hp-host-verification/independent-review/hp-9b6f0a9/gates/20261201T035735Z-6384c25230ca/manifest.json"
     ],
-    "disposition": "Author remediation: hp-run-v2.ps1 requires a 40-hex -Commit, checks it out detached and runs nothing unless HEAD equals it; local_check folds CRLF in the console relay only, raw logs unchanged. Original hp-run.ps1 bytes kept as evidence. Pending independent verification",
+    "disposition": "Author remediation: hp-run-v2.ps1 requires a 40-hex -Commit, checks it out detached and runs nothing unless HEAD equals it; local_check folds CRLF in the console relay only, raw logs unchanged. Original hp-run.ps1 bytes kept as evidence. Independently verified as RESOLVED by the delta review (governance/reviews/AMD-003-delta-review.md, commit 9c3db940e9d0d0c5013bdb7b18b425f5521b7cbf; HP fresh-clone --require-clean run 20261201T035735Z-6384c25230ca at 9b6f0a9, 274 tests, 0 skipped, verifier PASS)",
     "blocking_gate": "WP-002",
-    "approval_ref": ""
+    "approval_ref": "governance/reviews/AMD-003-delta-review.md"
   },
   {
     "id": "FIND-AMD3-007",
     "category": "FINDING",
-    "status": "OPEN",
+    "status": "VERIFIED",
     "severity": "D4",
     "owner": "Michael Maillet",
     "summary": "Review F-7 (reviewer self-disclosure): one gate run on the Linux sandbox, which is not an AMD-003 host",
     "requirements": [],
     "evidence": [
-      "governance/reviews/AMD-003-independent-review.md"
+      "governance/reviews/AMD-003-independent-review.md",
+      "governance/reviews/AMD-003-delta-review.md"
     ],
-    "disposition": "Noted; that run was deleted and no evidence depends on it",
+    "disposition": "Noted; that run was deleted and no evidence depends on it. Closed as noted: the delta review (governance/reviews/AMD-003-delta-review.md, commit 9c3db940e9d0d0c5013bdb7b18b425f5521b7cbf) confirms it is recorded accurately and that no tests ran outside the HP host in the delta; nothing to verify. Recorded as VERIFIED because the register schema has no CLOSED status",
     "blocking_gate": "WP-002",
-    "approval_ref": ""
+    "approval_ref": "governance/reviews/AMD-003-delta-review.md"
   }
 ]

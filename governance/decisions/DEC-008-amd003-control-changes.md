@@ -29,3 +29,16 @@ A scope row with no matching entry is reported. Any other frozen file needs its 
 ## Limits
 
 This decision is delegated, not the principal's personal review. The eight current digests in the machine record were computed by the recording author context at the remediation commit, and `/root` approved the file list, not each digest by hand. No closure, stage exit, independence change, evidence-tier change, DEV-003 verification or risk acceptance follows from it.
+
+## Notes
+
+- **O-1 (D4, informational, non-blocking), from the delta review**
+  (`governance/reviews/AMD-003-delta-review.md`, commit `9c3db940e9d0d0c5013bdb7b18b425f5521b7cbf`): `/root` is a context separate from the author, as
+  AMD-002 requires, but it also directs the author and the reviewer, and it
+  drafted this decision from review F-1. This is disclosed above and is
+  permissible under AMD-002, because the decision covers only non-reserved
+  governance-control scope. Owner: Michael Maillet, who may optionally confirm
+  DEC-008 personally. No change is required for verification. Not confirmed by
+  the principal as of this note.
+- The delta review independently recomputed all sixteen S1 and current
+  digests in the machine record and found that they match.

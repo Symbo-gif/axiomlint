@@ -1,0 +1,15 @@
+governance: PASS exit=0 (0.240s)
+{
+  "structural_check": "PASS",
+  "errors": [],
+  "approval_or_closure": false
+}
+hygiene: PASS exit=0 (0.134s)
+Hygiene: PASS (not security certification)
+syntax: PASS exit=0 (0.136s)
+Compiled 37 source files without executing them
+tests: PASS exit=0 (108.287s)
+COUNTS discovered=274 executed=274 skipped=0
+RUN_DIRECTORY=C:\Users\there\AppData\Local\Temp\axiomlint-runs\amd003-dde1686-1\scratch\ax\artifacts\gates\20261201T040315Z-99b65405b312
+MANIFEST_SHA256=b33ed08da1e863c5472b2bbe350114881d655df21d9a3363a301bed5771b71cb
+LOCAL_GATE=PASS source_unchanged=True commit=dde168628270f6d1a38a292785b1185ec9487f97 dirty=False
