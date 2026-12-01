@@ -404,7 +404,7 @@
   {
     "id": "FIND-WP002-S3D-001",
     "category": "FINDING",
-    "status": "PENDING",
+    "status": "VERIFIED",
     "severity": "D3",
     "owner": "Michael Maillet",
     "summary": "Clause coverage can be bypassed without a decision: NON_NORMATIVE in a normative section needs only a reason, NOT_CARRIED cites any file, and the clause inventory is not under baseline change control",
@@ -419,16 +419,17 @@
       "governance/requirements/clause-inventory-history.json",
       "schemas/clause-inventory-history.schema.json",
       "governance/decisions/DEC-015-non-normative-clauses.md",
-      "tests/test_wp_002_s3_clauses.py"
+      "tests/test_wp_002_s3_clauses.py",
+      "governance/audits/WP-002/S3-delta-review-round2-independent.md"
     ],
-    "disposition": "S3 round 2: a NON_NORMATIVE clause in a normative section or any NOT_CARRIED clause must cite (decision_ref DEC-NNN) exactly one APPROVED decisions.json row whose evidence names the clause ID and the digest of a recorded clause inventory baseline; the inventory is under baseline change control (clause-inventory-history.json, digest per baseline, per-clause change entries); the 20 existing rows cite DEC-015. Raised by S3 delta review governance/audits/WP-002/S3-delta-review-independent.md at 0acb2a0949009a722bf7089217caeb09fced048f. PENDING independent verification (S3 round-2 delta review); not closed",
+    "disposition": "S3 round 2: a NON_NORMATIVE clause in a normative section or any NOT_CARRIED clause must cite (decision_ref DEC-NNN) exactly one APPROVED decisions.json row whose evidence names the clause ID and the digest of a recorded clause inventory baseline; the inventory is under baseline change control (clause-inventory-history.json, digest per baseline, per-clause change entries); the 20 existing rows cite DEC-015. Raised by S3 delta review governance/audits/WP-002/S3-delta-review-independent.md at 0acb2a0949009a722bf7089217caeb09fced048f. [S3 round 2 author] S3 exit: VERIFIED with notes. Notes (review): legitimacy of a new APPROVED decision is outside the checker (K02d); transition/baseline decision_refs need only be existing files (K06b), as for requirement change control; the digest condition accepts any recorded baseline digest, so DEC-015 is a point-in-time binding. Independent S3 round-2 delta review governance/audits/WP-002/S3-delta-review-round2-independent.md at 166fa9c00093f119501f7b6a2db8f0adeeeacfd1 (recording instruction APR-009).",
     "blocking_gate": "WP-002",
-    "approval_ref": ""
+    "approval_ref": "governance/audits/WP-002/S3-delta-review-round2-independent.md"
   },
   {
     "id": "FIND-WP002-S3D-002",
     "category": "FINDING",
-    "status": "PENDING",
+    "status": "VERIFIED",
     "severity": "D4",
     "owner": "Michael Maillet",
     "summary": "The seal cannot be extended without editing the oracle: SEAL_SHA256, the exact record set and a one-commit seal rule are constants, so a legitimate separate-commit authority (C12) fails 5 oracle tests",
@@ -438,16 +439,17 @@
     "evidence": [
       "governance/audits/WP-002/S3-delta-review-independent.md",
       "tests/test_wp_002_s3_oracle.py",
-      "governance/decisions/DEC-014-s3d002-oracle-scope.md"
+      "governance/decisions/DEC-014-s3d002-oracle-scope.md",
+      "governance/audits/WP-002/S3-delta-review-round2-independent.md"
     ],
-    "disposition": "S3 round 2 (scope DEC-014): the oracle pins only the genesis seal and authorities; every later seal version must keep earlier rows byte-identical and only append, each sealed record has a single adding commit equal to the commit that adds its seal row, and chain links past genesis must be sealed; a test applies reviewer case C12 in a clone (passes) and a C03b/C03c rewrite (fails). No frozen file changed. Raised by S3 delta review governance/audits/WP-002/S3-delta-review-independent.md at 0acb2a0949009a722bf7089217caeb09fced048f. PENDING independent verification (S3 round-2 delta review); not closed",
+    "disposition": "S3 round 2 (scope DEC-014): the oracle pins only the genesis seal and authorities; every later seal version must keep earlier rows byte-identical and only append, each sealed record has a single adding commit equal to the commit that adds its seal row, and chain links past genesis must be sealed; a test applies reviewer case C12 in a clone (passes) and a C03b/C03c rewrite (fails). No frozen file changed. Raised by S3 delta review governance/audits/WP-002/S3-delta-review-independent.md at 0acb2a0949009a722bf7089217caeb09fced048f. [S3 round 2 author] S3 exit: VERIFIED with notes. Notes (review): a well-formed new authority added in one commit passes oracle and checker, including one re-approving a neutered checker (C05b; WP-002 behavioural tests still fail, 51 failures); history rewriting, force push and shallow clones are outside the oracle (fails closed, H01/H02); git log --topo-order may give a false failure, never a false pass, if a merge brings the seal in on two paths. Independent S3 round-2 delta review governance/audits/WP-002/S3-delta-review-round2-independent.md at 166fa9c00093f119501f7b6a2db8f0adeeeacfd1 (recording instruction APR-009).",
     "blocking_gate": "WP-002",
-    "approval_ref": ""
+    "approval_ref": "governance/audits/WP-002/S3-delta-review-round2-independent.md"
   },
   {
     "id": "FIND-WP002-S3D-003",
     "category": "FINDING",
-    "status": "PENDING",
+    "status": "VERIFIED",
     "severity": "D4",
     "owner": "Michael Maillet",
     "summary": "verify_local_run timeout and stop-rule checks are skipped for a schema version missing from MAX_TIMEOUTS, and STOP_RULE_SECONDS is read from the current gate",
@@ -458,10 +460,11 @@
     "evidence": [
       "governance/audits/WP-002/S3-delta-review-independent.md",
       "tools/verify_local_run.py",
-      "tests/test_wp_002_s3_gate.py"
+      "tests/test_wp_002_s3_gate.py",
+      "governance/audits/WP-002/S3-delta-review-round2-independent.md"
     ],
-    "disposition": "S3 round 2: every SCHEMAS version has explicit MAX_TIMEOUTS and STOP_RULES entries (a missing one is a hard error), the stop rule is keyed by manifest schema version (0.5: tests 300 s per DEC-011), and the verifier no longer imports the gate constant. Raised by S3 delta review governance/audits/WP-002/S3-delta-review-independent.md at 0acb2a0949009a722bf7089217caeb09fced048f. PENDING independent verification (S3 round-2 delta review); not closed",
+    "disposition": "S3 round 2: every SCHEMAS version has explicit MAX_TIMEOUTS and STOP_RULES entries (a missing one is a hard error), the stop rule is keyed by manifest schema version (0.5: tests 300 s per DEC-011), and the verifier no longer imports the gate constant. Raised by S3 delta review governance/audits/WP-002/S3-delta-review-independent.md at 0acb2a0949009a722bf7089217caeb09fced048f. [S3 round 2 author] S3 exit: VERIFIED. Independent S3 round-2 delta review governance/audits/WP-002/S3-delta-review-round2-independent.md at 166fa9c00093f119501f7b6a2db8f0adeeeacfd1 (recording instruction APR-009).",
     "blocking_gate": "WP-002",
-    "approval_ref": ""
+    "approval_ref": "governance/audits/WP-002/S3-delta-review-round2-independent.md"
   }
 ]

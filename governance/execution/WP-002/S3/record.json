@@ -56,10 +56,10 @@
   "closure_table": "governance/findings/WP-002/closure-table.md",
   "requirement_changes": "governance/execution/WP-002/S3/requirement-changes.json",
   "handoff": "governance/execution/WP-002/S3/handoff.md",
-  "author_delivery": "ROUND_2_COMPLETE_AWAITING_INDEPENDENT_S3_ROUND_2_DELTA_REVIEW",
-  "formal_session_status": "IN_PROGRESS",
-  "independent_delta_review": "ROUND_1_PERFORMED_PASS_WITH_FINDINGS (governance/audits/WP-002/S3-delta-review-independent.md, commit 0acb2a0949009a722bf7089217caeb09fced048f); ROUND_2_NOT_PERFORMED",
-  "finding_verification": "FIND-WP002-S2-001..010 VERIFIED citing the round-1 delta review (001/002/005/007 with notes); FIND-WP002-S3D-001..003 PENDING_SEPARATE_CONTEXT",
+  "author_delivery": "COMPLETE",
+  "formal_session_status": "EXITED",
+  "independent_delta_review": "ROUND_1_PASS_WITH_FINDINGS (governance/audits/WP-002/S3-delta-review-independent.md, 0acb2a0949009a722bf7089217caeb09fced048f); ROUND_2_PASS (governance/audits/WP-002/S3-delta-review-round2-independent.md, 166fa9c00093f119501f7b6a2db8f0adeeeacfd1)",
+  "finding_verification": "FIND-WP002-S2-001..010 and FIND-WP002-S3D-001..003 VERIFIED per the two independent reviews (S2-001/002/005/007 and S3D-001/002 with notes, retained as residual risks)",
   "package_closure": "NOT_GRANTED",
   "flags_for_delta_review": [
     "The DEC-013 authority seal (governance/execution/WP-001/S1/authority-seal.json) was first-use-bound by the author context",
@@ -148,7 +148,7 @@
       "FIND-WP002-S3D-002",
       "FIND-WP002-S3D-003"
     ],
-    "finding_status": "PENDING independent round-2 delta review",
+    "finding_status": "VERIFIED per governance/audits/WP-002/S3-delta-review-round2-independent.md (S3D-001/002 with notes)",
     "clause_inventory_baselines": {
       "0.1": "governance/requirements/baselines/clause-inventory-0.1.json (sha256 56694f9b..., the b28b2f2 bytes)",
       "0.2": "governance/requirements/clause-inventory.json (sha256 18cb81335c57a52d1d4eec282f96f3130adad0b5fe0bc24145b4dfb645e00f31)",
@@ -156,7 +156,8 @@
     },
     "hp_runs": [
       "governance/evidence/wp002-s3-hp/runs/wp002-s3r2-dev1-5ba3e7d",
-      "governance/evidence/wp002-s3-hp/runs/wp002-s3r2-repro1-0ad204d"
+      "governance/evidence/wp002-s3-hp/runs/wp002-s3r2-repro1-0ad204d",
+      "governance/evidence/wp002-s3-hp/runs/wp002-s3r2-clean1-71e1a73"
     ],
     "hp_runs_note": "dev1: briefs 0, WP-002 tests 0 (196), gate 0 (474 tests, tests step 158.0 s), exclusive. repro1: exit 0, all five probes REPRODUCED_PRE_FIX_AND_ABSENT_POST_FIX against b28b2f2. The clean run is retained in a later evidence commit",
     "repro_command": [
@@ -170,8 +171,20 @@
     "residual_risks": [
       "Any well-formed new sealed authority added in a single commit passes the append-only oracle; its legitimacy rests on the APPROVED register row the checker requires and on review",
       "History rewriting, force push and shallow clones are outside what the oracle can see; it fails closed without full history",
-      "DEC-015 binds the 20 dispositions to the round-2 inventory digest; whether a future decision is correct is not machine-checkable"
+      "DEC-015 binds the 20 dispositions to the round-2 inventory digest; whether a future decision is correct is not machine-checkable",
+      "Transition and baseline decision_refs in the clause history need only be existing files (review note K06b)",
+      "DEC-015 is a point-in-time binding: any recorded baseline digest satisfies the digest condition (review note)",
+      "The oracle may report a false failure, never a false pass, if a merge brings the seal in on two paths (review note)"
     ],
-    "sandbox_disclosure": "Sandbox use was limited to py_compile and data-generation scripts that imported traceability.row_digest; none of it is evidence (APR-006)"
+    "sandbox_disclosure": "Sandbox use was limited to py_compile and data-generation scripts that imported traceability.row_digest; none of it is evidence (APR-006)",
+    "delta_review_round_2": "governance/audits/WP-002/S3-delta-review-round2-independent.md"
+  },
+  "exit": {
+    "approval": "governance/approvals/APR-009-wp002-s3-exit.md",
+    "exit_commit": "71e1a7315aaa79bc0defb725eeb8d7e0c8e25b71",
+    "clean_run": "governance/evidence/wp002-s3-hp/runs/wp002-s3r2-clean1-71e1a73",
+    "manifest_sha256": "2d9366661b65b74807381fdacc52d4e0029847cd5e06270219748844c7ef567a",
+    "source_tree_sha256": "e03836b525d1cc1d491e73d3604052108f41c074be15cb3a5e12d4e804754c08",
+    "note": "Exit decided by the delegated /root context (APR-009), recorded by the author; not decided by the author"
   }
 }

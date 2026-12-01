@@ -1,6 +1,6 @@
 # WP-002 S3 remediation author delivery and handoff to the independent delta review
 
-Status: ROUND 2 AUTHOR DELIVERY COMPLETE, AWAITING INDEPENDENT S3 ROUND-2 DELTA REVIEW. Round 1 was reviewed independently (`governance/audits/WP-002/S3-delta-review-independent.md`, commit `0acb2a0`, PASS-WITH-FINDINGS). This handoff does not approve anything. It does not verify findings, exit S3, close the package, grant readiness or claim G0 or compliance. The author is not independent and approved none of its own scope. A round-2 delta review is for a separate reviewer context and is not written here.
+Status: S3 EXITED under APR-009 (delegated /root decision, recorded by the author) at exit commit `71e1a73`. Round 1 was reviewed in `governance/audits/WP-002/S3-delta-review-independent.md` (commit `0acb2a0`, PASS-WITH-FINDINGS) and round 2 in `governance/audits/WP-002/S3-delta-review-round2-independent.md` (commit `166fa9c`, PASS). This handoff approves nothing itself. It does not close the package, grant readiness or claim G0 or compliance. The author is not independent and approved none of its own scope.
 
 - Branch of record: `wp/WP-002-S1-rebased-9b6f0a9`.
 - Entry: S2 audit commit `522a969`, merged as a fast-forward with no rebase and no force.
@@ -112,6 +112,6 @@ Raw stdout and stderr, exit codes, launcher copies and digests, environment and 
 
 ## Outstanding obligations and next-stage decision
 
-- Round 1 was reviewed in `governance/audits/WP-002/S3-delta-review-independent.md` (commit `0acb2a0`). A separate reviewer context must now review round 2 for the final round-2 head and verify or reopen FIND-WP002-S3D-001..003.
+- Both delta reviews are done and S3 exited under APR-009. S4 (documentation and closure) is next.
 - Human decisions are needed on AMB-001..023 before dependent work on those rows.
-- S4 must not start until the delta review is clean. This author makes no S3 exit decision.
+- DEV-003 (laptop-versus-HP comparison) is still open and its register row blocks WP-002 closure.
