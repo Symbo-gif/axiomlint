@@ -40,6 +40,7 @@ deleted afterwards.
 | Run | Commit | Mode | Outcome | Interpretation |
 |---|---|---|---|---|
 | `wp002-s1-entry-5b82057` | `5b82057` | dev | briefs PASS; WP-002 targeted suite BLOCKED (exit 1, no `test_wp_002_*.py`); gate PASS, 255 tests | Pre-change entry baseline; the BLOCKED targeted suite is the expected entry state |
+| `wp002-s1-dev1-8076a6e` | `8076a6e` | dev | briefs PASS; WP-002 targeted suite PASS (54 discovered, 54 executed, 0 skipped, 3.4 s); gate FAIL: governance, hygiene, syntax PASS; tests FAIL, 309 executed, 6 failures, step 110.212 s | Failed run, retained. The test step went over the 110 s stop limit (APR-006 ruling 5), so work stopped for a ruling. The 6 failures are all in `tests/test_governance.py` (`test_open_d2_*`). Those tests change `rows[-1]` of `deviations.json` and expect it to be a D2 deviation; the appended DEV-004 is D3, so the mutation no longer triggers the expected block |
 
 Entry baseline identities (from `runs/wp002-s1-entry-5b82057/gates/20261201T033932Z-31e6f9ce9f27/manifest.json`):
 source fingerprint `76de418c3047fbe1a556ab09739766ac66b7c639b2ca62cae2a63bacc805d2ba`
@@ -51,6 +52,14 @@ Host strings: Python `3.14.0 ... [MSC v.1944 64 bit (AMD64)]`, platform
 
 The full test step took 100.7 s against the gate's fixed 120 s per-command
 timeout (EVID-HP-001 observed about 76 s). New tests must therefore stay cheap.
+
+Run `wp002-s1-dev1-8076a6e` (`runs/wp002-s1-dev1-8076a6e/gates/20261201T035705Z-a91706bcf45e/manifest.json`):
+source fingerprint `f3d435ae285e6d147d606ac32c3eebfb32bb8b50faddbf5717793985d17c81d5`
+(before and after), DEVELOPMENT manifest SHA-256
+`45ade34fc24f47e286373f67b17f0af09fa161586d5334c86eac052d11b106c7`, status FAIL,
+returned zip SHA-256 `19ad27ef9e5954bcdeeaf99cee46bee19aac2b15c9cfc64e7df6d2044f36c788`
+(the zip was compared and then removed; its unpacked contents are kept).
+The test step took 110.212 s (unittest reported 109.962 s), which is over the 110 s stop limit.
 
 ## Limits
 
