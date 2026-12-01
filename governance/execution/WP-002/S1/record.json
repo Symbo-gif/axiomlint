@@ -1,0 +1,142 @@
+{
+  "schema_version": "0.1",
+  "session_id": "SESSION-WP-002-S1",
+  "package": "WP-002",
+  "stage": "S1",
+  "actor": "Computer implementation author (WP-002 S1 subagent of /root)",
+  "context_id": "/root/wp002_s1_author in conversation 65871d7d-a719-4d05-90b4-eec92002e7cc",
+  "independent": false,
+  "entry_commit": "5b820578af66f542c3468f9d68d7e228b6426c11",
+  "rebased_base_commit": "9b6f0a9 (DEC-010 ruling 4); main bf5a8e2 merged at f1ddad3307f874cb45debb5c7ce6d99c13b6de24",
+  "branch_of_record": "wp/WP-002-S1-rebased-9b6f0a9",
+  "scope_authorization": "governance/approvals/APR-006-wp002-s1-scope.md",
+  "declaration": "governance/execution/WP-002/S1/declaration.md",
+  "decisions": [
+    "governance/decisions/DEC-010-test-governance-copy-scope.md",
+    "governance/decisions/DEC-011-timeout-and-supersession-chain.md"
+  ],
+  "frozen_brief": "governance/session-briefs/WP-002/S1.md",
+  "frozen_brief_sha256": "b52458e5852d5f16c023d9ae3f69e11e50cb20b54edaf1505fb33ee30bada5bb",
+  "author_delivery": "COMPLETE_AWAITING_INDEPENDENT_S2",
+  "formal_session_status": "IN_PROGRESS",
+  "readiness_approval": "PENDING_SEPARATE_CONTEXT",
+  "independent_audit": "NOT_PERFORMED",
+  "package_closure": "NOT_GRANTED",
+  "handoff": "governance/execution/WP-002/S1/handoff.md",
+  "exit_commit_note": "This record cannot contain its own commit hash. The S1 commit is the commit that adds this file; the final clean HP run and its retained evidence identify it",
+  "requirements": [
+    "REQ-GOV-003",
+    "REQ-LOCAL-001",
+    "REQ-EVID-003"
+  ],
+  "criteria": [
+    {
+      "id": "WP-002-ORIGINAL",
+      "criterion": "Requirement register with source, rationale, verification method, owner, status, and bidirectional traceability; no orphan mandatory requirements; independent ambiguity audit",
+      "artifacts": [
+        "governance/requirements/requirements.json",
+        "governance/requirements/traceability.json",
+        "src/axiomlint/traceability.py",
+        "docs/assurance-case/standards-crosswalk.md"
+      ],
+      "verification": "Register and trace checked by traceability.check_traceability through governance check; the independent ambiguity audit is S2 work and is not performed here",
+      "independent_assessment": "PENDING"
+    },
+    {
+      "id": "WP-002-AC-01",
+      "criterion": "Positive: every mandatory clause has an owner, verification method and originating source",
+      "artifacts": [
+        "governance/requirements/requirements.json",
+        "governance/requirements/traceability.json",
+        "tests/test_wp_002_traceability.py"
+      ],
+      "verification": "RepositoryBaselineTests (no errors on the real repository, every plan heading has a row, every package owns a requirement); NegativeTests.test_mandatory_requirement_without_source_is_orphan, test_placeholder_owner",
+      "independent_assessment": "PENDING"
+    },
+    {
+      "id": "WP-002-AC-02",
+      "criterion": "Negative: duplicate IDs, orphan evidence, nonexistent packages and missing reverse links fail",
+      "artifacts": [
+        "src/axiomlint/traceability.py",
+        "tests/test_wp_002_traceability.py"
+      ],
+      "verification": "NegativeTests: test_duplicate_requirement_id, test_duplicate_ambiguity_id, test_indexed_evidence_nobody_cites, test_deleted_evidence_file, test_implemented_requirement_without_evidence_is_orphan, test_nonexistent_package, test_section_missing_reverse_link, test_package_row_missing_owned_requirement, test_evidence_index_mismatch, malformed-input tests",
+      "independent_assessment": "PENDING"
+    },
+    {
+      "id": "WP-002-AC-03",
+      "criterion": "Semantic: deliberately ambiguous requirements are flagged for human resolution rather than inferred as approved",
+      "artifacts": [
+        "governance/requirements/ambiguity-review.md",
+        "tests/test_wp_002_traceability.py"
+      ],
+      "verification": "InconclusiveTests (open ambiguity gives INCONCLUSIVE, not PASS; awaiting-decision rows cannot be IMPLEMENTED; resolutions need an existing decision record); test_untestable_wording_without_ambiguity_entry; real repository reports INCONCLUSIVE with AMB-001..019 open; CliTests shows governance check reports it without approval",
+      "independent_assessment": "PENDING"
+    },
+    {
+      "id": "WP-002-AC-04",
+      "criterion": "Change control: a replaced baseline retains its prior version and decision history",
+      "artifacts": [
+        "governance/requirements/baseline-history.json",
+        "governance/requirements/baselines/requirements-0.1.json",
+        "schemas/requirement-0.1.schema.json",
+        "tests/test_wp_002_baseline.py"
+      ],
+      "verification": "BaselineTests: prior baseline retained and valid under its own schema, tampered or missing prior baseline, silent drop or title change, ID reuse, missing decision record, superseded baseline needs decision history, exactly one current baseline",
+      "independent_assessment": "PENDING"
+    }
+  ],
+  "commands": [
+    [
+      "python",
+      "tools/check_session_briefs.py"
+    ],
+    [
+      "python",
+      "tools/run_wp_tests.py",
+      "WP-002"
+    ],
+    [
+      "python",
+      "tools/local_check.py"
+    ],
+    [
+      "python",
+      "tools/local_check.py",
+      "--require-clean"
+    ],
+    [
+      "python",
+      "tools/verify_local_run.py",
+      "artifacts/gates/RUN-ID",
+      "--check-current-source"
+    ]
+  ],
+  "hp_runs": [
+    "governance/evidence/wp002-s1-hp/runs/wp002-s1-entry-5b82057",
+    "governance/evidence/wp002-s1-hp/runs/wp002-s1-dev1-8076a6e",
+    "governance/evidence/wp002-s1-hp/runs/wp002-s1-dev2-27dfdfe",
+    "governance/evidence/wp002-s1-hp/runs/wp002-s1-dev3-f1ddad3",
+    "governance/evidence/wp002-s1-hp/runs/wp002-s1-dev4-f1ddad3",
+    "governance/evidence/wp002-s1-hp/runs/wp002-s1-diag1-921ea44",
+    "governance/evidence/wp002-s1-hp/runs/wp002-s1-dev5-1b971d0"
+  ],
+  "hp_runs_note": "The final clean run is retained in a later evidence commit, because a run cannot be stored in the commit it verifies",
+  "open_review_items": [
+    "DEV-003",
+    "DEV-004",
+    "RISK-006",
+    "AMB-001..AMB-019",
+    "DEC-011 addendum 2 supersession chain",
+    "DEC-011 addendum 1 governance.py exception"
+  ],
+  "constraints": [
+    "NO_HOSTED_CI",
+    "NO_SELF_APPROVED_READINESS",
+    "NO_INDEPENDENT_S2_CLAIM",
+    "NO_PACKAGE_OR_PHASE_CLOSURE",
+    "NO_G0_CLAIM",
+    "NO_STANDARDS_COMPLIANCE_OR_CERTIFICATION_CLAIM",
+    "SANDBOX_RUNS_ARE_NOT_EVIDENCE"
+  ]
+}

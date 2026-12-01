@@ -1,7 +1,7 @@
 # Current project state
 
 Constitution ratified. **WP-001 is CLOSED** under APR-003.
-**WP-002 is ACTIVE** (S1 IN PROGRESS) under APR-004.
+**WP-002 is ACTIVE** under APR-004: S1 author delivery complete, awaiting independent S2.
 DEV-001 and DEV-002 are fully ratified and VERIFIED.
 AMD-003 (HP Windows desktop as an authorized local verification host) and
 isolated pinned tool installs were ratified by the principal in APR-005;
@@ -26,7 +26,11 @@ Constitutional gate G0 remains BLOCKED (requires accepted WP-001, WP-002, and WP
 ### WP-002: Requirements and standards crosswalk
 - **Status:** ACTIVE
 - **Scope Approval:** `governance/approvals/APR-004-wp002-activation.md` (APR-004)
-- **Active Stage:** S1 (Implementation) IN PROGRESS
+- **Active Stage:** S1 (Implementation): author delivery complete, awaiting independent S2.
+  Formal S1 exit, S2, readiness and closure are not claimed.
+- **S1 scope and decisions:** APR-006, DEC-010, DEC-011 (with addenda 1 and 2)
+- **S1 record and handoff:** `governance/execution/WP-002/S1/record.json`, `handoff.md`
+  (branch of record `wp/WP-002-S1-rebased-9b6f0a9`; S2 should start with DEC-011 addendum 2)
 - **Declaration:** `governance/work-packages/WP-002.md`
 - **Brief:** `governance/session-briefs/WP-002/S1.md`
 - **Boundary change:** APR-004's laptop-only, no-install boundary is amended by
@@ -59,11 +63,16 @@ Constitutional gate G0 remains BLOCKED (requires accepted WP-001, WP-002, and WP
   D4, informational) is recorded in DEC-008; the principal may optionally confirm DEC-008.
 - `DEC-008`: delegated decision by the `/root` context authorizing exactly the eight WP-001 S1
   supersessions and dependency-aware D1/D2 blocking; replaces APR-005 as their authority.
+- `DEC-011`: delegated decision: gate tests timeout 600 s, recorded and verified
+  per command (local-run 0.5), stop at 300 s; addendum 1 limits the governance.py
+  change to `LOCAL_RUN_SCHEMAS`; addendum 2 chains three WP-001 S1 supersessions
+  append-only after DEC-008 (supersessions schema 0.2). `RISK-006` updated.
 - `DEC-007`: AMD-003/APR-005 ratification. `TCB-004`, `TOOL-003`: HP host and
   PowerShell launcher, PENDING.
 - WP-001 S1 snapshot files changed after closure are listed with both digests in
   `governance/execution/WP-001/S1/post-closure-supersessions.json`, each within the
-  per-file scope of DEC-008; the S1 snapshot itself is not rewritten.
+  per-file scope of DEC-008, and three of them also chained to DEC-011; the S1
+  snapshot itself is not rewritten.
 - All testing remains local on an authorized host (laptop or HP desktop); no
   hosted CI or remote model calls. Gate runs make no network calls; the HP host
   only clones the exact pushed commit before a run.
