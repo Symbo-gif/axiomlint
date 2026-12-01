@@ -145,5 +145,6 @@
     "retroactive": true,
     "deviation": "DEV-005",
     "note": "Recorded at WP-002 S4 entry, after S2 and S3 were performed; the stage index was not advanced at the time (DEV-005, D4). Exit decided by the delegated /root context, recorded by the author; not a readiness, closure or G0 approval"
-  }
+  },
+  "reviewed_commit_note": "governance/sessions/index.json gives SESSION-WP-002-S1 reviewed_commit b4626c6651bb2912674c3be1843e6a19cbc4ba25. That is the accepted WP-001 S4 candidate (APR-003, governance/closures/WP-001.md), i.e. the predecessor baseline from which WP-002 S1 was activated. It was set in commit 240cc3e (WP-001 closure and WP-002 S1 activation under APR-003/APR-004). It is not the S1 entry commit (5b82057, on the rebased branch per DEC-010 ruling 4), and it is not a review of S1 work. Noted in S4 after the closure-candidate verification (4db1fee, D4 note)"
 }

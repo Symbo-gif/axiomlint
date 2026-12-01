@@ -466,5 +466,22 @@
     "disposition": "S3 round 2: every SCHEMAS version has explicit MAX_TIMEOUTS and STOP_RULES entries (a missing one is a hard error), the stop rule is keyed by manifest schema version (0.5: tests 300 s per DEC-011), and the verifier no longer imports the gate constant. Raised by S3 delta review governance/audits/WP-002/S3-delta-review-independent.md at 0acb2a0949009a722bf7089217caeb09fced048f. [S3 round 2 author] S3 exit: VERIFIED. Independent S3 round-2 delta review governance/audits/WP-002/S3-delta-review-round2-independent.md at 166fa9c00093f119501f7b6a2db8f0adeeeacfd1 (recording instruction APR-009).",
     "blocking_gate": "WP-002",
     "approval_ref": "governance/audits/WP-002/S3-delta-review-round2-independent.md"
+  },
+  {
+    "id": "FIND-WP002-S4-001",
+    "category": "FINDING",
+    "status": "APPROVED",
+    "severity": "D2",
+    "owner": "Michael Maillet",
+    "summary": "A delegated decision (DEC-016) carried the D2 deviation DEV-003 out of WP-002 and judged its residual risk non-material; AMD-002 and the methodology forbid delegates to carry a D1/D2 or accept material residual risk",
+    "requirements": [],
+    "evidence": [
+      "governance/audits/WP-002/S4-closure-verification.md",
+      "governance/approvals/APR-011-dev003-principal-carry-to-wp004.md",
+      "governance/decisions/DEC-016-dev003-carry-to-wp004.md"
+    ],
+    "disposition": "Raised by the independent S4 closure-candidate verification governance/audits/WP-002/S4-closure-verification.md at 4db1fee2497d551f727f914bae2eb9f7bdb47385 (remedy 2). Resolved by the principal's own decision APR-011 ('Carry DEV-003 to WP-004'); DEC-016 kept as history with its lack of authority noted; DEV-003 approval_ref now APR-011. Status APPROVED, not VERIFIED: independent confirmation of the resolution is still needed, and as an unverified D2 with blocking_gate WP-002 it still blocks WP-002 closure in src/axiomlint/governance.py until a reviewer marks it VERIFIED",
+    "blocking_gate": "WP-002",
+    "approval_ref": "governance/approvals/APR-011-dev003-principal-carry-to-wp004.md"
   }
 ]

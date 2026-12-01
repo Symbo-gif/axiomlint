@@ -25,3 +25,7 @@ Further instruction: keep DEV-003 APPROVED (not VERIFIED).
 ## Not approved
 
 Verification of DEV-003, WP-002 closure, readiness, G0, any standards-compliance claim.
+
+## Superseded authority (S4 closure verification)
+
+The independent S4 closure-candidate verification (`governance/audits/WP-002/S4-closure-verification.md`, commit `4db1fee`, FIND-WP002-S4-001, D2) found that this delegated decision **lacked authority**. Moving an open D2 out of WP-002 is a D2 carry, which AMD-002 and the methodology forbid to delegates ("No D1/D2 carry"). Judging the residual risk non-material is a material residual-risk acceptance, which is reserved to Michael. The principal then made the same carry himself in APR-011 (`governance/approvals/APR-011-dev003-principal-carry-to-wp004.md`, 2026-12-01 02:24 EST). APR-011 supersedes DEC-016's authority for the carry. This record is kept unchanged above as history and is not authority for the DEV-003 rebind.

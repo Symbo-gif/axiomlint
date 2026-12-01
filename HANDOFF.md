@@ -147,7 +147,7 @@ human decisions. Each is carried to its owning package and blocks that
 package's S1 entry, not WP-002 closure (`governance/requirements/ambiguity-review.md`).
 Traced requirements are not implemented requirements. The verification host
 is the HP Windows desktop (AMD-003); the laptop comparison (DEV-003) is carried
-to WP-004 (DEC-016). Details: `governance/closures/WP-002.md`.
+to WP-004 by the principal's decision APR-011 (DEC-016's delegated authority superseded). Details: `governance/closures/WP-002.md`.
 
 ## Legitimate next actions
 

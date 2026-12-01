@@ -45,7 +45,7 @@
       "carried_to": "WP-028",
       "decision_kind": "HUMAN_DECISION",
       "decision_owner": "Michael Maillet (principal); delegation only as AMD-002 allows",
-      "blocks": "WP-028 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED); the value must also be fixed in before any energy measurement is recorded",
+      "blocks": "WP-028 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED); the value must also be fixed before any energy measurement is recorded",
       "does_not_block": "WP-002 closure",
       "status": "OPEN_HUMAN_DECISION",
       "note": ""
@@ -63,7 +63,8 @@
       "blocks": "WP-034 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED)",
       "does_not_block": "WP-002 closure",
       "status": "OPEN_HUMAN_DECISION",
-      "note": "REQ-TRACE-007 is a WP-002 row, but APR-006 ruling 4 already set SLSA v1.2 as the governing target and the crosswalk maps v1.1 as historical; the open item is only the principal's option to override. The first package that produces SLSA provenance is WP-034 (Security and supply-chain hardening), so the override decision is carried there and blocks its S1 entry. It does not block WP-002 closure"
+      "note": "REQ-TRACE-007 is a WP-002 row, but APR-006 ruling 4 already set SLSA v1.2 as the governing target and the crosswalk maps v1.1 as historical; the open item is only the principal's option to override. The first package that produces SLSA provenance is WP-034 (Security and supply-chain hardening), so the override decision is carried there and blocks its S1 entry. It does not block WP-002 closure",
+      "carry_confirmation": "PENDING: to be confirmed by the /root closure decision for WP-002 (requested by /root in the S4 closure-verification mail). Not confirmed by any decision record yet"
     },
     {
       "id": "AMB-005",
@@ -350,5 +351,6 @@
       "status": "OPEN_HUMAN_DECISION",
       "note": ""
     }
-  ]
+  ],
+  "amb004_carry_status": "AMB-004 -> WP-034 is the S4 author's proposal, consistent with APR-006 ruling 4; it is to be confirmed by the /root closure decision when it is given (FIND-WP002-S4-001 review D4 note)"
 }

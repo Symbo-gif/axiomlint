@@ -284,9 +284,11 @@
     "evidence": [
       "governance/decisions/DEC-016-dev003-carry-to-wp004.md",
       "governance/reviews/AMD-003-independent-review.md",
-      "governance/reviews/AMD-003-delta-review.md"
+      "governance/reviews/AMD-003-delta-review.md",
+      "governance/approvals/APR-011-dev003-principal-carry-to-wp004.md",
+      "governance/audits/WP-002/S4-closure-verification.md"
     ],
-    "disposition": "Rebinds DEV-003 only. Not approved: DEV-003 verification, WP-002 closure, readiness, G0",
+    "disposition": "Rebinds DEV-003 only. Not approved: DEV-003 verification, WP-002 closure, readiness, G0. S4 closure verification FIND-WP002-S4-001 (D2): this delegated decision lacked authority to carry a D2 or accept residual risk (AMD-002 'No D1/D2 carry'). Authority for the carry is superseded by the principal's APR-011; DEC-016 is kept as history only",
     "blocking_gate": "WP-004",
     "approval_ref": "governance/decisions/DEC-016-dev003-carry-to-wp004.md"
   }

@@ -100,7 +100,7 @@ All 23 entries stay open. WP-002 does not pick an option for any of them and doe
 | AMB-022 | REQ-GOV-012 (WP-004) | WP-004 | human decision |
 | AMB-023 | REQ-BENCH-016 (WP-029) | WP-029 | E1 preregistration |
 
-AMB-004 is the only entry whose requirement row belongs to WP-002 (REQ-TRACE-007, governing SLSA version). APR-006 ruling 4 already made SLSA v1.2 the governing target, and the crosswalk keeps v1.1 as a historical mapping. What remains open is the principal's option to override, so the entry is carried to WP-034 (Security and supply-chain hardening), the first package that produces SLSA provenance. REQ-TRACE-007 stays DRAFT with `human_decision: REQUIRED`.
+AMB-004 is the only entry whose requirement row belongs to WP-002 (REQ-TRACE-007, governing SLSA version). APR-006 ruling 4 already made SLSA v1.2 the governing target, and the crosswalk keeps v1.1 as a historical mapping. What remains open is the principal's option to override, so the entry is carried to WP-034 (Security and supply-chain hardening), the first package that produces SLSA provenance. REQ-TRACE-007 stays DRAFT with `human_decision: REQUIRED`. This cross-package carry is the S4 author's proposal. It is to be confirmed by the /root closure decision for WP-002 and is not yet approved by any decision record.
 
 ## Other observations for S2
 
