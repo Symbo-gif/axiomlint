@@ -7,6 +7,7 @@ from axiomlint.adapters import capabilities
 from axiomlint.governance import check
 from axiomlint.intake.static import inventory
 from axiomlint.schema import InvalidRecord, load_json, validate
+from axiomlint.traceability import check_traceability
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -29,10 +30,14 @@ def main(argv: list[str] | None = None) -> int:
                 "subject_execution": "DISABLED", "backends": capabilities(),
             }, indent=2, sort_keys=True))
         elif args.command == "governance":
-            errors = check(args.root.resolve())
+            root = args.root.resolve()
+            errors = check(root)
+            trace = check_traceability(root)
             print(json.dumps({"structural_check": "FAIL" if errors else "PASS", "errors": errors,
+                              "traceability": trace.verdict, "traceability_errors": list(trace.errors),
+                              "open_human_decisions": list(trace.open_decisions),
                               "approval_or_closure": False}, indent=2))
-            return 1 if errors else 0
+            return 1 if errors or trace.errors else 0
         elif args.command == "inventory":
             report = inventory(args.path)
             print(json.dumps(report, indent=2, sort_keys=True))

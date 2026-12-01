@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:axiomlint:foundation:traceability:0.1",
+  "title": "AxiomLint requirement traceability",
+  "description": "Reverse links for WP-002: plan sections, packages and evidence back to requirements, plus open ambiguities. Structural only.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "kind": {
+      "type": "string",
+      "const": "REQUIREMENTS_TRACEABILITY"
+    },
+    "plan": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "plan_sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "heading": {
+            "type": "string",
+            "minLength": 1
+          },
+          "disposition": {
+            "type": "string",
+            "enum": [
+              "NORMATIVE",
+              "NON_NORMATIVE"
+            ]
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9-]*[0-9]$"
+            },
+            "minItems": 0
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "heading",
+          "disposition",
+          "requirements",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "package": {
+            "type": "string",
+            "pattern": "^WP-[0-9]{3}$"
+          },
+          "owned": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9-]*[0-9]$"
+            },
+            "minItems": 0
+          },
+          "governing": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9-]*[0-9]$"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "package",
+          "owned",
+          "governing"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9-]*[0-9]$"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "path",
+          "requirements"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "ambiguities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^AMB-[0-9]{3}$"
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9-]*[0-9]$"
+            },
+            "minItems": 1
+          },
+          "term": {
+            "type": "string",
+            "minLength": 1
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 2
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OPEN_HUMAN_DECISION",
+              "RESOLVED"
+            ]
+          },
+          "resolution": {
+            "type": "string"
+          },
+          "decision_ref": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "requirements",
+          "term",
+          "question",
+          "options",
+          "status",
+          "resolution",
+          "decision_ref"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "plan",
+    "plan_sections",
+    "packages",
+    "evidence",
+    "ambiguities"
+  ],
+  "additionalProperties": false
+}

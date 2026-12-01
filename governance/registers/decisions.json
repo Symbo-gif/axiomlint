@@ -119,5 +119,25 @@
     "disposition": "Prospective only. No Windows supported-platform claim (DEFER-006 open), no specific tool adopted, no system-wide install, no package or gate closure; principal did not review AMD-003 text line by line (APR-005 binding basis)",
     "blocking_gate": "G0",
     "approval_ref": "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.md"
+  },
+  {
+    "id": "DEC-009",
+    "category": "DECISION",
+    "status": "APPROVED",
+    "severity": "NA",
+    "owner": "Michael Maillet",
+    "summary": "Principal approval of the WP-002 S1 file-level scope with six rulings: frozen requirements-and-baselines.md, governance.py untouched, schema 0.1 to 0.2 with prior bytes kept, SLSA v1.2 governing target, 110 s test-step stop rule, sandbox run not evidence",
+    "requirements": [
+      "REQ-GOV-005",
+      "REQ-TRACE-005",
+      "REQ-TRACE-007"
+    ],
+    "evidence": [
+      "governance/execution/WP-002/S1/declaration.md",
+      "governance/approvals/APR-006-wp002-s1-scope.md"
+    ],
+    "disposition": "S1 scope only. Not approved: S2, readiness, closure, any G0 claim, any standards-compliance claim, edits to frozen files",
+    "blocking_gate": "G0",
+    "approval_ref": "governance/approvals/APR-006-wp002-s1-scope.md"
   }
 ]

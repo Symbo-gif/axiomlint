@@ -1,0 +1,1830 @@
+{
+  "schema_version": "0.1",
+  "kind": "REQUIREMENTS_TRACEABILITY",
+  "plan": {
+    "path": "docs/reference/axiomlint-plan.md",
+    "sha256": "889bac243118ed4f614ee6a377af6bbde8d1653ab36c9c101f4a722bbf2470cd"
+  },
+  "plan_sections": [
+    {
+      "heading": "AxiomLint: Governance-Driven Plan for Evidence-Carrying Code Review",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Document title"
+    },
+    {
+      "heading": "Executive decision",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-FUNC-001",
+        "REQ-FUNC-002",
+        "REQ-FUNC-003"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Governing profile",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-GOV-001"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Product claims",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-CLAIM-001",
+        "REQ-CLAIM-002",
+        "REQ-CLAIM-003",
+        "REQ-CLAIM-004",
+        "REQ-CLAIM-005",
+        "REQ-CLAIM-006",
+        "REQ-CLAIM-007",
+        "REQ-CLAIM-008"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Authority hierarchy",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-GOV-003",
+        "REQ-GOV-004",
+        "REQ-GOV-005"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "System architecture",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-FUNC-003",
+        "REQ-SEC-001"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Core modules",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-SEC-001",
+        "REQ-SEC-002",
+        "REQ-INTEROP-001",
+        "REQ-INTEROP-002",
+        "REQ-FUNC-004",
+        "REQ-EVID-004"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Evidence model",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Grouping heading; clauses are under Evidence ladder and Required record fields"
+    },
+    {
+      "heading": "Evidence ladder",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-EVID-004",
+        "REQ-EVID-100",
+        "REQ-EVID-101",
+        "REQ-EVID-102",
+        "REQ-EVID-103",
+        "REQ-EVID-104",
+        "REQ-EVID-105",
+        "REQ-EVID-106",
+        "REQ-EVID-005"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Required record fields",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-EVID-003",
+        "REQ-REPRO-001",
+        "REQ-REPRO-002",
+        "REQ-EVID-006",
+        "REQ-EVID-007"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Free/open-source stack",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-LIC-001"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Required foundation",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-INTEROP-001",
+        "REQ-LIC-004",
+        "REQ-LIC-005",
+        "REQ-INTEROP-003",
+        "REQ-INTEROP-004",
+        "REQ-REPRO-004",
+        "REQ-REPRO-005",
+        "REQ-SEC-003"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Important exclusions",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-LIC-001",
+        "REQ-LIC-002",
+        "REQ-LIC-003",
+        "REQ-LIC-004",
+        "REQ-FUNC-005",
+        "REQ-REPRO-003"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Missing components",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Grouping heading; its sentence introduces the subsections"
+    },
+    {
+      "heading": "Semantic correspondence",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-SEM-001",
+        "REQ-CLAIM-007",
+        "REQ-SEM-002"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Specification lifecycle",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-GOV-005",
+        "REQ-SPEC-001",
+        "REQ-SPEC-002",
+        "REQ-TRACE-004"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Trust inventory",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-SEC-004"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Differential validation",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-EVID-008",
+        "REQ-EVID-009"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Sandbox and hostile-code policy",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-SAFE-001",
+        "REQ-SAFE-002",
+        "REQ-SAFE-003"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Benchmark corpus governance",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-BENCH-002",
+        "REQ-BENCH-003"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Calibration and abstention",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-BENCH-004",
+        "REQ-FUNC-006"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Cost and operational telemetry",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-PERF-001",
+        "REQ-PERF-002",
+        "REQ-PERF-003"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Privacy and licensing",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-PRIV-001",
+        "REQ-INTEROP-003",
+        "REQ-PRIV-002",
+        "REQ-PRIV-003",
+        "REQ-LIC-006",
+        "REQ-LIC-007",
+        "REQ-TRACE-007"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Work-package rules",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-GOV-001",
+        "REQ-GOV-002",
+        "REQ-LOCAL-001",
+        "REQ-GOV-006",
+        "REQ-TEST-001",
+        "REQ-TEST-002",
+        "REQ-GOV-007",
+        "REQ-GOV-008",
+        "REQ-RELEASE-003"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Phase A: constitution",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Phase grouping heading; clauses are under its work-package subsections and Phase gates"
+    },
+    {
+      "heading": "WP-001 — Charter and authority",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-GOV-009"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-002 — Requirements and standards crosswalk",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-TRACE-001",
+        "REQ-TRACE-002",
+        "REQ-TRACE-003",
+        "REQ-TRACE-004",
+        "REQ-TRACE-005",
+        "REQ-TRACE-006",
+        "REQ-TRACE-007"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-003 — Threat model and trust case",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-SEC-005",
+        "REQ-SEC-006",
+        "REQ-SAFE-004"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Phase B: reproducible skeleton",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Phase grouping heading; clauses are under its work-package subsections and Phase gates"
+    },
+    {
+      "heading": "WP-004 — Repository and environment bootstrap",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-ENV-001",
+        "REQ-ENV-002",
+        "REQ-ENV-003",
+        "REQ-LOCAL-002"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-005 — Schemas and immutable evidence store",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-EVID-001",
+        "REQ-EVID-002",
+        "REQ-EVID-010",
+        "REQ-EVID-011"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-006 — Safe runner",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-SAFE-001",
+        "REQ-SAFE-003",
+        "REQ-SAFE-005",
+        "REQ-SAFE-006"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Phase C: conventional review baseline",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Phase grouping heading; clauses are under its work-package subsections and Phase gates"
+    },
+    {
+      "heading": "WP-007 — Intake and source model",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-INTAKE-001",
+        "REQ-INTAKE-002",
+        "REQ-INTAKE-003"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-008 — Deterministic analyzer adapters",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-FUNC-007",
+        "REQ-FUNC-008"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-009 — Finding fusion and reporting",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-FUNC-009",
+        "REQ-FUNC-010"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Phase D: executable specifications",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Phase grouping heading; clauses are under its work-package subsections and Phase gates"
+    },
+    {
+      "heading": "WP-010 — Contract and property model",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-SPEC-003",
+        "REQ-SPEC-004"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-011 — Hypothesis and mutation validation",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-EVID-012",
+        "REQ-CLAIM-009"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-012 — CrossHair symbolic execution",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-EVID-013"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Phase E: SMT assurance",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Phase grouping heading; clauses are under its work-package subsections and Phase gates"
+    },
+    {
+      "heading": "WP-013 — SpecIR-to-SMT semantics",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-SEM-003"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-014 — Z3 backend",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-EVID-014",
+        "REQ-EVID-015"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-015 — Solver diversity",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-LIC-005",
+        "REQ-EVID-009",
+        "REQ-EVID-016"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Phase F: symbolic mathematics",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Phase grouping heading; clauses are under its work-package subsections and Phase gates"
+    },
+    {
+      "heading": "WP-016 — SymPy backend",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-LIC-002",
+        "REQ-EVID-017"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-017 — Sage/Maxima diversity adapter",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-EVID-018",
+        "REQ-LIC-008"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-018 — Dimensional and numerical analysis",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-SEM-004",
+        "REQ-SEM-005"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Phase G: Lean certification",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Phase grouping heading; clauses are under its work-package subsections and Phase gates"
+    },
+    {
+      "heading": "WP-019 — Lean project and proof policy",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-EVID-019"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-020 — SpecIR-to-Lean translation",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-SEM-006",
+        "REQ-SEM-007"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-021 — Proof construction and replay",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-EVID-020"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-022 — Source correspondence pilot",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-GOV-010"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Phase H: review intelligence",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Phase grouping heading; clauses are under its work-package subsections and Phase gates"
+    },
+    {
+      "heading": "WP-023 — LLM reviewer adapter",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-SEC-007"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-024 — Evidence-guided review planner",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-FUNC-011",
+        "REQ-FUNC-012"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-025 — Calibrated verdict engine",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-FUNC-013",
+        "REQ-FUNC-014"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Phase I: benchmark construction",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Phase grouping heading; clauses are under its work-package subsections and Phase gates"
+    },
+    {
+      "heading": "WP-026 — Corpus policy and taxonomy",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-BENCH-005",
+        "REQ-BENCH-006"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-027 — Seed corpus and oracle creation",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-BENCH-007",
+        "REQ-BENCH-008"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-028 — Benchmark harness",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-BENCH-009",
+        "REQ-BENCH-010"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-029 — Metrics and statistics",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-BENCH-011"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Phase J: controlled evaluation",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Phase grouping heading; clauses are under its work-package subsections and Phase gates"
+    },
+    {
+      "heading": "WP-030 — Internal component validation",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-BENCH-012"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-031 — Ablation campaign",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-BENCH-013"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-032 — Leading-system comparison",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-BENCH-014",
+        "REQ-BENCH-015"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-033 — Robustness and adversarial campaign",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-SEC-008"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Phase K: hardening and release",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Phase grouping heading; clauses are under its work-package subsections and Phase gates"
+    },
+    {
+      "heading": "WP-034 — Security and supply-chain hardening",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-INTEROP-004",
+        "REQ-SEC-009",
+        "REQ-SEC-010"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-035 — Usability and integration",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-A11Y-001",
+        "REQ-A11Y-002",
+        "REQ-FUNC-015",
+        "REQ-FUNC-016"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "WP-036 — Release candidate and independent audit",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-RELEASE-001",
+        "REQ-RELEASE-002",
+        "REQ-RELEASE-003"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Phase gates",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-RELEASE-001",
+        "REQ-GOV-011"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Benchmark protocol",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-BENCH-001"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Primary question",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-BENCH-016"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Secondary questions",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-BENCH-017"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Required controls",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-BENCH-015",
+        "REQ-BENCH-018"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Acceptance decision",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-BENCH-001",
+        "REQ-BENCH-016",
+        "REQ-BENCH-019",
+        "REQ-BENCH-020",
+        "REQ-BENCH-021"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Repository layout",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-GOV-012",
+        "REQ-PRIV-004"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Mandatory registers",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-TRACE-001",
+        "REQ-TRACE-002",
+        "REQ-GOV-013"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Quality properties",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Grouping heading; clauses are under its subsections"
+    },
+    {
+      "heading": "Soundness discipline",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-CLAIM-001",
+        "REQ-CLAIM-003",
+        "REQ-SEC-002",
+        "REQ-EVID-005",
+        "REQ-CLAIM-009",
+        "REQ-SEM-004",
+        "REQ-CLAIM-010"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Audit independence",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-GOV-001",
+        "REQ-BENCH-010",
+        "REQ-GOV-014"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Reproducibility",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-REPRO-004",
+        "REQ-REPRO-005",
+        "REQ-REPRO-006"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Deferred roadmap",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-FUNC-002",
+        "REQ-GOV-015"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "Immediate starting set",
+      "disposition": "NORMATIVE",
+      "requirements": [
+        "REQ-FUNC-001",
+        "REQ-FUNC-017",
+        "REQ-GOV-016"
+      ],
+      "reason": ""
+    },
+    {
+      "heading": "References",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Citation list; informative"
+    }
+  ],
+  "packages": [
+    {
+      "package": "WP-001",
+      "owned": [
+        "REQ-GOV-001",
+        "REQ-GOV-002",
+        "REQ-GOV-003",
+        "REQ-LIC-001",
+        "REQ-GOV-004",
+        "REQ-GOV-006",
+        "REQ-GOV-007",
+        "REQ-GOV-008",
+        "REQ-GOV-009",
+        "REQ-GOV-011",
+        "REQ-GOV-013",
+        "REQ-GOV-014",
+        "REQ-GOV-016"
+      ],
+      "governing": [
+        "REQ-GOV-001",
+        "REQ-GOV-002",
+        "REQ-GOV-003",
+        "REQ-LIC-001"
+      ]
+    },
+    {
+      "package": "WP-002",
+      "owned": [
+        "REQ-GOV-005",
+        "REQ-TRACE-001",
+        "REQ-TRACE-002",
+        "REQ-TRACE-003",
+        "REQ-TRACE-004",
+        "REQ-TRACE-005",
+        "REQ-TRACE-006",
+        "REQ-TRACE-007"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-003",
+      "owned": [
+        "REQ-PRIV-001",
+        "REQ-SEC-001",
+        "REQ-SEC-004",
+        "REQ-PRIV-003",
+        "REQ-SEC-005",
+        "REQ-SEC-006",
+        "REQ-SAFE-004"
+      ],
+      "governing": [
+        "REQ-PRIV-001"
+      ]
+    },
+    {
+      "package": "WP-004",
+      "owned": [
+        "REQ-LOCAL-001",
+        "REQ-EVID-003",
+        "REQ-ENV-001",
+        "REQ-REPRO-004",
+        "REQ-TEST-001",
+        "REQ-ENV-002",
+        "REQ-ENV-003",
+        "REQ-LOCAL-002",
+        "REQ-GOV-012",
+        "REQ-REPRO-006"
+      ],
+      "governing": [
+        "REQ-LOCAL-001",
+        "REQ-EVID-003",
+        "REQ-ENV-001"
+      ]
+    },
+    {
+      "package": "WP-005",
+      "owned": [
+        "REQ-EVID-001",
+        "REQ-EVID-002",
+        "REQ-EVID-005",
+        "REQ-REPRO-001",
+        "REQ-EVID-007",
+        "REQ-TEST-002",
+        "REQ-EVID-010",
+        "REQ-EVID-011"
+      ],
+      "governing": [
+        "REQ-EVID-001",
+        "REQ-EVID-002"
+      ]
+    },
+    {
+      "package": "WP-006",
+      "owned": [
+        "REQ-SAFE-001",
+        "REQ-REPRO-002",
+        "REQ-SAFE-002",
+        "REQ-SAFE-003",
+        "REQ-SAFE-005",
+        "REQ-SAFE-006"
+      ],
+      "governing": [
+        "REQ-SAFE-001"
+      ]
+    },
+    {
+      "package": "WP-007",
+      "owned": [
+        "REQ-INTAKE-001",
+        "REQ-FUNC-001",
+        "REQ-INTAKE-002",
+        "REQ-INTAKE-003"
+      ],
+      "governing": [
+        "REQ-INTAKE-001"
+      ]
+    },
+    {
+      "package": "WP-008",
+      "owned": [
+        "REQ-EVID-101",
+        "REQ-LIC-003",
+        "REQ-LIC-004",
+        "REQ-FUNC-007",
+        "REQ-FUNC-008"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-009",
+      "owned": [
+        "REQ-CLAIM-001",
+        "REQ-FUNC-003",
+        "REQ-CLAIM-002",
+        "REQ-INTEROP-001",
+        "REQ-INTEROP-002",
+        "REQ-EVID-006",
+        "REQ-FUNC-009",
+        "REQ-FUNC-010"
+      ],
+      "governing": [
+        "REQ-CLAIM-001"
+      ]
+    },
+    {
+      "package": "WP-010",
+      "owned": [
+        "REQ-SEM-001",
+        "REQ-SEM-002",
+        "REQ-SPEC-001",
+        "REQ-SPEC-003",
+        "REQ-SPEC-004"
+      ],
+      "governing": [
+        "REQ-SEM-001"
+      ]
+    },
+    {
+      "package": "WP-011",
+      "owned": [
+        "REQ-EVID-102",
+        "REQ-SPEC-002",
+        "REQ-EVID-012",
+        "REQ-CLAIM-009"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-012",
+      "owned": [
+        "REQ-CLAIM-008",
+        "REQ-EVID-013"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-013",
+      "owned": [
+        "REQ-FUNC-004",
+        "REQ-SEM-003"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-014",
+      "owned": [
+        "REQ-CLAIM-004",
+        "REQ-EVID-103",
+        "REQ-EVID-014",
+        "REQ-EVID-015"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-015",
+      "owned": [
+        "REQ-LIC-005",
+        "REQ-EVID-008",
+        "REQ-EVID-009",
+        "REQ-EVID-016"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-016",
+      "owned": [
+        "REQ-CLAIM-005",
+        "REQ-EVID-104",
+        "REQ-LIC-002",
+        "REQ-EVID-017"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-017",
+      "owned": [
+        "REQ-EVID-018",
+        "REQ-LIC-008"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-018",
+      "owned": [
+        "REQ-SEM-004",
+        "REQ-SEM-005"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-019",
+      "owned": [
+        "REQ-CLAIM-006",
+        "REQ-EVID-105",
+        "REQ-EVID-019"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-020",
+      "owned": [
+        "REQ-SEM-006",
+        "REQ-SEM-007"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-021",
+      "owned": [
+        "REQ-EVID-004",
+        "REQ-EVID-020",
+        "REQ-CLAIM-010"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-022",
+      "owned": [
+        "REQ-CLAIM-007",
+        "REQ-EVID-106",
+        "REQ-GOV-010"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-023",
+      "owned": [
+        "REQ-SEC-002",
+        "REQ-EVID-100",
+        "REQ-FUNC-005",
+        "REQ-REPRO-003",
+        "REQ-SEC-007"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-024",
+      "owned": [
+        "REQ-FUNC-006",
+        "REQ-FUNC-011",
+        "REQ-FUNC-012"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-025",
+      "owned": [
+        "REQ-CLAIM-003",
+        "REQ-BENCH-004",
+        "REQ-FUNC-013",
+        "REQ-FUNC-014"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-026",
+      "owned": [
+        "REQ-BENCH-001",
+        "REQ-BENCH-002",
+        "REQ-LIC-006",
+        "REQ-BENCH-005",
+        "REQ-BENCH-006"
+      ],
+      "governing": [
+        "REQ-BENCH-001"
+      ]
+    },
+    {
+      "package": "WP-027",
+      "owned": [
+        "REQ-BENCH-003",
+        "REQ-BENCH-007",
+        "REQ-BENCH-008"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-028",
+      "owned": [
+        "REQ-PERF-001",
+        "REQ-PERF-002",
+        "REQ-BENCH-009",
+        "REQ-BENCH-010",
+        "REQ-BENCH-018"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-029",
+      "owned": [
+        "REQ-PERF-003",
+        "REQ-BENCH-011",
+        "REQ-BENCH-016"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-030",
+      "owned": [
+        "REQ-BENCH-012",
+        "REQ-FUNC-017"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-031",
+      "owned": [
+        "REQ-REPRO-005",
+        "REQ-BENCH-013",
+        "REQ-BENCH-017",
+        "REQ-BENCH-019",
+        "REQ-BENCH-021"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-032",
+      "owned": [
+        "REQ-BENCH-014",
+        "REQ-BENCH-015"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-033",
+      "owned": [
+        "REQ-SEC-008",
+        "REQ-BENCH-020"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-034",
+      "owned": [
+        "REQ-INTEROP-003",
+        "REQ-INTEROP-004",
+        "REQ-SEC-003",
+        "REQ-LIC-007",
+        "REQ-SEC-009",
+        "REQ-SEC-010",
+        "REQ-PRIV-004"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-035",
+      "owned": [
+        "REQ-FUNC-002",
+        "REQ-PRIV-002",
+        "REQ-A11Y-001",
+        "REQ-A11Y-002",
+        "REQ-FUNC-015",
+        "REQ-FUNC-016"
+      ],
+      "governing": [
+        "REQ-GOV-001"
+      ]
+    },
+    {
+      "package": "WP-036",
+      "owned": [
+        "REQ-RELEASE-001",
+        "REQ-RELEASE-002",
+        "REQ-RELEASE-003",
+        "REQ-GOV-015"
+      ],
+      "governing": [
+        "REQ-RELEASE-001"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "path": "LICENSE",
+      "requirements": [
+        "REQ-LIC-001"
+      ]
+    },
+    {
+      "path": "docs/assurance-case/standards-crosswalk.md",
+      "requirements": [
+        "REQ-TRACE-006"
+      ]
+    },
+    {
+      "path": "docs/supported-semantics/PyRS-0.md",
+      "requirements": [
+        "REQ-SEM-001"
+      ]
+    },
+    {
+      "path": "environments/README.md",
+      "requirements": [
+        "REQ-ENV-001"
+      ]
+    },
+    {
+      "path": "governance/approvals/APR-001-constitutional-ratification.json",
+      "requirements": [
+        "REQ-GOV-003"
+      ]
+    },
+    {
+      "path": "governance/approvals/APR-002-wp001-s1-scope.md",
+      "requirements": [
+        "REQ-GOV-003"
+      ]
+    },
+    {
+      "path": "governance/charter/CHARTER.md",
+      "requirements": [
+        "REQ-GOV-003",
+        "REQ-GOV-009"
+      ]
+    },
+    {
+      "path": "governance/closures/WP-001.md",
+      "requirements": [
+        "REQ-GOV-009"
+      ]
+    },
+    {
+      "path": "governance/decisions/authority-map.md",
+      "requirements": [
+        "REQ-GOV-009"
+      ]
+    },
+    {
+      "path": "governance/execution/WP-001/S1/record.json",
+      "requirements": [
+        "REQ-GOV-003"
+      ]
+    },
+    {
+      "path": "governance/licenses/foundation-materials.json",
+      "requirements": [
+        "REQ-LIC-001"
+      ]
+    },
+    {
+      "path": "governance/requirements/ambiguity-review.md",
+      "requirements": [
+        "REQ-TRACE-004"
+      ]
+    },
+    {
+      "path": "governance/requirements/baseline-history.json",
+      "requirements": [
+        "REQ-GOV-005",
+        "REQ-TRACE-005"
+      ]
+    },
+    {
+      "path": "governance/requirements/baselines/requirements-0.1.json",
+      "requirements": [
+        "REQ-TRACE-005"
+      ]
+    },
+    {
+      "path": "governance/requirements/traceability.json",
+      "requirements": [
+        "REQ-TRACE-002"
+      ]
+    },
+    {
+      "path": "governance/standards/amendments-and-exceptions.md",
+      "requirements": [
+        "REQ-GOV-009"
+      ]
+    },
+    {
+      "path": "governance/standards/claim-glossary.md",
+      "requirements": [
+        "REQ-GOV-009"
+      ]
+    },
+    {
+      "path": "governance/standards/license-policy.md",
+      "requirements": [
+        "REQ-LIC-001",
+        "REQ-GOV-009"
+      ]
+    },
+    {
+      "path": "governance/standards/methodology.md",
+      "requirements": [
+        "REQ-BENCH-001"
+      ]
+    },
+    {
+      "path": "governance/standards/security-and-privacy.md",
+      "requirements": [
+        "REQ-PRIV-001",
+        "REQ-LIC-001"
+      ]
+    },
+    {
+      "path": "governance/templates/preregistration.md",
+      "requirements": [
+        "REQ-BENCH-001"
+      ]
+    },
+    {
+      "path": "governance/templates/release-checklist.md",
+      "requirements": [
+        "REQ-RELEASE-001"
+      ]
+    },
+    {
+      "path": "schemas/requirement.schema.json",
+      "requirements": [
+        "REQ-TRACE-001"
+      ]
+    },
+    {
+      "path": "src/axiomlint/cli.py",
+      "requirements": [
+        "REQ-CLAIM-001"
+      ]
+    },
+    {
+      "path": "src/axiomlint/evidence/store.py",
+      "requirements": [
+        "REQ-EVID-002"
+      ]
+    },
+    {
+      "path": "src/axiomlint/governance.py",
+      "requirements": [
+        "REQ-GOV-001",
+        "REQ-GOV-002",
+        "REQ-GOV-013",
+        "REQ-GOV-016"
+      ]
+    },
+    {
+      "path": "src/axiomlint/intake/static.py",
+      "requirements": [
+        "REQ-INTAKE-001"
+      ]
+    },
+    {
+      "path": "src/axiomlint/runner/__init__.py",
+      "requirements": [
+        "REQ-SAFE-001"
+      ]
+    },
+    {
+      "path": "src/axiomlint/schema.py",
+      "requirements": [
+        "REQ-EVID-001"
+      ]
+    },
+    {
+      "path": "src/axiomlint/traceability.py",
+      "requirements": [
+        "REQ-GOV-005",
+        "REQ-TRACE-001",
+        "REQ-TRACE-002",
+        "REQ-TRACE-003",
+        "REQ-TRACE-004",
+        "REQ-TRACE-005"
+      ]
+    },
+    {
+      "path": "tests/test_gate.py",
+      "requirements": [
+        "REQ-LOCAL-001",
+        "REQ-EVID-003",
+        "REQ-PRIV-001"
+      ]
+    },
+    {
+      "path": "tests/test_governance.py",
+      "requirements": [
+        "REQ-GOV-001",
+        "REQ-GOV-002",
+        "REQ-GOV-003",
+        "REQ-GOV-013",
+        "REQ-GOV-016"
+      ]
+    },
+    {
+      "path": "tests/test_intake_cli.py",
+      "requirements": [
+        "REQ-SAFE-001",
+        "REQ-INTAKE-001",
+        "REQ-CLAIM-001"
+      ]
+    },
+    {
+      "path": "tests/test_schema.py",
+      "requirements": [
+        "REQ-EVID-001"
+      ]
+    },
+    {
+      "path": "tests/test_store.py",
+      "requirements": [
+        "REQ-EVID-002"
+      ]
+    },
+    {
+      "path": "tests/test_wp_001_delivery.py",
+      "requirements": [
+        "REQ-LIC-001"
+      ]
+    },
+    {
+      "path": "tests/test_wp_002_baseline.py",
+      "requirements": [
+        "REQ-GOV-005",
+        "REQ-TRACE-005"
+      ]
+    },
+    {
+      "path": "tests/test_wp_002_traceability.py",
+      "requirements": [
+        "REQ-TRACE-001",
+        "REQ-TRACE-002",
+        "REQ-TRACE-003",
+        "REQ-TRACE-004"
+      ]
+    },
+    {
+      "path": "tools/hygiene_check.py",
+      "requirements": [
+        "REQ-LOCAL-001"
+      ]
+    },
+    {
+      "path": "tools/local_check.py",
+      "requirements": [
+        "REQ-EVID-003"
+      ]
+    }
+  ],
+  "ambiguities": [
+    {
+      "id": "AMB-001",
+      "requirements": [
+        "REQ-SPEC-002"
+      ],
+      "term": "where meaningful",
+      "question": "Which specifications must have both a positive and a negative witness?",
+      "options": [
+        "Every specification",
+        "Every specification except declared total/trivial predicates, listed per spec",
+        "Only specifications attached to E3+ claims"
+      ],
+      "status": "OPEN_HUMAN_DECISION",
+      "resolution": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "AMB-002",
+      "requirements": [
+        "REQ-EVID-008"
+      ],
+      "term": "when practical",
+      "question": "Which SMT obligations must be cross-checked on both Z3 and cvc5?",
+      "options": [
+        "Every obligation in the shared SMT-LIB subset",
+        "Only obligations backing E3 claims shown to users",
+        "A preregistered sample with a minimum fraction"
+      ],
+      "status": "OPEN_HUMAN_DECISION",
+      "resolution": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "AMB-003",
+      "requirements": [
+        "REQ-PERF-002"
+      ],
+      "term": "where available",
+      "question": "Which energy proxy is recorded, and on which hosts?",
+      "options": [
+        "None until a measurement package defines one",
+        "RAPL/powercap counters on Linux hosts only, null elsewhere",
+        "CPU-time-derived estimate on every host, labelled as estimate"
+      ],
+      "status": "OPEN_HUMAN_DECISION",
+      "resolution": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "AMB-004",
+      "requirements": [
+        "REQ-TRACE-007"
+      ],
+      "term": "governing SLSA version",
+      "question": "Which SLSA version governs the crosswalk and later provenance work?",
+      "options": [
+        "SLSA v1.2 (current; APR-006 ruling 4)",
+        "SLSA v1.1 as cited by the plan and briefs (retired)"
+      ],
+      "status": "OPEN_HUMAN_DECISION",
+      "resolution": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "AMB-005",
+      "requirements": [
+        "REQ-ENV-002"
+      ],
+      "term": "where supported",
+      "question": "What Windows support is in scope (see DEFER-006)?",
+      "options": [
+        "Windows is a verification host only; no supported-platform claim",
+        "Windows is a supported platform for the CLI with its own gate",
+        "Windows support deferred past G8"
+      ],
+      "status": "OPEN_HUMAN_DECISION",
+      "resolution": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "AMB-006",
+      "requirements": [
+        "REQ-SPEC-004"
+      ],
+      "term": "practical",
+      "question": "How is practicality of the specification language judged?",
+      "options": [
+        "Each WP-010 example is expressible in at most N lines (N preregistered)",
+        "A recorded walkthrough by a reviewer other than the author",
+        "Drop the objective wording; keep only REQ-SPEC-003 coverage"
+      ],
+      "status": "OPEN_HUMAN_DECISION",
+      "resolution": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "AMB-007",
+      "requirements": [
+        "REQ-EVID-015"
+      ],
+      "term": "where supported",
+      "question": "Which unsat-core/proof artifacts are mandatory for Z3 results?",
+      "options": [
+        "Unsat cores for every UNSAT result; proofs optional",
+        "Both cores and proofs when the pinned Z3 build emits them; otherwise record NOT_EMITTED",
+        "Neither mandatory; archive when emitted"
+      ],
+      "status": "OPEN_HUMAN_DECISION",
+      "resolution": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "AMB-008",
+      "requirements": [
+        "REQ-EVID-018"
+      ],
+      "term": "higher-risk",
+      "question": "Which CAS claims count as higher-risk and need Sage/Maxima cross-checks?",
+      "options": [
+        "Claims backing E4 wording shown to users",
+        "Claims in listed domains (limits, assumptions on reals, special functions)",
+        "A preregistered sample of all CAS claims"
+      ],
+      "status": "OPEN_HUMAN_DECISION",
+      "resolution": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "AMB-009",
+      "requirements": [
+        "REQ-SEM-005"
+      ],
+      "term": "where applicable",
+      "question": "When are interval/high-precision checks required?",
+      "options": [
+        "For every floating-point postcondition",
+        "Only when conditioning or cancellation warnings fire",
+        "Optional advisory checks only"
+      ],
+      "status": "OPEN_HUMAN_DECISION",
+      "resolution": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "AMB-010",
+      "requirements": [
+        "REQ-SEM-007"
+      ],
+      "term": "where possible",
+      "question": "Which Lean translations need round-trip structural checks?",
+      "options": [
+        "All generated definitions and theorem statements",
+        "Only constructs listed in the PyRS round-trip table",
+        "None; rely on golden suite and review"
+      ],
+      "status": "OPEN_HUMAN_DECISION",
+      "resolution": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "AMB-011",
+      "requirements": [
+        "REQ-FUNC-011"
+      ],
+      "term": "cheapest appropriate",
+      "question": "How are verifier cost and appropriateness defined for routing?",
+      "options": [
+        "Static cost table per backend plus PyRS capability matrix",
+        "Measured median cost from WP-030 runs",
+        "Fixed backend sequence (rollback mode)"
+      ],
+      "status": "OPEN_HUMAN_DECISION",
+      "resolution": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "AMB-012",
+      "requirements": [
+        "REQ-FUNC-014"
+      ],
+      "term": "useful",
+      "question": "What makes a review report useful enough to accept WP-025?",
+      "options": [
+        "Walkthrough acceptance by a named reviewer against a checklist",
+        "Preregistered reviewer-time or acceptance metric",
+        "Drop the objective wording; keep REQ-FUNC-013"
+      ],
+      "status": "OPEN_HUMAN_DECISION",
+      "resolution": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "AMB-013",
+      "requirements": [
+        "REQ-BENCH-006"
+      ],
+      "term": "where supported",
+      "question": "Is concurrency in the defect taxonomy for the initial milestone?",
+      "options": [
+        "Excluded: PyRS has no concurrency",
+        "Included only as unsupported-semantics tasks that must abstain",
+        "Included as a scored category"
+      ],
+      "status": "OPEN_HUMAN_DECISION",
+      "resolution": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "AMB-014",
+      "requirements": [
+        "REQ-BENCH-008"
+      ],
+      "term": "defensible",
+      "question": "What ground-truth standard does a seed task need?",
+      "options": [
+        "Two independent labels plus adjudication and an executable oracle",
+        "Two labels plus adjudication; oracle or formal rationale",
+        "One expert label plus executable oracle"
+      ],
+      "status": "OPEN_HUMAN_DECISION",
+      "resolution": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "AMB-015",
+      "requirements": [
+        "REQ-BENCH-014"
+      ],
+      "term": "leading",
+      "question": "Which external LLMs and agents form the comparator set, and how is the set frozen?",
+      "options": [
+        "A named list frozen in E1 preregistration with version snapshots",
+        "Top-N systems on a named public leaderboard on a fixed date",
+        "Locally runnable open-weight models only"
+      ],
+      "status": "OPEN_HUMAN_DECISION",
+      "resolution": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "AMB-016",
+      "requirements": [
+        "REQ-A11Y-001"
+      ],
+      "term": "accessibility of reports",
+      "question": "Which accessibility target applies to reports?",
+      "options": [
+        "WCAG 2.2 AA for any HTML output; Markdown follows heading/alt-text rules",
+        "Plain-text/Markdown only, screen-reader checked",
+        "Defer until a UI exists"
+      ],
+      "status": "OPEN_HUMAN_DECISION",
+      "resolution": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "AMB-017",
+      "requirements": [
+        "REQ-FUNC-015"
+      ],
+      "term": "actionable",
+      "question": "What makes a failure message actionable?",
+      "options": [
+        "Each message names the failed check, the file/field and a documented next step",
+        "Each message has a stable code linked to documentation",
+        "Both"
+      ],
+      "status": "OPEN_HUMAN_DECISION",
+      "resolution": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "AMB-018",
+      "requirements": [
+        "REQ-BENCH-019"
+      ],
+      "term": "practically meaningful",
+      "question": "What effect size is practically meaningful on the primary metric?",
+      "options": [
+        "A minimum absolute gain fixed in E1 after the variance pilot",
+        "A minimum relative gain fixed in E1",
+        "Principal sets the threshold directly before E1"
+      ],
+      "status": "OPEN_HUMAN_DECISION",
+      "resolution": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "AMB-019",
+      "requirements": [
+        "REQ-BENCH-020"
+      ],
+      "term": "acceptable",
+      "question": "What abstention rate on unsupported cases is acceptable?",
+      "options": [
+        "A minimum abstention fraction fixed in E1 preregistration",
+        "100% abstention or explicit UNSUPPORTED on unsupported tasks",
+        "Rate set by the principal before E1"
+      ],
+      "status": "OPEN_HUMAN_DECISION",
+      "resolution": "",
+      "decision_ref": ""
+    }
+  ]
+}
