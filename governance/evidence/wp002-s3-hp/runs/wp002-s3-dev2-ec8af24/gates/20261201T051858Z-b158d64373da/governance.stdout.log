@@ -1,0 +1,32 @@
+{
+  "structural_check": "PASS",
+  "errors": [],
+  "traceability": "INCONCLUSIVE",
+  "traceability_errors": [],
+  "open_human_decisions": [
+    "AMB-001",
+    "AMB-002",
+    "AMB-003",
+    "AMB-004",
+    "AMB-005",
+    "AMB-006",
+    "AMB-007",
+    "AMB-008",
+    "AMB-009",
+    "AMB-010",
+    "AMB-011",
+    "AMB-012",
+    "AMB-013",
+    "AMB-014",
+    "AMB-015",
+    "AMB-016",
+    "AMB-017",
+    "AMB-018",
+    "AMB-019",
+    "AMB-020",
+    "AMB-021",
+    "AMB-022",
+    "AMB-023"
+  ],
+  "approval_or_closure": false
+}

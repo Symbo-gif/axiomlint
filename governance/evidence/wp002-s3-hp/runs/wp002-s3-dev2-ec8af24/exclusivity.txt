@@ -1,0 +1,4 @@
+checked_utc=2026-12-01T05:18:41.6879441Z
+exclusive=True
+end_checked_utc=2026-12-01T05:21:14.6696697Z
+overlap_during_run=False
