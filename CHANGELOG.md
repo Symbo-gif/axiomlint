@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased: WP-002 requirements and standards crosswalk (closure candidate)
+
+- Requirement register 0.2 (226 rows, schema 0.2, 0.1 bytes kept) with source,
+  rationale, verification method, owner, status and plan-section sources.
+- `src/axiomlint/traceability.py`: bidirectional traceability, orphan checks,
+  untestable-wording lexicon with human-decision entries, per-clause plan
+  coverage (387 clauses), decision-backed NON_NORMATIVE/NOT_CARRIED
+  dispositions, and baseline change control for requirements and clauses.
+- Standards crosswalk (`docs/assurance-case/standards-crosswalk.md`): SSDF 1.1,
+  SARIF 2.1.0, SLSA v1.2 (v1.1 historical), in-toto, SPDX, CycloneDX, optional
+  ASVS. No compliance claim.
+- Local gate: tests timeout 600 s recorded per command, 300 s stop rule
+  (local-run schema 0.5); verifier tables per schema version.
+- WP-001 S1 supersession chains with an authority seal and an append-only
+  git-history oracle (DEC-011, DEC-013, DEC-014).
+- Not done: AMB-001..023 are open (carried to their owning packages); the
+  laptop comparison is carried to WP-004 (DEC-016); WP-002 closure awaits the
+  principal.
+
 ## 0.0.1.dev0
 
 Foundation only: governance drafts and registers, local-only tailoring,

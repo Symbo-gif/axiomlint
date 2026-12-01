@@ -45,6 +45,9 @@ closure, independent audit, release authorization, or a correctness proof.
 - [Bounded-delegation amendment](governance/charter/AMD-002-delegated-decisions.md)
 - [Methodology](governance/standards/methodology.md)
 - [Requirements](governance/requirements/requirements.json)
+- [Standards crosswalk](docs/assurance-case/standards-crosswalk.md)
+- [Requirement ambiguity review and carry](governance/requirements/ambiguity-review.md)
+- [WP-002 closure dossier (candidate)](governance/closures/WP-002.md)
 - [Work-package register](governance/work-packages/index.json)
 - [Current state](governance/STATE.md)
 - [Implementation and verification handoff](HANDOFF.md)
@@ -65,15 +68,14 @@ The principal ratified the charter and AMD-001/AMD-002 in APR-001. Their exact
 reviewed bytes are preserved; historical DRAFT/PROPOSED labels in those snapshots
 do not supersede the active source-bound approval record.
 
-Only WP-001 is active. Its S1 is recorded CLOSED following the genuine separate
-readiness decision for implementation commit
-`846b0dcbae94b0eb268fe10571c395c90a4f1228`; the separate metadata recording head
-requires its own independent verification before transition completion or S2
-entry. See the exit supplement for that external receipt and exact identities.
-S2 is PLANNED, NOT STARTED; S3/S4 remain BLOCKED. Later packages remain planned,
-and no package or phase gate is closed. DEV-001/DEV-002 remain OPEN and
-FIND-S1-001 remains PENDING. This is not a claim that WP-002 through WP-036
-were executed or that ratification verifies implementation.
+WP-001 is CLOSED (APR-003). WP-002 (Requirements and standards crosswalk) is the
+only active package: S1-S3 are recorded CLOSED (APR-010 and APR-009, the S1/S2
+exits recorded late as deviation DEV-005), and S4 documentation and closure is
+IN PROGRESS. Its closure candidate is described in
+[the WP-002 closure dossier](governance/closures/WP-002.md); closure itself
+needs the principal's approval and is not claimed. Later packages remain
+planned, and no phase gate is closed. This is not a claim that WP-003 through
+WP-036 were executed or that a traced requirement is implemented.
 
 The name follows the attached plan and remains provisional. No legal clearance
 or later assistant-suggested rename is inferred as a maintainer decision.

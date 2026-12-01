@@ -295,7 +295,7 @@ class GovernanceTests(unittest.TestCase):
         rows = load_json(self.root / "governance/registers/deviations.json")
         dev003 = next(r for r in rows if r["id"] == "DEV-003")
         self.assertEqual((dev003["severity"], dev003["status"], dev003["blocking_gate"]),
-                         ("D2", "APPROVED", "WP-002"))
+                         ("D2", "APPROVED", "WP-004"))  # DEC-016 rebinding
         self.assertEqual(check(self.root), [])
 
     def test_open_d2_naming_the_closed_package_still_blocks_it(self):

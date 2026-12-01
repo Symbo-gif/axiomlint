@@ -134,10 +134,26 @@ No package install is needed. Replace RUN-ID with the run directory printed
 by the local gate. The intentionally defective example is just inventory input;
 its successful parse must never be mistaken for a clean review.
 
+## WP-002 status (S4 closure candidate)
+
+WP-002 turned the plan into a requirement register of 226 rows (224 mandatory)
+with source, rationale, verification method, owner and status;
+reverse links in `governance/requirements/traceability.json`; a 387-clause
+plan inventory (322 CARRIED, 65 NON_NORMATIVE, 20 of them in normative sections
+under DEC-015); baseline change control for the register and the clause
+inventory; and a versioned standards crosswalk. `axiomlint governance check`
+reports traceability INCONCLUSIVE, not PASS, because AMB-001..023 are open
+human decisions. Each is carried to its owning package and blocks that
+package's S1 entry, not WP-002 closure (`governance/requirements/ambiguity-review.md`).
+Traced requirements are not implemented requirements. The verification host
+is the HP Windows desktop (AMD-003); the laptop comparison (DEV-003) is carried
+to WP-004 (DEC-016). Details: `governance/closures/WP-002.md`.
+
 ## Legitimate next actions
 
-Review and ratify or amend the charter, AMD-001 and bootstrap scope deviation;
-complete the formal S1 handoff; then use a different human or agent context for
-read-only S2. A complete prompt is at `docs/user-guide/S2-AUDIT-PROMPT.md`.
-Use S3 for findings only and S4 for real closure. Activate WP-002 only after
-WP-001 actually closes; do not jump to backend implementations or benchmarks.
+The charter, AMD-001/AMD-002 and WP-001 closure are ratified (APR-001, APR-003).
+Next: the principal decides on WP-002 closure from its dossier and acceptance
+manifest; only then can WP-003 (threat model and trust case) be scoped and
+activated. Keep the four-session cycle (S1 build, independent S2, finding-only
+S3 with an independent delta review, S4 closure); do not jump to backend
+implementations or benchmarks.

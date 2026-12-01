@@ -1,7 +1,10 @@
 # Standards crosswalk
 
-Status: DRAFT, written by the WP-002 S1 author. Independent review (S2) has not
-happened yet.
+Status: WP-002 S4 closure candidate, written by the WP-002 author. Independently
+checked against primary sources in the S2 audit (`governance/audits/WP-002/S2-report.md`,
+section 4, commit `522a969`). Not yet approved: it becomes the frozen crosswalk
+only through the principal's WP-002 closure decision, at the digest named in
+`governance/closures/WP-002.md`.
 
 This document maps AxiomLint requirements and controls to external standards.
 It does not claim conformance, compliance or certification against any
@@ -19,7 +22,8 @@ standard and how far the current repository goes.
 | OPTIONAL | A draft or optional standard. It is tracked for information only and nothing depends on it. |
 
 Requirement IDs refer to `governance/requirements/requirements.json`
-(baseline 0.2, DRAFT).
+(baseline 0.2, DRAFT until the WP-002 closure decision; see
+`governance/requirements/baseline-history.json`).
 
 ## Versions checked
 
@@ -142,8 +146,9 @@ NOT_APPLICABLE today.
 
 ## Limitations
 
-- These mappings are the author's reading of each standard. Nobody else has
-  checked them yet.
+- These mappings are the author's reading of each standard. The S2 audit
+  checked every version fact against the primary source; it did not check each
+  practice mapping line by line (for example the SSDF practice list).
 - No row says or implies compliance, conformance or certification.
 - Draft standards (SSDF 1.2, SPDX 3.1 release candidate) and ASVS are OPTIONAL
   and nothing depends on them.

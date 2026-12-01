@@ -1,0 +1,354 @@
+{
+  "schema_version": "0.1",
+  "kind": "WP002_AMBIGUITY_CARRY",
+  "source": "governance/requirements/traceability.json",
+  "source_sha256": "331caea58a8e51371f2976f7b3ac81a716fc63f69be54567b1e62da3aa971d38",
+  "statement": "Every AMB-001..AMB-023 entry stays OPEN_HUMAN_DECISION. WP-002 does not resolve or infer any of them. Each is carried to the package named in carried_to and blocks that package's S1 entry; none blocks WP-002 closure. Resolution follows governance/requirements/ambiguity-review.md (decision record, RESOLVED entry, rewritten statement, recorded baseline change).",
+  "entries": [
+    {
+      "id": "AMB-001",
+      "requirements": [
+        "REQ-SPEC-002"
+      ],
+      "term": "where meaningful",
+      "requirement_package": "WP-011",
+      "carried_to": "WP-011",
+      "decision_kind": "HUMAN_DECISION",
+      "decision_owner": "Michael Maillet (principal); delegation only as AMD-002 allows",
+      "blocks": "WP-011 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED)",
+      "does_not_block": "WP-002 closure",
+      "status": "OPEN_HUMAN_DECISION",
+      "note": ""
+    },
+    {
+      "id": "AMB-002",
+      "requirements": [
+        "REQ-EVID-008"
+      ],
+      "term": "when practical",
+      "requirement_package": "WP-015",
+      "carried_to": "WP-015",
+      "decision_kind": "HUMAN_DECISION",
+      "decision_owner": "Michael Maillet (principal); delegation only as AMD-002 allows",
+      "blocks": "WP-015 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED)",
+      "does_not_block": "WP-002 closure",
+      "status": "OPEN_HUMAN_DECISION",
+      "note": ""
+    },
+    {
+      "id": "AMB-003",
+      "requirements": [
+        "REQ-PERF-002"
+      ],
+      "term": "where available",
+      "requirement_package": "WP-028",
+      "carried_to": "WP-028",
+      "decision_kind": "HUMAN_DECISION",
+      "decision_owner": "Michael Maillet (principal); delegation only as AMD-002 allows",
+      "blocks": "WP-028 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED); the value must also be fixed in before any energy measurement is recorded",
+      "does_not_block": "WP-002 closure",
+      "status": "OPEN_HUMAN_DECISION",
+      "note": ""
+    },
+    {
+      "id": "AMB-004",
+      "requirements": [
+        "REQ-TRACE-007"
+      ],
+      "term": "governing SLSA version",
+      "requirement_package": "WP-002",
+      "carried_to": "WP-034",
+      "decision_kind": "HUMAN_DECISION",
+      "decision_owner": "Michael Maillet (principal); delegation only as AMD-002 allows",
+      "blocks": "WP-034 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED)",
+      "does_not_block": "WP-002 closure",
+      "status": "OPEN_HUMAN_DECISION",
+      "note": "REQ-TRACE-007 is a WP-002 row, but APR-006 ruling 4 already set SLSA v1.2 as the governing target and the crosswalk maps v1.1 as historical; the open item is only the principal's option to override. The first package that produces SLSA provenance is WP-034 (Security and supply-chain hardening), so the override decision is carried there and blocks its S1 entry. It does not block WP-002 closure"
+    },
+    {
+      "id": "AMB-005",
+      "requirements": [
+        "REQ-ENV-002"
+      ],
+      "term": "where supported",
+      "requirement_package": "WP-004",
+      "carried_to": "WP-004",
+      "decision_kind": "HUMAN_DECISION",
+      "decision_owner": "Michael Maillet (principal); delegation only as AMD-002 allows",
+      "blocks": "WP-004 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED)",
+      "does_not_block": "WP-002 closure",
+      "status": "OPEN_HUMAN_DECISION",
+      "note": ""
+    },
+    {
+      "id": "AMB-006",
+      "requirements": [
+        "REQ-SPEC-004"
+      ],
+      "term": "practical",
+      "requirement_package": "WP-010",
+      "carried_to": "WP-010",
+      "decision_kind": "HUMAN_DECISION",
+      "decision_owner": "Michael Maillet (principal); delegation only as AMD-002 allows",
+      "blocks": "WP-010 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED)",
+      "does_not_block": "WP-002 closure",
+      "status": "OPEN_HUMAN_DECISION",
+      "note": ""
+    },
+    {
+      "id": "AMB-007",
+      "requirements": [
+        "REQ-EVID-015"
+      ],
+      "term": "where supported",
+      "requirement_package": "WP-014",
+      "carried_to": "WP-014",
+      "decision_kind": "HUMAN_DECISION",
+      "decision_owner": "Michael Maillet (principal); delegation only as AMD-002 allows",
+      "blocks": "WP-014 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED)",
+      "does_not_block": "WP-002 closure",
+      "status": "OPEN_HUMAN_DECISION",
+      "note": ""
+    },
+    {
+      "id": "AMB-008",
+      "requirements": [
+        "REQ-EVID-018"
+      ],
+      "term": "higher-risk",
+      "requirement_package": "WP-017",
+      "carried_to": "WP-017",
+      "decision_kind": "HUMAN_DECISION",
+      "decision_owner": "Michael Maillet (principal); delegation only as AMD-002 allows",
+      "blocks": "WP-017 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED)",
+      "does_not_block": "WP-002 closure",
+      "status": "OPEN_HUMAN_DECISION",
+      "note": ""
+    },
+    {
+      "id": "AMB-009",
+      "requirements": [
+        "REQ-SEM-005"
+      ],
+      "term": "where applicable",
+      "requirement_package": "WP-018",
+      "carried_to": "WP-018",
+      "decision_kind": "HUMAN_DECISION",
+      "decision_owner": "Michael Maillet (principal); delegation only as AMD-002 allows",
+      "blocks": "WP-018 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED)",
+      "does_not_block": "WP-002 closure",
+      "status": "OPEN_HUMAN_DECISION",
+      "note": ""
+    },
+    {
+      "id": "AMB-010",
+      "requirements": [
+        "REQ-SEM-007"
+      ],
+      "term": "where possible",
+      "requirement_package": "WP-020",
+      "carried_to": "WP-020",
+      "decision_kind": "HUMAN_DECISION",
+      "decision_owner": "Michael Maillet (principal); delegation only as AMD-002 allows",
+      "blocks": "WP-020 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED)",
+      "does_not_block": "WP-002 closure",
+      "status": "OPEN_HUMAN_DECISION",
+      "note": ""
+    },
+    {
+      "id": "AMB-011",
+      "requirements": [
+        "REQ-FUNC-011"
+      ],
+      "term": "cheapest appropriate",
+      "requirement_package": "WP-024",
+      "carried_to": "WP-024",
+      "decision_kind": "HUMAN_DECISION",
+      "decision_owner": "Michael Maillet (principal); delegation only as AMD-002 allows",
+      "blocks": "WP-024 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED)",
+      "does_not_block": "WP-002 closure",
+      "status": "OPEN_HUMAN_DECISION",
+      "note": ""
+    },
+    {
+      "id": "AMB-012",
+      "requirements": [
+        "REQ-FUNC-014"
+      ],
+      "term": "useful",
+      "requirement_package": "WP-025",
+      "carried_to": "WP-025",
+      "decision_kind": "HUMAN_DECISION",
+      "decision_owner": "Michael Maillet (principal); delegation only as AMD-002 allows",
+      "blocks": "WP-025 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED)",
+      "does_not_block": "WP-002 closure",
+      "status": "OPEN_HUMAN_DECISION",
+      "note": ""
+    },
+    {
+      "id": "AMB-013",
+      "requirements": [
+        "REQ-BENCH-006"
+      ],
+      "term": "where supported",
+      "requirement_package": "WP-026",
+      "carried_to": "WP-026",
+      "decision_kind": "HUMAN_DECISION",
+      "decision_owner": "Michael Maillet (principal); delegation only as AMD-002 allows",
+      "blocks": "WP-026 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED)",
+      "does_not_block": "WP-002 closure",
+      "status": "OPEN_HUMAN_DECISION",
+      "note": ""
+    },
+    {
+      "id": "AMB-014",
+      "requirements": [
+        "REQ-BENCH-008"
+      ],
+      "term": "defensible",
+      "requirement_package": "WP-027",
+      "carried_to": "WP-027",
+      "decision_kind": "PREREGISTRATION_DECISION",
+      "decision_owner": "Michael Maillet (principal); delegation only as AMD-002 allows",
+      "blocks": "WP-027 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED); the value must also be fixed in E1 preregistration (corpus ground-truth standard) before any labelled data exists",
+      "does_not_block": "WP-002 closure",
+      "status": "OPEN_HUMAN_DECISION",
+      "note": ""
+    },
+    {
+      "id": "AMB-015",
+      "requirements": [
+        "REQ-BENCH-014"
+      ],
+      "term": "leading",
+      "requirement_package": "WP-032",
+      "carried_to": "WP-032",
+      "decision_kind": "PREREGISTRATION_DECISION",
+      "decision_owner": "Michael Maillet (principal); delegation only as AMD-002 allows",
+      "blocks": "WP-032 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED); the value must also be fixed in E1 preregistration before any comparator data exists",
+      "does_not_block": "WP-002 closure",
+      "status": "OPEN_HUMAN_DECISION",
+      "note": ""
+    },
+    {
+      "id": "AMB-016",
+      "requirements": [
+        "REQ-A11Y-001"
+      ],
+      "term": "accessibility of reports",
+      "requirement_package": "WP-035",
+      "carried_to": "WP-035",
+      "decision_kind": "HUMAN_DECISION",
+      "decision_owner": "Michael Maillet (principal); delegation only as AMD-002 allows",
+      "blocks": "WP-035 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED)",
+      "does_not_block": "WP-002 closure",
+      "status": "OPEN_HUMAN_DECISION",
+      "note": ""
+    },
+    {
+      "id": "AMB-017",
+      "requirements": [
+        "REQ-FUNC-015"
+      ],
+      "term": "actionable",
+      "requirement_package": "WP-035",
+      "carried_to": "WP-035",
+      "decision_kind": "HUMAN_DECISION",
+      "decision_owner": "Michael Maillet (principal); delegation only as AMD-002 allows",
+      "blocks": "WP-035 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED)",
+      "does_not_block": "WP-002 closure",
+      "status": "OPEN_HUMAN_DECISION",
+      "note": ""
+    },
+    {
+      "id": "AMB-018",
+      "requirements": [
+        "REQ-BENCH-019"
+      ],
+      "term": "practically meaningful",
+      "requirement_package": "WP-031",
+      "carried_to": "WP-031",
+      "decision_kind": "PREREGISTRATION_DECISION",
+      "decision_owner": "Michael Maillet (principal); delegation only as AMD-002 allows",
+      "blocks": "WP-031 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED); the value must also be fixed in E1 preregistration before any outcome data exists",
+      "does_not_block": "WP-002 closure",
+      "status": "OPEN_HUMAN_DECISION",
+      "note": ""
+    },
+    {
+      "id": "AMB-019",
+      "requirements": [
+        "REQ-BENCH-020"
+      ],
+      "term": "acceptable",
+      "requirement_package": "WP-033",
+      "carried_to": "WP-033",
+      "decision_kind": "PREREGISTRATION_DECISION",
+      "decision_owner": "Michael Maillet (principal); delegation only as AMD-002 allows",
+      "blocks": "WP-033 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED); the value must also be fixed in E1 preregistration before any outcome data exists",
+      "does_not_block": "WP-002 closure",
+      "status": "OPEN_HUMAN_DECISION",
+      "note": ""
+    },
+    {
+      "id": "AMB-020",
+      "requirements": [
+        "REQ-FUNC-001"
+      ],
+      "term": "small, compact",
+      "requirement_package": "WP-007",
+      "carried_to": "WP-007",
+      "decision_kind": "HUMAN_DECISION",
+      "decision_owner": "Michael Maillet (principal); delegation only as AMD-002 allows",
+      "blocks": "WP-007 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED)",
+      "does_not_block": "WP-002 closure",
+      "status": "OPEN_HUMAN_DECISION",
+      "note": ""
+    },
+    {
+      "id": "AMB-021",
+      "requirements": [
+        "REQ-SAFE-003"
+      ],
+      "term": "unsafe",
+      "requirement_package": "WP-006",
+      "carried_to": "WP-006",
+      "decision_kind": "HUMAN_DECISION",
+      "decision_owner": "Michael Maillet (principal); delegation only as AMD-002 allows",
+      "blocks": "WP-006 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED)",
+      "does_not_block": "WP-002 closure",
+      "status": "OPEN_HUMAN_DECISION",
+      "note": ""
+    },
+    {
+      "id": "AMB-022",
+      "requirements": [
+        "REQ-GOV-012"
+      ],
+      "term": "too large",
+      "requirement_package": "WP-004",
+      "carried_to": "WP-004",
+      "decision_kind": "HUMAN_DECISION",
+      "decision_owner": "Michael Maillet (principal); delegation only as AMD-002 allows",
+      "blocks": "WP-004 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED)",
+      "does_not_block": "WP-002 closure",
+      "status": "OPEN_HUMAN_DECISION",
+      "note": ""
+    },
+    {
+      "id": "AMB-023",
+      "requirements": [
+        "REQ-BENCH-016"
+      ],
+      "term": "strongest",
+      "requirement_package": "WP-029",
+      "carried_to": "WP-029",
+      "decision_kind": "PREREGISTRATION_DECISION",
+      "decision_owner": "Michael Maillet (principal); delegation only as AMD-002 allows",
+      "blocks": "WP-029 S1 entry (its scope approval may not accept acceptance wording that depends on this entry until it is RESOLVED); the value must also be fixed in E1 preregistration before any comparator data exists",
+      "does_not_block": "WP-002 closure",
+      "status": "OPEN_HUMAN_DECISION",
+      "note": ""
+    }
+  ]
+}

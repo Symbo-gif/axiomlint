@@ -51,48 +51,48 @@
     "id": "SESSION-WP-002-S1",
     "package": "WP-002",
     "stage": "S1",
-    "status": "IN_PROGRESS",
-    "actor": "Computer authoring context",
-    "context_id": "72128125-7e51-4832-93b2-09822b20cfb9",
+    "status": "CLOSED",
+    "actor": "Computer implementation author (WP-002 S1 subagent of /root)",
+    "context_id": "/root/wp002_s1_author in conversation 65871d7d-a719-4d05-90b4-eec92002e7cc",
     "independent": false,
-    "commit": "",
+    "commit": "b68b2ac90412d4c2c7e490aa90f6155d5951a66b",
     "reviewed_commit": "b4626c6651bb2912674c3be1843e6a19cbc4ba25",
-    "report": "governance/session-briefs/WP-002/S1.md"
+    "report": "governance/execution/WP-002/S1/handoff.md"
   },
   {
     "id": "SESSION-WP-002-S2",
     "package": "WP-002",
     "stage": "S2",
-    "status": "PLANNED",
-    "actor": "",
-    "context_id": "",
-    "independent": false,
-    "commit": "",
-    "reviewed_commit": "",
-    "report": ""
+    "status": "CLOSED",
+    "actor": "Computer S2 independent auditor (WP-002 S2 subagent of /root)",
+    "context_id": "/root/wp002_s2_auditor in conversation 65871d7d-a719-4d05-90b4-eec92002e7cc",
+    "independent": true,
+    "commit": "522a9692cade171c4878d61673784d5712ffb9af",
+    "reviewed_commit": "b68b2ac90412d4c2c7e490aa90f6155d5951a66b",
+    "report": "governance/audits/WP-002/S2-report.md"
   },
   {
     "id": "SESSION-WP-002-S3",
     "package": "WP-002",
     "stage": "S3",
-    "status": "BLOCKED",
-    "actor": "",
-    "context_id": "",
+    "status": "CLOSED",
+    "actor": "Computer remediation author (WP-002 S3, same context as S1) / independent delta reviewer (/root/wp002_s2_auditor)",
+    "context_id": "/root/wp002_s1_author in conversation 65871d7d-a719-4d05-90b4-eec92002e7cc",
     "independent": false,
-    "commit": "",
-    "reviewed_commit": "",
-    "report": ""
+    "commit": "71e1a7315aaa79bc0defb725eeb8d7e0c8e25b71",
+    "reviewed_commit": "522a9692cade171c4878d61673784d5712ffb9af",
+    "report": "governance/execution/WP-002/S3/handoff.md"
   },
   {
     "id": "SESSION-WP-002-S4",
     "package": "WP-002",
     "stage": "S4",
-    "status": "BLOCKED",
-    "actor": "",
-    "context_id": "",
+    "status": "IN_PROGRESS",
+    "actor": "Computer documentation/closure author (WP-002 S4, same context as S1/S3)",
+    "context_id": "/root/wp002_s1_author in conversation 65871d7d-a719-4d05-90b4-eec92002e7cc",
     "independent": false,
     "commit": "",
-    "reviewed_commit": "",
-    "report": ""
+    "reviewed_commit": "71e1a7315aaa79bc0defb725eeb8d7e0c8e25b71",
+    "report": "governance/execution/WP-002/S4/handoff.md"
   }
 ]

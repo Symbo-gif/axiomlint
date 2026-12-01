@@ -18,9 +18,9 @@
   "frozen_brief": "governance/session-briefs/WP-002/S1.md",
   "frozen_brief_sha256": "b52458e5852d5f16c023d9ae3f69e11e50cb20b54edaf1505fb33ee30bada5bb",
   "author_delivery": "COMPLETE_AWAITING_INDEPENDENT_S2",
-  "formal_session_status": "IN_PROGRESS",
+  "formal_session_status": "EXITED",
   "readiness_approval": "PENDING_SEPARATE_CONTEXT",
-  "independent_audit": "NOT_PERFORMED",
+  "independent_audit": "PERFORMED: governance/audits/WP-002/S2-report.md (522a9692cade171c4878d61673784d5712ffb9af), PASS-WITH-FINDINGS",
   "package_closure": "NOT_GRANTED",
   "handoff": "governance/execution/WP-002/S1/handoff.md",
   "exit_commit_note": "This record cannot contain its own commit hash. The S1 commit is the commit that adds this file; the final clean HP run and its retained evidence identify it",
@@ -138,5 +138,12 @@
     "NO_G0_CLAIM",
     "NO_STANDARDS_COMPLIANCE_OR_CERTIFICATION_CLAIM",
     "SANDBOX_RUNS_ARE_NOT_EVIDENCE"
-  ]
+  ],
+  "exit": {
+    "approval": "governance/approvals/APR-010-wp002-s1-s2-exit.md",
+    "exit_commit": "b68b2ac90412d4c2c7e490aa90f6155d5951a66b",
+    "retroactive": true,
+    "deviation": "DEV-005",
+    "note": "Recorded at WP-002 S4 entry, after S2 and S3 were performed; the stage index was not advanced at the time (DEV-005, D4). Exit decided by the delegated /root context, recorded by the author; not a readiness, closure or G0 approval"
+  }
 }

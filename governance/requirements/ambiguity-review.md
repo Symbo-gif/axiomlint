@@ -1,8 +1,10 @@
 # WP-002 requirement ambiguity review
 
-Status: AUTHOR REVIEW (WP-002 S1), not the independent ambiguity audit the
-WP-002 acceptance clause asks for. That audit belongs to a separate S2 context.
+Status: AUTHOR REVIEW (WP-002 S1, updated in S3 and S4), not the independent
+ambiguity audit the WP-002 acceptance clause asks for. That audit was done by
+the separate S2 context (`governance/audits/WP-002/S2-report.md`, section 3).
 No entry below is resolved. The author has not picked an option for any of them.
+The S4 carry section binds each entry to its owning package.
 
 ## Method
 
@@ -67,6 +69,38 @@ listed still passes the check, so the independent ambiguity audit
 | AMB-021 | REQ-SAFE-003 | WP-006 | unsafe | When is subject execution unsafe, so that static-only mode is selected? | (1) Whenever no audited sandbox package is closed (REQ-SAFE-001); (2) Whenever any REQ-SAFE-002 default cannot be enforced on the host; (3) Both of the above, plus any execution the threat model marks hostile |
 | AMB-022 | REQ-GOV-012 | WP-004 | too large | Above what size does raw benchmark data move to content-addressed storage? | (1) A fixed per-file byte limit set in the WP-026 corpus policy; (2) Any raw benchmark output, regardless of size; (3) The hosting provider's file-size limit |
 | AMB-023 | REQ-BENCH-016 | WP-029 | strongest | How is the strongest matched comparator chosen? | (1) The arm with the best pilot score on the primary metric, frozen in E1; (2) A comparator named by the principal in E1; (3) Each matched comparator is tested; the best one is reported as strongest |
+
+## S4 carry (open decisions bound to owning packages)
+
+All 23 entries stay open. WP-002 does not pick an option for any of them and does not treat any as approved. Each entry is carried to the package below and **blocks that package's S1 entry**: its scope approval may not accept acceptance wording that depends on the entry until a decision record resolves it. Entries marked E1 must also be fixed in the E1 preregistration before any data exists. **None of them blocks WP-002 closure.** WP-002 closes with traceability INCONCLUSIVE, not PASS, for exactly this reason. Decision owner for every entry: Michael Maillet (principal), or a delegate only as AMD-002 allows. Machine-readable copy: `governance/execution/WP-002/S4/ambiguity-carry.json`.
+
+| ID | Requirement | Carried to (blocks S1 entry) | Kind |
+|---|---|---|---|
+| AMB-001 | REQ-SPEC-002 (WP-011) | WP-011 | human decision |
+| AMB-002 | REQ-EVID-008 (WP-015) | WP-015 | human decision |
+| AMB-003 | REQ-PERF-002 (WP-028) | WP-028 | human decision |
+| AMB-004 | REQ-TRACE-007 (WP-002) | WP-034 | human decision |
+| AMB-005 | REQ-ENV-002 (WP-004) | WP-004 | human decision |
+| AMB-006 | REQ-SPEC-004 (WP-010) | WP-010 | human decision |
+| AMB-007 | REQ-EVID-015 (WP-014) | WP-014 | human decision |
+| AMB-008 | REQ-EVID-018 (WP-017) | WP-017 | human decision |
+| AMB-009 | REQ-SEM-005 (WP-018) | WP-018 | human decision |
+| AMB-010 | REQ-SEM-007 (WP-020) | WP-020 | human decision |
+| AMB-011 | REQ-FUNC-011 (WP-024) | WP-024 | human decision |
+| AMB-012 | REQ-FUNC-014 (WP-025) | WP-025 | human decision |
+| AMB-013 | REQ-BENCH-006 (WP-026) | WP-026 | human decision |
+| AMB-014 | REQ-BENCH-008 (WP-027) | WP-027 | E1 preregistration |
+| AMB-015 | REQ-BENCH-014 (WP-032) | WP-032 | E1 preregistration |
+| AMB-016 | REQ-A11Y-001 (WP-035) | WP-035 | human decision |
+| AMB-017 | REQ-FUNC-015 (WP-035) | WP-035 | human decision |
+| AMB-018 | REQ-BENCH-019 (WP-031) | WP-031 | E1 preregistration |
+| AMB-019 | REQ-BENCH-020 (WP-033) | WP-033 | E1 preregistration |
+| AMB-020 | REQ-FUNC-001 (WP-007) | WP-007 | human decision |
+| AMB-021 | REQ-SAFE-003 (WP-006) | WP-006 | human decision |
+| AMB-022 | REQ-GOV-012 (WP-004) | WP-004 | human decision |
+| AMB-023 | REQ-BENCH-016 (WP-029) | WP-029 | E1 preregistration |
+
+AMB-004 is the only entry whose requirement row belongs to WP-002 (REQ-TRACE-007, governing SLSA version). APR-006 ruling 4 already made SLSA v1.2 the governing target, and the crosswalk keeps v1.1 as a historical mapping. What remains open is the principal's option to override, so the entry is carried to WP-034 (Security and supply-chain hardening), the first package that produces SLSA provenance. REQ-TRACE-007 stays DRAFT with `human_decision: REQUIRED`.
 
 ## Other observations for S2
 

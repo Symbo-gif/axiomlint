@@ -272,5 +272,22 @@
     "disposition": "Disposes the 20 clauses named only (FIND-WP002-S3D-001 data). Basis: governance/audits/WP-002/S3-delta-review-independent.md at 0acb2a0. Not approved: any other clause disposition, S3 exit, readiness, closure, G0",
     "blocking_gate": "WP-002",
     "approval_ref": "governance/decisions/DEC-015-non-normative-clauses.md"
+  },
+  {
+    "id": "DEC-016",
+    "category": "DECISION",
+    "status": "APPROVED",
+    "severity": "NA",
+    "owner": "/root orchestrator context of conversation 65871d7d-a719-4d05-90b4-eec92002e7cc (delegate under AMD-002, separate from author and reviewers)",
+    "summary": "Delegated decision: the DEV-003 laptop-versus-HP same-commit fingerprint comparison is carried to WP-004 (Repository and environment bootstrap); DEV-003 blocking_gate rebound from WP-002 to WP-004 and blocks WP-004 closure; DEV-003 stays APPROVED; interim basis is the independent Linux-sandbox/HP fingerprint matches (f020419, 9c3db94); judged non-material; Michael may override",
+    "requirements": [],
+    "evidence": [
+      "governance/decisions/DEC-016-dev003-carry-to-wp004.md",
+      "governance/reviews/AMD-003-independent-review.md",
+      "governance/reviews/AMD-003-delta-review.md"
+    ],
+    "disposition": "Rebinds DEV-003 only. Not approved: DEV-003 verification, WP-002 closure, readiness, G0",
+    "blocking_gate": "WP-004",
+    "approval_ref": "governance/decisions/DEC-016-dev003-carry-to-wp004.md"
   }
 ]

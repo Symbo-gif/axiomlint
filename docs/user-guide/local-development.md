@@ -25,7 +25,25 @@ python tools/verify_local_run.py artifacts/gates/RUN-ID --check-current-source >
 ```
 
 Delete the scratch clone after copying `artifacts/gates` and the logs into the
-repository evidence tree.
+repository evidence tree. The retained HP launchers (`hp-run-wp002-v2.ps1` under
+`governance/evidence/wp002-s1-hp/`) do this and also record a host-exclusivity
+guard; a run with overlap is not evidence (DEC-010, exit 4 HOST_NOT_EXCLUSIVE).
+The gate's tests step has a 600 s timeout and a 300 s stop rule recorded per
+manifest schema version (DEC-011); `verify_local_run.py` fails closed for a
+schema version it has no recorded limits for.
+
+## Requirements and traceability
+
+`axiomlint governance check` also runs the WP-002 traceability check
+(`src/axiomlint/traceability.py`) and prints its verdict. PASS needs no errors
+and no open ambiguity; open `AMB-` decisions give INCONCLUSIVE, which is the
+expected state until the principal resolves them. The check covers the
+requirement register, reverse links, the per-clause plan inventory, baseline
+change control for the register and the clause inventory, and decision-backed
+clause dispositions. To change a requirement or clause, edit it and record the
+change in `governance/requirements/baseline-history.json` or
+`clause-inventory-history.json`; an unrecorded edit fails. Structural validity
+is not approval and not implementation.
 
 `inventory` is static metadata, not a defect detector. The deliberately faulty
 example must not receive a NO_FINDING or proof claim merely because parsing works.

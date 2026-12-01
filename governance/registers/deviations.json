@@ -48,10 +48,11 @@
       "governance/evidence/hp-host-verification/README.md",
       "governance/reviews/AMD-003-independent-review.md",
       "governance/evidence/hp-host-verification/independent-review/hp-5b82057/launcher/gate_clean.stdout.txt",
-      "governance/reviews/AMD-003-delta-review.md"
+      "governance/reviews/AMD-003-delta-review.md",
+      "governance/decisions/DEC-016-dev003-carry-to-wp004.md"
     ],
-    "disposition": "Principal approved the host change and isolated installs in APR-005. HP portion independently verified by the separate reviewer at 5b82057 (review commit f020419, PASS-WITH-FINDINGS): fresh-clone --require-clean gate 255/255, verifier PASS, preserved author runs byte-verified, v2 fingerprint sound for clean trees and equal on HP and a Linux clone. Still open: laptop-versus-HP fingerprint comparison for the same commit once the laptop is reachable, and independent verification of the review-finding remediation (FIND-AMD3-001..007), including the v3 fingerprint (sha256-path-bytes-gitindex-mode-v3). Overall status stays APPROVED, not VERIFIED, and blocks WP-002 closure The delta review (governance/reviews/AMD-003-delta-review.md, commit 9c3db940e9d0d0c5013bdb7b18b425f5521b7cbf) also covers the v3 algorithm at 9b6f0a9 on the HP (independent fresh-clone gate PASS; fingerprint equal on HP and Linux). Status stays APPROVED until the laptop-versus-HP comparison for the same commit is recorded",
-    "blocking_gate": "WP-002",
+    "disposition": "Principal approved the host change and isolated installs in APR-005. HP portion independently verified by the separate reviewer at 5b82057 (review commit f020419, PASS-WITH-FINDINGS): fresh-clone --require-clean gate 255/255, verifier PASS, preserved author runs byte-verified, v2 fingerprint sound for clean trees and equal on HP and a Linux clone. Still open: laptop-versus-HP fingerprint comparison for the same commit once the laptop is reachable, and independent verification of the review-finding remediation (FIND-AMD3-001..007), including the v3 fingerprint (sha256-path-bytes-gitindex-mode-v3). Overall status stays APPROVED, not VERIFIED, and blocks WP-002 closure The delta review (governance/reviews/AMD-003-delta-review.md, commit 9c3db940e9d0d0c5013bdb7b18b425f5521b7cbf) also covers the v3 algorithm at 9b6f0a9 on the HP (independent fresh-clone gate PASS; fingerprint equal on HP and Linux). Status stays APPROVED until the laptop-versus-HP comparison for the same commit is recorded. WP-002 S4: under delegated decision DEC-016 the laptop-versus-HP same-commit comparison is carried to WP-004 (Repository and environment bootstrap); blocking_gate rebound from WP-002 to WP-004, so DEV-003 blocks WP-004 closure, not WP-002 closure. Interim basis, not a substitute: the independent Linux-sandbox/HP fingerprint matches (f020419, 9c3db94). Status stays APPROVED",
+    "blocking_gate": "WP-004",
     "approval_ref": "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.md"
   },
   {
@@ -74,5 +75,23 @@
     "disposition": "Accepted by delegated decision DEC-012 (/root orchestrator context under AMD-002): rules stay in baseline-history.json; the frozen standards file gains no content in WP-002; revisit when the standards snapshot is next superseded. Originally a location deviation directed by APR-006 ruling 1",
     "blocking_gate": "G0",
     "approval_ref": "governance/decisions/DEC-012-dev004-disposition.md"
+  },
+  {
+    "id": "DEV-005",
+    "category": "DEVIATION",
+    "status": "APPROVED",
+    "severity": "D4",
+    "owner": "Michael Maillet",
+    "summary": "WP-002 S1 (and S2) exit recorded retroactively at S4 entry, after S2 and S3 were performed: the live stage index was not advanced and no S1 exit decision was recorded when S2 started",
+    "requirements": [],
+    "evidence": [
+      "governance/approvals/APR-010-wp002-s1-s2-exit.md",
+      "governance/sessions/index.json",
+      "governance/execution/WP-002/S1/record.json",
+      "governance/audits/WP-002/S2-report.md"
+    ],
+    "disposition": "Disclosed process deviation. The S2 audit reviewed the exact S1 commit b68b2ac, so review order and evidence are intact; only the exit record is late. Recorded under delegated decision APR-010 (/root orchestrator context under AMD-002), which directed that it be registered as D4. Future packages should record each stage exit and advance the index before the next stage starts",
+    "blocking_gate": "WP-002",
+    "approval_ref": "governance/approvals/APR-010-wp002-s1-s2-exit.md"
   }
 ]

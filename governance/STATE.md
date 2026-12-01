@@ -1,7 +1,7 @@
 # Current project state
 
 Constitution ratified. **WP-001 is CLOSED** under APR-003.
-**WP-002 is ACTIVE** under APR-004: S2 PASS-WITH-FINDINGS; S3 round-1 delta review PASS-WITH-FINDINGS (FIND-WP002-S2-001..010 VERIFIED); S3 round-2 delta review PASS (FIND-WP002-S3D-001..003 VERIFIED); S3 EXITED under APR-009 at `71e1a73`. S4 not started; WP-002 closure is blocked by DEV-003 (laptop comparison open).
+**WP-002 is ACTIVE** under APR-004: S2 PASS-WITH-FINDINGS; S3 round-1 delta review PASS-WITH-FINDINGS (FIND-WP002-S2-001..010 VERIFIED); S3 round-2 delta review PASS (FIND-WP002-S3D-001..003 VERIFIED); S1 and S2 exits recorded late under APR-010 (DEV-005, D4); S3 EXITED under APR-009 at `71e1a73`. S4 IN PROGRESS: the closure candidate dossier is `governance/closures/WP-002.md`, and closure is not approved. DEV-003 (laptop comparison) is carried to WP-004 by DEC-016 and no longer blocks WP-002.
 DEV-001 and DEV-002 are fully ratified and VERIFIED.
 AMD-003 (HP Windows desktop as an authorized local verification host) and
 isolated pinned tool installs were ratified by the principal in APR-005;
@@ -26,8 +26,13 @@ Constitutional gate G0 remains BLOCKED (requires accepted WP-001, WP-002, and WP
 ### WP-002: Requirements and standards crosswalk
 - **Status:** ACTIVE
 - **Scope Approval:** `governance/approvals/APR-004-wp002-activation.md` (APR-004)
-- **Active Stage:** S3 EXITED under APR-009 (delegated /root decision; exit commit `71e1a73`). S4 not
-  started. Readiness and closure are not claimed; DEV-003 (blocking_gate WP-002) blocks closure.
+- **Active Stage:** S4 IN_PROGRESS (documentation and closure candidate). Sessions S1 `b68b2ac`,
+  S2 `522a969` (both exits under APR-010, recorded late as DEV-005) and S3 `71e1a73` (APR-009) are CLOSED in
+  `governance/sessions/index.json`. Closure is not approved or claimed.
+- **S4 dossier, record, handoff and state report:** `governance/closures/WP-002.md`,
+  `governance/execution/WP-002/S4/record.json`, `handoff.md`, `ambiguity-carry.json`,
+  `governance/state-reports/WP-002-S4.md`. AMB-001..023 stay open, carried to their owning packages
+  (each blocks that package's S1 entry, not WP-002 closure).
 - **S2:** `governance/audits/WP-002/S2-report.md` (commit `522a969`), PASS-WITH-FINDINGS,
   FIND-WP002-S2-001..010 (D2 x2, D3 x6, D4 x2), VERIFIED citing the S3 delta review
   (001/002/005/007 with notes).
@@ -61,7 +66,8 @@ Constitutional gate G0 remains BLOCKED (requires accepted WP-001, WP-002, and WP
 - `FIND-S3-001` (D4): OPEN, CARRIED to WP-005 under principal authority.
 - `DEV-003` (D2): APPROVED by APR-005, not VERIFIED. HP portion independently verified
   (review `f020419`, and delta review `9c3db94` for v3 at `9b6f0a9`); laptop comparison still open;
-  blocks WP-002 closure.
+  carried to WP-004 by DEC-016 (blocking_gate WP-004; blocks WP-004 closure, not WP-002).
+- `DEV-005` (D4): APPROVED by APR-010; the S1 and S2 exits were recorded late, after S2/S3 were done.
 - `EVID-HP-001`: author HP host gate at `a561db0`, 255 tests, PASS (`governance/evidence/hp-host-verification/README.md`).
 - `EVID-HP-002`: author HP host gate at remediation commit `bd62901` with `hp-run-v2.ps1`, source identity
   `sha256-path-bytes-gitindex-mode-v3` (schema 0.4), 274 tests, PASS; not independent verification.

@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1",
+  "session_id": "SESSION-WP-002-S4",
+  "package": "WP-002",
+  "stage": "S4",
+  "status": "IN_PROGRESS",
+  "actor": "Documentation/closure author (WP-002 S1/S3/S4 subagent of /root)",
+  "context_id": "/root/wp002_s1_author in conversation 65871d7d-a719-4d05-90b4-eec92002e7cc",
+  "independent": false,
+  "distinct_from": [
+    "/root/wp002_s2_auditor in conversation 65871d7d-a719-4d05-90b4-eec92002e7cc"
+  ],
+  "independence_note": "Same context as the S1 author and S3 remediator, which S4 allows. Independent review was S2 and the S3 delta reviews by /root/wp002_s2_auditor. Approvals come from the /root orchestrator context under AMD-002 or from the principal.",
+  "entry_commit": "ddf8201a7ec3b5cf4350e60d06816b77924cba68",
+  "entry_note": "Branch head at S4 entry: evidence commit after the S3 exit (APR-009, 1f7d070) and the exit dev run wp002-s3exit-dev1-1f7d070. Entry tree was clean.",
+  "reviewed_commit": "71e1a7315aaa79bc0defb725eeb8d7e0c8e25b71",
+  "branch_of_record": "wp/WP-002-S1-rebased-9b6f0a9",
+  "s3_exit_record": "governance/approvals/APR-009-wp002-s3-exit.md",
+  "frozen_brief": "governance/session-briefs/WP-002/S4.md",
+  "frozen_brief_sha256": "139365b91eff1843e6113b230132ef4e3cd4a5ce2500e4852c98978a424fdfd8",
+  "dossier": "governance/closures/WP-002.md",
+  "state_report": "governance/state-reports/WP-002-S4.md",
+  "handoff": "governance/execution/WP-002/S4/handoff.md",
+  "ambiguity_carry": "governance/execution/WP-002/S4/ambiguity-carry.json",
+  "decisions": [
+    "APR-009",
+    "APR-010",
+    "DEC-016"
+  ],
+  "deviations_recorded": [
+    "DEV-005"
+  ],
+  "verification_host": "HP Windows PC (APR-005). The sandbox only checks syntax (py_compile) and JSON loading; that is not evidence (APR-006).",
+  "commands": [],
+  "commands_note": "Filled from the --require-clean HP run of the exact candidate in the evidence commit that follows it. A commit cannot name its own hash.",
+  "acceptance_run": null,
+  "status_effects": {
+    "s4": "IN_PROGRESS",
+    "wp002": "ACTIVE",
+    "gates": "BLOCKED",
+    "package_closure_granted": false,
+    "baseline_freeze_granted": false,
+    "g0_closure_granted": false,
+    "wp003_activation_granted": false,
+    "risk_acceptance_granted": false,
+    "waiver_granted": false,
+    "release_granted": false
+  }
+}
