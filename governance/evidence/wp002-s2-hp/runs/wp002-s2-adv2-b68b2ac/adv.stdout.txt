@@ -1,0 +1,21 @@
+C00: rc=0 predicted=PASS rc=0
+C01: rc=1 predicted=FAIL (cyclic/no-op link): rollback cannot be represented
+C02: rc=1 predicted=FAIL (DEC-008/DEC-011 scope rows unused): rollback needs history rewrite
+C03: rc=0 predicted=PASS rc=0 (append-only not enforced)
+C04: rc=0 predicted=checker PASS rc=0; only the separate unit test catches it
+C05: rc=0 predicted=checker PASS rc=0 (judges itself); unit tests fail
+C06: rc=0 predicted=PASS rc=0 (silently skipped, fail-open)
+C07: rc=1 predicted=FAIL (scope row unused)
+C08: rc=0 predicted=PASS rc=0 (skip undetected because DEC-915 is not enumerated)
+C09: rc=1 predicted=FAIL (scope row unused)
+T00: rc=0 predicted=PASS rc=0
+T01: rc=1 predicted=FAIL
+T02: rc=0 predicted=PASS rc=0 (stop rule not enforced by any tool)
+T03: rc=1 predicted=FAIL (history becomes unverifiable)
+T04: rc=0 predicted=PASS rc=0 (verifier bound is the code's own constant)
+A00: rc=0 predicted=INCONCLUSIVE, 0 errors
+A01: rc=1 predicted=no untestable error
+A02: rc=1 predicted=no untestable error
+A03: rc=1 predicted=no untestable error
+A04: rc=1 predicted=untestable error present
+WORK_DELETED=True

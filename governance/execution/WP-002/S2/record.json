@@ -1,0 +1,177 @@
+{
+  "schema_version": "0.1",
+  "session_id": "SESSION-WP-002-S2",
+  "package": "WP-002",
+  "stage": "S2",
+  "actor": "Computer independent S2 auditor (subagent of /root)",
+  "context_id": "/root/wp002_s2_auditor",
+  "independent": true,
+  "independence_limits": "Separate agent context with no shared memory; started by the same /root orchestrator that made the delegated decisions; same HP host user. Not a personal review by Michael Maillet",
+  "author_context": "/root/wp002_s1_author",
+  "entry_commit": "17cacf5 (S1 evidence head; S2 branch base)",
+  "reviewed_commit": "b68b2ac90412d4c2c7e490aa90f6155d5951a66b",
+  "reviewed_source_fingerprint": "7664ec85fe5a40c430dba1ea77c3daf6c5b213009f6b4c76e097ad4e74f88264",
+  "source_identity_algorithm": "sha256-path-bytes-gitindex-mode-v3",
+  "s1_entry_commit": "5b820578af66f542c3468f9d68d7e228b6426c11",
+  "main_commit": "bf5a8e2",
+  "branch_reviewed": "wp/WP-002-S1-rebased-9b6f0a9",
+  "branch_of_record": "review/WP-002-S2",
+  "exit_commit_note": "This record cannot contain its own commit hash; the S2 commit is the commit on review/WP-002-S2 that adds this file",
+  "frozen_brief": "governance/session-briefs/WP-002/S2.md",
+  "frozen_brief_sha256": "61ecb8e4742ad3e4cc93f0fc635d88f66a8849e75d0945935986b7beb1281b3f",
+  "decisions_read": [
+    "governance/approvals/APR-004-wp002-activation.md",
+    "governance/approvals/APR-005-amd003-hp-host-and-isolated-installs.md",
+    "governance/approvals/APR-006-wp002-s1-scope.md",
+    "governance/decisions/DEC-008-amd003-control-changes.json",
+    "governance/decisions/DEC-010-test-governance-copy-scope.md",
+    "governance/decisions/DEC-011-timeout-and-supersession-chain.md"
+  ],
+  "audit_report": "governance/audits/WP-002/S2-report.md",
+  "audit_findings": "governance/audits/WP-002/S2-findings.json",
+  "handoff": "governance/execution/WP-002/S2/handoff.md",
+  "evidence": "governance/evidence/wp002-s2-hp/README.md",
+  "verdict": "PASS-WITH-FINDINGS",
+  "finding_counts": {
+    "D1": 0,
+    "D2": 2,
+    "D3": 6,
+    "D4": 2
+  },
+  "dirty_before": false,
+  "dirty_after": false,
+  "product_files_edited": [],
+  "commands": [
+    {
+      "name": "briefs",
+      "argv": [
+        "python",
+        "tools/check_session_briefs.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "host": "HP (AMD-003)",
+      "stdout": "governance/evidence/wp002-s2-hp/runs/wp002-s2-clean1-b68b2ac/briefs.stdout.txt",
+      "stdout_sha256": "7b6f451699c220328eddd2ecf20b5a75bd0c3d078e3d5bec1d3cf8585d90498b",
+      "stdout_bytes": 130,
+      "stderr": "governance/evidence/wp002-s2-hp/runs/wp002-s2-clean1-b68b2ac/briefs.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "targeted",
+      "argv": [
+        "python",
+        "tools/run_wp_tests.py",
+        "WP-002"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "host": "HP (AMD-003)",
+      "stdout": "governance/evidence/wp002-s2-hp/runs/wp002-s2-clean1-b68b2ac/wptests.stdout.txt",
+      "stdout_sha256": "4f8a32a81eada1091681cb00aa6423f6316600cb406a064bb6b1a8e0555216d6",
+      "stdout_bytes": 52,
+      "stderr": "governance/evidence/wp002-s2-hp/runs/wp002-s2-clean1-b68b2ac/wptests.stderr.txt",
+      "stderr_sha256": "800a56b432cce717f0e9f6d8dd6cff1824465f28048d7523dcace3541f0875c0",
+      "stderr_bytes": 11535,
+      "discovered": 92,
+      "executed": 92,
+      "skipped": 0
+    },
+    {
+      "name": "gate",
+      "argv": [
+        "python",
+        "tools/local_check.py",
+        "--require-clean"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "host": "HP (AMD-003)",
+      "stdout": "governance/evidence/wp002-s2-hp/runs/wp002-s2-clean1-b68b2ac/gate_clean.stdout.txt",
+      "stdout_sha256": "94ea2342a45cd5b261fe722c68c4439076dabcb351b242f321d120d25184500b",
+      "stdout_bytes": 1080,
+      "stderr": "governance/evidence/wp002-s2-hp/runs/wp002-s2-clean1-b68b2ac/gate_clean.stderr.txt",
+      "stderr_sha256": "f7cd85f709eca0fc89b4353939283b734e6fdc8296173eef25f2c986f2b717b4",
+      "stderr_bytes": 47438,
+      "run_id": "20261201T044103Z-b4f01cf62b04",
+      "manifest_sha256": "ff2a0877a130ef838313563483d15db5963f15ba8e3966f924f60ed4a6e3e685",
+      "kind": "ACCEPTANCE_CANDIDATE",
+      "tests_wall_seconds": 121.562,
+      "tests_timeout_seconds": 600
+    },
+    {
+      "name": "verify",
+      "argv": [
+        "python",
+        "tools/verify_local_run.py",
+        "artifacts/gates/20261201T044103Z-b4f01cf62b04",
+        "--check-current-source"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "host": "HP (AMD-003)",
+      "stdout": "governance/evidence/wp002-s2-hp/runs/wp002-s2-clean1-b68b2ac/verify.stdout.txt",
+      "stdout_sha256": "dbc4d5f59da9c21c86d9047a31ecfec2fc73bc89ff527feae8209f05f292c527",
+      "stdout_bytes": 47,
+      "stderr": "governance/evidence/wp002-s2-hp/runs/wp002-s2-clean1-b68b2ac/verify.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "adversarial-v1",
+      "argv": [
+        "python",
+        "adv_wp002_s2.py",
+        "<clone>",
+        "<retained run>",
+        "adv_results.json"
+      ],
+      "exit_code": 0,
+      "status": "FAILED_ATTEMPT_HARNESS_DEFECT",
+      "host": "HP (AMD-003)",
+      "stdout": "governance/evidence/wp002-s2-hp/runs/wp002-s2-adv1-b68b2ac/adv.stdout.txt",
+      "stdout_sha256": "4f29620d4e8f51a749e1795a5ade15768ac387b50c7d22d8673492c719a2003b",
+      "stdout_bytes": 1135,
+      "stderr": "governance/evidence/wp002-s2-hp/runs/wp002-s2-adv1-b68b2ac/adv.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "results": "governance/evidence/wp002-s2-hp/runs/wp002-s2-adv1-b68b2ac/adv_results.json",
+      "results_sha256": "e38815a90161ccb75774ac0ede01883daed1e11c2122432f66dae42b6ffd44a4",
+      "harness_sha256": "461199e1b417767e036e7e1ce300124b5fc2a0a4db96f54077fe9951375dbf83"
+    },
+    {
+      "name": "adversarial-v2",
+      "argv": [
+        "python",
+        "adv_wp002_s2.py",
+        "<clone>",
+        "<retained run>",
+        "adv_results.json"
+      ],
+      "exit_code": 0,
+      "status": "COMPLETED",
+      "host": "HP (AMD-003)",
+      "stdout": "governance/evidence/wp002-s2-hp/runs/wp002-s2-adv2-b68b2ac/adv.stdout.txt",
+      "stdout_sha256": "4f29620d4e8f51a749e1795a5ade15768ac387b50c7d22d8673492c719a2003b",
+      "stdout_bytes": 1135,
+      "stderr": "governance/evidence/wp002-s2-hp/runs/wp002-s2-adv2-b68b2ac/adv.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "results": "governance/evidence/wp002-s2-hp/runs/wp002-s2-adv2-b68b2ac/adv_results.json",
+      "results_sha256": "3058ffc8464e4aa83ce8e96e7020b8caadef814e9f77f6e9bc738139b275f21f",
+      "harness_sha256": "0fabf932f62991ed51ed4228029b207586ee050d2c743222583ecd93a19d1588"
+    }
+  ],
+  "environment": {
+    "host": "HP Windows 10.0.26300.10075",
+    "python": "3.14.0",
+    "git": "2.51.2.windows.1",
+    "powershell": "5.1.26100.10068",
+    "launcher_sha256": "3c037fd087012df571f7b44fbab38db4d4122cb7db74d6acab273186847a1122",
+    "adversarial_launcher_sha256": "d8dde119c80dd3f2a9a6bc75a9bf4ee613de6b66c084980e62742ed6a2613bda"
+  },
+  "readiness_approval": "NOT_GRANTED",
+  "package_closure": "NOT_GRANTED",
+  "successor": "WP-002-S3"
+}

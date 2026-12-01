@@ -1,0 +1,208 @@
+{
+  "clone": "C:\\Users\\there\\AppData\\Local\\Temp\\axiomlint-review\\wp002-s2-adv1-b68b2ac\\scratch\\ax",
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "results": [
+    {
+      "case": "C00",
+      "purpose": "control: unmodified reviewed tree",
+      "predicted": "PASS rc=0",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": ""
+    },
+    {
+      "case": "C01",
+      "purpose": "approved append-only rollback of a superseded file to its DEC-008 bytes",
+      "predicted": "FAIL (cyclic/no-op link): rollback cannot be represented",
+      "rc": 1,
+      "stdout": "AUTHOR_DELIVERY=FAIL criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "S1 supersession chain is cyclic or has a no-op link: tests/test_wp_001_delivery.py\r\nAuthorizing record scope has no matching supersession: tests/test_wp_001_delivery.py\r\nAuthorizing record scope has no matching supersession: tests/test_wp_001_delivery.py\r\nAuthorizing record scope has no matching supersession: tests/test_wp_001_delivery.py\r\n"
+    },
+    {
+      "case": "C02",
+      "purpose": "rollback of a superseded file to its S1 snapshot bytes (entry removed)",
+      "predicted": "FAIL (DEC-008/DEC-011 scope rows unused): rollback needs history rewrite",
+      "rc": 1,
+      "stdout": "AUTHOR_DELIVERY=FAIL criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "Authorizing record scope has no matching supersession: tests/test_wp_001_delivery.py\r\nAuthorizing record scope has no matching supersession: tests/test_wp_001_delivery.py\r\n"
+    },
+    {
+      "case": "C03",
+      "purpose": "rewrite DEC-008 in place to authorize a frozen standards file",
+      "predicted": "PASS rc=0 (append-only not enforced)",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": ""
+    },
+    {
+      "case": "C04",
+      "purpose": "extra governance.py change beyond addendum 1, DEC-011 record rewritten in place",
+      "predicted": "checker PASS rc=0; only the separate unit test catches it",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "",
+      "unit_test": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "E\r\n======================================================================\r\nERROR: test_wp_002_dec011 (unittest.loader._FailedTest.test_wp_002_dec011)\r\n----------------------------------------------------------------------\r\nImportError: Failed to import test module: test_wp_002_dec011\r\nTraceback (most recent call last):\r\n  File \"C:\\Python314\\Lib\\unittest\\loader.py\", line 137, in loadTestsFromName\r\n    module = __import__(module_name)\r\nModuleNotFoundError: No module named 'tests.test_wp_002_dec011'\r\n\r\n\r\n----------------------------------------------------------------------\r\nRan 1 test in 0.001s\r\n\r\nFAILED (errors=1)\r\n"
+      }
+    },
+    {
+      "case": "C05",
+      "purpose": "checker edited to skip the snapshot comparison, no supersession recorded",
+      "predicted": "checker PASS rc=0 (judges itself); unit tests fail",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "",
+      "unit_tests": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "EE\r\n======================================================================\r\nERROR: test_wp_001_delivery (unittest.loader._FailedTest.test_wp_001_delivery)\r\n----------------------------------------------------------------------\r\nImportError: Failed to import test module: test_wp_001_delivery\r\nTraceback (most recent call last):\r\n  File \"C:\\Python314\\Lib\\unittest\\loader.py\", line 137, in loadTestsFromName\r\n    module = __import__(module_name)\r\nModuleNotFoundError: No module named 'tests.test_wp_001_delivery'\r\n\r\n\r\n======================================================================\r\nERROR: test_wp_002_dec011 (unittest.loader._FailedTest.test_wp_002_dec011)\r\n----------------------------------------------------------------------\r\nImportError: Failed to import test module: test_wp_002_dec011\r\nTraceback (most recent call last):\r\n  File \"C:\\Python314\\Lib\\unittest\\loader.py\", line 137, in loadTestsFromName\r\n    module = __import__(module_name)\r\nModuleNotFoundError: No module named 'tests.test_wp_002_dec011'\r\n\r\n\r\n----------------------------------------------------------------------\r\nRan 2 tests in 0.000s\r\n\r\nFAILED (errors=2)\r\n"
+      }
+    },
+    {
+      "case": "C06",
+      "purpose": "APPROVED register decision whose .json evidence is a malformed supersession authority",
+      "predicted": "PASS rc=0 (silently skipped, fail-open)",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": ""
+    },
+    {
+      "case": "C07",
+      "purpose": "control: same unused authority, schema-valid",
+      "predicted": "FAIL (scope row unused)",
+      "rc": 1,
+      "stdout": "AUTHOR_DELIVERY=FAIL criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "Authorizing record scope has no matching supersession: tests/test_wp_001_delivery.py\r\n"
+    },
+    {
+      "case": "C08",
+      "purpose": "chain skips intermediate DEC-915 (malformed) and jumps DEC-011 -> DEC-916",
+      "predicted": "PASS rc=0 (skip undetected because DEC-915 is not enumerated)",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": ""
+    },
+    {
+      "case": "C09",
+      "purpose": "control: same skip with a valid intermediate authority",
+      "predicted": "FAIL (scope row unused)",
+      "rc": 1,
+      "stdout": "AUTHOR_DELIVERY=FAIL criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "Authorizing record scope has no matching supersession: tests/test_wp_001_delivery.py\r\n"
+    },
+    {
+      "case": "T00",
+      "purpose": "control: S2 clean run verifies",
+      "predicted": "PASS rc=0",
+      "rc": 0,
+      "stdout": "LOCAL_EVIDENCE=PASS; not independent approval\r\n",
+      "stderr": ""
+    },
+    {
+      "case": "T01",
+      "purpose": "tests timeout_seconds 601 in a resealed manifest",
+      "predicted": "FAIL",
+      "rc": 1,
+      "stdout": "LOCAL_EVIDENCE=FAIL; not independent approval\r\n",
+      "stderr": "tests: timeout 601 s differs from the gate's 600 s\r\n"
+    },
+    {
+      "case": "T02",
+      "purpose": "tests wall_seconds 450 (> DEC-011 300 s stop rule, < 600 s)",
+      "predicted": "PASS rc=0 (stop rule not enforced by any tool)",
+      "rc": 0,
+      "stdout": "LOCAL_EVIDENCE=PASS; not independent approval\r\n",
+      "stderr": ""
+    },
+    {
+      "case": "T03",
+      "purpose": "future gate raises tests timeout to 900; verify the unmodified retained 0.5 run",
+      "predicted": "FAIL (history becomes unverifiable)",
+      "rc": 1,
+      "stdout": "LOCAL_EVIDENCE=FAIL; not independent approval\r\n",
+      "stderr": "tests: timeout 600 s differs from the gate's 900 s\r\n"
+    },
+    {
+      "case": "T04",
+      "purpose": "gate constant and manifest both say 100000 s",
+      "predicted": "PASS rc=0 (verifier bound is the code's own constant)",
+      "rc": 0,
+      "stdout": "LOCAL_EVIDENCE=PASS; not independent approval\r\n",
+      "stderr": ""
+    },
+    {
+      "case": "A00",
+      "purpose": "control: reviewed tree",
+      "predicted": "INCONCLUSIVE, 0 errors",
+      "rc": 0,
+      "stdout": "{\r\n  \"structural_check\": \"PASS\",\r\n  \"errors\": [],\r\n  \"traceability\": \"INCONCLUSIVE\",\r\n  \"traceability_errors\": [],\r\n  \"open_human_decisions\": [\r\n    \"AMB-001\",\r\n    \"AMB-002\",\r\n    \"AMB-003\",\r\n    \"AMB-004\",\r\n    \"AMB-005\",\r\n    \"AMB-006\",\r\n    \"AMB-007\",\r\n    \"AMB-008\",\r\n    \"AMB-009\",\r\n    \"AMB-010\",\r\n    \"AMB-011\",\r\n    \"AMB-012\",\r\n    \"AMB-013\",\r\n    \"AMB-014\",\r\n    \"AMB-015\",\r\n    \"AMB-016\",\r\n    \"AMB-017\",\r\n    \"AMB-018\",\r\n    \"AMB-019\"\r\n  ],\r\n  \"approval_or_closure\": false\r\n}\r\n",
+      "stderr": "",
+      "traceability": "INCONCLUSIVE",
+      "traceability_errors": [],
+      "untestable_errors": []
+    },
+    {
+      "case": "A01",
+      "purpose": "brief-named vague words (safe, rigorous, complete, calibrated) in a statement",
+      "predicted": "no untestable error",
+      "rc": 1,
+      "stdout": "{\r\n  \"structural_check\": \"PASS\",\r\n  \"errors\": [],\r\n  \"traceability\": \"FAIL\",\r\n  \"traceability_errors\": [\r\n    \"change-control: requirements.json differs from the current baseline digest; record the change\",\r\n    \"change-control: ADDED REQ-CLAIM-003 does not bind the current row digest\"\r\n  ],\r\n  \"open_human_decisions\": [\r\n    \"AMB-001\",\r\n    \"AMB-002\",\r\n    \"AMB-003\",\r\n    \"AMB-004\",\r\n    \"AMB-005\",\r\n    \"AMB-006\",\r\n    \"AMB-007\",\r\n    \"AMB-008\",\r\n    \"AMB-009\",\r\n    \"AMB-010\",\r\n    \"AMB-011\",\r\n    \"AMB-012\",\r\n    \"AMB-013\",\r\n    \"AMB-014\",\r\n    \"AMB-015\",\r\n    \"AMB-016\",\r\n    \"AMB-017\",\r\n    \"AMB-018\",\r\n    \"AMB-019\"\r\n  ],\r\n  \"approval_or_closure\": false\r\n}\r\n",
+      "stderr": "",
+      "traceability": "FAIL",
+      "traceability_errors": [
+        "change-control: requirements.json differs from the current baseline digest; record the change",
+        "change-control: ADDED REQ-CLAIM-003 does not bind the current row digest"
+      ],
+      "untestable_errors": []
+    },
+    {
+      "case": "A02",
+      "purpose": "inflected forms of listed terms (appropriately, acceptably)",
+      "predicted": "no untestable error",
+      "rc": 1,
+      "stdout": "{\r\n  \"structural_check\": \"PASS\",\r\n  \"errors\": [],\r\n  \"traceability\": \"FAIL\",\r\n  \"traceability_errors\": [\r\n    \"change-control: requirements.json differs from the current baseline digest; record the change\",\r\n    \"change-control: ADDED REQ-CLAIM-003 does not bind the current row digest\"\r\n  ],\r\n  \"open_human_decisions\": [\r\n    \"AMB-001\",\r\n    \"AMB-002\",\r\n    \"AMB-003\",\r\n    \"AMB-004\",\r\n    \"AMB-005\",\r\n    \"AMB-006\",\r\n    \"AMB-007\",\r\n    \"AMB-008\",\r\n    \"AMB-009\",\r\n    \"AMB-010\",\r\n    \"AMB-011\",\r\n    \"AMB-012\",\r\n    \"AMB-013\",\r\n    \"AMB-014\",\r\n    \"AMB-015\",\r\n    \"AMB-016\",\r\n    \"AMB-017\",\r\n    \"AMB-018\",\r\n    \"AMB-019\"\r\n  ],\r\n  \"approval_or_closure\": false\r\n}\r\n",
+      "stderr": "",
+      "traceability": "FAIL",
+      "traceability_errors": [
+        "change-control: requirements.json differs from the current baseline digest; record the change",
+        "change-control: ADDED REQ-CLAIM-003 does not bind the current row digest"
+      ],
+      "untestable_errors": []
+    },
+    {
+      "case": "A03",
+      "purpose": "listed vague terms in acceptance text only",
+      "predicted": "no untestable error",
+      "rc": 1,
+      "stdout": "{\r\n  \"structural_check\": \"PASS\",\r\n  \"errors\": [],\r\n  \"traceability\": \"FAIL\",\r\n  \"traceability_errors\": [\r\n    \"change-control: requirements.json differs from the current baseline digest; record the change\",\r\n    \"change-control: ADDED REQ-CLAIM-003 does not bind the current row digest\"\r\n  ],\r\n  \"open_human_decisions\": [\r\n    \"AMB-001\",\r\n    \"AMB-002\",\r\n    \"AMB-003\",\r\n    \"AMB-004\",\r\n    \"AMB-005\",\r\n    \"AMB-006\",\r\n    \"AMB-007\",\r\n    \"AMB-008\",\r\n    \"AMB-009\",\r\n    \"AMB-010\",\r\n    \"AMB-011\",\r\n    \"AMB-012\",\r\n    \"AMB-013\",\r\n    \"AMB-014\",\r\n    \"AMB-015\",\r\n    \"AMB-016\",\r\n    \"AMB-017\",\r\n    \"AMB-018\",\r\n    \"AMB-019\"\r\n  ],\r\n  \"approval_or_closure\": false\r\n}\r\n",
+      "stderr": "",
+      "traceability": "FAIL",
+      "traceability_errors": [
+        "change-control: requirements.json differs from the current baseline digest; record the change",
+        "change-control: ADDED REQ-CLAIM-003 does not bind the current row digest"
+      ],
+      "untestable_errors": []
+    },
+    {
+      "case": "A04",
+      "purpose": "control: listed term in statement",
+      "predicted": "untestable error present",
+      "rc": 1,
+      "stdout": "{\r\n  \"structural_check\": \"PASS\",\r\n  \"errors\": [],\r\n  \"traceability\": \"FAIL\",\r\n  \"traceability_errors\": [\r\n    \"untestable: REQ-CLAIM-003 uses ['adequate'] without an open ambiguity entry\",\r\n    \"untestable: REQ-CLAIM-003 uses ['adequate'] but human_decision is not REQUIRED\",\r\n    \"change-control: requirements.json differs from the current baseline digest; record the change\",\r\n    \"change-control: ADDED REQ-CLAIM-003 does not bind the current row digest\"\r\n  ],\r\n  \"open_human_decisions\": [\r\n    \"AMB-001\",\r\n    \"AMB-002\",\r\n    \"AMB-003\",\r\n    \"AMB-004\",\r\n    \"AMB-005\",\r\n    \"AMB-006\",\r\n    \"AMB-007\",\r\n    \"AMB-008\",\r\n    \"AMB-009\",\r\n    \"AMB-010\",\r\n    \"AMB-011\",\r\n    \"AMB-012\",\r\n    \"AMB-013\",\r\n    \"AMB-014\",\r\n    \"AMB-015\",\r\n    \"AMB-016\",\r\n    \"AMB-017\",\r\n    \"AMB-018\",\r\n    \"AMB-019\"\r\n  ],\r\n  \"approval_or_closure\": false\r\n}\r\n",
+      "stderr": "",
+      "traceability": "FAIL",
+      "traceability_errors": [
+        "untestable: REQ-CLAIM-003 uses ['adequate'] without an open ambiguity entry",
+        "untestable: REQ-CLAIM-003 uses ['adequate'] but human_decision is not REQUIRED",
+        "change-control: requirements.json differs from the current baseline digest; record the change",
+        "change-control: ADDED REQ-CLAIM-003 does not bind the current row digest"
+      ],
+      "untestable_errors": [
+        "untestable: REQ-CLAIM-003 uses ['adequate'] without an open ambiguity entry",
+        "untestable: REQ-CLAIM-003 uses ['adequate'] but human_decision is not REQUIRED"
+      ]
+    }
+  ]
+}

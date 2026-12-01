@@ -1,0 +1,200 @@
+[
+  {
+    "id": "FIND-WP002-S2-001",
+    "category": "FINDING",
+    "status": "OPEN",
+    "severity": "D2",
+    "owner": "Michael Maillet",
+    "title": "Requirement register drops mandatory plan clauses; coverage is checked per heading, not per clause",
+    "package": "WP-002",
+    "stage": "S2",
+    "location": "governance/requirements/requirements.json; src/axiomlint/traceability.py:196-212",
+    "governing_clauses": [
+      "governance/work-packages/WP-002.md (original acceptance: no orphan mandatory requirements)",
+      "WP-002-AC-01",
+      "governance/session-briefs/WP-002/S2.md Required actions 1 and 3"
+    ],
+    "failure_mode": "check_traceability only requires each plan heading to be cited by some row and each mandatory row to cite a heading. It cannot see a mandatory clause under a cited heading that no row carries. Clauses absent from every requirement statement/acceptance/title (independent sample): plan:630 'It remains within the false-positive and resource budgets' (REQ-BENCH-016 only fixes the budgets; REQ-PERF-003 only reports against them; REQ-BENCH-021 omits it); plan:631 'any non-replayable high-assurance artifact is a blocking integrity finding'; plan:633 'the result is not solely prompt/model variance'; plan:637 'a pilot used solely to estimate variance'; plan:169 'explicit syscall/container policy' (missing from REQ-SAFE-002); plan:261 WP-006 'signal handling'; plan:590-597 per-gate conditions (G1 safe runner independently reproduced, G5 calibrated/abstaining, G6 closed before comparative data is inspected, G8 signed provenance) collapsed into REQ-GOV-011; plan:223 WP-002 rollback 'retain rejected drafts'; plan:571 WP-035 'novice and expert walkthroughs' and 'offline mode documented'. Of 36 package Rollback clauses only WP-003's is a requirement (REQ-SAFE-004); REQ-GOV-006 only requires the field to exist.",
+    "impact": "AC-01 ('every mandatory clause has an owner, verification method and originating source') is not met as stated: those clauses have no requirement ID, owner or verification method, and the checker reports traceability with 0 errors. Several dropped clauses are acceptance and phase-gate conditions, so later closure checks that consult the register would silently use weaker conditions. Partly mitigated: WP-NNN.md declarations keep acceptance text verbatim (e.g. WP-035.md has the walkthrough clause) and security-and-privacy.md:23 names a syscall policy.",
+    "reproduction": "Sandbox: regex search over statement+acceptance+title of all 165 rows for 'syscall', 'signal', 'non-replayable|integrity finding', 'walkthrough', 'independently reproduced', 'novice|expert' returns no rows; plan line numbers by grep of docs/reference/axiomlint-plan.md at b68b2ac. HP A00: traceability INCONCLUSIVE with 0 errors on the reviewed tree.",
+    "expected_remedy": "S3: add requirement rows (or explicit, decision-backed NOT_CARRIED entries) for every clause listed, and add a clause-level coverage mechanism (e.g. per-clause anchors or a clause inventory for acceptance-decision, sandbox, phase-gate and package acceptance/rollback text) that fails when a mandatory clause has no row. Add negative tests that delete a clause's only row.",
+    "disposition": "OPEN_FOR_S3_REMEDIATION"
+  },
+  {
+    "id": "FIND-WP002-S2-002",
+    "category": "FINDING",
+    "status": "OPEN",
+    "severity": "D2",
+    "owner": "Michael Maillet",
+    "title": "DEC-011 addendum 2 append-only constraint is not enforced: rewriting DEC-008 in place to widen its scope passes",
+    "package": "WP-002",
+    "stage": "S2",
+    "location": "tools/check_wp001_delivery.py (supersession_scope / load_all_authorities); governance/decisions/DEC-008-amd003-control-changes.json",
+    "governing_clauses": [
+      "governance/decisions/DEC-011-timeout-and-supersession-chain.md Addendum 2 ('chains must be append-only (no rewriting DEC-008)'; 'forged ... links ... fail')",
+      "governance/session-briefs/WP-002/S2.md Rollback and retention ('Accepted records are superseded through new records/errata, not rewritten')"
+    ],
+    "failure_mode": "Authority records are read from the working tree with no pinned digest. A new scope row added to DEC-008's JSON plus a matching supersession entry authorizes a change to a frozen file (governance/standards/methodology.md) and the checker reports PASS.",
+    "impact": "The control that is meant to stop silent changes to WP-001 snapshot files, including frozen standards, can be bypassed by editing the approved authority record itself. Only human diff review would notice.",
+    "reproduction": "HP run wp002-s2-adv2-b68b2ac case C03: rc=0, 'AUTHOR_DELIVERY=PASS criteria=8' (governance/evidence/wp002-s2-hp/runs/wp002-s2-adv2-b68b2ac/adv_results.json).",
+    "expected_remedy": "S3: bind every chain link (and every entry) to the SHA-256 of its authority record bytes, and pin DEC-008's record digest outside the record (for example in the S1 snapshot manifest or the governance.py constant set); fail when an approved authority's bytes change. Add the C03 fixture as a negative test.",
+    "disposition": "OPEN_FOR_S3_REMEDIATION"
+  },
+  {
+    "id": "FIND-WP002-S2-003",
+    "category": "FINDING",
+    "status": "OPEN",
+    "severity": "D3",
+    "owner": "Michael Maillet",
+    "title": "The addendum-1 narrowness test does not compare governance.py with the DEC-008 bytes",
+    "package": "WP-002",
+    "stage": "S2",
+    "location": "tests/test_wp_002_dec011.py:175-181",
+    "governing_clauses": [
+      "governance/decisions/DEC-011-timeout-and-supersession-chain.md Addendum 1 ('Nothing else in governance.py changes') and 'How it was applied'"
+    ],
+    "failure_mode": "test_governance_py_differs_from_dec008_bytes_only_in_the_map only counts lines containing 'LOCAL_RUN_SCHEMAS = {' and checks that DEC-011's current_sha256 equals the current file digest. It never reads the DEC-008 bytes, so any change to governance.py passes once the DEC-011 row and the supersession entry are updated to the new digest.",
+    "impact": "The test's name claims a property it does not check, and the delivery checker accepts the same edit, so no automated control enforces addendum 1. The actual b68b2ac governance.py does satisfy addendum 1 (S2 independently diffed it against bf5a8e2: only the map line differs).",
+    "reproduction": "HP run wp002-s2-adv2-b68b2ac case C04: governance.py map gains an extra '9.9' entry, DEC-011 row rewritten; checker rc=0 PASS and the named unit test rc=0 OK (governance/evidence/wp002-s2-hp/runs/wp002-s2-adv2-b68b2ac/adv_results.json).",
+    "expected_remedy": "S3: make the test diff the current file against the DEC-008-authorized bytes (digest 1fe471e... from the chain) and assert that the only differing line is exactly the approved map line; combine with FIND-WP002-S2-002 so the DEC-011 row cannot be rewritten in place.",
+    "disposition": "OPEN_FOR_S3_REMEDIATION"
+  },
+  {
+    "id": "FIND-WP002-S2-004",
+    "category": "FINDING",
+    "status": "OPEN",
+    "severity": "D3",
+    "owner": "Michael Maillet",
+    "title": "Schema-invalid authority records of APPROVED decisions are skipped, which hides a skipped chain link",
+    "package": "WP-002",
+    "stage": "S2",
+    "location": "tools/check_wp001_delivery.py:107-125 (the 'continue  # not a supersession authority record' branch)",
+    "governing_clauses": [
+      "DEC-011 Addendum 2 ('forged/broken/skipped/cyclic/duplicate links ... fail')"
+    ],
+    "failure_mode": "load_all_authorities treats any .json evidence of an APPROVED decision that fails the supersession-authority schema as 'not an authority' and skips it. Its scope rows are then never required to be consumed. A chain that jumps from DEC-011 straight to a later authority, skipping a malformed intermediate one, passes.",
+    "impact": "Skipped-link detection, which the addendum requires, depends on every intermediate record being schema-valid; a malformed record fails open instead of failing closed.",
+    "reproduction": "HP run wp002-s2-adv2-b68b2ac: C06 (malformed unused authority) rc=0 PASS; C08 (skip over malformed DEC-915) rc=0 PASS; controls C07 and C09 with schema-valid records rc=1 (governance/evidence/wp002-s2-hp/runs/wp002-s2-adv2-b68b2ac/adv_results.json).",
+    "expected_remedy": "S3: fail when an APPROVED decision's .json evidence looks like an authority (e.g. has superseded_files) but is schema-invalid, or require authority records to be declared explicitly (kind field / register flag) and validate all declared ones.",
+    "disposition": "OPEN_FOR_S3_REMEDIATION"
+  },
+  {
+    "id": "FIND-WP002-S2-005",
+    "category": "FINDING",
+    "status": "OPEN",
+    "severity": "D3",
+    "owner": "Michael Maillet",
+    "title": "The delivery checker judges supersessions of itself; no oracle outside the chain",
+    "package": "WP-002",
+    "stage": "S2",
+    "location": "tools/check_wp001_delivery.py; governance/execution/WP-001/S1/post-closure-supersessions.json",
+    "governing_clauses": [
+      "DEC-011 Addendum 2 scope (check_wp001_delivery.py and test_wp_001_delivery.py are chain subjects)",
+      "governance/standards/methodology.md (no authority by assertion)"
+    ],
+    "failure_mode": "check_wp001_delivery.py and its test file are both subjects of the supersession chain and the code that validates it. An edited checker that returns no snapshot errors reports PASS.",
+    "impact": "Only the test suite in the same gate catches the neutered checker (34 failures). The tests are themselves a chain subject, so a coordinated change to checker and tests leaves no independent control. Severity limited because the gate's test step catches the uncoordinated case.",
+    "reproduction": "HP run wp002-s2-adv2-b68b2ac case C05: compare_snapshot returns []; checker rc=0 PASS; discover over test_wp_001_delivery.py and test_wp_002_dec011.py rc=1, 83 tests, 34 failures (governance/evidence/wp002-s2-hp/runs/wp002-s2-adv2-b68b2ac/adv_results.json).",
+    "expected_remedy": "S3: pin the expected digests of check_wp001_delivery.py and tests/test_wp_001_delivery.py in a location the chain cannot change (for example a constant in governance.py checked by governance check, or a principal-held record), or have governance check verify the chain independently.",
+    "disposition": "OPEN_FOR_S3_REMEDIATION"
+  },
+  {
+    "id": "FIND-WP002-S2-006",
+    "category": "FINDING",
+    "status": "OPEN",
+    "severity": "D3",
+    "owner": "Michael Maillet",
+    "title": "A rollback to earlier approved bytes cannot be recorded without rewriting history",
+    "package": "WP-002",
+    "stage": "S2",
+    "location": "tools/check_wp001_delivery.py:153-154 and 234-237",
+    "governing_clauses": [
+      "governance/session-briefs/WP-002/S2.md Rollback and retention",
+      "governance/work-packages/WP-002.md Rollback ('Restore previous requirement baseline and retain rejected drafts')"
+    ],
+    "failure_mode": "Restoring a superseded file to its DEC-008 bytes through a new appended link fails as 'cyclic or has a no-op link' because every digest in a chain must be unique. Restoring the S1 snapshot bytes and dropping the entry fails because DEC-008/DEC-011 scope rows are then unused.",
+    "impact": "The only way to record a legitimate rollback is to edit or remove approved records, which the rollback rules forbid.",
+    "reproduction": "HP run wp002-s2-adv2-b68b2ac: C01 rc=1 'S1 supersession chain is cyclic or has a no-op link'; C02 rc=1 'Authorizing record scope has no matching supersession' (governance/evidence/wp002-s2-hp/runs/wp002-s2-adv2-b68b2ac/adv_results.json).",
+    "expected_remedy": "S3: allow a link whose new digest equals an earlier digest when its authority is a distinct approved rollback record (explicit rollback flag), and let a chain end at the S1 bytes; keep cycle detection for unapproved repeats.",
+    "disposition": "OPEN_FOR_S3_REMEDIATION"
+  },
+  {
+    "id": "FIND-WP002-S2-007",
+    "category": "FINDING",
+    "status": "OPEN",
+    "severity": "D3",
+    "owner": "Michael Maillet",
+    "title": "Untestable-wording check misses the words the brief names and several real register wordings",
+    "package": "WP-002",
+    "stage": "S2",
+    "location": "src/axiomlint/traceability.py:36-48 and 310-316",
+    "governing_clauses": [
+      "WP-002-AC-03",
+      "governance/session-briefs/WP-002/S2.md Required actions 2 ('safe, rigorous, fast, complete and calibrated')"
+    ],
+    "failure_mode": "VAGUE_TERMS is a fixed whole-word list and only requirement statements are scanned. Not listed: safe/unsafe, rigorous, complete, calibrated, small, compact, too large, strongest. Inflections of listed words (appropriately, acceptably) are not matched. Acceptance text is not scanned. Register rows that pass with no ambiguity entry: REQ-FUNC-001 ('small ... compact patches'), REQ-SAFE-003 ('selected whenever execution is disabled or unsafe'), REQ-GOV-012 ('too large for Git'), REQ-BENCH-016 ('the strongest matched comparator').",
+    "impact": "AC-03 is only partly met: deliberately ambiguous wording outside the list is accepted as if testable, with no human decision required.",
+    "reproduction": "HP run wp002-s2-adv2-b68b2ac: A01 (safe, rigorous, complete, calibrated in a statement), A02 (appropriately, acceptably), A03 (adequate, reasonable in acceptance only) each give no 'untestable' error; control A04 ('adequate' in statement) does (governance/evidence/wp002-s2-hp/runs/wp002-s2-adv2-b68b2ac/adv_results.json). The other errors in A01-A03 are the expected change-control errors for an unrecorded row edit.",
+    "expected_remedy": "S3: extend the lexicon (at least the brief's words and the register examples above), match common inflections, scan acceptance and verification text, and open AMB entries (or bounded definitions) for REQ-FUNC-001, REQ-SAFE-003, REQ-GOV-012 and REQ-BENCH-016. A lexicon cannot be complete, so record the residual risk.",
+    "disposition": "OPEN_FOR_S3_REMEDIATION"
+  },
+  {
+    "id": "FIND-WP002-S2-008",
+    "category": "FINDING",
+    "status": "OPEN",
+    "severity": "D3",
+    "owner": "Michael Maillet",
+    "title": "Timeout verification uses the current code constant, so historical 0.5 runs stop verifying after any timeout change",
+    "package": "WP-002",
+    "stage": "S2",
+    "location": "tools/verify_local_run.py:84-89; tools/local_check.py:30",
+    "governing_clauses": [
+      "DEC-011 ruling 3 ('the timeout value must be recorded ... and verify_local_run must check it')",
+      "governance/standards/testing-and-local-gates.md (historical manifests are never rewritten)"
+    ],
+    "failure_mode": "For schema 0.5 the verifier requires timeout_seconds == COMMAND_TIMEOUTS[name] from the checkout doing the verifying. If a later decision changes the tests timeout, every retained 0.5 manifest fails verification. The check is also self-referential: a code change that sets both the constant and the manifest to 100000 s passes.",
+    "impact": "Retained evidence becomes unverifiable by design after a legitimate change, pushing toward schema bumps or rewriting; the bound gives no protection against an over-large timeout.",
+    "reproduction": "HP run wp002-s2-adv2-b68b2ac: T01 (601 s) rc=1 as intended; T03 (gate constant 900, unmodified retained run) rc=1 'timeout 600 s differs from the gate's 900 s'; T04 (both 100000) rc=0 PASS (governance/evidence/wp002-s2-hp/runs/wp002-s2-adv2-b68b2ac/adv_results.json).",
+    "expected_remedy": "S3: verify against the timeout that was in force for the manifest's commit (read tools/local_check.py at manifest['commit'] via git, or a versioned timeout table keyed by schema/decision), and add an upper bound fixed by decision rather than by the same constant.",
+    "disposition": "OPEN_FOR_S3_REMEDIATION"
+  },
+  {
+    "id": "FIND-WP002-S2-009",
+    "category": "FINDING",
+    "status": "OPEN",
+    "severity": "D4",
+    "owner": "Michael Maillet",
+    "title": "The 300 s stop rule is not enforced by any tool and its test is tautological",
+    "package": "WP-002",
+    "stage": "S2",
+    "location": "tests/test_wp_002_dec011.py:83-85; tools/local_check.py; tools/verify_local_run.py",
+    "governing_clauses": [
+      "DEC-011 ruling 3 (new stop rule: stop and report if the tests step exceeds 300 s on a guard-exclusive run)"
+    ],
+    "failure_mode": "test_stop_threshold_is_half_the_tests_timeout asserts COMMAND_TIMEOUTS['tests'] // 2 == 300, which restates the constant. Neither the gate nor the verifier flags a tests step over 300 s; a manifest with wall_seconds 450 verifies.",
+    "impact": "The stop rule depends entirely on the operator reading the log. Low impact today: S2 measured 121.6 s and S1 124.2 s.",
+    "reproduction": "HP run wp002-s2-adv2-b68b2ac case T02: wall_seconds 450 resealed manifest, verify rc=0 PASS (governance/evidence/wp002-s2-hp/runs/wp002-s2-adv2-b68b2ac/adv_results.json).",
+    "expected_remedy": "S3: have local_check.py (or the HP launcher) print a STOP_RULE_EXCEEDED marker and exit non-zero for acceptance runs when tests wall_seconds > 300, or record the rule as operator-only and rename the test so it does not claim enforcement.",
+    "disposition": "OPEN_FOR_S3_REMEDIATION"
+  },
+  {
+    "id": "FIND-WP002-S2-010",
+    "category": "FINDING",
+    "status": "OPEN",
+    "severity": "D4",
+    "owner": "Michael Maillet",
+    "title": "REQ-FUNC-006 turns the plan's open list of abstention reasons into a closed list",
+    "package": "WP-002",
+    "stage": "S2",
+    "location": "governance/requirements/requirements.json (REQ-FUNC-006)",
+    "governing_clauses": [
+      "docs/reference/axiomlint-plan.md:177 ('abstention reasons such as ...')",
+      "governance/session-briefs/WP-002/S2.md Required actions 1 (meaning changes)"
+    ],
+    "failure_mode": "The plan says 'abstention reasons such as unsupported semantics, insufficient specification, conflicting evidence, timeout, or untrusted execution'. REQ-FUNC-006 says every abstention records one reason 'from' that list, which forbids other reasons and also requires exactly one.",
+    "impact": "A meaning change not flagged as an ambiguity; later packages could be blocked from adding legitimate reasons, or forced to mislabel them.",
+    "reproduction": "Sandbox: compare REQ-FUNC-006 statement with plan line 177.",
+    "expected_remedy": "S3: either restore the open wording with an extensible reason registry, or open an AMB entry so the principal decides whether the list is closed.",
+    "disposition": "OPEN_FOR_S3_REMEDIATION"
+  }
+]
