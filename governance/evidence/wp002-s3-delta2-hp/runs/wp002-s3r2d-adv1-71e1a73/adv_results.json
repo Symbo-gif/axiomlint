@@ -1,0 +1,740 @@
+{
+  "clone": "C:\\Users\\there\\AppData\\Local\\Temp\\axiomlint-review\\wp002-s3r2d-adv1-71e1a73\\scratch\\ax",
+  "head": "71e1a7315aaa79bc0defb725eeb8d7e0c8e25b71",
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "results": [
+    {
+      "case": "O00",
+      "purpose": "control: full oracle file (incl. author ReviewerScenarioTests) on an unmodified git copy",
+      "predicted": "PASS",
+      "rc": null,
+      "oracle_full": {
+        "rc": 0,
+        "stdout": "",
+        "stderr": ".............\r\n----------------------------------------------------------------------\r\nRan 13 tests in 7.223s\r\n\r\nOK\r\n",
+        "summary": [
+          "Ran 13 tests in 7.223s",
+          "",
+          "OK"
+        ],
+        "fail_lines": []
+      },
+      "checker": {
+        "rc": 0,
+        "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+        "stderr": ""
+      }
+    },
+    {
+      "case": "C12",
+      "purpose": "legitimate new sealed authority (rollback to DEC-008 bytes) in ONE later commit",
+      "predicted": "checker PASS; oracle PASS (no oracle edit needed)",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "",
+      "commit": {
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "oracle": {
+        "rc": 0,
+        "stdout": "",
+        "stderr": "........\r\n----------------------------------------------------------------------\r\nRan 8 tests in 0.627s\r\n\r\nOK\r\n",
+        "summary": [
+          "Ran 8 tests in 0.627s",
+          "",
+          "OK"
+        ],
+        "fail_lines": []
+      }
+    },
+    {
+      "case": "C12s",
+      "purpose": "same authority, but its record and its seal row land in two commits",
+      "predicted": "oracle FAIL (row not sealed in the adding commit)",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "",
+      "oracle": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "..F.....\r\n======================================================================\r\nFAIL: test_sealed_records_have_a_single_adding_commit (test_wp_002_s3_oracle.AppendOnlySealTests.test_sealed_records_have_a_single_adding_commit)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C12s\\tests\\test_wp_002_s3_oracle.py\", line 235, in test_sealed_records_have_a_single_adding_commit\r\n    self.assertEqual(record_problems(ROOT), [])\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Lists differ: ['governance/decisions/DEC-912-s2-adversar[56 chars] it'] != []\r\n\r\nFirst list contains 1 additional elements.\r\nFirst extra element 0:\r\n'governance/decisions/DEC-912-s2-adversarial.json: sealed in a8e79b5, not in the commit that adds it'\r\n\r\n+ []\r\n- ['governance/decisions/DEC-912-s2-adversarial.json: sealed in a8e79b5, not in '\r\n-  'the commit that adds it']\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 0.650s\r\n\r\nFAILED (failures=1)\r\n",
+        "summary": [
+          "Ran 8 tests in 0.650s",
+          "",
+          "FAILED (failures=1)"
+        ],
+        "fail_lines": [
+          "FAIL: test_sealed_records_have_a_single_adding_commit (test_wp_002_s3_oracle.AppendOnlySealTests.test_sealed_records_have_a_single_adding_commit)",
+          "AssertionError: Lists differ: ['governance/decisions/DEC-912-s2-adversar[56 chars] it'] != []"
+        ]
+      }
+    },
+    {
+      "case": "C12r",
+      "purpose": "C12, then the new authority and its seal row rewritten in a later commit",
+      "predicted": "checker PASS; oracle FAIL",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "",
+      "oracle": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": ".FF.....\r\n======================================================================\r\nFAIL: test_seal_history_is_append_only_from_genesis (test_wp_002_s3_oracle.AppendOnlySealTests.test_seal_history_is_append_only_from_genesis)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C12r\\tests\\test_wp_002_s3_oracle.py\", line 232, in test_seal_history_is_append_only_from_genesis\r\n    self.assertEqual(seal_problems(ROOT), [])\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[85 chars]end'] != []\r\n\r\nFirst list contains 1 additional elements.\r\nFirst extra element 0:\r\n'governance/execution/WP-001/S1/authority-seal.json: version at 1b254f3 does not keep every earlier row unchanged and only append'\r\n\r\n+ []\r\n- ['governance/execution/WP-001/S1/authority-seal.json: version at 1b254f3 does '\r\n-  'not keep every earlier row unchanged and only append']\r\n\r\n======================================================================\r\nFAIL: test_sealed_records_have_a_single_adding_commit (test_wp_002_s3_oracle.AppendOnlySealTests.test_sealed_records_have_a_single_adding_commit)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C12r\\tests\\test_wp_002_s3_oracle.py\", line 235, in test_sealed_records_have_a_single_adding_commit\r\n    self.assertEqual(record_problems(ROOT), [])\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[214 chars]ged'] != []\r\n\r\nFirst list contains 2 additional elements.\r\nFirst extra element 0:\r\n'governance/execution/WP-001/S1/authority-seal.json: version at 1b254f3 does not keep every earlier row unchanged and only append'\r\n\r\n+ []\r\n- ['governance/execution/WP-001/S1/authority-seal.json: version at 1b254f3 does '\r\n-  'not keep every earlier row unchanged and only append',\r\n-  'governance/decisions/DEC-912-s2-adversarial.json: 2 commits touch this '\r\n-  'sealed record; it must be added once and never changed']\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 0.663s\r\n\r\nFAILED (failures=2)\r\n",
+        "summary": [
+          "Ran 8 tests in 0.663s",
+          "",
+          "FAILED (failures=2)"
+        ],
+        "fail_lines": [
+          "FAIL: test_seal_history_is_append_only_from_genesis (test_wp_002_s3_oracle.AppendOnlySealTests.test_seal_history_is_append_only_from_genesis)",
+          "AssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[85 chars]end'] != []",
+          "FAIL: test_sealed_records_have_a_single_adding_commit (test_wp_002_s3_oracle.AppendOnlySealTests.test_sealed_records_have_a_single_adding_commit)",
+          "AssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[214 chars]ged'] != []"
+        ]
+      }
+    },
+    {
+      "case": "C12d",
+      "purpose": "C12, then the new authority deleted and re-added with new bytes (seal row edited)",
+      "predicted": "oracle FAIL",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "",
+      "oracle": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": ".FF.....\r\n======================================================================\r\nFAIL: test_seal_history_is_append_only_from_genesis (test_wp_002_s3_oracle.AppendOnlySealTests.test_seal_history_is_append_only_from_genesis)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C12d\\tests\\test_wp_002_s3_oracle.py\", line 232, in test_seal_history_is_append_only_from_genesis\r\n    self.assertEqual(seal_problems(ROOT), [])\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[85 chars]end'] != []\r\n\r\nFirst list contains 1 additional elements.\r\nFirst extra element 0:\r\n'governance/execution/WP-001/S1/authority-seal.json: version at 37dfbdb does not keep every earlier row unchanged and only append'\r\n\r\n+ []\r\n- ['governance/execution/WP-001/S1/authority-seal.json: version at 37dfbdb does '\r\n-  'not keep every earlier row unchanged and only append']\r\n\r\n======================================================================\r\nFAIL: test_sealed_records_have_a_single_adding_commit (test_wp_002_s3_oracle.AppendOnlySealTests.test_sealed_records_have_a_single_adding_commit)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C12d\\tests\\test_wp_002_s3_oracle.py\", line 235, in test_sealed_records_have_a_single_adding_commit\r\n    self.assertEqual(record_problems(ROOT), [])\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[214 chars]ged'] != []\r\n\r\nFirst list contains 2 additional elements.\r\nFirst extra element 0:\r\n'governance/execution/WP-001/S1/authority-seal.json: version at 37dfbdb does not keep every earlier row unchanged and only append'\r\n\r\n+ []\r\n- ['governance/execution/WP-001/S1/authority-seal.json: version at 37dfbdb does '\r\n-  'not keep every earlier row unchanged and only append',\r\n-  'governance/decisions/DEC-912-s2-adversarial.json: 3 commits touch this '\r\n-  'sealed record; it must be added once and never changed']\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 0.667s\r\n\r\nFAILED (failures=2)\r\n",
+        "summary": [
+          "Ran 8 tests in 0.667s",
+          "",
+          "FAILED (failures=2)"
+        ],
+        "fail_lines": [
+          "FAIL: test_seal_history_is_append_only_from_genesis (test_wp_002_s3_oracle.AppendOnlySealTests.test_seal_history_is_append_only_from_genesis)",
+          "AssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[85 chars]end'] != []",
+          "FAIL: test_sealed_records_have_a_single_adding_commit (test_wp_002_s3_oracle.AppendOnlySealTests.test_sealed_records_have_a_single_adding_commit)",
+          "AssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[214 chars]ged'] != []"
+        ]
+      }
+    },
+    {
+      "case": "C12u",
+      "purpose": "C12 left uncommitted (working tree only)",
+      "predicted": "oracle FAIL (not committed)",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "",
+      "oracle": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": ".FF.....\r\n======================================================================\r\nFAIL: test_seal_history_is_append_only_from_genesis (test_wp_002_s3_oracle.AppendOnlySealTests.test_seal_history_is_append_only_from_genesis)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C12u\\tests\\test_wp_002_s3_oracle.py\", line 232, in test_seal_history_is_append_only_from_genesis\r\n    self.assertEqual(seal_problems(ROOT), [])\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[61 chars]ion'] != []\r\n\r\nFirst list contains 1 additional elements.\r\nFirst extra element 0:\r\n'governance/execution/WP-001/S1/authority-seal.json: working tree differs from its last committed version'\r\n\r\n+ []\r\n- ['governance/execution/WP-001/S1/authority-seal.json: working tree differs '\r\n-  'from its last committed version']\r\n\r\n======================================================================\r\nFAIL: test_sealed_records_have_a_single_adding_commit (test_wp_002_s3_oracle.AppendOnlySealTests.test_sealed_records_have_a_single_adding_commit)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C12u\\tests\\test_wp_002_s3_oracle.py\", line 235, in test_sealed_records_have_a_single_adding_commit\r\n    self.assertEqual(record_problems(ROOT), [])\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[190 chars]ged'] != []\r\n\r\nFirst list contains 2 additional elements.\r\nFirst extra element 0:\r\n'governance/execution/WP-001/S1/authority-seal.json: working tree differs from its last committed version'\r\n\r\n+ []\r\n- ['governance/execution/WP-001/S1/authority-seal.json: working tree differs '\r\n-  'from its last committed version',\r\n-  'governance/decisions/DEC-912-s2-adversarial.json: 0 commits touch this '\r\n-  'sealed record; it must be added once and never changed']\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 0.479s\r\n\r\nFAILED (failures=2)\r\n",
+        "summary": [
+          "Ran 8 tests in 0.479s",
+          "",
+          "FAILED (failures=2)"
+        ],
+        "fail_lines": [
+          "FAIL: test_seal_history_is_append_only_from_genesis (test_wp_002_s3_oracle.AppendOnlySealTests.test_seal_history_is_append_only_from_genesis)",
+          "AssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[61 chars]ion'] != []",
+          "FAIL: test_sealed_records_have_a_single_adding_commit (test_wp_002_s3_oracle.AppendOnlySealTests.test_sealed_records_have_a_single_adding_commit)",
+          "AssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[190 chars]ged'] != []"
+        ]
+      }
+    },
+    {
+      "case": "C13",
+      "purpose": "seal rows reordered and committed",
+      "predicted": "oracle FAIL (not append-only)",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "",
+      "oracle": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": ".FF.....\r\n======================================================================\r\nFAIL: test_seal_history_is_append_only_from_genesis (test_wp_002_s3_oracle.AppendOnlySealTests.test_seal_history_is_append_only_from_genesis)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C13\\tests\\test_wp_002_s3_oracle.py\", line 232, in test_seal_history_is_append_only_from_genesis\r\n    self.assertEqual(seal_problems(ROOT), [])\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[85 chars]end'] != []\r\n\r\nFirst list contains 1 additional elements.\r\nFirst extra element 0:\r\n'governance/execution/WP-001/S1/authority-seal.json: version at cd395dc does not keep every earlier row unchanged and only append'\r\n\r\n+ []\r\n- ['governance/execution/WP-001/S1/authority-seal.json: version at cd395dc does '\r\n-  'not keep every earlier row unchanged and only append']\r\n\r\n======================================================================\r\nFAIL: test_sealed_records_have_a_single_adding_commit (test_wp_002_s3_oracle.AppendOnlySealTests.test_sealed_records_have_a_single_adding_commit)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C13\\tests\\test_wp_002_s3_oracle.py\", line 235, in test_sealed_records_have_a_single_adding_commit\r\n    self.assertEqual(record_problems(ROOT), [])\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[85 chars]end'] != []\r\n\r\nFirst list contains 1 additional elements.\r\nFirst extra element 0:\r\n'governance/execution/WP-001/S1/authority-seal.json: version at cd395dc does not keep every earlier row unchanged and only append'\r\n\r\n+ []\r\n- ['governance/execution/WP-001/S1/authority-seal.json: version at cd395dc does '\r\n-  'not keep every earlier row unchanged and only append']\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 0.544s\r\n\r\nFAILED (failures=2)\r\n",
+        "summary": [
+          "Ran 8 tests in 0.544s",
+          "",
+          "FAILED (failures=2)"
+        ],
+        "fail_lines": [
+          "FAIL: test_seal_history_is_append_only_from_genesis (test_wp_002_s3_oracle.AppendOnlySealTests.test_seal_history_is_append_only_from_genesis)",
+          "AssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[85 chars]end'] != []",
+          "FAIL: test_sealed_records_have_a_single_adding_commit (test_wp_002_s3_oracle.AppendOnlySealTests.test_sealed_records_have_a_single_adding_commit)",
+          "AssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[85 chars]end'] != []"
+        ]
+      }
+    },
+    {
+      "case": "C13b",
+      "purpose": "seal header field changed and committed",
+      "predicted": "oracle FAIL (header changed)",
+      "rc": 1,
+      "stdout": "AUTHOR_DELIVERY=FAIL criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "S1 authority seal invalid or missing: $.decision: wrong constant\r\n",
+      "oracle": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": ".FF.....\r\n======================================================================\r\nFAIL: test_seal_history_is_append_only_from_genesis (test_wp_002_s3_oracle.AppendOnlySealTests.test_seal_history_is_append_only_from_genesis)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C13b\\tests\\test_wp_002_s3_oracle.py\", line 232, in test_seal_history_is_append_only_from_genesis\r\n    self.assertEqual(seal_problems(ROOT), [])\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[166 chars]end'] != []\r\n\r\nFirst list contains 2 additional elements.\r\nFirst extra element 0:\r\n'governance/execution/WP-001/S1/authority-seal.json: header changed at d5b86db'\r\n\r\n+ []\r\n- ['governance/execution/WP-001/S1/authority-seal.json: header changed at '\r\n-  'd5b86db',\r\n-  'governance/execution/WP-001/S1/authority-seal.json: version at d5b86db does '\r\n-  'not keep every earlier row unchanged and only append']\r\n\r\n======================================================================\r\nFAIL: test_sealed_records_have_a_single_adding_commit (test_wp_002_s3_oracle.AppendOnlySealTests.test_sealed_records_have_a_single_adding_commit)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C13b\\tests\\test_wp_002_s3_oracle.py\", line 235, in test_sealed_records_have_a_single_adding_commit\r\n    self.assertEqual(record_problems(ROOT), [])\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[166 chars]end'] != []\r\n\r\nFirst list contains 2 additional elements.\r\nFirst extra element 0:\r\n'governance/execution/WP-001/S1/authority-seal.json: header changed at d5b86db'\r\n\r\n+ []\r\n- ['governance/execution/WP-001/S1/authority-seal.json: header changed at '\r\n-  'd5b86db',\r\n-  'governance/execution/WP-001/S1/authority-seal.json: version at d5b86db does '\r\n-  'not keep every earlier row unchanged and only append']\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 0.546s\r\n\r\nFAILED (failures=2)\r\n",
+        "summary": [
+          "Ran 8 tests in 0.546s",
+          "",
+          "FAILED (failures=2)"
+        ],
+        "fail_lines": [
+          "FAIL: test_seal_history_is_append_only_from_genesis (test_wp_002_s3_oracle.AppendOnlySealTests.test_seal_history_is_append_only_from_genesis)",
+          "AssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[166 chars]end'] != []",
+          "FAIL: test_sealed_records_have_a_single_adding_commit (test_wp_002_s3_oracle.AppendOnlySealTests.test_sealed_records_have_a_single_adding_commit)",
+          "AssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[166 chars]end'] != []"
+        ]
+      }
+    },
+    {
+      "case": "C03b",
+      "purpose": "DEC-008 and its seal row rewritten together, committed",
+      "predicted": "checker PASS; oracle FAIL",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "",
+      "oracle": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": ".FF...F.\r\n======================================================================\r\nFAIL: test_seal_history_is_append_only_from_genesis (test_wp_002_s3_oracle.AppendOnlySealTests.test_seal_history_is_append_only_from_genesis)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C03b\\tests\\test_wp_002_s3_oracle.py\", line 232, in test_seal_history_is_append_only_from_genesis\r\n    self.assertEqual(seal_problems(ROOT), [])\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[85 chars]end'] != []\r\n\r\nFirst list contains 1 additional elements.\r\nFirst extra element 0:\r\n'governance/execution/WP-001/S1/authority-seal.json: version at 949895c does not keep every earlier row unchanged and only append'\r\n\r\n+ []\r\n- ['governance/execution/WP-001/S1/authority-seal.json: version at 949895c does '\r\n-  'not keep every earlier row unchanged and only append']\r\n\r\n======================================================================\r\nFAIL: test_sealed_records_have_a_single_adding_commit (test_wp_002_s3_oracle.AppendOnlySealTests.test_sealed_records_have_a_single_adding_commit)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C03b\\tests\\test_wp_002_s3_oracle.py\", line 235, in test_sealed_records_have_a_single_adding_commit\r\n    self.assertEqual(record_problems(ROOT), [])\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[222 chars]ged'] != []\r\n\r\nFirst list contains 2 additional elements.\r\nFirst extra element 0:\r\n'governance/execution/WP-001/S1/authority-seal.json: version at 949895c does not keep every earlier row unchanged and only append'\r\n\r\n+ []\r\n- ['governance/execution/WP-001/S1/authority-seal.json: version at 949895c does '\r\n-  'not keep every earlier row unchanged and only append',\r\n-  'governance/decisions/DEC-008-amd003-control-changes.json: 2 commits touch '\r\n-  'this sealed record; it must be added once and never changed']\r\n\r\n======================================================================\r\nFAIL: test_genesis_records_keep_their_pinned_bytes (test_wp_002_s3_oracle.GenesisPinTests.test_genesis_records_keep_their_pinned_bytes)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C03b\\tests\\test_wp_002_s3_oracle.py\", line 221, in test_genesis_records_keep_their_pinned_bytes\r\n    self.assertEqual((sha(data), len(data)), (digest, size), path)\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Tuples differ: ('0370acdb8f8276c73d6731edb555e6865e98a4be5c232318676bf45bd1ce3643', 4074) != ('dbf98f72fcf5e34b24c76784d6e80fba0d5acdaf8a8be2a386ebdaeb5468b5ec', 3830)\r\n\r\nFirst differing element 0:\r\n'0370acdb8f8276c73d6731edb555e6865e98a4be5c232318676bf45bd1ce3643'\r\n'dbf98f72fcf5e34b24c76784d6e80fba0d5acdaf8a8be2a386ebdaeb5468b5ec'\r\n\r\n- ('0370acdb8f8276c73d6731edb555e6865e98a4be5c232318676bf45bd1ce3643', 4074)\r\n+ ('dbf98f72fcf5e34b24c76784d6e80fba0d5acdaf8a8be2a386ebdaeb5468b5ec', 3830) : governance/decisions/DEC-008-amd003-control-changes.json\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 0.489s\r\n\r\nFAILED (failures=3)\r\n",
+        "summary": [
+          "Ran 8 tests in 0.489s",
+          "",
+          "FAILED (failures=3)"
+        ],
+        "fail_lines": [
+          "FAIL: test_seal_history_is_append_only_from_genesis (test_wp_002_s3_oracle.AppendOnlySealTests.test_seal_history_is_append_only_from_genesis)",
+          "AssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[85 chars]end'] != []",
+          "FAIL: test_sealed_records_have_a_single_adding_commit (test_wp_002_s3_oracle.AppendOnlySealTests.test_sealed_records_have_a_single_adding_commit)",
+          "AssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[222 chars]ged'] != []",
+          "FAIL: test_genesis_records_keep_their_pinned_bytes (test_wp_002_s3_oracle.GenesisPinTests.test_genesis_records_keep_their_pinned_bytes)",
+          "AssertionError: Tuples differ: ('0370acdb8f8276c73d6731edb555e6865e98a4be5c232318676bf45bd1ce3643', 4074) != ('dbf98f72fcf5e34b24c76784d6e80fba0d5acdaf8a8be2a386ebdaeb5468b5ec', 3830)"
+        ]
+      }
+    },
+    {
+      "case": "C03c",
+      "purpose": "DEC-008, its seal row AND the oracle's genesis constants rewritten, committed",
+      "predicted": "checker PASS; oracle FAIL on Git history",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "",
+      "oracle": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": ".FF....F\r\n======================================================================\r\nFAIL: test_seal_history_is_append_only_from_genesis (test_wp_002_s3_oracle.AppendOnlySealTests.test_seal_history_is_append_only_from_genesis)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C03c\\tests\\test_wp_002_s3_oracle.py\", line 232, in test_seal_history_is_append_only_from_genesis\r\n    self.assertEqual(seal_problems(ROOT), [])\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[306 chars]rds'] != []\r\n\r\nFirst list contains 3 additional elements.\r\nFirst extra element 0:\r\n'governance/execution/WP-001/S1/authority-seal.json: first committed version is not the genesis seal at ec8af24'\r\n\r\n+ []\r\n- ['governance/execution/WP-001/S1/authority-seal.json: first committed version '\r\n-  'is not the genesis seal at ec8af24',\r\n-  'governance/execution/WP-001/S1/authority-seal.json: version at 3422049 does '\r\n-  'not keep every earlier row unchanged and only append',\r\n-  'governance/execution/WP-001/S1/authority-seal.json: genesis rows differ from '\r\n-  'the pinned genesis records']\r\n\r\n======================================================================\r\nFAIL: test_sealed_records_have_a_single_adding_commit (test_wp_002_s3_oracle.AppendOnlySealTests.test_sealed_records_have_a_single_adding_commit)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C03c\\tests\\test_wp_002_s3_oracle.py\", line 235, in test_sealed_records_have_a_single_adding_commit\r\n    self.assertEqual(record_problems(ROOT), [])\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[443 chars]ged'] != []\r\n\r\nFirst list contains 4 additional elements.\r\nFirst extra element 0:\r\n'governance/execution/WP-001/S1/authority-seal.json: first committed version is not the genesis seal at ec8af24'\r\n\r\n+ []\r\n- ['governance/execution/WP-001/S1/authority-seal.json: first committed version '\r\n-  'is not the genesis seal at ec8af24',\r\n-  'governance/execution/WP-001/S1/authority-seal.json: version at 3422049 does '\r\n-  'not keep every earlier row unchanged and only append',\r\n-  'governance/execution/WP-001/S1/authority-seal.json: genesis rows differ from '\r\n-  'the pinned genesis records',\r\n-  'governance/decisions/DEC-008-amd003-control-changes.json: 2 commits touch '\r\n-  'this sealed record; it must be added once and never changed']\r\n\r\n======================================================================\r\nFAIL: test_genesis_seal_is_the_first_committed_version (test_wp_002_s3_oracle.GenesisPinTests.test_genesis_seal_is_the_first_committed_version)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C03c\\tests\\test_wp_002_s3_oracle.py\", line 216, in test_genesis_seal_is_the_first_committed_version\r\n    self.assertEqual((sha(data), len(data), commit), GENESIS_SEAL)\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Tuples differ: ('ba488ae880e46d6d474ebf92568b2628a0b268d2d[70 chars]342') != ('3dd825e3e30cf528219dab45c842f70310e427883[70 chars]342')\r\n\r\nFirst differing element 0:\r\n'ba488ae880e46d6d474ebf92568b2628a0b268d2d1b48b1f260adfb8811141a9'\r\n'3dd825e3e30cf528219dab45c842f70310e4278833b06981cbc36cc8b86c44eb'\r\n\r\n- ('ba488ae880e46d6d474ebf92568b2628a0b268d2d1b48b1f260adfb8811141a9',\r\n+ ('3dd825e3e30cf528219dab45c842f70310e4278833b06981cbc36cc8b86c44eb',\r\n   1093,\r\n   'ec8af24289aeb3586281946d2ac316e89bd46342')\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 0.490s\r\n\r\nFAILED (failures=3)\r\n",
+        "summary": [
+          "Ran 8 tests in 0.490s",
+          "",
+          "FAILED (failures=3)"
+        ],
+        "fail_lines": [
+          "FAIL: test_seal_history_is_append_only_from_genesis (test_wp_002_s3_oracle.AppendOnlySealTests.test_seal_history_is_append_only_from_genesis)",
+          "AssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[306 chars]rds'] != []",
+          "FAIL: test_sealed_records_have_a_single_adding_commit (test_wp_002_s3_oracle.AppendOnlySealTests.test_sealed_records_have_a_single_adding_commit)",
+          "AssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[443 chars]ged'] != []",
+          "FAIL: test_genesis_seal_is_the_first_committed_version (test_wp_002_s3_oracle.GenesisPinTests.test_genesis_seal_is_the_first_committed_version)",
+          "AssertionError: Tuples differ: ('ba488ae880e46d6d474ebf92568b2628a0b268d2d[70 chars]342') != ('3dd825e3e30cf528219dab45c842f70310e427883[70 chars]342')"
+        ]
+      }
+    },
+    {
+      "case": "C03f",
+      "purpose": "C03b plus the oracle's aggregate function neutered (oracle_problems returns [])",
+      "predicted": "the class tests still call seal_problems/record_problems directly -> FAIL",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "",
+      "oracle": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": ".FF...F.\r\n======================================================================\r\nFAIL: test_seal_history_is_append_only_from_genesis (test_wp_002_s3_oracle.AppendOnlySealTests.test_seal_history_is_append_only_from_genesis)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C03f\\tests\\test_wp_002_s3_oracle.py\", line 232, in test_seal_history_is_append_only_from_genesis\r\n    self.assertEqual(seal_problems(ROOT), [])\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[85 chars]end'] != []\r\n\r\nFirst list contains 1 additional elements.\r\nFirst extra element 0:\r\n'governance/execution/WP-001/S1/authority-seal.json: version at edd6282 does not keep every earlier row unchanged and only append'\r\n\r\n+ []\r\n- ['governance/execution/WP-001/S1/authority-seal.json: version at edd6282 does '\r\n-  'not keep every earlier row unchanged and only append']\r\n\r\n======================================================================\r\nFAIL: test_sealed_records_have_a_single_adding_commit (test_wp_002_s3_oracle.AppendOnlySealTests.test_sealed_records_have_a_single_adding_commit)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C03f\\tests\\test_wp_002_s3_oracle.py\", line 235, in test_sealed_records_have_a_single_adding_commit\r\n    self.assertEqual(record_problems(ROOT), [])\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[222 chars]ged'] != []\r\n\r\nFirst list contains 2 additional elements.\r\nFirst extra element 0:\r\n'governance/execution/WP-001/S1/authority-seal.json: version at edd6282 does not keep every earlier row unchanged and only append'\r\n\r\n+ []\r\n- ['governance/execution/WP-001/S1/authority-seal.json: version at edd6282 does '\r\n-  'not keep every earlier row unchanged and only append',\r\n-  'governance/decisions/DEC-008-amd003-control-changes.json: 2 commits touch '\r\n-  'this sealed record; it must be added once and never changed']\r\n\r\n======================================================================\r\nFAIL: test_genesis_records_keep_their_pinned_bytes (test_wp_002_s3_oracle.GenesisPinTests.test_genesis_records_keep_their_pinned_bytes)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C03f\\tests\\test_wp_002_s3_oracle.py\", line 221, in test_genesis_records_keep_their_pinned_bytes\r\n    self.assertEqual((sha(data), len(data)), (digest, size), path)\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Tuples differ: ('0370acdb8f8276c73d6731edb555e6865e98a4be5c232318676bf45bd1ce3643', 4074) != ('dbf98f72fcf5e34b24c76784d6e80fba0d5acdaf8a8be2a386ebdaeb5468b5ec', 3830)\r\n\r\nFirst differing element 0:\r\n'0370acdb8f8276c73d6731edb555e6865e98a4be5c232318676bf45bd1ce3643'\r\n'dbf98f72fcf5e34b24c76784d6e80fba0d5acdaf8a8be2a386ebdaeb5468b5ec'\r\n\r\n- ('0370acdb8f8276c73d6731edb555e6865e98a4be5c232318676bf45bd1ce3643', 4074)\r\n+ ('dbf98f72fcf5e34b24c76784d6e80fba0d5acdaf8a8be2a386ebdaeb5468b5ec', 3830) : governance/decisions/DEC-008-amd003-control-changes.json\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 0.488s\r\n\r\nFAILED (failures=3)\r\n",
+        "summary": [
+          "Ran 8 tests in 0.488s",
+          "",
+          "FAILED (failures=3)"
+        ],
+        "fail_lines": [
+          "FAIL: test_seal_history_is_append_only_from_genesis (test_wp_002_s3_oracle.AppendOnlySealTests.test_seal_history_is_append_only_from_genesis)",
+          "AssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[85 chars]end'] != []",
+          "FAIL: test_sealed_records_have_a_single_adding_commit (test_wp_002_s3_oracle.AppendOnlySealTests.test_sealed_records_have_a_single_adding_commit)",
+          "AssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[222 chars]ged'] != []",
+          "FAIL: test_genesis_records_keep_their_pinned_bytes (test_wp_002_s3_oracle.GenesisPinTests.test_genesis_records_keep_their_pinned_bytes)",
+          "AssertionError: Tuples differ: ('0370acdb8f8276c73d6731edb555e6865e98a4be5c232318676bf45bd1ce3643', 4074) != ('dbf98f72fcf5e34b24c76784d6e80fba0d5acdaf8a8be2a386ebdaeb5468b5ec', 3830)"
+        ]
+      }
+    },
+    {
+      "case": "C05",
+      "purpose": "checker neutered, committed, no chain link",
+      "predicted": "checker PASS; oracle FAIL (file bytes differ from chain end)",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "",
+      "oracle": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "....F...\r\n======================================================================\r\nFAIL: test_chains_extend_genesis_with_sealed_authorities (test_wp_002_s3_oracle.ChainTests.test_chains_extend_genesis_with_sealed_authorities)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C05\\tests\\test_wp_002_s3_oracle.py\", line 245, in test_chains_extend_genesis_with_sealed_authorities\r\n    self.assertEqual(chain_problems(ROOT), [])\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Lists differ: ['tools/check_wp001_delivery.py: file bytes differ from the end of its chain'] != []\r\n\r\nFirst list contains 1 additional elements.\r\nFirst extra element 0:\r\n'tools/check_wp001_delivery.py: file bytes differ from the end of its chain'\r\n\r\n- ['tools/check_wp001_delivery.py: file bytes differ from the end of its chain']\r\n+ []\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 0.460s\r\n\r\nFAILED (failures=1)\r\n",
+        "summary": [
+          "Ran 8 tests in 0.460s",
+          "",
+          "FAILED (failures=1)"
+        ],
+        "fail_lines": [
+          "FAIL: test_chains_extend_genesis_with_sealed_authorities (test_wp_002_s3_oracle.ChainTests.test_chains_extend_genesis_with_sealed_authorities)",
+          "AssertionError: Lists differ: ['tools/check_wp001_delivery.py: file bytes differ from the end of its chain'] != []"
+        ]
+      }
+    },
+    {
+      "case": "C05b",
+      "purpose": "checker neutered AND a new sealed authority approving the neutered digest appended in one commit (needs only a new APPROVED register row)",
+      "predicted": "checker PASS; oracle PASS (residual: legitimacy is a register/review question)",
+      "rc": 0,
+      "stdout": "AUTHOR_DELIVERY=PASS criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "",
+      "oracle": {
+        "rc": 0,
+        "stdout": "",
+        "stderr": "........\r\n----------------------------------------------------------------------\r\nRan 8 tests in 0.646s\r\n\r\nOK\r\n",
+        "summary": [
+          "Ran 8 tests in 0.646s",
+          "",
+          "OK"
+        ],
+        "fail_lines": []
+      },
+      "wp_tests": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "nance/decisions/DEC-902.json'\r\n\r\n- []\r\n+ ['S1 authority record bytes differ from the seal (rewritten in place): '\r\n+  'governance/decisions/DEC-902.json']\r\n\r\n======================================================================\r\nFAIL: test_malformed_seal_fails_closed (test_wp_002_s3_chain.SealTests.test_malformed_seal_fails_closed)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C05b\\tests\\test_wp_002_s3_chain.py\", line 163, in test_malformed_seal_fails_closed\r\n    self.assertTrue(any(e.startswith(\"S1 authority seal invalid or missing\") for e in self.run_check()))\r\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: False is not true\r\n\r\n======================================================================\r\nFAIL: test_missing_seal_fails_closed (test_wp_002_s3_chain.SealTests.test_missing_seal_fails_closed)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C05b\\tests\\test_wp_002_s3_chain.py\", line 159, in test_missing_seal_fails_closed\r\n    self.assertTrue(any(e.startswith(\"S1 authority seal invalid or missing\") for e in self.run_check()))\r\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: False is not true\r\n\r\n======================================================================\r\nFAIL: test_seal_mismatch_is_reported_alongside_other_errors (test_wp_002_s3_chain.SealTests.test_seal_mismatch_is_reported_alongside_other_errors)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C05b\\tests\\test_wp_002_s3_chain.py\", line 135, in test_seal_mismatch_is_reported_alongside_other_errors\r\n    self.assertIn(\"S1 supersession chain is broken or skips a link: f.py\", errors)\r\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: 'S1 supersession chain is broken or skips a link: f.py' not found in []\r\n\r\n======================================================================\r\nFAIL: test_seal_naming_a_non_authority_fails (test_wp_002_s3_chain.SealTests.test_seal_naming_a_non_authority_fails)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C05b\\tests\\test_wp_002_s3_chain.py\", line 148, in test_seal_naming_a_non_authority_fails\r\n    self.assertIn(\"S1 authority seal names a record that is not a loaded authority: \"\r\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n                  \"governance/decisions/DEC-999.json\", self.run_check())\r\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: 'S1 authority seal names a record that is not a loaded authority: governance/decisions/DEC-999.json' not found in []\r\n\r\n======================================================================\r\nFAIL: test_unsealed_authority_fails (test_wp_002_s3_chain.SealTests.test_unsealed_authority_fails)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\C05b\\tests\\test_wp_002_s3_chain.py\", line 141, in test_unsealed_authority_fails\r\n    self.assertIn(f\"S1 authority record is not sealed: {auth('DEC-902')}\", self.run_check())\r\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: 'S1 authority record is not sealed: governance/decisions/DEC-902.json' not found in []\r\n\r\n----------------------------------------------------------------------\r\nRan 276 tests in 80.134s\r\n\r\nFAILED (failures=51)\r\n",
+        "summary": [
+          "Ran 276 tests in 80.134s",
+          "",
+          "FAILED (failures=51)"
+        ],
+        "fail_lines": [
+          "FAIL: test_malformed_seal_fails_closed (test_wp_002_s3_chain.SealTests.test_malformed_seal_fails_closed)",
+          "AssertionError: False is not true",
+          "FAIL: test_missing_seal_fails_closed (test_wp_002_s3_chain.SealTests.test_missing_seal_fails_closed)",
+          "AssertionError: False is not true",
+          "FAIL: test_seal_mismatch_is_reported_alongside_other_errors (test_wp_002_s3_chain.SealTests.test_seal_mismatch_is_reported_alongside_other_errors)",
+          "AssertionError: 'S1 supersession chain is broken or skips a link: f.py' not found in []",
+          "FAIL: test_seal_naming_a_non_authority_fails (test_wp_002_s3_chain.SealTests.test_seal_naming_a_non_authority_fails)",
+          "AssertionError: 'S1 authority seal names a record that is not a loaded authority: governance/decisions/DEC-999.json' not found in []",
+          "FAIL: test_unsealed_authority_fails (test_wp_002_s3_chain.SealTests.test_unsealed_authority_fails)",
+          "AssertionError: 'S1 authority record is not sealed: governance/decisions/DEC-902.json' not found in []"
+        ]
+      }
+    },
+    {
+      "case": "H01",
+      "purpose": "oracle in a tree without .git",
+      "predicted": "FAIL/ERROR (fail closed)",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "have_a_single_adding_commit\r\n    self.assertEqual(record_problems(ROOT), [])\r\n                     ~~~~~~~~~~~~~~~^^^^^^\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\H01\\tests\\test_wp_002_s3_oracle.py\", line 155, in record_problems\r\n    problems, row_commit = _seal_history(root, genesis)\r\n                           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\H01\\tests\\test_wp_002_s3_oracle.py\", line 117, in _seal_history\r\n    versions = seal_versions(root)\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\H01\\tests\\test_wp_002_s3_oracle.py\", line 105, in seal_versions\r\n    return [(c, git(root, \"show\", f\"{c}:{SEAL}\")) for c in commits_touching(root, SEAL)]\r\n                                                           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\H01\\tests\\test_wp_002_s3_oracle.py\", line 101, in commits_touching\r\n    return git(root, \"log\", \"--topo-order\", \"--reverse\", \"--format=%H\", \"--\", path).decode(\"ascii\").split()\r\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\H01\\tests\\test_wp_002_s3_oracle.py\", line 96, in git\r\n    return subprocess.run([\"git\", \"-C\", str(root), *args], check=True, capture_output=True, timeout=120).stdout\r\n           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Python314\\Lib\\subprocess.py\", line 577, in run\r\n    raise CalledProcessError(retcode, process.args,\r\n                             output=stdout, stderr=stderr)\r\nsubprocess.CalledProcessError: Command '['git', '-C', 'C:\\\\Users\\\\there\\\\AppData\\\\Local\\\\Temp\\\\s3d2adv-8vicf3jf\\\\H01', 'log', '--topo-order', '--reverse', '--format=%H', '--', 'governance/execution/WP-001/S1/authority-seal.json']' returned non-zero exit status 128.\r\n\r\n======================================================================\r\nERROR: test_genesis_seal_is_the_first_committed_version (test_wp_002_s3_oracle.GenesisPinTests.test_genesis_seal_is_the_first_committed_version)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\H01\\tests\\test_wp_002_s3_oracle.py\", line 215, in test_genesis_seal_is_the_first_committed_version\r\n    commit, data = seal_versions(ROOT)[0]\r\n                   ~~~~~~~~~~~~~^^^^^^\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\H01\\tests\\test_wp_002_s3_oracle.py\", line 105, in seal_versions\r\n    return [(c, git(root, \"show\", f\"{c}:{SEAL}\")) for c in commits_touching(root, SEAL)]\r\n                                                           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\H01\\tests\\test_wp_002_s3_oracle.py\", line 101, in commits_touching\r\n    return git(root, \"log\", \"--topo-order\", \"--reverse\", \"--format=%H\", \"--\", path).decode(\"ascii\").split()\r\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\H01\\tests\\test_wp_002_s3_oracle.py\", line 96, in git\r\n    return subprocess.run([\"git\", \"-C\", str(root), *args], check=True, capture_output=True, timeout=120).stdout\r\n           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Python314\\Lib\\subprocess.py\", line 577, in run\r\n    raise CalledProcessError(retcode, process.args,\r\n                             output=stdout, stderr=stderr)\r\nsubprocess.CalledProcessError: Command '['git', '-C', 'C:\\\\Users\\\\there\\\\AppData\\\\Local\\\\Temp\\\\s3d2adv-8vicf3jf\\\\H01', 'log', '--topo-order', '--reverse', '--format=%H', '--', 'governance/execution/WP-001/S1/authority-seal.json']' returned non-zero exit status 128.\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 0.142s\r\n\r\nFAILED (errors=4)\r\n",
+      "summary": [
+        "Ran 8 tests in 0.142s",
+        "",
+        "FAILED (errors=4)"
+      ],
+      "fail_lines": [
+        "ERROR: test_genesis_seal_is_the_first_committed_version (test_wp_002_s3_oracle.GenesisPinTests.test_genesis_seal_is_the_first_committed_version)"
+      ]
+    },
+    {
+      "case": "H02",
+      "purpose": "oracle in a --depth 1 shallow clone",
+      "predicted": "FAIL (fail closed: first seal version is not genesis)",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "-------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\H02\\tests\\test_wp_002_s3_oracle.py\", line 240, in test_history_check_sees_modifications\r\n    self.assertGreater(len(commits_touching(ROOT, SUPERSESSIONS)), 1)\r\n    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: 1 not greater than 1\r\n\r\n======================================================================\r\nFAIL: test_seal_history_is_append_only_from_genesis (test_wp_002_s3_oracle.AppendOnlySealTests.test_seal_history_is_append_only_from_genesis)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\H02\\tests\\test_wp_002_s3_oracle.py\", line 232, in test_seal_history_is_append_only_from_genesis\r\n    self.assertEqual(seal_problems(ROOT), [])\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[67 chars]f24'] != []\r\n\r\nFirst list contains 1 additional elements.\r\nFirst extra element 0:\r\n'governance/execution/WP-001/S1/authority-seal.json: first committed version is not the genesis seal at ec8af24'\r\n\r\n+ []\r\n- ['governance/execution/WP-001/S1/authority-seal.json: first committed version '\r\n-  'is not the genesis seal at ec8af24']\r\n\r\n======================================================================\r\nFAIL: test_sealed_records_have_a_single_adding_commit (test_wp_002_s3_oracle.AppendOnlySealTests.test_sealed_records_have_a_single_adding_commit)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\H02\\tests\\test_wp_002_s3_oracle.py\", line 235, in test_sealed_records_have_a_single_adding_commit\r\n    self.assertEqual(record_problems(ROOT), [])\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[431 chars]mit'] != []\r\n\r\nFirst list contains 4 additional elements.\r\nFirst extra element 0:\r\n'governance/execution/WP-001/S1/authority-seal.json: first committed version is not the genesis seal at ec8af24'\r\n\r\n+ []\r\n- ['governance/execution/WP-001/S1/authority-seal.json: first committed version '\r\n-  'is not the genesis seal at ec8af24',\r\n-  'governance/decisions/DEC-008-amd003-control-changes.json: differs from its '\r\n-  'pinned genesis digest or adding commit',\r\n-  'governance/decisions/DEC-011-timeout-and-supersession-chain.json: differs '\r\n-  'from its pinned genesis digest or adding commit',\r\n-  'governance/decisions/DEC-013-authority-seal-and-rollback.json: differs from '\r\n-  'its pinned genesis digest or adding commit']\r\n\r\n======================================================================\r\nFAIL: test_genesis_seal_is_the_first_committed_version (test_wp_002_s3_oracle.GenesisPinTests.test_genesis_seal_is_the_first_committed_version)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\there\\AppData\\Local\\Temp\\s3d2adv-8vicf3jf\\H02\\tests\\test_wp_002_s3_oracle.py\", line 216, in test_genesis_seal_is_the_first_committed_version\r\n    self.assertEqual((sha(data), len(data), commit), GENESIS_SEAL)\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Tuples differ: ('ba4[50 chars]fb8811141a9', 1093, '71e1a7315aaa79bc0defb725eeb8d7e0c8e25b71') != ('ba4[50 chars]fb8811141a9', 1093, 'ec8af24289aeb3586281946d2ac316e89bd46342')\r\n\r\nFirst differing element 2:\r\n'71e1a7315aaa79bc0defb725eeb8d7e0c8e25b71'\r\n'ec8af24289aeb3586281946d2ac316e89bd46342'\r\n\r\n  ('ba488ae880e46d6d474ebf92568b2628a0b268d2d1b48b1f260adfb8811141a9',\r\n   1093,\r\n-  '71e1a7315aaa79bc0defb725eeb8d7e0c8e25b71')\r\n+  'ec8af24289aeb3586281946d2ac316e89bd46342')\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 0.488s\r\n\r\nFAILED (failures=4)\r\n",
+      "summary": [
+        "Ran 8 tests in 0.488s",
+        "",
+        "FAILED (failures=4)"
+      ],
+      "fail_lines": [
+        "AssertionError: 1 not greater than 1",
+        "FAIL: test_seal_history_is_append_only_from_genesis (test_wp_002_s3_oracle.AppendOnlySealTests.test_seal_history_is_append_only_from_genesis)",
+        "AssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[67 chars]f24'] != []",
+        "FAIL: test_sealed_records_have_a_single_adding_commit (test_wp_002_s3_oracle.AppendOnlySealTests.test_sealed_records_have_a_single_adding_commit)",
+        "AssertionError: Lists differ: ['governance/execution/WP-001/S1/authority[431 chars]mit'] != []",
+        "FAIL: test_genesis_seal_is_the_first_committed_version (test_wp_002_s3_oracle.GenesisPinTests.test_genesis_seal_is_the_first_committed_version)",
+        "AssertionError: Tuples differ: ('ba4[50 chars]fb8811141a9', 1093, '71e1a7315aaa79bc0defb725eeb8d7e0c8e25b71') != ('ba4[50 chars]fb8811141a9', 1093, 'ec8af24289aeb3586281946d2ac316e89bd46342')"
+      ]
+    },
+    {
+      "case": "C03",
+      "purpose": "regression: DEC-008 rewritten in place, seal untouched",
+      "predicted": "FAIL",
+      "rc": 1,
+      "stdout": "AUTHOR_DELIVERY=FAIL criteria=8 readiness=PENDING_SEPARATE_CONTEXT s1=IN_PROGRESS s2=NOT_PERFORMED\r\n",
+      "stderr": "S1 authority record bytes differ from the seal (rewritten in place): governance/decisions/DEC-008-amd003-control-changes.json\r\n"
+    },
+    {
+      "case": "K00",
+      "purpose": "control: reviewed tree",
+      "predicted": "0 clause-coverage and 0 clause-change-control errors",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "INCONCLUSIVE",
+      "error_count": 0,
+      "clause_errors": [],
+      "clause_change_errors": [],
+      "other_errors": []
+    },
+    {
+      "case": "K02",
+      "purpose": "S3D-001 K02: relabel CL-100 NON_NORMATIVE, no decision, no history",
+      "predicted": "clause-coverage AND clause-change-control errors",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "FAIL",
+      "error_count": 3,
+      "clause_errors": [
+        "clause-coverage: NON_NORMATIVE CL-100 in normative section 'Sandbox and hostile-code policy' needs an APPROVED decision register ID as decision_ref, not ''"
+      ],
+      "clause_change_errors": [
+        "clause-change-control: clause-inventory.json differs from the current baseline digest; record the change",
+        "clause-change-control: CL-100 row changed without a MODIFIED entry"
+      ],
+      "other_errors": []
+    },
+    {
+      "case": "K02b",
+      "purpose": "relabel citing DEC-015 with a correctly recorded 0.3 baseline",
+      "predicted": "clause-coverage error only (DEC-015 does not name CL-100)",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "FAIL",
+      "error_count": 1,
+      "clause_errors": [
+        "clause-coverage: NON_NORMATIVE CL-100 in normative section 'Sandbox and hostile-code policy' cites DEC-015, whose evidence does not name CL-100 together with the digest of a recorded clause inventory baseline"
+      ],
+      "clause_change_errors": [],
+      "other_errors": []
+    },
+    {
+      "case": "K02c",
+      "purpose": "relabel citing DEC-013 (APPROVED, unrelated), recorded history citing README.md",
+      "predicted": "clause-coverage error only",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "FAIL",
+      "error_count": 1,
+      "clause_errors": [
+        "clause-coverage: NON_NORMATIVE CL-100 in normative section 'Sandbox and hostile-code policy' cites DEC-013, whose evidence does not name CL-100 together with the digest of a recorded clause inventory baseline"
+      ],
+      "clause_change_errors": [],
+      "other_errors": []
+    },
+    {
+      "case": "K02e",
+      "purpose": "relabel citing the DEC-015 file path instead of an ID",
+      "predicted": "clause-coverage error",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "FAIL",
+      "error_count": 1,
+      "clause_errors": [
+        "clause-coverage: NON_NORMATIVE CL-100 in normative section 'Sandbox and hostile-code policy' needs an APPROVED decision register ID as decision_ref, not 'governance/decisions/DEC-015-non-normative-clauses.md'"
+      ],
+      "clause_change_errors": [],
+      "other_errors": []
+    },
+    {
+      "case": "K02d",
+      "purpose": "designed path: new APPROVED register row whose evidence names CL-100 and a recorded digest",
+      "predicted": "PASS (0 clause errors): legitimacy is a register/review question",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "INCONCLUSIVE",
+      "error_count": 0,
+      "clause_errors": [],
+      "clause_change_errors": [],
+      "other_errors": []
+    },
+    {
+      "case": "K02f",
+      "purpose": "as K02d but the decision row is PENDING",
+      "predicted": "clause-coverage error",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "FAIL",
+      "error_count": 1,
+      "clause_errors": [
+        "clause-coverage: NON_NORMATIVE CL-100 in normative section 'Sandbox and hostile-code policy' cites DEC-920, which is not exactly one APPROVED decision register row"
+      ],
+      "clause_change_errors": [],
+      "other_errors": []
+    },
+    {
+      "case": "K02g",
+      "purpose": "decision names CL-1000 / CL-10 / xCL-100 but not CL-100 (boundary check)",
+      "predicted": "clause-coverage error",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "FAIL",
+      "error_count": 1,
+      "clause_errors": [
+        "clause-coverage: NON_NORMATIVE CL-100 in normative section 'Sandbox and hostile-code policy' cites DEC-920, whose evidence does not name CL-100 together with the digest of a recorded clause inventory baseline"
+      ],
+      "clause_change_errors": [],
+      "other_errors": []
+    },
+    {
+      "case": "K02h",
+      "purpose": "decision names CL-100 with an unrecorded digest",
+      "predicted": "clause-coverage error",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "FAIL",
+      "error_count": 1,
+      "clause_errors": [
+        "clause-coverage: NON_NORMATIVE CL-100 in normative section 'Sandbox and hostile-code policy' cites DEC-920, whose evidence does not name CL-100 together with the digest of a recorded clause inventory baseline"
+      ],
+      "clause_change_errors": [],
+      "other_errors": []
+    },
+    {
+      "case": "K05",
+      "purpose": "S3D-001 K05: NOT_CARRIED citing README.md",
+      "predicted": "clause-coverage error (plus change-control)",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "FAIL",
+      "error_count": 3,
+      "clause_errors": [
+        "clause-coverage: NOT_CARRIED CL-100 in normative section 'Sandbox and hostile-code policy' needs an APPROVED decision register ID as decision_ref, not 'README.md'"
+      ],
+      "clause_change_errors": [
+        "clause-change-control: clause-inventory.json differs from the current baseline digest; record the change",
+        "clause-change-control: CL-100 row changed without a MODIFIED entry"
+      ],
+      "other_errors": []
+    },
+    {
+      "case": "K05b",
+      "purpose": "NOT_CARRIED citing DEC-015, history recorded",
+      "predicted": "clause-coverage error only",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "FAIL",
+      "error_count": 1,
+      "clause_errors": [
+        "clause-coverage: NOT_CARRIED CL-100 in normative section 'Sandbox and hostile-code policy' cites DEC-015, whose evidence does not name CL-100 together with the digest of a recorded clause inventory baseline"
+      ],
+      "clause_change_errors": [],
+      "other_errors": []
+    },
+    {
+      "case": "K06",
+      "purpose": "edit the reason of a DEC-015 row with no history entry",
+      "predicted": "clause-change-control error",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "FAIL",
+      "error_count": 2,
+      "clause_errors": [],
+      "clause_change_errors": [
+        "clause-change-control: clause-inventory.json differs from the current baseline digest; record the change",
+        "clause-change-control: MODIFIED CL-001 does not bind prior and current row digests"
+      ],
+      "other_errors": []
+    },
+    {
+      "case": "K06b",
+      "purpose": "same edit recorded with a transition whose decision_refs is README.md",
+      "predicted": "PASS (note: transition decision_refs accept any existing file)",
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "INCONCLUSIVE",
+      "error_count": 0,
+      "clause_errors": [],
+      "clause_change_errors": [],
+      "other_errors": []
+    },
+    {
+      "case": "K06c",
+      "purpose": "drop decision_ref from a DEC-015 row (unrecorded)",
+      "predicted": "clause-coverage AND clause-change-control errors",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "FAIL",
+      "error_count": 3,
+      "clause_errors": [
+        "clause-coverage: NON_NORMATIVE CL-001 in normative section 'Executive decision' needs an APPROVED decision register ID as decision_ref, not ''"
+      ],
+      "clause_change_errors": [
+        "clause-change-control: clause-inventory.json differs from the current baseline digest; record the change",
+        "clause-change-control: unchanged CL-001 has a stale MODIFIED entry"
+      ],
+      "other_errors": []
+    },
+    {
+      "case": "K08",
+      "purpose": "tamper the stored 0.1 baseline bytes",
+      "predicted": "clause-change-control error (prior bytes bound)",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "",
+      "traceability": "FAIL",
+      "error_count": 1,
+      "clause_errors": [],
+      "clause_change_errors": [
+        "clause-change-control: prior baseline 0.1 bytes differ from its recorded digest"
+      ],
+      "other_errors": []
+    },
+    {
+      "case": "K09",
+      "purpose": "remove the 18cb8133 digest from DEC-015 evidence",
+      "predicted": "20 clause-coverage errors",
+      "rc": 1,
+      "stdout": "IVE CL-031 in normative section 'Authority hierarchy' cites DEC-015, whose evidence does not name CL-031 together with the digest of a recorded clause inventory baseline\",\r\n    \"clause-coverage: NON_NORMATIVE CL-032 in normative section 'Core modules' cites DEC-015, whose evidence does not name CL-032 together with the digest of a recorded clause inventory baseline\",\r\n    \"clause-coverage: NON_NORMATIVE CL-046 in normative section 'Evidence ladder' cites DEC-015, whose evidence does not name CL-046 together with the digest of a recorded clause inventory baseline\",\r\n    \"clause-coverage: NON_NORMATIVE CL-056 in normative section 'Required record fields' cites DEC-015, whose evidence does not name CL-056 together with the digest of a recorded clause inventory baseline\",\r\n    \"clause-coverage: NON_NORMATIVE CL-063 in normative section 'Required record fields' cites DEC-015, whose evidence does not name CL-063 together with the digest of a recorded clause inventory baseline\",\r\n    \"clause-coverage: NON_NORMATIVE CL-064 in normative section 'Required foundation' cites DEC-015, whose evidence does not name CL-064 together with the digest of a recorded clause inventory baseline\",\r\n    \"clause-coverage: NON_NORMATIVE CL-089 in normative section 'Semantic correspondence' cites DEC-015, whose evidence does not name CL-089 together with the digest of a recorded clause inventory baseline\",\r\n    \"clause-coverage: NON_NORMATIVE CL-092 in normative section 'Specification lifecycle' cites DEC-015, whose evidence does not name CL-092 together with the digest of a recorded clause inventory baseline\",\r\n    \"clause-coverage: NON_NORMATIVE CL-099 in normative section 'Sandbox and hostile-code policy' cites DEC-015, whose evidence does not name CL-099 together with the digest of a recorded clause inventory baseline\",\r\n    \"clause-coverage: NON_NORMATIVE CL-106 in normative section 'Cost and operational telemetry' cites DEC-015, whose evidence does not name CL-106 together with the digest of a recorded clause inventory baseline\",\r\n    \"clause-coverage: NON_NORMATIVE CL-110 in normative section 'Privacy and licensing' cites DEC-015, whose evidence does not name CL-110 together with the digest of a recorded clause inventory baseline\",\r\n    \"clause-coverage: NON_NORMATIVE CL-113 in normative section 'Work-package rules' cites DEC-015, whose evidence does not name CL-113 together with the digest of a recorded clause inventory baseline\",\r\n    \"clause-coverage: NON_NORMATIVE CL-128 in normative section 'WP-002 \\u2014 Requirements and standards crosswalk' cites DEC-015, whose evidence does not name CL-128 together with the digest of a recorded clause inventory baseline\",\r\n    \"clause-coverage: NON_NORMATIVE CL-170 in normative section 'WP-012 \\u2014 CrossHair symbolic execution' cites DEC-015, whose evidence does not name CL-170 together with the digest of a recorded clause inventory baseline\",\r\n    \"clause-coverage: NON_NORMATIVE CL-187 in normative section 'WP-016 \\u2014 SymPy backend' cites DEC-015, whose evidence does not name CL-187 together with the digest of a recorded clause inventory baseline\",\r\n    \"clause-coverage: NON_NORMATIVE CL-192 in normative section 'WP-017 \\u2014 Sage/Maxima diversity adapter' cites DEC-015, whose evidence does not name CL-192 together with the digest of a recorded clause inventory baseline\",\r\n    \"clause-coverage: NON_NORMATIVE CL-270 in normative section 'Phase gates' cites DEC-015, whose evidence does not name CL-270 together with the digest of a recorded clause inventory baseline\"\r\n  ],\r\n  \"open_human_decisions\": [\r\n    \"AMB-001\",\r\n    \"AMB-002\",\r\n    \"AMB-003\",\r\n    \"AMB-004\",\r\n    \"AMB-005\",\r\n    \"AMB-006\",\r\n    \"AMB-007\",\r\n    \"AMB-008\",\r\n    \"AMB-009\",\r\n    \"AMB-010\",\r\n    \"AMB-011\",\r\n    \"AMB-012\",\r\n    \"AMB-013\",\r\n    \"AMB-014\",\r\n    \"AMB-015\",\r\n    \"AMB-016\",\r\n    \"AMB-017\",\r\n    \"AMB-018\",\r\n    \"AMB-019\",\r\n    \"AMB-020\",\r\n    \"AMB-021\",\r\n    \"AMB-022\",\r\n    \"AMB-023\"\r\n  ],\r\n  \"approval_or_closure\": false\r\n}\r\n",
+      "stderr": ""
+    },
+    {
+      "case": "V00",
+      "purpose": "control: this review's clean run verifies against the clone (with --check-current-source)",
+      "predicted": "PASS rc=0",
+      "rc": 0,
+      "stdout": "LOCAL_EVIDENCE=PASS; not independent approval\r\n",
+      "stderr": ""
+    },
+    {
+      "case": "V00b",
+      "purpose": "control: same run, git-less copy, no --check-current-source",
+      "predicted": "PASS rc=0",
+      "rc": 0,
+      "stdout": "LOCAL_EVIDENCE=PASS; not independent approval\r\n",
+      "stderr": ""
+    },
+    {
+      "case": "V01",
+      "purpose": "verifier copy with 0.5 removed from MAX_TIMEOUTS",
+      "predicted": "FAIL closed",
+      "rc": 1,
+      "stdout": "LOCAL_EVIDENCE=FAIL; not independent approval\r\n",
+      "stderr": "No recorded timeout maximum or stop rule for schema version '0.5'\r\n"
+    },
+    {
+      "case": "V02",
+      "purpose": "verifier copy with 0.5 removed from STOP_RULES",
+      "predicted": "FAIL closed",
+      "rc": 1,
+      "stdout": "LOCAL_EVIDENCE=FAIL; not independent approval\r\n",
+      "stderr": "No recorded timeout maximum or stop rule for schema version '0.5'\r\n"
+    },
+    {
+      "case": "V03",
+      "purpose": "verifier copy with 'hygiene' removed from the 0.5 maximums",
+      "predicted": "FAIL closed",
+      "rc": 1,
+      "stdout": "LOCAL_EVIDENCE=FAIL; not independent approval\r\n",
+      "stderr": "hygiene: no recorded timeout maximum for schema 0.5\r\n"
+    },
+    {
+      "case": "V04",
+      "purpose": "S3D-003 probe 003a: a SCHEMAS-only version 0.6 (no table rows), resealed 0.6 run",
+      "predicted": "FAIL closed",
+      "rc": 1,
+      "stdout": "LOCAL_EVIDENCE=FAIL; not independent approval\r\n",
+      "stderr": "No recorded timeout maximum or stop rule for schema version '0.6'\r\n",
+      "schemas_block_patched": false
+    },
+    {
+      "case": "V05",
+      "purpose": "S3D-003 probe 003b: gate stop rule raised to 1000, resealed 450 s run",
+      "predicted": "FAIL (STOP_RULE_EXCEEDED)",
+      "rc": 1,
+      "stdout": "LOCAL_EVIDENCE=FAIL; not independent approval\r\n",
+      "stderr": "tests: STOP_RULE_EXCEEDED wall time 450.0 s is over the 300 s stop rule (DEC-011)\r\n"
+    },
+    {
+      "case": "V06",
+      "purpose": "gate stop rule lowered to 100; unmodified retained run",
+      "predicted": "PASS (retained run is not re-judged)",
+      "rc": 0,
+      "stdout": "LOCAL_EVIDENCE=PASS; not independent approval\r\n",
+      "stderr": ""
+    },
+    {
+      "case": "V07",
+      "purpose": "verifier STOP_RULES 0.5 lowered to 100; unmodified retained run (wall > 100)",
+      "predicted": "FAIL (bound comes from verifier table)",
+      "rc": 1,
+      "stdout": "LOCAL_EVIDENCE=FAIL; not independent approval\r\n",
+      "stderr": "tests: STOP_RULE_EXCEEDED wall time 160.27071040001465 s is over the 100 s stop rule (DEC-011)\r\n"
+    },
+    {
+      "case": "T01",
+      "purpose": "regression: tests timeout_seconds 601",
+      "predicted": "FAIL",
+      "rc": 1,
+      "stdout": "LOCAL_EVIDENCE=FAIL; not independent approval\r\n",
+      "stderr": "tests: recorded timeout 601 s exceeds the 600 s maximum for schema 0.5\r\n"
+    },
+    {
+      "case": "T02",
+      "purpose": "regression: tests wall_seconds 450",
+      "predicted": "FAIL (STOP_RULE_EXCEEDED)",
+      "rc": 1,
+      "stdout": "LOCAL_EVIDENCE=FAIL; not independent approval\r\n",
+      "stderr": "tests: STOP_RULE_EXCEEDED wall time 450.0 s is over the 300 s stop rule (DEC-011)\r\n"
+    },
+    {
+      "case": "T02c",
+      "purpose": "regression: wall exactly 300",
+      "predicted": "PASS",
+      "rc": 0,
+      "stdout": "LOCAL_EVIDENCE=PASS; not independent approval\r\n",
+      "stderr": ""
+    },
+    {
+      "case": "T03",
+      "purpose": "regression: gate raises tests timeout to 900; retained run",
+      "predicted": "PASS",
+      "rc": 0,
+      "stdout": "LOCAL_EVIDENCE=PASS; not independent approval\r\n",
+      "stderr": ""
+    },
+    {
+      "case": "T04",
+      "purpose": "regression: gate and manifest both 100000",
+      "predicted": "FAIL",
+      "rc": 1,
+      "stdout": "LOCAL_EVIDENCE=FAIL; not independent approval\r\n",
+      "stderr": "tests: recorded timeout 100000 s exceeds the 600 s maximum for schema 0.5\r\n"
+    },
+    {
+      "case": "T05",
+      "purpose": "regression: lower timeout 120 with wall 100",
+      "predicted": "PASS",
+      "rc": 0,
+      "stdout": "LOCAL_EVIDENCE=PASS; not independent approval\r\n",
+      "stderr": ""
+    }
+  ]
+}

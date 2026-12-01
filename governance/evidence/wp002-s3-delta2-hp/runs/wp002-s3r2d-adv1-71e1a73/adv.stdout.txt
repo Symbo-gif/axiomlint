@@ -1,0 +1,48 @@
+O00: rc=None predicted=PASS
+C12: rc=0 predicted=checker PASS; oracle PASS (no oracle edit needed)
+C12s: rc=0 predicted=oracle FAIL (row not sealed in the adding commit)
+C12r: rc=0 predicted=checker PASS; oracle FAIL
+C12d: rc=0 predicted=oracle FAIL
+C12u: rc=0 predicted=oracle FAIL (not committed)
+C13: rc=0 predicted=oracle FAIL (not append-only)
+C13b: rc=1 predicted=oracle FAIL (header changed)
+C03b: rc=0 predicted=checker PASS; oracle FAIL
+C03c: rc=0 predicted=checker PASS; oracle FAIL on Git history
+C03f: rc=0 predicted=the class tests still call seal_problems/record_problems directly -> FAIL
+C05: rc=0 predicted=checker PASS; oracle FAIL (file bytes differ from chain end)
+C05b: rc=0 predicted=checker PASS; oracle PASS (residual: legitimacy is a register/review question)
+H01: rc=1 predicted=FAIL/ERROR (fail closed)
+H02: rc=1 predicted=FAIL (fail closed: first seal version is not genesis)
+C03: rc=1 predicted=FAIL
+K00: rc=0 predicted=0 clause-coverage and 0 clause-change-control errors
+K02: rc=1 predicted=clause-coverage AND clause-change-control errors
+K02b: rc=1 predicted=clause-coverage error only (DEC-015 does not name CL-100)
+K02c: rc=1 predicted=clause-coverage error only
+K02e: rc=1 predicted=clause-coverage error
+K02d: rc=0 predicted=PASS (0 clause errors): legitimacy is a register/review question
+K02f: rc=1 predicted=clause-coverage error
+K02g: rc=1 predicted=clause-coverage error
+K02h: rc=1 predicted=clause-coverage error
+K05: rc=1 predicted=clause-coverage error (plus change-control)
+K05b: rc=1 predicted=clause-coverage error only
+K06: rc=1 predicted=clause-change-control error
+K06b: rc=0 predicted=PASS (note: transition decision_refs accept any existing file)
+K06c: rc=1 predicted=clause-coverage AND clause-change-control errors
+K08: rc=1 predicted=clause-change-control error (prior bytes bound)
+K09: rc=1 predicted=20 clause-coverage errors
+V00: rc=0 predicted=PASS rc=0
+V00b: rc=0 predicted=PASS rc=0
+V01: rc=1 predicted=FAIL closed
+V02: rc=1 predicted=FAIL closed
+V03: rc=1 predicted=FAIL closed
+V04: rc=1 predicted=FAIL closed
+V05: rc=1 predicted=FAIL (STOP_RULE_EXCEEDED)
+V06: rc=0 predicted=PASS (retained run is not re-judged)
+V07: rc=1 predicted=FAIL (bound comes from verifier table)
+T01: rc=1 predicted=FAIL
+T02: rc=1 predicted=FAIL (STOP_RULE_EXCEEDED)
+T02c: rc=0 predicted=PASS
+T03: rc=0 predicted=PASS
+T04: rc=1 predicted=FAIL
+T05: rc=0 predicted=PASS
+WORK_DELETED=True
