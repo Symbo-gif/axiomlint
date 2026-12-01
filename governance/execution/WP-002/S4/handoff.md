@@ -3,7 +3,7 @@
 - **Session:** `SESSION-WP-002-S4`, IN_PROGRESS. Record: [record.json](record.json).
 - **Author context:** `/root/wp002_s1_author` (not independent; same context as S1 and S3).
 - **Entry commit:** `ddf8201a7ec3b5cf4350e60d06816b77924cba68`. **Reviewed (S3 exit):** `71e1a7315aaa79bc0defb725eeb8d7e0c8e25b71`.
-- **Candidate:** the commit that adds this file. Its hash, the acceptance run ID and the manifest digest are recorded in the following evidence commit and in the [closure dossier](../../../closures/WP-002.md).
+- **Candidate:** `f123f021e438cb487cd361c7b7bcff22ddd35132` (the commit that adds this file). Acceptance run `wp002-s4-clean1-f123f02`, manifest `b13514a1a61823c0fbfdb620e02e0adecf2bb8b4d42961547a80541c4a8bcb82`, recorded in the following evidence commit and the [closure dossier](../../../closures/WP-002.md).
 - **Closure:** not approved and not claimed. WP-002 stays ACTIVE and G0 stays BLOCKED.
 
 The recipient must read the governing sources, not take this summary as authority.
@@ -26,7 +26,7 @@ See the dossier: the original clause, the scope clause and WP-002-AC-01..04 are 
 
 ## Commands
 
-Sandbox (not evidence, APR-006): all JSON files load, `py_compile` passes for `tests/test_governance.py`, and every path in the sessions index exists. Acceptance comes from `tools/local_check.py --require-clean` and `tools/verify_local_run.py --check-current-source` on the HP, for the exact candidate. Results are recorded in the evidence commit.
+Sandbox (not evidence, APR-006): all JSON files load, `py_compile` passes for `tests/test_governance.py`, and every path in the sessions index exists. Acceptance comes from `tools/local_check.py --require-clean` and `tools/verify_local_run.py --check-current-source` on the HP, for the exact candidate. Results are recorded in the evidence commit. HP run `wp002-s4-clean1-f123f02`: briefs 0, `run_wp_tests.py WP-002` 0 (196/196), `local_check.py --require-clean` 0 (474 tests, 167.6 s), `verify_local_run.py --check-current-source` 0, exclusive. Raw logs: `governance/evidence/wp002-s4-hp/`.
 
 ## Limitations and outstanding obligations
 

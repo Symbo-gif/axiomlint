@@ -160,5 +160,25 @@
     "disposition": "Same author context and host user, not independent verification; failed runs retained",
     "blocking_gate": "G1",
     "approval_ref": ""
+  },
+  {
+    "id": "EVID-WP002-S4-001",
+    "category": "EVIDENCE",
+    "status": "PENDING",
+    "severity": "NA",
+    "owner": "Michael Maillet",
+    "summary": "Author HP Windows host --require-clean acceptance run wp002-s4-clean1-f123f02 of the exact WP-002 S4 candidate f123f021e438cb487cd361c7b7bcff22ddd35132 from a fresh clone: ACCEPTANCE_CANDIDATE PASS, 474 tests (0 skipped), tests step 167.6 s, exclusive, verify_local_run --check-current-source exit 0; manifest b13514a1a61823c0fbfdb620e02e0adecf2bb8b4d42961547a80541c4a8bcb82",
+    "requirements": [
+      "REQ-EVID-003",
+      "REQ-LOCAL-001"
+    ],
+    "evidence": [
+      "governance/evidence/wp002-s4-hp/README.md",
+      "governance/evidence/wp002-s4-hp/runs/wp002-s4-clean1-f123f02/gates/20261201T063356Z-34c8fa0a644e/manifest.json",
+      "governance/closures/WP-002-manifest.json"
+    ],
+    "disposition": "Same author context and host user, not independent verification; closure approval is not recorded",
+    "blocking_gate": "G1",
+    "approval_ref": ""
   }
 ]

@@ -31,9 +31,64 @@
     "DEV-005"
   ],
   "verification_host": "HP Windows PC (APR-005). The sandbox only checks syntax (py_compile) and JSON loading; that is not evidence (APR-006).",
-  "commands": [],
-  "commands_note": "Filled from the --require-clean HP run of the exact candidate in the evidence commit that follows it. A commit cannot name its own hash.",
-  "acceptance_run": null,
+  "commands": [
+    {
+      "name": "briefs",
+      "argv": [
+        "python",
+        "tools/check_session_briefs.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "targeted",
+      "argv": [
+        "python",
+        "tools/run_wp_tests.py",
+        "WP-002"
+      ],
+      "exit_code": 0,
+      "counts": "discovered=196 executed=196 skipped=0"
+    },
+    {
+      "name": "gate_clean",
+      "argv": [
+        "python",
+        "tools/local_check.py",
+        "--require-clean"
+      ],
+      "exit_code": 0,
+      "counts": "discovered=474 executed=474 skipped=0",
+      "tests_seconds": 167.615
+    },
+    {
+      "name": "verify",
+      "argv": [
+        "python",
+        "tools/verify_local_run.py",
+        "artifacts/gates/20261201T063356Z-34c8fa0a644e",
+        "--check-current-source"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "commands_note": "HP run of the exact candidate from a fresh clone; recorded in the evidence commit after the candidate.",
+  "acceptance_run": {
+    "run_id": "wp002-s4-clean1-f123f02",
+    "gate_run_id": "20261201T063356Z-34c8fa0a644e",
+    "host": "HP Windows PC (APR-005)",
+    "kind": "ACCEPTANCE_CANDIDATE",
+    "status": "PASS",
+    "dirty": false,
+    "commit": "f123f021e438cb487cd361c7b7bcff22ddd35132",
+    "manifest": "governance/evidence/wp002-s4-hp/runs/wp002-s4-clean1-f123f02/gates/20261201T063356Z-34c8fa0a644e/manifest.json",
+    "manifest_copy": "governance/closures/WP-002-manifest.json",
+    "manifest_sha256": "b13514a1a61823c0fbfdb620e02e0adecf2bb8b4d42961547a80541c4a8bcb82",
+    "source_tree_sha256": "93906ecc31fc9b9fa16ce45ae5b76033d47949410c7e1709f1b81ecdef6b8cab",
+    "exclusive": true,
+    "overlap_during_run": false,
+    "evidence_id": "EVID-WP002-S4-001"
+  },
   "status_effects": {
     "s4": "IN_PROGRESS",
     "wp002": "ACTIVE",
@@ -45,5 +100,6 @@
     "risk_acceptance_granted": false,
     "waiver_granted": false,
     "release_granted": false
-  }
+  },
+  "candidate_commit": "f123f021e438cb487cd361c7b7bcff22ddd35132"
 }

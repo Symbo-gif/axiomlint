@@ -33,6 +33,9 @@ Constitutional gate G0 remains BLOCKED (requires accepted WP-001, WP-002, and WP
   `governance/execution/WP-002/S4/record.json`, `handoff.md`, `ambiguity-carry.json`,
   `governance/state-reports/WP-002-S4.md`. AMB-001..023 stay open, carried to their owning packages
   (each blocks that package's S1 entry, not WP-002 closure).
+- **S4 candidate:** `f123f02`; HP `--require-clean` run `wp002-s4-clean1-f123f02` ACCEPTANCE_CANDIDATE PASS
+  (474 tests, 167.6 s, exclusive), manifest `b13514a1…bcb82` (`governance/closures/WP-002-manifest.json`,
+  EVID-WP002-S4-001). Awaiting the principal's closure decision.
 - **S2:** `governance/audits/WP-002/S2-report.md` (commit `522a969`), PASS-WITH-FINDINGS,
   FIND-WP002-S2-001..010 (D2 x2, D3 x6, D4 x2), VERIFIED citing the S3 delta review
   (001/002/005/007 with notes).
