@@ -35,7 +35,9 @@ Constitutional gate G0 remains BLOCKED (requires accepted WP-001, WP-002, and WP
   (each blocks that package's S1 entry, not WP-002 closure).
 - **S4 candidate 1:** `f123f02` (run `wp002-s4-clean1-f123f02`, manifest `b13514a1…bcb82`, EVID-WP002-S4-001).
   The independent closure verification `4db1fee` found it NOT READY (FIND-WP002-S4-001, D2), so it is superseded. Candidate 2
-  records APR-011; its run is added in the following evidence commit.
+  `553dfc5` records APR-011. Its HP run `wp002-s4-clean2-553dfc5` was ACCEPTANCE_CANDIDATE PASS
+  (474 tests, 173.6 s, exclusive), manifest `6b62ca65…ceda8` (`governance/closures/WP-002-manifest.json`, EVID-WP002-S4-002).
+  Closure needs independent confirmation of FIND-WP002-S4-001 and the principal's closure decision.
 - **S2:** `governance/audits/WP-002/S2-report.md` (commit `522a969`), PASS-WITH-FINDINGS,
   FIND-WP002-S2-001..010 (D2 x2, D3 x6, D4 x2), VERIFIED citing the S3 delta review
   (001/002/005/007 with notes).

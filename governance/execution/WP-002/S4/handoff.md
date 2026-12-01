@@ -3,7 +3,7 @@
 - **Session:** `SESSION-WP-002-S4`, IN_PROGRESS. Record: [record.json](record.json).
 - **Author context:** `/root/wp002_s1_author` (not independent; same context as S1 and S3).
 - **Entry commit:** `ddf8201a7ec3b5cf4350e60d06816b77924cba68`. **Reviewed (S3 exit):** `71e1a7315aaa79bc0defb725eeb8d7e0c8e25b71`.
-- **Candidate:** candidate 2, the commit that records APR-011. Its hash, run ID and manifest are added in the following evidence commit and the [closure dossier](../../../closures/WP-002.md). Candidate 1 `f123f02` (run `wp002-s4-clean1-f123f02`, manifest `b13514a1…bcb82`) is superseded after the closure verification `4db1fee` found it NOT READY.
+- **Candidate:** candidate 2 `553dfc5446cd3ff9ab13e3e57e8b2e9d7000f14e` (records APR-011). Acceptance run `wp002-s4-clean2-553dfc5`, manifest `6b62ca65b2e5266040779b2bb96e746c7838675594c41f8123b2b0a514cceda8`, recorded in the following evidence commit and the [closure dossier](../../../closures/WP-002.md). Candidate 1 `f123f02` (run `wp002-s4-clean1-f123f02`, manifest `b13514a1…bcb82`) is superseded after the closure verification `4db1fee` found it NOT READY.
 - **Closure:** not approved and not claimed. WP-002 stays ACTIVE and G0 stays BLOCKED.
 
 The recipient must read the governing sources, not take this summary as authority.
@@ -26,7 +26,7 @@ See the dossier: the original clause, the scope clause and WP-002-AC-01..04 are 
 
 ## Commands
 
-Sandbox (not evidence, APR-006): all JSON files load, `py_compile` passes for `tests/test_governance.py`, and every path in the sessions index exists. Acceptance comes from `tools/local_check.py --require-clean` and `tools/verify_local_run.py --check-current-source` on the HP, for the exact candidate. Results are recorded in the evidence commit. Candidate 1 HP run `wp002-s4-clean1-f123f02` (superseded): briefs 0, `run_wp_tests.py WP-002` 0 (196/196), `local_check.py --require-clean` 0 (474 tests, 167.6 s), `verify_local_run.py --check-current-source` 0, exclusive. Raw logs: `governance/evidence/wp002-s4-hp/`.
+Sandbox (not evidence, APR-006): all JSON files load, `py_compile` passes for `tests/test_governance.py`, and every path in the sessions index exists. Acceptance comes from `tools/local_check.py --require-clean` and `tools/verify_local_run.py --check-current-source` on the HP, for the exact candidate. Results are recorded in the evidence commit. Candidate 2 HP run `wp002-s4-clean2-553dfc5`: briefs 0, WP-002 targeted 0 (196/196), `--require-clean` 0 (474 tests, 173.6 s), verify 0, exclusive. Candidate 1 HP run `wp002-s4-clean1-f123f02` (superseded): briefs 0, `run_wp_tests.py WP-002` 0 (196/196), `local_check.py --require-clean` 0 (474 tests, 167.6 s), `verify_local_run.py --check-current-source` 0, exclusive. Raw logs: `governance/evidence/wp002-s4-hp/`.
 
 ## Limitations and outstanding obligations
 

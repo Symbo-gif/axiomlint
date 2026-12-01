@@ -174,10 +174,29 @@
     ],
     "evidence": [
       "governance/evidence/wp002-s4-hp/README.md",
-      "governance/evidence/wp002-s4-hp/runs/wp002-s4-clean1-f123f02/gates/20261201T063356Z-34c8fa0a644e/manifest.json",
+      "governance/evidence/wp002-s4-hp/runs/wp002-s4-clean1-f123f02/gates/20261201T063356Z-34c8fa0a644e/manifest.json"
+    ],
+    "disposition": "Same author context and host user, not independent verification; closure approval is not recorded; candidate 1 superseded after closure verification 4db1fee (NOT READY); the closure manifest copy now belongs to EVID-WP002-S4-002",
+    "blocking_gate": "G1",
+    "approval_ref": ""
+  },
+  {
+    "id": "EVID-WP002-S4-002",
+    "category": "EVIDENCE",
+    "status": "PENDING",
+    "severity": "NA",
+    "owner": "Michael Maillet",
+    "summary": "Author HP Windows host --require-clean acceptance run wp002-s4-clean2-553dfc5 of WP-002 S4 candidate 2 553dfc5446cd3ff9ab13e3e57e8b2e9d7000f14e (records APR-011) from a fresh clone: ACCEPTANCE_CANDIDATE PASS, 474 tests (0 skipped), tests step 173.6 s, exclusive, verify_local_run --check-current-source exit 0; manifest 6b62ca65b2e5266040779b2bb96e746c7838675594c41f8123b2b0a514cceda8",
+    "requirements": [
+      "REQ-EVID-003",
+      "REQ-LOCAL-001"
+    ],
+    "evidence": [
+      "governance/evidence/wp002-s4-hp/README.md",
+      "governance/evidence/wp002-s4-hp/runs/wp002-s4-clean2-553dfc5/gates/20261201T072813Z-c7254ef15a81/manifest.json",
       "governance/closures/WP-002-manifest.json"
     ],
-    "disposition": "Same author context and host user, not independent verification; closure approval is not recorded",
+    "disposition": "Same author context and host user, not independent verification; supersedes EVID-WP002-S4-001 as the closure candidate run; closure approval is not recorded",
     "blocking_gate": "G1",
     "approval_ref": ""
   }
