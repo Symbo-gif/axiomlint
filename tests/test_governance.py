@@ -140,10 +140,12 @@ class GovernanceTests(unittest.TestCase):
         self.assertEqual(next(x for x in packages if x["id"] == "WP-003")["status"], "PLANNED")
 
     def test_multiple_active_packages_fail(self):
-        self.mutate("governance/work-packages/index.json", lambda x: x[2].update(
-            status="ACTIVE", approval="USER_AUTHORIZED_DRAFTS",
-            approval_ref="governance/decisions/authorization.md",
-        ))
+        # No package is active after WP-002 closure, so the fixture activates two.
+        def change(x):
+            for i in (2, 3):
+                x[i].update(status="ACTIVE", approval="USER_AUTHORIZED_DRAFTS",
+                            approval_ref="governance/decisions/authorization.md")
+        self.mutate("governance/work-packages/index.json", change)
         self.assert_problem("More than one active")
 
     def test_dependency_cycle_fails(self):

@@ -1,0 +1,4 @@
+briefs=0
+wptests=0
+gate_clean=1
+verify=1
