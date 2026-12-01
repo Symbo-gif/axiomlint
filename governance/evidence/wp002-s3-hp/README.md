@@ -23,6 +23,7 @@ directory was deleted after each run was retrieved.
 | `wp002-s3-dev2-ec8af24` | `ec8af24` (part B) | dev | briefs 0, WP-002 tests 0 (165), gate 0 (443 tests, tests step 134.8 s), exclusive, no overlap |
 | `wp002-s3-clean1-b28b2f2` | `b28b2f2` (final S3 commit) | clean | briefs 0, WP-002 tests 0 (165), `--require-clean` gate 0 (ACCEPTANCE_CANDIDATE PASS, 443 tests, tests step 139.1 s, source tree `c38de446…`), `verify_local_run.py --check-current-source` 0 (`LOCAL_EVIDENCE=PASS; not independent approval`), exclusive, no overlap. Stored in the evidence commit after `b28b2f2`. |
 | `wp002-s3r2-dev1-5ba3e7d` | `5ba3e7d` (round 2 remediation) | dev | briefs 0, WP-002 tests 0 (196), gate 0 (474 tests, tests step 158.0 s), exclusive, no overlap |
+| `wp002-s3r2-clean1-71e1a73` | `71e1a73` (final S3 round-2 commit) | clean | briefs 0, WP-002 tests 0 (196), `--require-clean` gate 0 (ACCEPTANCE_CANDIDATE PASS, 474 tests, tests step 159.6 s, manifest `2d936666…`, source tree `e03836b5…`), `verify_local_run.py --check-current-source` 0 (`LOCAL_EVIDENCE=PASS; not independent approval`), exclusive, no overlap. Stored in the evidence commit after `71e1a73`. |
 
 ## Pre-fix reproduction runs
 
