@@ -1,0 +1,301 @@
+test_added_row_without_entry (test_wp_002_baseline.BaselineTests.test_added_row_without_entry) ... ok
+test_change_without_reason (test_wp_002_baseline.BaselineTests.test_change_without_reason) ... ok
+test_declared_evidence_removal_passes (test_wp_002_baseline.BaselineTests.test_declared_evidence_removal_passes) ... ok
+test_declared_removal_that_did_not_happen (test_wp_002_baseline.BaselineTests.test_declared_removal_that_did_not_happen) ... ok
+test_declared_retirement_passes_change_control (test_wp_002_baseline.BaselineTests.test_declared_retirement_passes_change_control) ... ok
+test_exactly_one_current_baseline (test_wp_002_baseline.BaselineTests.test_exactly_one_current_baseline) ... ok
+test_id_reuse_after_retirement (test_wp_002_baseline.BaselineTests.test_id_reuse_after_retirement) ... ok
+test_missing_decision_record (test_wp_002_baseline.BaselineTests.test_missing_decision_record) ... ok
+test_missing_prior_baseline (test_wp_002_baseline.BaselineTests.test_missing_prior_baseline) ... ok
+test_modified_entry_must_bind_digests (test_wp_002_baseline.BaselineTests.test_modified_entry_must_bind_digests) ... ok
+test_prior_baseline_is_retained_and_valid_under_its_own_schema (test_wp_002_baseline.BaselineTests.test_prior_baseline_is_retained_and_valid_under_its_own_schema) ... ok
+test_recorded_history_passes_change_control (test_wp_002_baseline.BaselineTests.test_recorded_history_passes_change_control) ... ok
+test_seed_rows_keep_every_prior_value (test_wp_002_baseline.BaselineTests.test_seed_rows_keep_every_prior_value) ... ok
+test_silent_drop (test_wp_002_baseline.BaselineTests.test_silent_drop) ... ok
+test_silent_title_change (test_wp_002_baseline.BaselineTests.test_silent_title_change) ... ok
+test_superseded_baseline_needs_decision_history (test_wp_002_baseline.BaselineTests.test_superseded_baseline_needs_decision_history) ... ok
+test_tampered_prior_baseline (test_wp_002_baseline.BaselineTests.test_tampered_prior_baseline) ... ok
+test_undeclared_evidence_removal (test_wp_002_baseline.BaselineTests.test_undeclared_evidence_removal) ... ok
+test_unrecorded_edit_changes_current_digest (test_wp_002_baseline.BaselineTests.test_unrecorded_edit_changes_current_digest) ... ok
+test_0_1_record_without_chain_still_validates (test_wp_002_dec011.ChainTests.test_0_1_record_without_chain_still_validates) ... ok
+test_broken_link_rejected (test_wp_002_dec011.ChainTests.test_broken_link_rejected) ... ok
+test_chain_must_end_at_entry_authority_and_bytes (test_wp_002_dec011.ChainTests.test_chain_must_end_at_entry_authority_and_bytes) ... ok
+test_chain_not_starting_at_snapshot_rejected (test_wp_002_dec011.ChainTests.test_chain_not_starting_at_snapshot_rejected) ... ok
+test_chain_rejected_by_0_1_schema (test_wp_002_dec011.ChainTests.test_chain_rejected_by_0_1_schema) ... ok
+test_cyclic_chain_rejected (test_wp_002_dec011.ChainTests.test_cyclic_chain_rejected) ... ok
+test_duplicate_authority_link_rejected (test_wp_002_dec011.ChainTests.test_duplicate_authority_link_rejected) ... ok
+test_duplicate_entries_rejected (test_wp_002_dec011.ChainTests.test_duplicate_entries_rejected) ... ok
+test_forged_first_link_rejected (test_wp_002_dec011.ChainTests.test_forged_first_link_rejected) ... ok
+test_forged_link_digest_rejected (test_wp_002_dec011.ChainTests.test_forged_link_digest_rejected) ... ok
+test_skipped_link_leaves_earlier_scope_row_unused (test_wp_002_dec011.ChainTests.test_skipped_link_leaves_earlier_scope_row_unused) ... ok
+test_unchained_entry_is_one_link_from_the_snapshot (test_wp_002_dec011.ChainTests.test_unchained_entry_is_one_link_from_the_snapshot) ... ok
+test_uncited_authority_is_still_enumerated (test_wp_002_dec011.ChainTests.test_uncited_authority_is_still_enumerated) ... ok
+test_unenumerated_path_in_scope_rejected (test_wp_002_dec011.ChainTests.test_unenumerated_path_in_scope_rejected) ... ok
+test_unsupported_version_fails_closed (test_wp_002_dec011.ChainTests.test_unsupported_version_fails_closed) ... ok
+test_valid_two_link_chain_passes (test_wp_002_dec011.ChainTests.test_valid_two_link_chain_passes) ... ok
+test_wrong_previous_authority_rejected (test_wp_002_dec011.ChainTests.test_wrong_previous_authority_rejected) ... ok
+test_0_5_manifest_validates_under_its_mapped_schema (test_wp_002_dec011.GovernanceSchemaMapTests.test_0_5_manifest_validates_under_its_mapped_schema) ... ok
+test_governance_py_differs_from_dec008_bytes_only_in_the_map (test_wp_002_dec011.GovernanceSchemaMapTests.test_governance_py_differs_from_dec008_bytes_only_in_the_map) ... ok
+test_map_entries (test_wp_002_dec011.GovernanceSchemaMapTests.test_map_entries) ... ok
+test_retained_0_2_0_3_0_4_manifests_validate_under_their_mapped_schema (test_wp_002_dec011.GovernanceSchemaMapTests.test_retained_0_2_0_3_0_4_manifests_validate_under_their_mapped_schema) ... ok
+test_unknown_version_is_not_mapped (test_wp_002_dec011.GovernanceSchemaMapTests.test_unknown_version_is_not_mapped) ... ok
+test_0_1_supersessions_schema_bytes_kept (test_wp_002_dec011.RealChainTests.test_0_1_supersessions_schema_bytes_kept) ... ok
+test_dec008_record_is_not_rewritten (test_wp_002_dec011.RealChainTests.test_dec008_record_is_not_rewritten) ... ok
+test_three_dec011_files_chain_from_dec008 (test_wp_002_dec011.RealChainTests.test_three_dec011_files_chain_from_dec008) ... FAIL
+test_0_4_shaped_rows_do_not_pass_as_0_5 (test_wp_002_dec011.TimeoutNegativeTests.test_0_4_shaped_rows_do_not_pass_as_0_5) ... ok
+test_fixture_passes (test_wp_002_dec011.TimeoutNegativeTests.test_fixture_passes) ... ok
+test_inflated_timeout_rejected (test_wp_002_dec011.TimeoutNegativeTests.test_inflated_timeout_rejected) ... ok
+test_lower_recorded_timeout_still_verifies (test_wp_002_dec011.TimeoutNegativeTests.test_lower_recorded_timeout_still_verifies) ... ok
+test_missing_timeout_fails_schema (test_wp_002_dec011.TimeoutNegativeTests.test_missing_timeout_fails_schema) ... ok
+test_wall_time_beyond_timeout_rejected (test_wp_002_dec011.TimeoutNegativeTests.test_wall_time_beyond_timeout_rejected) ... ok
+tests_row (test_wp_002_dec011.TimeoutNegativeTests.tests_row) ... ok
+test_0_4_schema_bytes_are_kept_exactly (test_wp_002_dec011.TimeoutPositiveTests.test_0_4_schema_bytes_are_kept_exactly) ... ok
+test_current_schema_is_0_5_and_requires_timeout (test_wp_002_dec011.TimeoutPositiveTests.test_current_schema_is_0_5_and_requires_timeout) ... ok
+test_invoke_records_the_timeout_it_used (test_wp_002_dec011.TimeoutPositiveTests.test_invoke_records_the_timeout_it_used) ... ok
+test_retained_0_4_pass_runs_still_verify (test_wp_002_dec011.TimeoutPositiveTests.test_retained_0_4_pass_runs_still_verify) ... ok
+test_tests_command_has_600_s_and_others_keep_120_s (test_wp_002_dec011.TimeoutPositiveTests.test_tests_command_has_600_s_and_others_keep_120_s) ... ok
+test_duplicate_key_approved_json_evidence_fails (test_wp_002_s3_chain.FailClosedAuthorityTests.test_duplicate_key_approved_json_evidence_fails) ... ok
+test_other_approved_json_evidence_is_not_an_authority (test_wp_002_s3_chain.FailClosedAuthorityTests.test_other_approved_json_evidence_is_not_an_authority) ... ok
+test_schema_invalid_record_with_superseded_files_fails (test_wp_002_s3_chain.FailClosedAuthorityTests.test_schema_invalid_record_with_superseded_files_fails) ... ok
+test_unparseable_approved_json_evidence_fails (test_wp_002_s3_chain.FailClosedAuthorityTests.test_unparseable_approved_json_evidence_fails) ... ok
+test_dec008_digest_is_the_first_chain_link (test_wp_002_s3_chain.GovernancePyNarrownessTests.test_dec008_digest_is_the_first_chain_link) ... ok
+test_detects_a_second_change (test_wp_002_s3_chain.GovernancePyNarrownessTests.test_detects_a_second_change) ... ok
+test_only_the_approved_map_line_differs_from_dec008_bytes (test_wp_002_s3_chain.GovernancePyNarrownessTests.test_only_the_approved_map_line_differs_from_dec008_bytes) ... ok
+test_widening_dec008_in_place_is_detected (test_wp_002_s3_chain.RepositoryC03Tests.test_widening_dec008_in_place_is_detected) ... FAIL
+test_0_3_schema_keeps_0_2_bytes_as_history (test_wp_002_s3_chain.RollbackTests.test_0_3_schema_keeps_0_2_bytes_as_history) ... ok
+test_restore_of_s1_without_the_flag_is_a_stale_entry (test_wp_002_s3_chain.RollbackTests.test_restore_of_s1_without_the_flag_is_a_stale_entry) ... ok
+test_restore_without_the_flag_is_still_a_cycle (test_wp_002_s3_chain.RollbackTests.test_restore_without_the_flag_is_still_a_cycle) ... ok
+test_rollback_flag_as_a_no_op_fails (test_wp_002_s3_chain.RollbackTests.test_rollback_flag_as_a_no_op_fails) ... ok
+test_rollback_flag_on_a_new_digest_fails (test_wp_002_s3_chain.RollbackTests.test_rollback_flag_on_a_new_digest_fails) ... ok
+test_rollback_link_is_rejected_by_the_0_2_schema (test_wp_002_s3_chain.RollbackTests.test_rollback_link_is_rejected_by_the_0_2_schema) ... ok
+test_rollback_needs_its_own_authority (test_wp_002_s3_chain.RollbackTests.test_rollback_needs_its_own_authority) ... ok
+test_rollback_to_an_intermediate_digest_passes (test_wp_002_s3_chain.RollbackTests.test_rollback_to_an_intermediate_digest_passes) ... ok
+test_rollback_to_the_s1_bytes_keeps_the_entry_for_an_unchanged_file (test_wp_002_s3_chain.RollbackTests.test_rollback_to_the_s1_bytes_keeps_the_entry_for_an_unchanged_file) ... ok
+test_duplicate_seal_row_fails (test_wp_002_s3_chain.SealTests.test_duplicate_seal_row_fails) ... ok
+test_in_place_widening_of_an_authority_fails_on_the_seal (test_wp_002_s3_chain.SealTests.test_in_place_widening_of_an_authority_fails_on_the_seal) ... ok
+test_malformed_seal_fails_closed (test_wp_002_s3_chain.SealTests.test_malformed_seal_fails_closed) ... ok
+test_missing_seal_fails_closed (test_wp_002_s3_chain.SealTests.test_missing_seal_fails_closed) ... ok
+test_seal_mismatch_is_reported_alongside_other_errors (test_wp_002_s3_chain.SealTests.test_seal_mismatch_is_reported_alongside_other_errors) ... ok
+test_seal_naming_a_non_authority_fails (test_wp_002_s3_chain.SealTests.test_seal_naming_a_non_authority_fails) ... ok
+test_sealed_fixture_passes (test_wp_002_s3_chain.SealTests.test_sealed_fixture_passes) ... ok
+test_unsealed_authority_fails (test_wp_002_s3_chain.SealTests.test_unsealed_authority_fails) ... ok
+test_func_006_is_open_ended (test_wp_002_s3_clauses.AbstentionRegistryTests.test_func_006_is_open_ended) ... ok
+test_s2_reviewed_draft_is_retained (test_wp_002_s3_clauses.AbstentionRegistryTests.test_s2_reviewed_draft_is_retained) ... ok
+test_carried_clause_in_non_normative_section (test_wp_002_s3_clauses.ClauseNegativeTests.test_carried_clause_in_non_normative_section) ... ok
+test_clause_names_row_that_does_not_cite_its_heading (test_wp_002_s3_clauses.ClauseNegativeTests.test_clause_names_row_that_does_not_cite_its_heading) ... ok
+test_dropped_inventory_row (test_wp_002_s3_clauses.ClauseNegativeTests.test_dropped_inventory_row) ... ok
+test_dropped_only_row_for_a_clause (test_wp_002_s3_clauses.ClauseNegativeTests.test_dropped_only_row_for_a_clause)
+Dropping REQ-ROLLBACK-012 (with consistent reverse links) leaves its clause uncarried. ... ok
+test_mandatory_requirement_without_clause (test_wp_002_s3_clauses.ClauseNegativeTests.test_mandatory_requirement_without_clause) ... ok
+test_missing_inventory_is_malformed (test_wp_002_s3_clauses.ClauseNegativeTests.test_missing_inventory_is_malformed) ... ok
+test_modified_clause_text (test_wp_002_s3_clauses.ClauseNegativeTests.test_modified_clause_text) ... ok
+test_non_normative_clause_needs_reason (test_wp_002_s3_clauses.ClauseNegativeTests.test_non_normative_clause_needs_reason) ... ok
+test_not_carried_needs_existing_decision (test_wp_002_s3_clauses.ClauseNegativeTests.test_not_carried_needs_existing_decision) ... ok
+test_plan_clause_added_to_plan (test_wp_002_s3_clauses.ClauseNegativeTests.test_plan_clause_added_to_plan) ... ok
+test_requirement_listed_twice (test_wp_002_s3_clauses.ClauseNegativeTests.test_requirement_listed_twice) ... ok
+test_wrong_algorithm_or_plan_identity (test_wp_002_s3_clauses.ClauseNegativeTests.test_wrong_algorithm_or_plan_identity) ... ok
+test_list_items_table_rows_fences_and_sentences (test_wp_002_s3_clauses.ExtractorTests.test_list_items_table_rows_fences_and_sentences) ... ok
+test_repository_inventory_lists_every_plan_clause_in_order (test_wp_002_s3_clauses.ExtractorTests.test_repository_inventory_lists_every_plan_clause_in_order) ... ok
+test_altered_declaration_clause_is_detected (test_wp_002_s3_clauses.RepositoryClauseTests.test_altered_declaration_clause_is_detected) ... ok
+test_declarations_reproduce_their_plan_section_verbatim (test_wp_002_s3_clauses.RepositoryClauseTests.test_declarations_reproduce_their_plan_section_verbatim)
+REQ-GOV-017: every clause of a WP-NNN plan section appears in WP-NNN.md. ... ok
+test_every_mandatory_requirement_carries_a_clause (test_wp_002_s3_clauses.RepositoryClauseTests.test_every_mandatory_requirement_carries_a_clause) ... ok
+test_repository_has_no_clause_errors (test_wp_002_s3_clauses.RepositoryClauseTests.test_repository_has_no_clause_errors) ... ok
+test_acceptance_field_is_scanned (test_wp_002_s3_clauses.VagueWordTests.test_acceptance_field_is_scanned) ... ok
+test_s2_examples_and_inflections_are_listed (test_wp_002_s3_clauses.VagueWordTests.test_s2_examples_and_inflections_are_listed) ... ok
+test_s2_rows_now_need_a_decision (test_wp_002_s3_clauses.VagueWordTests.test_s2_rows_now_need_a_decision) ... ok
+test_verification_field_is_scanned (test_wp_002_s3_clauses.VagueWordTests.test_verification_field_is_scanned) ... ok
+test_whole_words_and_defined_phrases (test_wp_002_s3_clauses.VagueWordTests.test_whole_words_and_defined_phrases) ... ok
+test_breach_fails_the_gate_with_a_marker (test_wp_002_s3_gate.GateEnforcementTests.test_breach_fails_the_gate_with_a_marker) ... ok
+test_no_breach_passes_the_gate (test_wp_002_s3_gate.GateEnforcementTests.test_no_breach_passes_the_gate) ... ok
+test_299_s_and_exactly_300_s_do_not_breach (test_wp_002_s3_gate.StopRuleFunctionTests.test_299_s_and_exactly_300_s_do_not_breach) ... ok
+test_301_s_breaches (test_wp_002_s3_gate.StopRuleFunctionTests.test_301_s_breaches) ... ok
+test_other_commands_have_no_stop_rule (test_wp_002_s3_gate.StopRuleFunctionTests.test_other_commands_have_no_stop_rule) ... ok
+test_rule_is_300_s_for_tests_only (test_wp_002_s3_gate.StopRuleFunctionTests.test_rule_is_300_s_for_tests_only) ... ok
+test_current_constants_are_within_the_maximum (test_wp_002_s3_gate.VerifierTests.test_current_constants_are_within_the_maximum) ... ok
+test_fixture_passes (test_wp_002_s3_gate.VerifierTests.test_fixture_passes) ... ok
+test_manifest_with_299_s_tests_step_passes (test_wp_002_s3_gate.VerifierTests.test_manifest_with_299_s_tests_step_passes) ... ok
+test_manifest_with_450_s_tests_step_fails (test_wp_002_s3_gate.VerifierTests.test_manifest_with_450_s_tests_step_fails) ... ok
+test_maximum_does_not_follow_the_current_constant (test_wp_002_s3_gate.VerifierTests.test_maximum_does_not_follow_the_current_constant) ... ok
+test_recorded_timeout_is_the_bound_for_wall_time (test_wp_002_s3_gate.VerifierTests.test_recorded_timeout_is_the_bound_for_wall_time) ... ok
+test_retained_0_5_runs_still_verify (test_wp_002_s3_gate.VerifierTests.test_retained_0_5_runs_still_verify) ... ok
+test_timeout_above_the_version_maximum_fails (test_wp_002_s3_gate.VerifierTests.test_timeout_above_the_version_maximum_fails) ... ok
+test_verifier_no_longer_reads_the_gate_constant (test_wp_002_s3_gate.VerifierTests.test_verifier_no_longer_reads_the_gate_constant) ... ok
+tests_row (test_wp_002_s3_gate.VerifierTests.tests_row) ... ok
+test_history_check_sees_modifications (test_wp_002_s3_oracle.GitHistoryTests.test_history_check_sees_modifications) ... ok
+test_records_and_seal_have_a_single_adding_commit (test_wp_002_s3_oracle.GitHistoryTests.test_records_and_seal_have_a_single_adding_commit) ... FAIL
+test_a_changed_digest_is_detected (test_wp_002_s3_oracle.PinnedDigestTests.test_a_changed_digest_is_detected) ... ERROR
+test_authority_records_match_known_good_digests (test_wp_002_s3_oracle.PinnedDigestTests.test_authority_records_match_known_good_digests) ... ERROR
+test_chained_files_match_known_good_digests (test_wp_002_s3_oracle.PinnedDigestTests.test_chained_files_match_known_good_digests) ... FAIL
+test_each_chain_ends_at_the_pinned_digest (test_wp_002_s3_oracle.PinnedDigestTests.test_each_chain_ends_at_the_pinned_digest) ... FAIL
+test_seal_lists_exactly_the_pinned_records_at_their_digests (test_wp_002_s3_oracle.PinnedDigestTests.test_seal_lists_exactly_the_pinned_records_at_their_digests) ... ERROR
+test_seal_matches_known_good_digest (test_wp_002_s3_oracle.PinnedDigestTests.test_seal_matches_known_good_digest) ... ERROR
+test_governance_check_reports_traceability_without_approval (test_wp_002_traceability.CliTests.test_governance_check_reports_traceability_without_approval) ... ok
+test_all_resolutions_give_pass (test_wp_002_traceability.InconclusiveTests.test_all_resolutions_give_pass) ... ok
+test_awaiting_decision_cannot_be_implemented (test_wp_002_traceability.InconclusiveTests.test_awaiting_decision_cannot_be_implemented) ... ok
+test_one_resolution_leaves_the_rest_open (test_wp_002_traceability.InconclusiveTests.test_one_resolution_leaves_the_rest_open) ... ok
+test_required_decision_without_entry_fails (test_wp_002_traceability.InconclusiveTests.test_required_decision_without_entry_fails) ... ok
+test_vague_requirement_with_open_entry_is_inconclusive_not_pass (test_wp_002_traceability.InconclusiveTests.test_vague_requirement_with_open_entry_is_inconclusive_not_pass) ... ok
+test_ambiguity_not_described_in_review (test_wp_002_traceability.NegativeTests.test_ambiguity_not_described_in_review) ... ok
+test_changed_plan_bytes (test_wp_002_traceability.NegativeTests.test_changed_plan_bytes) ... ok
+test_deleted_evidence_file (test_wp_002_traceability.NegativeTests.test_deleted_evidence_file) ... ok
+test_duplicate_ambiguity_id (test_wp_002_traceability.NegativeTests.test_duplicate_ambiguity_id) ... ok
+test_duplicate_json_key_is_malformed (test_wp_002_traceability.NegativeTests.test_duplicate_json_key_is_malformed) ... ok
+test_duplicate_requirement_id (test_wp_002_traceability.NegativeTests.test_duplicate_requirement_id) ... ok
+test_evidence_index_mismatch (test_wp_002_traceability.NegativeTests.test_evidence_index_mismatch) ... ok
+test_governing_list_must_match_index (test_wp_002_traceability.NegativeTests.test_governing_list_must_match_index) ... ok
+test_implemented_requirement_without_evidence_is_orphan (test_wp_002_traceability.NegativeTests.test_implemented_requirement_without_evidence_is_orphan) ... ok
+test_indexed_evidence_nobody_cites (test_wp_002_traceability.NegativeTests.test_indexed_evidence_nobody_cites) ... ok
+test_mandatory_requirement_without_source_is_orphan (test_wp_002_traceability.NegativeTests.test_mandatory_requirement_without_source_is_orphan) ... ok
+test_missing_plan_section_row (test_wp_002_traceability.NegativeTests.test_missing_plan_section_row) ... ok
+test_missing_traceability_file_is_malformed (test_wp_002_traceability.NegativeTests.test_missing_traceability_file_is_malformed) ... ok
+test_non_normative_row_needs_reason (test_wp_002_traceability.NegativeTests.test_non_normative_row_needs_reason) ... ok
+test_nonexistent_package (test_wp_002_traceability.NegativeTests.test_nonexistent_package) ... ok
+test_open_ambiguity_with_resolution (test_wp_002_traceability.NegativeTests.test_open_ambiguity_with_resolution) ... ok
+test_package_row_missing_owned_requirement (test_wp_002_traceability.NegativeTests.test_package_row_missing_owned_requirement) ... ok
+test_placeholder_owner (test_wp_002_traceability.NegativeTests.test_placeholder_owner) ... ok
+test_resolved_ambiguity_needs_existing_decision_record (test_wp_002_traceability.NegativeTests.test_resolved_ambiguity_needs_existing_decision_record) ... ok
+test_review_mentions_unknown_ambiguity (test_wp_002_traceability.NegativeTests.test_review_mentions_unknown_ambiguity) ... ok
+test_row_missing_schema_field_is_malformed (test_wp_002_traceability.NegativeTests.test_row_missing_schema_field_is_malformed) ... ok
+test_section_missing_reverse_link (test_wp_002_traceability.NegativeTests.test_section_missing_reverse_link) ... ok
+test_unknown_cited_heading (test_wp_002_traceability.NegativeTests.test_unknown_cited_heading) ... ok
+test_unsafe_evidence_path (test_wp_002_traceability.NegativeTests.test_unsafe_evidence_path) ... ok
+test_untestable_wording_without_ambiguity_entry (test_wp_002_traceability.NegativeTests.test_untestable_wording_without_ambiguity_entry) ... ok
+test_every_package_owns_a_requirement (test_wp_002_traceability.RepositoryBaselineTests.test_every_package_owns_a_requirement) ... ok
+test_every_plan_heading_has_a_row (test_wp_002_traceability.RepositoryBaselineTests.test_every_plan_heading_has_a_row) ... ok
+test_repository_has_no_errors_and_open_decisions_make_it_inconclusive (test_wp_002_traceability.RepositoryBaselineTests.test_repository_has_no_errors_and_open_decisions_make_it_inconclusive) ... ok
+test_vague_matching_is_whole_word (test_wp_002_traceability.RepositoryBaselineTests.test_vague_matching_is_whole_word) ... ok
+
+======================================================================
+ERROR: test_a_changed_digest_is_detected (test_wp_002_s3_oracle.PinnedDigestTests.test_a_changed_digest_is_detected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\there\AppData\Local\Temp\axiomlint-runs\wp002-s3-dev1-29259aa\scratch\ax\tests\test_wp_002_s3_oracle.py", line 85, in test_a_changed_digest_is_detected
+    data = bytearray((ROOT / SEAL).read_bytes())
+                     ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\pathlib\__init__.py", line 782, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\pathlib\__init__.py", line 776, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\there\\AppData\\Local\\Temp\\axiomlint-runs\\wp002-s3-dev1-29259aa\\scratch\\ax\\governance\\execution\\WP-001\\S1\\authority-seal.json'
+
+======================================================================
+ERROR: test_authority_records_match_known_good_digests (test_wp_002_s3_oracle.PinnedDigestTests.test_authority_records_match_known_good_digests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\there\AppData\Local\Temp\axiomlint-runs\wp002-s3-dev1-29259aa\scratch\ax\tests\test_wp_002_s3_oracle.py", line 62, in test_authority_records_match_known_good_digests
+    self.assertEqual(digest(path), expected, path)
+                     ~~~~~~^^^^^^
+  File "C:\Users\there\AppData\Local\Temp\axiomlint-runs\wp002-s3-dev1-29259aa\scratch\ax\tests\test_wp_002_s3_oracle.py", line 48, in digest
+    return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+                          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\pathlib\__init__.py", line 782, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\pathlib\__init__.py", line 776, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\there\\AppData\\Local\\Temp\\axiomlint-runs\\wp002-s3-dev1-29259aa\\scratch\\ax\\governance\\decisions\\DEC-013-authority-seal-and-rollback.json'
+
+======================================================================
+ERROR: test_seal_lists_exactly_the_pinned_records_at_their_digests (test_wp_002_s3_oracle.PinnedDigestTests.test_seal_lists_exactly_the_pinned_records_at_their_digests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\there\AppData\Local\Temp\axiomlint-runs\wp002-s3-dev1-29259aa\scratch\ax\tests\test_wp_002_s3_oracle.py", line 68, in test_seal_lists_exactly_the_pinned_records_at_their_digests
+    seal = json.loads((ROOT / SEAL).read_text(encoding="utf-8"))
+                      ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\pathlib\__init__.py", line 792, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\pathlib\__init__.py", line 776, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\there\\AppData\\Local\\Temp\\axiomlint-runs\\wp002-s3-dev1-29259aa\\scratch\\ax\\governance\\execution\\WP-001\\S1\\authority-seal.json'
+
+======================================================================
+ERROR: test_seal_matches_known_good_digest (test_wp_002_s3_oracle.PinnedDigestTests.test_seal_matches_known_good_digest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\there\AppData\Local\Temp\axiomlint-runs\wp002-s3-dev1-29259aa\scratch\ax\tests\test_wp_002_s3_oracle.py", line 65, in test_seal_matches_known_good_digest
+    self.assertEqual(digest(SEAL), SEAL_SHA256)
+                     ~~~~~~^^^^^^
+  File "C:\Users\there\AppData\Local\Temp\axiomlint-runs\wp002-s3-dev1-29259aa\scratch\ax\tests\test_wp_002_s3_oracle.py", line 48, in digest
+    return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+                          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\pathlib\__init__.py", line 782, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\pathlib\__init__.py", line 776, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\there\\AppData\\Local\\Temp\\axiomlint-runs\\wp002-s3-dev1-29259aa\\scratch\\ax\\governance\\execution\\WP-001\\S1\\authority-seal.json'
+
+======================================================================
+FAIL: test_three_dec011_files_chain_from_dec008 (test_wp_002_dec011.RealChainTests.test_three_dec011_files_chain_from_dec008)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\there\AppData\Local\Temp\axiomlint-runs\wp002-s3-dev1-29259aa\scratch\ax\tests\test_wp_002_dec011.py", line 360, in test_three_dec011_files_chain_from_dec008
+    self.assertEqual(record["schema_version"], "0.3")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0.2' != '0.3'
+- 0.2
+?   ^
++ 0.3
+?   ^
+
+
+======================================================================
+FAIL: test_widening_dec008_in_place_is_detected (test_wp_002_s3_chain.RepositoryC03Tests.test_widening_dec008_in_place_is_detected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\there\AppData\Local\Temp\axiomlint-runs\wp002-s3-dev1-29259aa\scratch\ax\tests\test_wp_002_s3_chain.py", line 276, in test_widening_dec008_in_place_is_detected
+    self.assertIn(f"S1 authority record bytes differ from the seal (rewritten in place): {DEC008}",
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  check(root))
+                  ^^^^^^^^^^^^
+AssertionError: 'S1 authority record bytes differ from the seal (rewritten in place): governance/decisions/DEC-008-amd003-control-changes.json' not found in ['DEC-013: missing reference governance/decisions/DEC-013-authority-seal-and-rollback.json', 'DEC-013: missing reference governance/execution/WP-001/S1/authority-seal.json', 'FIND-WP002-S2-002: missing reference governance/execution/WP-001/S1/authority-seal.json', 'Stale S1 supersession entry, current bytes differ: tools/check_wp001_delivery.py', 'S1 supersession authority invalid: governance/decisions/DEC-013-authority-seal-and-rollback.json: unreadable approved evidence: Missing authority file: governance/decisions/DEC-013-authority-seal-and-rollback.json', 'S1 supersession authority invalid: governance/execution/WP-001/S1/authority-seal.json: unreadable approved evidence: Missing authority file: governance/execution/WP-001/S1/authority-seal.json', 'Authorizing record scope has no matching supersession: tools/check_wp001_delivery.py', 'Authorizing record scope has no matching supersession: tools/check_wp001_delivery.py', 'S1 authority seal invalid or missing: Missing authority file: governance/execution/WP-001/S1/authority-seal.json']
+
+======================================================================
+FAIL: test_records_and_seal_have_a_single_adding_commit (test_wp_002_s3_oracle.GitHistoryTests.test_records_and_seal_have_a_single_adding_commit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\there\AppData\Local\Temp\axiomlint-runs\wp002-s3-dev1-29259aa\scratch\ax\tests\test_wp_002_s3_oracle.py", line 99, in test_records_and_seal_have_a_single_adding_commit
+    self.assertEqual(len(commits), 1, f"{path} was changed after it was first added: {commits}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : governance/decisions/DEC-013-authority-seal-and-rollback.json was changed after it was first added: []
+
+======================================================================
+FAIL: test_chained_files_match_known_good_digests (test_wp_002_s3_oracle.PinnedDigestTests.test_chained_files_match_known_good_digests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\there\AppData\Local\Temp\axiomlint-runs\wp002-s3-dev1-29259aa\scratch\ax\tests\test_wp_002_s3_oracle.py", line 58, in test_chained_files_match_known_good_digests
+    self.assertEqual(digest(path), expected, path)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'e417632d9b0f420c10d3af7228f07f135df0577eda2792a482e655f9c011a7ae' != '@@CHECKER_SHA256@@'
+- e417632d9b0f420c10d3af7228f07f135df0577eda2792a482e655f9c011a7ae
++ @@CHECKER_SHA256@@
+ : tools/check_wp001_delivery.py
+
+======================================================================
+FAIL: test_each_chain_ends_at_the_pinned_digest (test_wp_002_s3_oracle.PinnedDigestTests.test_each_chain_ends_at_the_pinned_digest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\there\AppData\Local\Temp\axiomlint-runs\wp002-s3-dev1-29259aa\scratch\ax\tests\test_wp_002_s3_oracle.py", line 78, in test_each_chain_ends_at_the_pinned_digest
+    self.assertEqual((entry["current_sha256"], entry["chain"][-1]["new_sha256"]), (expected, expected), path)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('82da82a70f8c8a4b967fbead38d577131f7a6a9ff[88 chars]a43') != ('@@CHECKER_SHA256@@', '@@CHECKER_SHA256@@')
+
+First differing element 0:
+'82da82a70f8c8a4b967fbead38d577131f7a6a9ff9a4585430f94aa2bab48a43'
+'@@CHECKER_SHA256@@'
+
++ ('@@CHECKER_SHA256@@', '@@CHECKER_SHA256@@')
+- ('82da82a70f8c8a4b967fbead38d577131f7a6a9ff9a4585430f94aa2bab48a43',
+-  '82da82a70f8c8a4b967fbead38d577131f7a6a9ff9a4585430f94aa2bab48a43') : tools/check_wp001_delivery.py
+
+----------------------------------------------------------------------
+Ran 165 tests in 12.614s
+
+FAILED (failures=5, errors=4)

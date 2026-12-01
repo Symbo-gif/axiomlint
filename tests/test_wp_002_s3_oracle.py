@@ -31,7 +31,7 @@ SEAL = "governance/execution/WP-001/S1/authority-seal.json"
 CHAINED = {
     "src/axiomlint/governance.py": "99e47d0874985a27df5929e460e36c5d945354d3c7632b31abb159d07e2a5508",
     "tests/test_wp_001_delivery.py": "8addba0c2e81ebe40a4fc2f90a435f3370b7cce1a073ab5eae30a28d81d4ddac",
-    "tools/check_wp001_delivery.py": "@@CHECKER_SHA256@@",
+    "tools/check_wp001_delivery.py": "e417632d9b0f420c10d3af7228f07f135df0577eda2792a482e655f9c011a7ae",
 }
 # Known-good digests of every supersession authority record and the seal.
 AUTHORITY_RECORDS = {
@@ -39,9 +39,9 @@ AUTHORITY_RECORDS = {
         "dbf98f72fcf5e34b24c76784d6e80fba0d5acdaf8a8be2a386ebdaeb5468b5ec",
     "governance/decisions/DEC-011-timeout-and-supersession-chain.json":
         "fce03c939da8c1cd9bbe94db838854053e208555923064148b19341f77c29977",
-    "governance/decisions/DEC-013-authority-seal-and-rollback.json": "@@DEC013_SHA256@@",
+    "governance/decisions/DEC-013-authority-seal-and-rollback.json": "a93419dfeec83e5baa4d79c19962a6e998e6b73bbd4a8d9b85ea88a91009f11f",
 }
-SEAL_SHA256 = "@@SEAL_SHA256@@"
+SEAL_SHA256 = "ba488ae880e46d6d474ebf92568b2628a0b268d2d1b48b1f260adfb8811141a9"
 
 
 def digest(path: str) -> str:

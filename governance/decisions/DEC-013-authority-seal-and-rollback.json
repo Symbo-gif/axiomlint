@@ -1,0 +1,29 @@
+{
+ "schema_version": "0.1",
+ "id": "DEC-013",
+ "decision": "APPROVED",
+ "decision_mode": "DELEGATED_DECISION_UNDER_AMD-002",
+ "decided_by": "/root orchestrator context of conversation 65871d7d-a719-4d05-90b4-eec92002e7cc (disclosed delegate; separate from the WP-002 S3 author context and the WP-002 S2 auditor context)",
+ "recorded_by": "Computer assistant, WP-002 S3 author context (transcription only)",
+ "delegation_basis": "governance/decisions/delegated-authority.json",
+ "conversation": "https://www.perplexity.ai/computer/tasks/65871d7d-a719-4d05-90b4-eec92002e7cc",
+ "decision_text": "DEC-013 (full text in governance/decisions/DEC-013-authority-seal-and-rollback.md): third post-closure supersession link, appended after DEC-011, of exactly one WP-001 S1 file, tools/check_wp001_delivery.py (previous digest 82da82a70f8c8a4b967fbead38d577131f7a6a9ff9a4585430f94aa2bab48a43, new digest e417632d9b0f420c10d3af7228f07f135df0577eda2792a482e655f9c011a7ae). It seals each supersession authority record's bytes at first use in governance/execution/WP-001/S1/authority-seal.json, fails closed on unreadable or schema-invalid approved authority evidence that has superseded_files, and allows rollback:true links (supersessions schema 0.3; 0.2 bytes kept) that restore an earlier digest. Conditions: (1) a seal mismatch is a hard error for the check, reported alongside the others, never a warning; (2) the seal file itself is covered by the FIND-WP002-S2-005 git-history oracle so rewriting a record and its seal together is still detected. The seal is first-use-bound by the author context (flagged for S3 delta review). DEC-008 and DEC-011 are not rewritten. Not approved: any other frozen file, src/axiomlint/governance.py, tests/test_wp_001_delivery.py, any S2, S4, readiness, closure, G0 or standards-compliance claim.",
+ "basis_review": {
+  "path": "governance/audits/WP-002/S2-report.md",
+  "commit": "522a9692cade171c4878d61673784d5712ffb9af"
+ },
+ "superseded_files": [
+  {
+   "path": "tools/check_wp001_delivery.py",
+   "s1_sha256": "ae945fe61ad80724379fa101c97500d27cb8ddaea2aad70a0fd99411dfe0f198",
+   "current_sha256": "e417632d9b0f420c10d3af7228f07f135df0577eda2792a482e655f9c011a7ae"
+  }
+ ],
+ "not_approved": [
+  "Any other WP-001 S1 snapshot file",
+  "Any change to src/axiomlint/governance.py or tests/test_wp_001_delivery.py",
+  "Rewriting DEC-008 or DEC-011",
+  "Any S2, S4, readiness, closure, G0 or standards-compliance claim"
+ ],
+ "signature_claim": "NO_ELECTRONIC_SIGNATURE_ASSERTED"
+}

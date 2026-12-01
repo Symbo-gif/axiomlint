@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.2",
+  "schema_version": "0.3",
   "kind": "WP001_S1_POST_CLOSURE_SUPERSESSIONS",
   "snapshot": "governance/execution/WP-001/S1/artifacts.json",
   "entries": [
@@ -98,10 +98,10 @@
       "path": "tools/check_wp001_delivery.py",
       "s1_sha256": "ae945fe61ad80724379fa101c97500d27cb8ddaea2aad70a0fd99411dfe0f198",
       "s1_bytes": 5635,
-      "current_sha256": "82da82a70f8c8a4b967fbead38d577131f7a6a9ff9a4585430f94aa2bab48a43",
-      "current_bytes": 14269,
-      "authority": "governance/decisions/DEC-011-timeout-and-supersession-chain.json",
-      "reason": "DEC-011 addendum 2: append-only supersession chains (schema 0.2) and enumeration of every approved supersession authority",
+      "current_sha256": "e417632d9b0f420c10d3af7228f07f135df0577eda2792a482e655f9c011a7ae",
+      "current_bytes": 17616,
+      "authority": "governance/decisions/DEC-013-authority-seal-and-rollback.json",
+      "reason": "DEC-013: authority-record seal, fail-closed authority loading and rollback links (supersessions schema 0.3)",
       "chain": [
         {
           "authority": "governance/decisions/DEC-008-amd003-control-changes.json",
@@ -114,6 +114,12 @@
           "previous_authority": "governance/decisions/DEC-008-amd003-control-changes.json",
           "previous_sha256": "7224dcdb811934f2de0a2af57dfeb672b40352bd4db4b123ddce743289aa0bd5",
           "new_sha256": "82da82a70f8c8a4b967fbead38d577131f7a6a9ff9a4585430f94aa2bab48a43"
+        },
+        {
+          "authority": "governance/decisions/DEC-013-authority-seal-and-rollback.json",
+          "previous_authority": "governance/decisions/DEC-011-timeout-and-supersession-chain.json",
+          "previous_sha256": "82da82a70f8c8a4b967fbead38d577131f7a6a9ff9a4585430f94aa2bab48a43",
+          "new_sha256": "e417632d9b0f420c10d3af7228f07f135df0577eda2792a482e655f9c011a7ae"
         }
       ]
     }
