@@ -41,6 +41,7 @@ deleted afterwards.
 |---|---|---|---|---|
 | `wp002-s1-entry-5b82057` | `5b82057` | dev | briefs PASS; WP-002 targeted suite BLOCKED (exit 1, no `test_wp_002_*.py`); gate PASS, 255 tests | Pre-change entry baseline; the BLOCKED targeted suite is the expected entry state |
 | `wp002-s1-dev1-8076a6e` | `8076a6e` | dev | briefs PASS; WP-002 targeted suite PASS (54 discovered, 54 executed, 0 skipped, 3.4 s); gate FAIL: governance, hygiene, syntax PASS; tests FAIL, 309 executed, 6 failures, step 110.212 s | Failed run, retained. The test step went over the 110 s stop limit (APR-006 ruling 5), so work stopped for a ruling. The 6 failures are all in `tests/test_governance.py` (`test_open_d2_*`). Those tests change `rows[-1]` of `deviations.json` and expect it to be a D2 deviation; the appended DEV-004 is D3, so the mutation no longer triggers the expected block |
+| `wp002-s1-dev2-27dfdfe` | `27dfdfe` (rebased on 9b6f0a9, DEC-010 fixes) | dev | briefs PASS; WP-002 targeted suite PASS (54 executed, 0 skipped, 3.6 s); gate FAIL: governance, hygiene, syntax PASS; tests TIMEOUT exit 124 at 120.023 s after 295 tests passed with 0 failures | Failed run, retained. Over the stop limit, so work stopped again for a ruling. The upstream author's HP gate run `20261201T040315Z-99b65405b312` (in `amd003-dde1686-1`, started 04:03:13Z, tests 108.3 s) ran at the same time as this one (started 04:03:25Z) |
 
 Entry baseline identities (from `runs/wp002-s1-entry-5b82057/gates/20261201T033932Z-31e6f9ce9f27/manifest.json`):
 source fingerprint `76de418c3047fbe1a556ab09739766ac66b7c639b2ca62cae2a63bacc805d2ba`
@@ -60,6 +61,22 @@ source fingerprint `f3d435ae285e6d147d606ac32c3eebfb32bb8b50faddbf5717793985d17c
 returned zip SHA-256 `19ad27ef9e5954bcdeeaf99cee46bee19aac2b15c9cfc64e7df6d2044f36c788`
 (the zip was compared and then removed; its unpacked contents are kept).
 The test step took 110.212 s (unittest reported 109.962 s), which is over the 110 s stop limit.
+
+## Host contention
+
+The HP host is shared with the AMD-003 author context. Its run manifests on this
+host (`%TEMP%\axiomlint-runs\amd003-*`) show start times that overlap every WP-002 S1 run:
+
+| WP-002 S1 run | Started (UTC) | Test step | Overlapping AMD-003 run | Started (UTC) | Its test step |
+|---|---|---|---|---|---|
+| `wp002-s1-entry-5b82057` | 03:39:31 | 100.7 s | `20261201T033803Z-19b9ea6e92e8` | 03:38:01 | 87.4 s |
+| `wp002-s1-dev1-8076a6e` | 03:57:04 | 110.2 s | `20261201T035735Z-6384c25230ca` | 03:57:33 | 107.7 s |
+| `wp002-s1-dev2-27dfdfe` | 04:03:25 | 120.0 s (timeout) | `20261201T040315Z-99b65405b312` | 04:03:13 | 108.3 s |
+
+The same AMD-003 suite took 75.6 to 76.1 s at 03:27 to 03:29Z, when no WP-002 run was active. The
+WP-002 S1 timings above are therefore not measurements on a quiet host. The
+AMD-003 values are read from that context's own manifests on the HP host and are
+not copied into this repository.
 
 ## Rebase onto 9b6f0a9
 
