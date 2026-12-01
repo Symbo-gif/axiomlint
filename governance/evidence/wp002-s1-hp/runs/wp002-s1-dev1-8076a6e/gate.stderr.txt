@@ -1,0 +1,393 @@
+test_amd003_is_bound_to_actual_principal_record (test_amd_003_authority.AmendmentAuthorityTests.test_amd003_is_bound_to_actual_principal_record) ... ok
+test_amendment_reusing_a_baseline_target_fails (test_amd_003_authority.AmendmentAuthorityTests.test_amendment_reusing_a_baseline_target_fails) ... ok
+test_approval_bound_to_other_amendment_fails (test_amd_003_authority.AmendmentAuthorityTests.test_approval_bound_to_other_amendment_fails) ... ok
+test_approval_naming_other_amendment_id_fails (test_amd_003_authority.AmendmentAuthorityTests.test_approval_naming_other_amendment_id_fails) ... ok
+test_apr001_targets_are_not_rewritten (test_amd_003_authority.AmendmentAuthorityTests.test_apr001_targets_are_not_rewritten) ... ok
+test_delegated_decision_mode_fails_schema (test_amd_003_authority.AmendmentAuthorityTests.test_delegated_decision_mode_fails_schema) ... ok
+test_duplicate_amendment_fails (test_amd_003_authority.AmendmentAuthorityTests.test_duplicate_amendment_fails) ... ok
+test_missing_amendment_file_fails (test_amd_003_authority.AmendmentAuthorityTests.test_missing_amendment_file_fails) ... ok
+test_missing_amendments_list_fails_schema (test_amd_003_authority.AmendmentAuthorityTests.test_missing_amendments_list_fails_schema) ... ok
+test_non_principal_approver_fails (test_amd_003_authority.AmendmentAuthorityTests.test_non_principal_approver_fails) ... ok
+test_signature_claim_cannot_be_asserted (test_amd_003_authority.AmendmentAuthorityTests.test_signature_claim_cannot_be_asserted) ... ok
+test_tampered_amendment_text_fails (test_amd_003_authority.AmendmentAuthorityTests.test_tampered_amendment_text_fails) ... ok
+test_tampered_approval_record_fails (test_amd_003_authority.AmendmentAuthorityTests.test_tampered_approval_record_fails) ... ok
+test_acceptance_cannot_disable_record_capture (test_gate.GateTests.test_acceptance_cannot_disable_record_capture) ... ok
+test_acceptance_refuses_dirty_tree_before_commands (test_gate.GateTests.test_acceptance_refuses_dirty_tree_before_commands) ... ok
+test_broken_document_link_rejected (test_gate.GateTests.test_broken_document_link_rejected) ... ok
+test_broken_link_message_uses_forward_slashes (test_gate.GateTests.test_broken_link_message_uses_forward_slashes) ... ok
+test_child_environment_can_run_python_and_git (test_gate.GateTests.test_child_environment_can_run_python_and_git) ... ok
+test_child_environment_excludes_credentials_home_and_proxy (test_gate.GateTests.test_child_environment_excludes_credentials_home_and_proxy) ... ok
+test_clean_fixture_digest_matches_cross_platform_golden (test_gate.GateTests.test_clean_fixture_digest_matches_cross_platform_golden) ... ok
+test_clean_identity_has_commit_and_digest (test_gate.GateTests.test_clean_identity_has_commit_and_digest) ... ok
+test_command_inventory_mandatory_and_local (test_gate.GateTests.test_command_inventory_mandatory_and_local) ... ok
+test_committed_executable_matches_golden_on_every_platform (test_gate.GateTests.test_committed_executable_matches_golden_on_every_platform) ... ok
+test_current_hygiene_passes (test_gate.GateTests.test_current_hygiene_passes) ... ok
+test_deleted_tracked_source_fails (test_gate.GateTests.test_deleted_tracked_source_fails) ... ok
+test_dirty_modification_changes_tree (test_gate.GateTests.test_dirty_modification_changes_tree) ... ok
+test_empty_test_selection_fails (test_gate.GateTests.test_empty_test_selection_fails) ... ok
+test_executable_bit_changes_source_identity (test_gate.GateTests.test_executable_bit_changes_source_identity) ... ok
+test_failed_command_is_preserved_and_not_clean (test_gate.GateTests.test_failed_command_is_preserved_and_not_clean) ... ok
+test_filemode_false_uses_index_mode_not_host_permissions (test_gate.GateTests.test_filemode_false_uses_index_mode_not_host_permissions) ... ok
+test_filename_with_newline_is_unambiguous (test_gate.GateTests.test_filename_with_newline_is_unambiguous) ... ok
+test_git_forward_slash_toplevel_matches_native_root (test_gate.GateTests.test_git_forward_slash_toplevel_matches_native_root) ... ok
+test_git_view_mode_rules (test_gate.GateTests.test_git_view_mode_rules) ... ok
+test_host_absolute_links_are_skipped_not_resolved (test_gate.GateTests.test_host_absolute_links_are_skipped_not_resolved) ... ok
+test_hosted_workflow_rejected (test_gate.GateTests.test_hosted_workflow_rejected) ... ok
+test_ignored_gate_artifacts_do_not_change_identity (test_gate.GateTests.test_ignored_gate_artifacts_do_not_change_identity) ... ok
+test_manifest_constants_match_pinned_schemas (test_gate.GateTests.test_manifest_constants_match_pinned_schemas) ... ok
+test_missing_executable_is_error (test_gate.GateTests.test_missing_executable_is_error) ... ok
+test_nested_directory_cannot_inherit_parent_git_identity (test_gate.GateTests.test_nested_directory_cannot_inherit_parent_git_identity) ... ok
+test_non_file_index_mode_fails_closed (test_gate.GateTests.test_non_file_index_mode_fails_closed) ... ok
+test_non_git_directory_fails (test_gate.GateTests.test_non_git_directory_fails) ... ok
+test_posix_child_environment_is_fixed_allowlist (test_gate.GateTests.test_posix_child_environment_is_fixed_allowlist) ... ok
+test_relative_link_with_drive_like_name_is_still_checked (test_gate.GateTests.test_relative_link_with_drive_like_name_is_still_checked) ... ok
+test_rename_changes_identity (test_gate.GateTests.test_rename_changes_identity) ... ok
+test_source_symlink_fails (test_gate.GateTests.test_source_symlink_fails) ... ok
+test_timeout_is_preserved (test_gate.GateTests.test_timeout_is_preserved) ... ok
+test_tree_digest_is_length_prefixed_and_unambiguous (test_gate.GateTests.test_tree_digest_is_length_prefixed_and_unambiguous) ... ok
+test_umask_readwrite_permissions_do_not_change_git_source_identity (test_gate.GateTests.test_umask_readwrite_permissions_do_not_change_git_source_identity) ... ok
+test_untracked_input_is_included (test_gate.GateTests.test_untracked_input_is_included) ... ok
+test_windows_child_environment_keeps_system_vars_not_credentials (test_gate.GateTests.test_windows_child_environment_keeps_system_vars_not_credentials) ... ok
+test_all_36_packages_present_and_wp002_active (test_governance.GovernanceTests.test_all_36_packages_present_and_wp002_active) ... ok
+test_closed_session_requires_report_and_sha (test_governance.GovernanceTests.test_closed_session_requires_report_and_sha) ... ok
+test_current_constitution_is_ratified_and_wp001_closed (test_governance.GovernanceTests.test_current_constitution_is_ratified_and_wp001_closed) ... ok
+test_d1_d2_waiver_prohibited (test_governance.GovernanceTests.test_d1_d2_waiver_prohibited) ... ok
+test_dependency_cycle_fails (test_governance.GovernanceTests.test_dependency_cycle_fails) ... ok
+test_duplicate_global_id_fails (test_governance.GovernanceTests.test_duplicate_global_id_fails) ... ok
+test_empty_mandatory_register_fails (test_governance.GovernanceTests.test_empty_mandatory_register_fails) ... ok
+test_malformed_register_is_not_silently_accepted (test_governance.GovernanceTests.test_malformed_register_is_not_silently_accepted) ... ok
+test_missing_evidence_reference_fails (test_governance.GovernanceTests.test_missing_evidence_reference_fails) ... ok
+test_multiple_active_packages_fail (test_governance.GovernanceTests.test_multiple_active_packages_fail) ... ok
+test_open_d2_for_a_later_package_does_not_reopen_closed_wp001 (test_governance.GovernanceTests.test_open_d2_for_a_later_package_does_not_reopen_closed_wp001) ... ok
+test_open_d2_naming_the_closed_package_still_blocks_it (test_governance.GovernanceTests.test_open_d2_naming_the_closed_package_still_blocks_it) ... FAIL
+test_open_d2_on_a_stage_gate_blocks_every_closed_package (test_governance.GovernanceTests.test_open_d2_on_a_stage_gate_blocks_every_closed_package) ... 
+  test_open_d2_on_a_stage_gate_blocks_every_closed_package (test_governance.GovernanceTests.test_open_d2_on_a_stage_gate_blocks_every_closed_package) (gate='G0') ... FAIL
+  test_open_d2_on_a_stage_gate_blocks_every_closed_package (test_governance.GovernanceTests.test_open_d2_on_a_stage_gate_blocks_every_closed_package) (gate='G1') ... FAIL
+  test_open_d2_on_a_stage_gate_blocks_every_closed_package (test_governance.GovernanceTests.test_open_d2_on_a_stage_gate_blocks_every_closed_package) (gate='S1_EXIT') ... FAIL
+  test_open_d2_on_a_stage_gate_blocks_every_closed_package (test_governance.GovernanceTests.test_open_d2_on_a_stage_gate_blocks_every_closed_package) (gate='wp-002') ... FAIL
+  test_open_d2_on_a_stage_gate_blocks_every_closed_package (test_governance.GovernanceTests.test_open_d2_on_a_stage_gate_blocks_every_closed_package) (gate='WP-002 ') ... FAIL
+test_orphan_requirement_package_fails (test_governance.GovernanceTests.test_orphan_requirement_package_fails) ... ok
+test_path_traversal_evidence_fails (test_governance.GovernanceTests.test_path_traversal_evidence_fails) ... ok
+test_plan_baseline_tampering_fails (test_governance.GovernanceTests.test_plan_baseline_tampering_fails) ... ok
+test_premature_package_closure_fails (test_governance.GovernanceTests.test_premature_package_closure_fails) ... ok
+test_reused_session_commit_fails (test_governance.GovernanceTests.test_reused_session_commit_fails) ... ok
+test_s1_exit_does_not_waive_open_d2_package_closure_block (test_governance.GovernanceTests.test_s1_exit_does_not_waive_open_d2_package_closure_block) ... ok
+test_s2_can_start_after_s1_closes_without_merging_sessions (test_governance.GovernanceTests.test_s2_can_start_after_s1_closes_without_merging_sessions) ... ok
+test_s2_cannot_start_before_s1_closes (test_governance.GovernanceTests.test_s2_cannot_start_before_s1_closes) ... ok
+test_schema_keyword_escape_fails (test_governance.GovernanceTests.test_schema_keyword_escape_fails) ... ok
+test_self_audit_closed_fails (test_governance.GovernanceTests.test_self_audit_closed_fails) ... ok
+test_source_bound_s1_exit_allows_s2_to_remain_blocked (test_governance.GovernanceTests.test_source_bound_s1_exit_allows_s2_to_remain_blocked) ... ok
+test_unknown_dependency_fails (test_governance.GovernanceTests.test_unknown_dependency_fails) ... ok
+test_wrong_audit_revision_fails (test_governance.GovernanceTests.test_wrong_audit_revision_fails) ... ok
+test_all_backends_honestly_unavailable (test_intake_cli.IntakeAndCliTests.test_all_backends_honestly_unavailable) ... ok
+test_ast_parse_success_is_not_compile_success (test_intake_cli.IntakeAndCliTests.test_ast_parse_success_is_not_compile_success) ... ok
+test_cli_malformed_schema_error_is_actionable (test_intake_cli.IntakeAndCliTests.test_cli_malformed_schema_error_is_actionable) ... ok
+test_cli_status_no_successful_backend_claims (test_intake_cli.IntakeAndCliTests.test_cli_status_no_successful_backend_claims) ... ok
+test_directory_source_rejected_on_every_platform (test_intake_cli.IntakeAndCliTests.test_directory_source_rejected_on_every_platform) ... ok
+test_execution_always_refuses (test_intake_cli.IntakeAndCliTests.test_execution_always_refuses) ... ok
+test_fifo_source_rejected_without_blocking (test_intake_cli.IntakeAndCliTests.test_fifo_source_rejected_without_blocking) ... ok
+test_final_source_symlink_rejected (test_intake_cli.IntakeAndCliTests.test_final_source_symlink_rejected) ... ok
+test_input_byte_limit (test_intake_cli.IntakeAndCliTests.test_input_byte_limit) ... ok
+test_invalid_encoding_and_null_are_preserved_errors (test_intake_cli.IntakeAndCliTests.test_invalid_encoding_and_null_are_preserved_errors) ... ok
+test_invalid_source_reported_not_clean (test_intake_cli.IntakeAndCliTests.test_invalid_source_reported_not_clean) ... ok
+test_inventory_cli_missing_file_exit (test_intake_cli.IntakeAndCliTests.test_inventory_cli_missing_file_exit) ... ok
+test_inventory_cli_parse_error_exit (test_intake_cli.IntakeAndCliTests.test_inventory_cli_parse_error_exit) ... ok
+test_source_bytes_read_without_newline_translation (test_intake_cli.IntakeAndCliTests.test_source_bytes_read_without_newline_translation) ... ok
+test_static_function_locations (test_intake_cli.IntakeAndCliTests.test_static_function_locations) ... ok
+test_top_level_source_is_never_executed (test_intake_cli.IntakeAndCliTests.test_top_level_source_is_never_executed) ... ok
+test_acceptance_candidate_partial_skips_rejected (test_run_verifier.RunVerifierTests.test_acceptance_candidate_partial_skips_rejected)
+FIND-S2-001: 0 < skipped < executed must fail an acceptance candidate. ... ok
+test_acceptance_candidate_single_skip_rejected (test_run_verifier.RunVerifierTests.test_acceptance_candidate_single_skip_rejected) ... ok
+test_acceptance_candidate_zero_skips_passes (test_run_verifier.RunVerifierTests.test_acceptance_candidate_zero_skips_passes) ... ok
+test_changed_source_detected (test_run_verifier.RunVerifierTests.test_changed_source_detected) ... ok
+test_command_inventory_cannot_be_replaced (test_run_verifier.RunVerifierTests.test_command_inventory_cannot_be_replaced) ... ok
+test_complete_fixture_passes_structural_integrity_only (test_run_verifier.RunVerifierTests.test_complete_fixture_passes_structural_integrity_only) ... ok
+test_crlf_test_log_counts_are_read (test_run_verifier.RunVerifierTests.test_crlf_test_log_counts_are_read) ... ok
+test_current_version_with_old_algorithm_rejected (test_run_verifier.RunVerifierTests.test_current_version_with_old_algorithm_rejected) ... ok
+test_dirty_acceptance_detected (test_run_verifier.RunVerifierTests.test_dirty_acceptance_detected) ... ok
+test_false_green_exit_code_detected (test_run_verifier.RunVerifierTests.test_false_green_exit_code_detected) ... ok
+test_historical_0_2_run_cannot_claim_current_source_match (test_run_verifier.RunVerifierTests.test_historical_0_2_run_cannot_claim_current_source_match) ... ok
+test_historical_0_2_run_remains_byte_verifiable (test_run_verifier.RunVerifierTests.test_historical_0_2_run_remains_byte_verifiable) ... ok
+test_historical_version_with_current_schema_snapshot_rejected (test_run_verifier.RunVerifierTests.test_historical_version_with_current_schema_snapshot_rejected) ... ok
+test_manifest_corruption_detected (test_run_verifier.RunVerifierTests.test_manifest_corruption_detected) ... ok
+test_missing_log_detected (test_run_verifier.RunVerifierTests.test_missing_log_detected) ... ok
+test_raw_log_corruption_detected (test_run_verifier.RunVerifierTests.test_raw_log_corruption_detected) ... ok
+test_schema_snapshot_corruption_detected (test_run_verifier.RunVerifierTests.test_schema_snapshot_corruption_detected) ... ok
+test_unknown_schema_version_rejected (test_run_verifier.RunVerifierTests.test_unknown_schema_version_rejected) ... ok
+test_wrong_argv_detected (test_run_verifier.RunVerifierTests.test_wrong_argv_detected) ... ok
+test_zero_or_all_skipped_counts_detected_even_with_rehashed_logs (test_run_verifier.RunVerifierTests.test_zero_or_all_skipped_counts_detected_even_with_rehashed_logs) ... ok
+test_all_published_schemas_use_supported_vocabulary (test_schema.SchemaTests.test_all_published_schemas_use_supported_vocabulary) ... ok
+test_array_minimum_and_nested_types (test_schema.SchemaTests.test_array_minimum_and_nested_types) ... ok
+test_boolean_is_not_integer (test_schema.SchemaTests.test_boolean_is_not_integer) ... ok
+test_boolean_is_not_numeric_enum (test_schema.SchemaTests.test_boolean_is_not_numeric_enum) ... ok
+test_duplicate_json_key_rejected (test_schema.SchemaTests.test_duplicate_json_key_rejected) ... ok
+test_duplicate_required (test_schema.SchemaTests.test_duplicate_required) ... ok
+test_exponent_overflow_is_not_finite_json (test_schema.SchemaTests.test_exponent_overflow_is_not_finite_json) ... ok
+test_external_reference_rejected_without_fetch (test_schema.SchemaTests.test_external_reference_rejected_without_fetch) ... ok
+test_false_is_not_zero_constant (test_schema.SchemaTests.test_false_is_not_zero_constant) ... ok
+test_invalid_schema_pattern (test_schema.SchemaTests.test_invalid_schema_pattern) ... ok
+test_malformed_json_and_missing_file_rejected (test_schema.SchemaTests.test_malformed_json_and_missing_file_rejected) ... ok
+test_malformed_supported_keyword_types_fail_cleanly (test_schema.SchemaTests.test_malformed_supported_keyword_types_fail_cleanly) ... ok
+test_missing_required_rejected (test_schema.SchemaTests.test_missing_required_rejected) ... ok
+test_nested_boolean_numeric_equality_not_conflated (test_schema.SchemaTests.test_nested_boolean_numeric_equality_not_conflated) ... ok
+test_nonfinite_json_rejected (test_schema.SchemaTests.test_nonfinite_json_rejected) ... ok
+test_nonfinite_native_values_rejected (test_schema.SchemaTests.test_nonfinite_native_values_rejected) ... ok
+test_null_and_number (test_schema.SchemaTests.test_null_and_number) ... ok
+test_numeric_enum_duplicate_rejected_boolean_remains_distinct (test_schema.SchemaTests.test_numeric_enum_duplicate_rejected_boolean_remains_distinct) ... ok
+test_pattern_and_string_lengths (test_schema.SchemaTests.test_pattern_and_string_lengths) ... ok
+test_project_config_rejects_hosted_or_dynamic_enablement (test_schema.SchemaTests.test_project_config_rejects_hosted_or_dynamic_enablement) ... ok
+test_scalar_keywords_require_compatible_declared_type (test_schema.SchemaTests.test_scalar_keywords_require_compatible_declared_type)
+FIND-S2-002: scalar-specific keywords need a matching declared type. ... ok
+test_scalar_keywords_with_compatible_type_accepted (test_schema.SchemaTests.test_scalar_keywords_with_compatible_type_accepted) ... ok
+test_schema_enums_and_additional_policy_are_checked (test_schema.SchemaTests.test_schema_enums_and_additional_policy_are_checked) ... ok
+test_session_unknown_state_rejected (test_schema.SchemaTests.test_session_unknown_state_rejected) ... ok
+test_strict_loading_roundtrip (test_schema.SchemaTests.test_strict_loading_roundtrip) ... ok
+test_unknown_property_rejected (test_schema.SchemaTests.test_unknown_property_rejected) ... ok
+test_unsupported_keyword_fails_even_in_unused_branch (test_schema.SchemaTests.test_unsupported_keyword_fails_even_in_unused_branch) ... ok
+test_untyped_value_cannot_bypass_minimum_or_pattern (test_schema.SchemaTests.test_untyped_value_cannot_bypass_minimum_or_pattern) ... ok
+test_valid_object (test_schema.SchemaTests.test_valid_object) ... ok
+test_all_skipped_package_suite_refuses (test_session_briefs.PackageTestRunnerTests.test_all_skipped_package_suite_refuses) ... ok
+test_empty_package_suite_refuses (test_session_briefs.PackageTestRunnerTests.test_empty_package_suite_refuses) ... ok
+test_failed_package_suite_refuses (test_session_briefs.PackageTestRunnerTests.test_failed_package_suite_refuses) ... ok
+test_invalid_package_ids_refuse (test_session_briefs.PackageTestRunnerTests.test_invalid_package_ids_refuse) ... ok
+test_calibration_order_conflict_explicit (test_session_briefs.SessionBriefTests.test_calibration_order_conflict_explicit) ... ok
+test_catalogue_path_escape_rejected (test_session_briefs.SessionBriefTests.test_catalogue_path_escape_rejected) ... ok
+test_changed_original_acceptance_rejected (test_session_briefs.SessionBriefTests.test_changed_original_acceptance_rejected) ... ok
+test_changed_profile_source_rejected (test_session_briefs.SessionBriefTests.test_changed_profile_source_rejected) ... ok
+test_changed_protocol_rejected (test_session_briefs.SessionBriefTests.test_changed_protocol_rejected) ... ok
+test_complete_draft_catalogue_valid (test_session_briefs.SessionBriefTests.test_complete_draft_catalogue_valid) ... ok
+test_duplicate_id_rejected (test_session_briefs.SessionBriefTests.test_duplicate_id_rejected) ... ok
+test_each_stage_contains_its_own_specific_actions (test_session_briefs.SessionBriefTests.test_each_stage_contains_its_own_specific_actions) ... ok
+test_exact_36_by_4_coverage (test_session_briefs.SessionBriefTests.test_exact_36_by_4_coverage) ... ok
+test_experiments_require_review_before_execution (test_session_briefs.SessionBriefTests.test_experiments_require_review_before_execution) ... ok
+test_fabricated_approval_rejected (test_session_briefs.SessionBriefTests.test_fabricated_approval_rejected) ... ok
+test_lean_trust_policy_not_only_text_blacklist (test_session_briefs.SessionBriefTests.test_lean_trust_policy_not_only_text_blacklist) ... ok
+test_missing_brief_rejected (test_session_briefs.SessionBriefTests.test_missing_brief_rejected) ... ok
+test_no_findings_still_requires_independent_s3 (test_session_briefs.SessionBriefTests.test_no_findings_still_requires_independent_s3) ... ok
+test_original_acceptance_retained_all_144 (test_session_briefs.SessionBriefTests.test_original_acceptance_retained_all_144) ... ok
+test_package_boundary_has_previous_wp_s4 (test_session_briefs.SessionBriefTests.test_package_boundary_has_previous_wp_s4) ... ok
+test_rehashed_tampering_still_rejected (test_session_briefs.SessionBriefTests.test_rehashed_tampering_still_rejected) ... ok
+test_removed_declaration_navigation_rejected (test_session_briefs.SessionBriefTests.test_removed_declaration_navigation_rejected) ... ok
+test_render_is_deterministic_without_mutating_live_register (test_session_briefs.SessionBriefTests.test_render_is_deterministic_without_mutating_live_register) ... ok
+test_renderer_refuses_to_overwrite_catalogue (test_session_briefs.SessionBriefTests.test_renderer_refuses_to_overwrite_catalogue) ... ok
+test_s2_is_not_given_product_edit_authority (test_session_briefs.SessionBriefTests.test_s2_is_not_given_product_edit_authority) ... ok
+test_skipped_predecessor_rejected (test_session_briefs.SessionBriefTests.test_skipped_predecessor_rejected) ... ok
+test_stage_reordering_rejected (test_session_briefs.SessionBriefTests.test_stage_reordering_rejected) ... ok
+test_symlink_brief_rejected (test_session_briefs.SessionBriefTests.test_symlink_brief_rejected) ... ok
+test_tampered_brief_rejected (test_session_briefs.SessionBriefTests.test_tampered_brief_rejected) ... ok
+test_binary_roundtrip_preserves_newline_and_control_bytes (test_store.StoreTests.test_binary_roundtrip_preserves_newline_and_control_bytes) ... ok
+test_canonical_order_and_unicode (test_store.StoreTests.test_canonical_order_and_unicode) ... ok
+test_corrupt_preexisting_put_fails_without_overwrite (test_store.StoreTests.test_corrupt_preexisting_put_fails_without_overwrite) ... ok
+test_corrupt_read_fails (test_store.StoreTests.test_corrupt_read_fails) ... ok
+test_digest_path_traversal_and_uppercase_fail (test_store.StoreTests.test_digest_path_traversal_and_uppercase_fail) ... ok
+test_empty_content_is_a_real_artifact (test_store.StoreTests.test_empty_content_is_a_real_artifact) ... ok
+test_fifo_artifact_rejected_without_blocking (test_store.StoreTests.test_fifo_artifact_rejected_without_blocking) ... ok
+test_missing_artifact_fails (test_store.StoreTests.test_missing_artifact_fails) ... ok
+test_nonfinite_serialization_rejected (test_store.StoreTests.test_nonfinite_serialization_rejected) ... ok
+test_record_store_roundtrip (test_store.StoreTests.test_record_store_roundtrip) ... ok
+test_roundtrip_and_idempotence (test_store.StoreTests.test_roundtrip_and_idempotence) ... ok
+test_symlink_artifact_fails (test_store.StoreTests.test_symlink_artifact_fails) ... ok
+test_symlink_store_parent_fails (test_store.StoreTests.test_symlink_store_parent_fails) ... ok
+test_author_review_is_labeled_not_s2 (test_wp_001_authority.AuthorityRecordTests.test_author_review_is_labeled_not_s2) ... ok
+test_authority_quote_is_not_an_invented_signature (test_wp_001_authority.AuthorityRecordTests.test_authority_quote_is_not_an_invented_signature) ... ok
+test_delegation_does_not_break_governance_structure (test_wp_001_authority.AuthorityRecordTests.test_delegation_does_not_break_governance_structure) ... ok
+test_hosted_check_prohibition_cannot_be_removed (test_wp_001_authority.AuthorityRecordTests.test_hosted_check_prohibition_cannot_be_removed) ... ok
+test_independence_reservation_cannot_be_removed (test_wp_001_authority.AuthorityRecordTests.test_independence_reservation_cannot_be_removed) ... ok
+test_principal_cannot_be_impersonated_as_the_delegate (test_wp_001_authority.AuthorityRecordTests.test_principal_cannot_be_impersonated_as_the_delegate) ... ok
+test_record_cannot_be_promoted_to_ratification (test_wp_001_authority.AuthorityRecordTests.test_record_cannot_be_promoted_to_ratification) ... ok
+test_record_cannot_grant_author_self_approval (test_wp_001_authority.AuthorityRecordTests.test_record_cannot_grant_author_self_approval) ... ok
+test_routine_scope_and_reserved_decisions_are_disjoint (test_wp_001_authority.AuthorityRecordTests.test_routine_scope_and_reserved_decisions_are_disjoint) ... ok
+test_scientific_condition_cannot_be_removed (test_wp_001_authority.AuthorityRecordTests.test_scientific_condition_cannot_be_removed) ... ok
+test_unknown_authority_field_fails_closed (test_wp_001_authority.AuthorityRecordTests.test_unknown_authority_field_fails_closed) ... ok
+test_user_grant_has_a_valid_record (test_wp_001_authority.AuthorityRecordTests.test_user_grant_has_a_valid_record) ... ok
+test_all_new_constitutional_deliverables_have_snapshot_bytes (test_wp_001_delivery.DeliveryArtifactTests.test_all_new_constitutional_deliverables_have_snapshot_bytes) ... ok
+test_author_cannot_claim_independent_readiness (test_wp_001_delivery.DeliveryArtifactTests.test_author_cannot_claim_independent_readiness) ... ok
+test_author_cannot_claim_s2_completed (test_wp_001_delivery.DeliveryArtifactTests.test_author_cannot_claim_s2_completed) ... ok
+test_author_cannot_close_package_in_delivery_record (test_wp_001_delivery.DeliveryArtifactTests.test_author_cannot_close_package_in_delivery_record) ... ok
+test_author_manifest_itself_is_excluded_from_its_byte_list (test_wp_001_delivery.DeliveryArtifactTests.test_author_manifest_itself_is_excluded_from_its_byte_list) ... ok
+test_changed_glossary_invalidates_author_snapshot (test_wp_001_delivery.DeliveryArtifactTests.test_changed_glossary_invalidates_author_snapshot) ... ok
+test_changed_project_license_fails (test_wp_001_delivery.DeliveryArtifactTests.test_changed_project_license_fails) ... ok
+test_complete_author_delivery_is_consistent_not_approved (test_wp_001_delivery.DeliveryArtifactTests.test_complete_author_delivery_is_consistent_not_approved) ... ok
+test_duplicate_criterion_fails (test_wp_001_delivery.DeliveryArtifactTests.test_duplicate_criterion_fails) ... ok
+test_duplicate_entry_fails (test_wp_001_delivery.DeliveryArtifactTests.test_duplicate_entry_fails) ... ok
+test_entry_for_unchanged_file_is_stale (test_wp_001_delivery.DeliveryArtifactTests.test_entry_for_unchanged_file_is_stale) ... ok
+test_entry_outside_snapshot_fails (test_wp_001_delivery.DeliveryArtifactTests.test_entry_outside_snapshot_fails) ... ok
+test_every_supersession_binds_s1_bytes_and_ratified_authority (test_wp_001_delivery.DeliveryArtifactTests.test_every_supersession_binds_s1_bytes_and_ratified_authority) ... ok
+test_exact_original_eight_acceptance_clauses (test_wp_001_delivery.DeliveryArtifactTests.test_exact_original_eight_acceptance_clauses) ... ok
+test_existing_snapshot_is_not_overwritten (test_wp_001_delivery.DeliveryArtifactTests.test_existing_snapshot_is_not_overwritten) ... ok
+test_frozen_brief_is_not_silently_rewritten (test_wp_001_delivery.DeliveryArtifactTests.test_frozen_brief_is_not_silently_rewritten) ... ok
+test_further_change_after_supersession_is_stale (test_wp_001_delivery.DeliveryArtifactTests.test_further_change_after_supersession_is_stale) ... ok
+test_manifest_cannot_omit_a_required_artifact (test_wp_001_delivery.DeliveryArtifactTests.test_manifest_cannot_omit_a_required_artifact) ... ok
+test_material_inventory_is_not_full_clearance (test_wp_001_delivery.DeliveryArtifactTests.test_material_inventory_is_not_full_clearance) ... ok
+test_missing_acceptance_clause_fails (test_wp_001_delivery.DeliveryArtifactTests.test_missing_acceptance_clause_fails) ... ok
+test_missing_license_policy_fails (test_wp_001_delivery.DeliveryArtifactTests.test_missing_license_policy_fails) ... ok
+test_missing_scope_authorization_fails (test_wp_001_delivery.DeliveryArtifactTests.test_missing_scope_authorization_fails) ... ok
+test_missing_supersession_record_fails_closed (test_wp_001_delivery.DeliveryArtifactTests.test_missing_supersession_record_fails_closed) ... ok
+test_mutable_live_status_is_not_frozen_forever (test_wp_001_delivery.DeliveryArtifactTests.test_mutable_live_status_is_not_frozen_forever) ... ok
+test_s1_snapshot_bytes_are_never_rewritten (test_wp_001_delivery.DeliveryArtifactTests.test_s1_snapshot_bytes_are_never_rewritten) ... ok
+test_snapshot_file_set_change_still_fails (test_wp_001_delivery.DeliveryArtifactTests.test_snapshot_file_set_change_still_fails) ... ok
+test_unlisted_change_to_snapshot_file_fails (test_wp_001_delivery.DeliveryArtifactTests.test_unlisted_change_to_snapshot_file_fails) ... ok
+test_unratified_authority_fails (test_wp_001_delivery.DeliveryArtifactTests.test_unratified_authority_fails) ... ok
+test_wrong_s1_binding_fails (test_wp_001_delivery.DeliveryArtifactTests.test_wrong_s1_binding_fails) ... ok
+test_pair_guard_accepts_matching_synthetic_identities (test_wp_001_delivery.HandoffPinGuardTests.test_pair_guard_accepts_matching_synthetic_identities) ... ok
+test_pair_guard_rejects_development_run (test_wp_001_delivery.HandoffPinGuardTests.test_pair_guard_rejects_development_run) ... ok
+test_pair_guard_rejects_different_source (test_wp_001_delivery.HandoffPinGuardTests.test_pair_guard_rejects_different_source) ... ok
+test_pair_guard_rejects_different_tree (test_wp_001_delivery.HandoffPinGuardTests.test_pair_guard_rejects_different_tree) ... ok
+test_pair_guard_rejects_dirty_current_source (test_wp_001_delivery.HandoffPinGuardTests.test_pair_guard_rejects_dirty_current_source) ... ok
+test_pair_guard_rejects_failed_run (test_wp_001_delivery.HandoffPinGuardTests.test_pair_guard_rejects_failed_run) ... ok
+test_pair_guard_rejects_reusing_same_run (test_wp_001_delivery.HandoffPinGuardTests.test_pair_guard_rejects_reusing_same_run) ... ok
+test_pin_writer_refuses_existing_record (test_wp_001_delivery.HandoffPinGuardTests.test_pin_writer_refuses_existing_record) ... ok
+test_active_source_bound_constitution_passes (test_wp_001_ratification.RatificationTests.test_active_source_bound_constitution_passes) ... ok
+test_active_target_list_cannot_expand (test_wp_001_ratification.RatificationTests.test_active_target_list_cannot_expand) ... ok
+test_actual_record_validates_against_pinned_schema (test_wp_001_ratification.RatificationTests.test_actual_record_validates_against_pinned_schema) ... ok
+test_adoption_does_not_close_live_sessions_or_packages (test_wp_001_ratification.RatificationTests.test_adoption_does_not_close_live_sessions_or_packages) ... ok
+test_approval_flag_without_active_record_fails (test_wp_001_ratification.RatificationTests.test_approval_flag_without_active_record_fails) ... ok
+test_changed_charter_fails (test_wp_001_ratification.RatificationTests.test_changed_charter_fails) ... ok
+test_changed_delegation_amendment_fails (test_wp_001_ratification.RatificationTests.test_changed_delegation_amendment_fails) ... ok
+test_changed_local_only_amendment_fails (test_wp_001_ratification.RatificationTests.test_changed_local_only_amendment_fails) ... ok
+test_changed_packet_fails (test_wp_001_ratification.RatificationTests.test_changed_packet_fails) ... ok
+test_full_governance_gate_enforces_ratified_bytes (test_wp_001_ratification.RatificationTests.test_full_governance_gate_enforces_ratified_bytes) ... ok
+test_historical_pending_scaffold_without_activation_is_supported (test_wp_001_ratification.RatificationTests.test_historical_pending_scaffold_without_activation_is_supported) ... ok
+test_missing_principal_record_fails (test_wp_001_ratification.RatificationTests.test_missing_principal_record_fails) ... ok
+test_original_general_grant_is_not_rewritten_as_ratification (test_wp_001_ratification.RatificationTests.test_original_general_grant_is_not_rewritten_as_ratification) ... ok
+test_pending_configuration_cannot_claim_active_baseline (test_wp_001_ratification.RatificationTests.test_pending_configuration_cannot_claim_active_baseline) ... ok
+test_principal_must_match_current_maintainer (test_wp_001_ratification.RatificationTests.test_principal_must_match_current_maintainer) ... ok
+test_ratification_check_preserves_already_closed_s1_fixture (test_wp_001_ratification.RatificationTests.test_ratification_check_preserves_already_closed_s1_fixture) ... ok
+test_record_byte_tampering_fails (test_wp_001_ratification.RatificationTests.test_record_byte_tampering_fails) ... ok
+test_rehashed_false_answer_still_fails (test_wp_001_ratification.RatificationTests.test_rehashed_false_answer_still_fails) ... ok
+test_rehashed_false_principal_still_fails (test_wp_001_ratification.RatificationTests.test_rehashed_false_principal_still_fails) ... ok
+test_source_revision_mismatch_fails (test_wp_001_ratification.RatificationTests.test_source_revision_mismatch_fails) ... ok
+test_symlink_approval_rejected (test_wp_001_ratification.RatificationTests.test_symlink_approval_rejected) ... ok
+test_symlink_charter_rejected (test_wp_001_ratification.RatificationTests.test_symlink_charter_rejected) ... ok
+test_unsafe_authority_reference_rejected (test_wp_001_ratification.RatificationTests.test_unsafe_authority_reference_rejected) ... ok
+test_added_row_without_entry (test_wp_002_baseline.BaselineTests.test_added_row_without_entry) ... ok
+test_change_without_reason (test_wp_002_baseline.BaselineTests.test_change_without_reason) ... ok
+test_declared_evidence_removal_passes (test_wp_002_baseline.BaselineTests.test_declared_evidence_removal_passes) ... ok
+test_declared_removal_that_did_not_happen (test_wp_002_baseline.BaselineTests.test_declared_removal_that_did_not_happen) ... ok
+test_declared_retirement_passes_change_control (test_wp_002_baseline.BaselineTests.test_declared_retirement_passes_change_control) ... ok
+test_exactly_one_current_baseline (test_wp_002_baseline.BaselineTests.test_exactly_one_current_baseline) ... ok
+test_id_reuse_after_retirement (test_wp_002_baseline.BaselineTests.test_id_reuse_after_retirement) ... ok
+test_missing_decision_record (test_wp_002_baseline.BaselineTests.test_missing_decision_record) ... ok
+test_missing_prior_baseline (test_wp_002_baseline.BaselineTests.test_missing_prior_baseline) ... ok
+test_modified_entry_must_bind_digests (test_wp_002_baseline.BaselineTests.test_modified_entry_must_bind_digests) ... ok
+test_prior_baseline_is_retained_and_valid_under_its_own_schema (test_wp_002_baseline.BaselineTests.test_prior_baseline_is_retained_and_valid_under_its_own_schema) ... ok
+test_recorded_history_passes_change_control (test_wp_002_baseline.BaselineTests.test_recorded_history_passes_change_control) ... ok
+test_seed_rows_keep_every_prior_value (test_wp_002_baseline.BaselineTests.test_seed_rows_keep_every_prior_value) ... ok
+test_silent_drop (test_wp_002_baseline.BaselineTests.test_silent_drop) ... ok
+test_silent_title_change (test_wp_002_baseline.BaselineTests.test_silent_title_change) ... ok
+test_superseded_baseline_needs_decision_history (test_wp_002_baseline.BaselineTests.test_superseded_baseline_needs_decision_history) ... ok
+test_tampered_prior_baseline (test_wp_002_baseline.BaselineTests.test_tampered_prior_baseline) ... ok
+test_undeclared_evidence_removal (test_wp_002_baseline.BaselineTests.test_undeclared_evidence_removal) ... ok
+test_unrecorded_edit_changes_current_digest (test_wp_002_baseline.BaselineTests.test_unrecorded_edit_changes_current_digest) ... ok
+test_governance_check_reports_traceability_without_approval (test_wp_002_traceability.CliTests.test_governance_check_reports_traceability_without_approval) ... ok
+test_all_resolutions_give_pass (test_wp_002_traceability.InconclusiveTests.test_all_resolutions_give_pass) ... ok
+test_awaiting_decision_cannot_be_implemented (test_wp_002_traceability.InconclusiveTests.test_awaiting_decision_cannot_be_implemented) ... ok
+test_one_resolution_leaves_the_rest_open (test_wp_002_traceability.InconclusiveTests.test_one_resolution_leaves_the_rest_open) ... ok
+test_required_decision_without_entry_fails (test_wp_002_traceability.InconclusiveTests.test_required_decision_without_entry_fails) ... ok
+test_vague_requirement_with_open_entry_is_inconclusive_not_pass (test_wp_002_traceability.InconclusiveTests.test_vague_requirement_with_open_entry_is_inconclusive_not_pass) ... ok
+test_ambiguity_not_described_in_review (test_wp_002_traceability.NegativeTests.test_ambiguity_not_described_in_review) ... ok
+test_changed_plan_bytes (test_wp_002_traceability.NegativeTests.test_changed_plan_bytes) ... ok
+test_deleted_evidence_file (test_wp_002_traceability.NegativeTests.test_deleted_evidence_file) ... ok
+test_duplicate_ambiguity_id (test_wp_002_traceability.NegativeTests.test_duplicate_ambiguity_id) ... ok
+test_duplicate_json_key_is_malformed (test_wp_002_traceability.NegativeTests.test_duplicate_json_key_is_malformed) ... ok
+test_duplicate_requirement_id (test_wp_002_traceability.NegativeTests.test_duplicate_requirement_id) ... ok
+test_evidence_index_mismatch (test_wp_002_traceability.NegativeTests.test_evidence_index_mismatch) ... ok
+test_governing_list_must_match_index (test_wp_002_traceability.NegativeTests.test_governing_list_must_match_index) ... ok
+test_implemented_requirement_without_evidence_is_orphan (test_wp_002_traceability.NegativeTests.test_implemented_requirement_without_evidence_is_orphan) ... ok
+test_indexed_evidence_nobody_cites (test_wp_002_traceability.NegativeTests.test_indexed_evidence_nobody_cites) ... ok
+test_mandatory_requirement_without_source_is_orphan (test_wp_002_traceability.NegativeTests.test_mandatory_requirement_without_source_is_orphan) ... ok
+test_missing_plan_section_row (test_wp_002_traceability.NegativeTests.test_missing_plan_section_row) ... ok
+test_missing_traceability_file_is_malformed (test_wp_002_traceability.NegativeTests.test_missing_traceability_file_is_malformed) ... ok
+test_non_normative_row_needs_reason (test_wp_002_traceability.NegativeTests.test_non_normative_row_needs_reason) ... ok
+test_nonexistent_package (test_wp_002_traceability.NegativeTests.test_nonexistent_package) ... ok
+test_open_ambiguity_with_resolution (test_wp_002_traceability.NegativeTests.test_open_ambiguity_with_resolution) ... ok
+test_package_row_missing_owned_requirement (test_wp_002_traceability.NegativeTests.test_package_row_missing_owned_requirement) ... ok
+test_placeholder_owner (test_wp_002_traceability.NegativeTests.test_placeholder_owner) ... ok
+test_resolved_ambiguity_needs_existing_decision_record (test_wp_002_traceability.NegativeTests.test_resolved_ambiguity_needs_existing_decision_record) ... ok
+test_review_mentions_unknown_ambiguity (test_wp_002_traceability.NegativeTests.test_review_mentions_unknown_ambiguity) ... ok
+test_row_missing_schema_field_is_malformed (test_wp_002_traceability.NegativeTests.test_row_missing_schema_field_is_malformed) ... ok
+test_section_missing_reverse_link (test_wp_002_traceability.NegativeTests.test_section_missing_reverse_link) ... ok
+test_unknown_cited_heading (test_wp_002_traceability.NegativeTests.test_unknown_cited_heading) ... ok
+test_unsafe_evidence_path (test_wp_002_traceability.NegativeTests.test_unsafe_evidence_path) ... ok
+test_untestable_wording_without_ambiguity_entry (test_wp_002_traceability.NegativeTests.test_untestable_wording_without_ambiguity_entry) ... ok
+test_every_package_owns_a_requirement (test_wp_002_traceability.RepositoryBaselineTests.test_every_package_owns_a_requirement) ... ok
+test_every_plan_heading_has_a_row (test_wp_002_traceability.RepositoryBaselineTests.test_every_plan_heading_has_a_row) ... ok
+test_repository_has_no_errors_and_open_decisions_make_it_inconclusive (test_wp_002_traceability.RepositoryBaselineTests.test_repository_has_no_errors_and_open_decisions_make_it_inconclusive) ... ok
+test_vague_matching_is_whole_word (test_wp_002_traceability.RepositoryBaselineTests.test_vague_matching_is_whole_word) ... ok
+
+======================================================================
+FAIL: test_open_d2_naming_the_closed_package_still_blocks_it (test_governance.GovernanceTests.test_open_d2_naming_the_closed_package_still_blocks_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\there\AppData\Local\Temp\axiomlint-runs\wp002-s1-dev1-8076a6e\scratch\ax\tests\test_governance.py", line 212, in test_open_d2_naming_the_closed_package_still_blocks_it
+    self.assert_problem("blocking finding/deviation unresolved")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\there\AppData\Local\Temp\axiomlint-runs\wp002-s1-dev1-8076a6e\scratch\ax\tests\test_governance.py", line 32, in assert_problem
+    self.assertTrue(any(phrase in p for p in problems), problems)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_open_d2_on_a_stage_gate_blocks_every_closed_package (test_governance.GovernanceTests.test_open_d2_on_a_stage_gate_blocks_every_closed_package) (gate='G0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\there\AppData\Local\Temp\axiomlint-runs\wp002-s1-dev1-8076a6e\scratch\ax\tests\test_governance.py", line 219, in test_open_d2_on_a_stage_gate_blocks_every_closed_package
+    self.assert_problem("blocking finding/deviation unresolved")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\there\AppData\Local\Temp\axiomlint-runs\wp002-s1-dev1-8076a6e\scratch\ax\tests\test_governance.py", line 32, in assert_problem
+    self.assertTrue(any(phrase in p for p in problems), problems)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_open_d2_on_a_stage_gate_blocks_every_closed_package (test_governance.GovernanceTests.test_open_d2_on_a_stage_gate_blocks_every_closed_package) (gate='G1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\there\AppData\Local\Temp\axiomlint-runs\wp002-s1-dev1-8076a6e\scratch\ax\tests\test_governance.py", line 219, in test_open_d2_on_a_stage_gate_blocks_every_closed_package
+    self.assert_problem("blocking finding/deviation unresolved")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\there\AppData\Local\Temp\axiomlint-runs\wp002-s1-dev1-8076a6e\scratch\ax\tests\test_governance.py", line 32, in assert_problem
+    self.assertTrue(any(phrase in p for p in problems), problems)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_open_d2_on_a_stage_gate_blocks_every_closed_package (test_governance.GovernanceTests.test_open_d2_on_a_stage_gate_blocks_every_closed_package) (gate='S1_EXIT')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\there\AppData\Local\Temp\axiomlint-runs\wp002-s1-dev1-8076a6e\scratch\ax\tests\test_governance.py", line 219, in test_open_d2_on_a_stage_gate_blocks_every_closed_package
+    self.assert_problem("blocking finding/deviation unresolved")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\there\AppData\Local\Temp\axiomlint-runs\wp002-s1-dev1-8076a6e\scratch\ax\tests\test_governance.py", line 32, in assert_problem
+    self.assertTrue(any(phrase in p for p in problems), problems)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_open_d2_on_a_stage_gate_blocks_every_closed_package (test_governance.GovernanceTests.test_open_d2_on_a_stage_gate_blocks_every_closed_package) (gate='wp-002')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\there\AppData\Local\Temp\axiomlint-runs\wp002-s1-dev1-8076a6e\scratch\ax\tests\test_governance.py", line 219, in test_open_d2_on_a_stage_gate_blocks_every_closed_package
+    self.assert_problem("blocking finding/deviation unresolved")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\there\AppData\Local\Temp\axiomlint-runs\wp002-s1-dev1-8076a6e\scratch\ax\tests\test_governance.py", line 32, in assert_problem
+    self.assertTrue(any(phrase in p for p in problems), problems)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_open_d2_on_a_stage_gate_blocks_every_closed_package (test_governance.GovernanceTests.test_open_d2_on_a_stage_gate_blocks_every_closed_package) (gate='WP-002 ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\there\AppData\Local\Temp\axiomlint-runs\wp002-s1-dev1-8076a6e\scratch\ax\tests\test_governance.py", line 219, in test_open_d2_on_a_stage_gate_blocks_every_closed_package
+    self.assert_problem("blocking finding/deviation unresolved")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\there\AppData\Local\Temp\axiomlint-runs\wp002-s1-dev1-8076a6e\scratch\ax\tests\test_governance.py", line 32, in assert_problem
+    self.assertTrue(any(phrase in p for p in problems), problems)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+----------------------------------------------------------------------
+Ran 309 tests in 109.962s
+
+FAILED (failures=6)
