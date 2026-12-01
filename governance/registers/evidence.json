@@ -102,14 +102,16 @@
     "status": "PENDING",
     "severity": "NA",
     "owner": "Michael Maillet",
-    "summary": "Author HP Windows host runs for WP-002 S1 from fresh clones: entry baseline, failed and timed-out development runs, diagnostic timing run, and DEVELOPMENT PASS at 1b971d0 (370 tests); final clean run retained in a later evidence commit",
+    "summary": "Author HP Windows host runs for WP-002 S1 from fresh clones: entry baseline, failed and timed-out development runs, diagnostic timing run, and DEVELOPMENT PASS at 1b971d0 (370 tests); --require-clean ACCEPTANCE_CANDIDATE PASS at S1 commit b68b2ac (370 tests) with verify_local_run --check-current-source PASS",
     "requirements": [
       "REQ-EVID-003",
       "REQ-LOCAL-001"
     ],
     "evidence": [
       "governance/evidence/wp002-s1-hp/README.md",
-      "governance/evidence/wp002-s1-hp/runs/wp002-s1-dev5-1b971d0/gates/20261201T042616Z-259e5cd80a28/manifest.json"
+      "governance/evidence/wp002-s1-hp/runs/wp002-s1-dev5-1b971d0/gates/20261201T042616Z-259e5cd80a28/manifest.json",
+      "governance/evidence/wp002-s1-hp/runs/wp002-s1-clean1-b68b2ac/gates/20261201T043228Z-618d13d8ef77/manifest.json",
+      "governance/evidence/wp002-s1-hp/runs/wp002-s1-clean1-b68b2ac/verify.stdout.txt"
     ],
     "disposition": "Same author context and host user, not independent verification; failed runs retained",
     "blocking_gate": "G1",
