@@ -28,6 +28,9 @@ LOCAL_RUN_SCHEMA_VERSION = "0.5"
 # by verify_local_run (DEC-011). Runs under schemas 0.2-0.4 used a fixed 120 s.
 DEFAULT_TIMEOUT_SECONDS = 120
 COMMAND_TIMEOUTS = {"governance": 120, "hygiene": 120, "syntax": 120, "tests": 600}
+# DEC-011 stop rule: a tests step longer than 300 s means stop and report. The
+# gate prints STOP_RULE_EXCEEDED and fails the run (FIND-WP002-S2-009).
+STOP_RULE_SECONDS = {"tests": 300}
 REGULAR, EXECUTABLE = 0o100644, 0o100755
 
 
@@ -205,6 +208,12 @@ def invoke(name: str, argv: list[str], root: Path, directory: Path | None,
     }
 
 
+def stop_rule_breaches(commands: list[dict]) -> list[str]:
+    """Names of commands whose wall time exceeds their DEC-011 stop limit."""
+    return [row["name"] for row in commands
+            if row["name"] in STOP_RULE_SECONDS and row["wall_seconds"] > STOP_RULE_SECONDS[row["name"]]]
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--require-clean", action="store_true")
@@ -234,7 +243,11 @@ def main(argv: list[str] | None = None) -> int:
         unchanged = (commit, dirty, tree) == (after_commit, after_dirty, after_tree)
     except (OSError, ValueError, subprocess.SubprocessError):
         after_tree, unchanged = "0" * 64, False
-    passed = unchanged and all(command["status"] == "PASS" for command in commands)
+    breaches = stop_rule_breaches(commands)
+    for name in breaches:
+        print(f"STOP_RULE_EXCEEDED {name} wall>{STOP_RULE_SECONDS[name]}s: stop and report (DEC-011)",
+              file=sys.stderr)
+    passed = unchanged and not breaches and all(command["status"] == "PASS" for command in commands)
     schema_path = ROOT / "schemas/local-run.schema.json"
     schema_bytes = schema_path.read_bytes()
     manifest = {

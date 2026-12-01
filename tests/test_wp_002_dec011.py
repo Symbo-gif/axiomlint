@@ -24,7 +24,7 @@ from axiomlint import governance  # noqa: E402
 from axiomlint.evidence.store import canonical_json, sha256  # noqa: E402
 from axiomlint.schema import InvalidRecord, load_json, validate  # noqa: E402
 from check_wp001_delivery import (  # noqa: E402
-    MANIFEST, SUPERSESSIONS, chain_links, chain_problem, compare_snapshot,
+    MANIFEST, SEAL, SUPERSESSIONS, chain_links, chain_problem, compare_snapshot,
 )
 from local_check import (  # noqa: E402
     COMMAND_TIMEOUTS, DEFAULT_TIMEOUT_SECONDS, LOCAL_RUN_SCHEMA_VERSION, SOURCE_IDENTITY_ALGORITHM,
@@ -80,9 +80,9 @@ class TimeoutPositiveTests(unittest.TestCase):
         self.assertEqual(list(COMMAND_TIMEOUTS), [name for name, _ in command_inventory(sys.executable)])
         self.assertEqual(DEFAULT_TIMEOUT_SECONDS, 120)
 
-    def test_stop_threshold_is_half_the_tests_timeout(self):
-        # DEC-011: stop and report if a guard-exclusive tests step exceeds 300 s.
-        self.assertEqual(COMMAND_TIMEOUTS["tests"] // 2, 300)
+    # The former test_stop_threshold_is_half_the_tests_timeout only restated the
+    # constant (FIND-WP002-S2-009). Stop-rule enforcement is now tested by
+    # behaviour in tests/test_wp_002_s3_gate.py.
 
     def test_invoke_records_the_timeout_it_used(self):
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
@@ -131,13 +131,16 @@ class TimeoutNegativeTests(unittest.TestCase):
     def test_fixture_passes(self):
         self.assertEqual(self.save_and_verify(), [])
 
-    def test_old_120_s_tests_timeout_rejected(self):
+    def test_lower_recorded_timeout_still_verifies(self):
+        # FIND-WP002-S2-008: a run is judged by the timeout it recorded, bounded
+        # by the schema version's maximum, not by the verifier's current constant.
         self.tests_row()["timeout_seconds"] = 120
-        self.assertIn("tests: timeout 120 s differs from the gate's 600 s", self.save_and_verify())
+        self.assertEqual(self.save_and_verify(), [])
 
     def test_inflated_timeout_rejected(self):
         self.tests_row()["timeout_seconds"] = 6000
-        self.assertTrue(any("differs from the gate's 600 s" in e for e in self.save_and_verify()))
+        self.assertIn("tests: recorded timeout 6000 s exceeds the 600 s maximum for schema 0.5",
+                      self.save_and_verify())
 
     def test_wall_time_beyond_timeout_rejected(self):
         self.tests_row()["wall_seconds"] = 600.5
@@ -194,7 +197,8 @@ class ChainTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
         (self.root / "schemas").mkdir()
-        for name in ("wp001-supersessions", "wp001-supersessions-0.1", "supersession-authority"):
+        for name in ("wp001-supersessions", "wp001-supersessions-0.1", "wp001-supersessions-0.2",
+                     "supersession-authority", "wp001-authority-seal"):
             shutil.copy(ROOT / "schemas" / f"{name}.schema.json", self.root / "schemas")
         (self.root / "governance/registers").mkdir(parents=True)
         (self.root / "governance/decisions").mkdir(parents=True)
@@ -236,6 +240,18 @@ class ChainTests(unittest.TestCase):
         self.decisions = [d for d in self.decisions if d["id"] != dec_id]
         self.decisions.append({"id": dec_id, "status": "APPROVED", "evidence": [self.auth(dec_id)]})
         (self.root / "governance/registers/decisions.json").write_text(json.dumps(self.decisions), encoding="utf-8")
+        self.write_seal()
+
+    def write_seal(self) -> None:
+        """Seal every fixture authority at its current bytes (DEC-013 (a))."""
+        records = []
+        for row in self.decisions:
+            data = (self.root / self.auth(row["id"])).read_bytes()
+            records.append({"path": self.auth(row["id"]), "sha256": hashlib.sha256(data).hexdigest(),
+                            "bytes": len(data), "first_used": "fixture"})
+        seal = {"schema_version": "0.1", "kind": "WP001_S1_AUTHORITY_SEAL",
+                "decision": "governance/decisions/DEC-013-authority-seal-and-rollback.json", "records": records}
+        (self.root / SEAL).write_text(json.dumps(seal), encoding="utf-8")
 
     def run_check(self, entries=None, version="0.2") -> list[str]:
         record = {"schema_version": version, "kind": "WP001_S1_POST_CLOSURE_SUPERSESSIONS",
@@ -258,6 +274,7 @@ class ChainTests(unittest.TestCase):
         (self.root / self.auth("DEC-902")).unlink()
         self.decisions = [d for d in self.decisions if d["id"] != "DEC-902"]
         (self.root / "governance/registers/decisions.json").write_text(json.dumps(self.decisions), encoding="utf-8")
+        self.write_seal()
         entry = {k: v for k, v in self.entry.items() if k != "chain"}
         entry["authority"] = self.auth("DEC-901")
         self.assertEqual(self.run_check([entry], version="0.1"), [])
@@ -336,11 +353,11 @@ class ChainTests(unittest.TestCase):
 
 
 class RealChainTests(unittest.TestCase):
-    """The repository's own DEC-008 -> DEC-011 chains (read-only)."""
+    """The repository's own DEC-008 -> DEC-011 (-> DEC-013) chains (read-only)."""
 
     def test_three_dec011_files_chain_from_dec008(self):
         record = load_json(ROOT / SUPERSESSIONS)
-        self.assertEqual(record["schema_version"], "0.2")
+        self.assertEqual(record["schema_version"], "0.3")
         chained = {e["path"]: e for e in record["entries"] if "chain" in e}
         self.assertEqual(sorted(chained), [
             GOVERNANCE_PY, "tests/test_wp_001_delivery.py", "tools/check_wp001_delivery.py",
@@ -349,12 +366,18 @@ class RealChainTests(unittest.TestCase):
         dec011 = {r["path"]: r for r in load_json(ROOT / DEC011)["superseded_files"]}
         self.assertEqual(sorted(dec011), sorted(chained))
         for path, entry in chained.items():
-            first, second = entry["chain"]
+            # DEC-013 appends a third link to the checker's chain only.
+            first, second = entry["chain"][:2]
+            self.assertEqual(len(entry["chain"]), 3 if path == "tools/check_wp001_delivery.py" else 2)
             self.assertEqual((first["authority"], first["new_sha256"]), (DEC008, dec008[path]["current_sha256"]))
             self.assertEqual((second["authority"], second["previous_authority"], second["previous_sha256"]),
                              (DEC011, DEC008, dec008[path]["current_sha256"]))
             self.assertEqual(second["new_sha256"], dec011[path]["current_sha256"])
             self.assertEqual(entry["current_sha256"], hashlib.sha256((ROOT / path).read_bytes()).hexdigest())
+            if len(entry["chain"]) == 3:
+                third = entry["chain"][2]
+                self.assertEqual((third["previous_authority"], third["previous_sha256"]),
+                                 (DEC011, dec011[path]["current_sha256"]))
 
     def test_dec008_record_is_not_rewritten(self):
         data = (ROOT / DEC008).read_bytes()

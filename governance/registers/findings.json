@@ -179,5 +179,216 @@
     "disposition": "Noted; that run was deleted and no evidence depends on it. Closed as noted: the delta review (governance/reviews/AMD-003-delta-review.md, commit 9c3db940e9d0d0c5013bdb7b18b425f5521b7cbf) confirms it is recorded accurately and that no tests ran outside the HP host in the delta; nothing to verify. Recorded as VERIFIED because the register schema has no CLOSED status",
     "blocking_gate": "WP-002",
     "approval_ref": "governance/reviews/AMD-003-delta-review.md"
+  },
+  {
+    "id": "FIND-WP002-S2-001",
+    "category": "FINDING",
+    "status": "PENDING",
+    "severity": "D2",
+    "owner": "Michael Maillet",
+    "summary": "Requirement register drops mandatory plan clauses; coverage is checked per heading, not per clause",
+    "requirements": [
+      "REQ-TRACE-002",
+      "REQ-TRACE-003"
+    ],
+    "evidence": [
+      "governance/audits/WP-002/S2-report.md",
+      "governance/audits/WP-002/S2-findings.json",
+      "src/axiomlint/traceability.py",
+      "governance/requirements/clause-inventory.json",
+      "schemas/clause-inventory.schema.json",
+      "governance/requirements/requirements.json",
+      "tests/test_wp_002_s3_clauses.py"
+    ],
+    "disposition": "S3: clause-level coverage. traceability.py extracts every plan clause (plan-clauses-v1) and checks governance/requirements/clause-inventory.json against it exactly; each clause is CARRIED by named rows that cite its heading, or NON_NORMATIVE/NOT_CARRIED with a reason (NOT_CARRIED also needs a decision record); every mandatory row must carry a clause. 61 rows added and 50 modified in the 0.2 DRAFT under its recorded replacement rule; S2-reviewed bytes kept at governance/requirements/drafts/requirements-0.2-s2-reviewed.json. Dispositions are author judgement and need independent review. Raised by S2 report governance/audits/WP-002/S2-report.md at 522a9692cade171c4878d61673784d5712ffb9af. PENDING independent verification (S3 delta review); not closed",
+    "blocking_gate": "WP-002",
+    "approval_ref": ""
+  },
+  {
+    "id": "FIND-WP002-S2-002",
+    "category": "FINDING",
+    "status": "PENDING",
+    "severity": "D2",
+    "owner": "Michael Maillet",
+    "summary": "DEC-011 addendum 2 append-only constraint is not enforced: rewriting DEC-008 in place to widen its scope passes",
+    "requirements": [
+      "REQ-GOV-003"
+    ],
+    "evidence": [
+      "governance/audits/WP-002/S2-report.md",
+      "governance/audits/WP-002/S2-findings.json",
+      "tools/check_wp001_delivery.py",
+      "schemas/wp001-authority-seal.schema.json",
+      "governance/execution/WP-001/S1/authority-seal.json",
+      "governance/decisions/DEC-013-authority-seal-and-rollback.md",
+      "tests/test_wp_002_s3_chain.py"
+    ],
+    "disposition": "S3 under DEC-013: each authority record's path, sha256 and bytes are sealed in governance/execution/WP-001/S1/authority-seal.json at first use; a record that is unsealed or differs from its seal is a hard error. The seal was first-use-bound by the author context (flag for S3 delta review). Raised by S2 report governance/audits/WP-002/S2-report.md at 522a9692cade171c4878d61673784d5712ffb9af. PENDING independent verification (S3 delta review); not closed",
+    "blocking_gate": "WP-002",
+    "approval_ref": ""
+  },
+  {
+    "id": "FIND-WP002-S2-003",
+    "category": "FINDING",
+    "status": "PENDING",
+    "severity": "D3",
+    "owner": "Michael Maillet",
+    "summary": "The addendum-1 narrowness test does not compare governance.py with the DEC-008 bytes",
+    "requirements": [
+      "REQ-GOV-003"
+    ],
+    "evidence": [
+      "governance/audits/WP-002/S2-report.md",
+      "governance/audits/WP-002/S2-findings.json",
+      "tests/test_wp_002_s3_chain.py"
+    ],
+    "disposition": "S3: test rebuilds the DEC-008 governance.py bytes by swapping only the LOCAL_RUN_SCHEMAS map line and requires the DEC-008 digest; negative control included. Raised by S2 report governance/audits/WP-002/S2-report.md at 522a9692cade171c4878d61673784d5712ffb9af. PENDING independent verification (S3 delta review); not closed",
+    "blocking_gate": "WP-002",
+    "approval_ref": ""
+  },
+  {
+    "id": "FIND-WP002-S2-004",
+    "category": "FINDING",
+    "status": "PENDING",
+    "severity": "D3",
+    "owner": "Michael Maillet",
+    "summary": "Schema-invalid authority records of APPROVED decisions are skipped, which hides a skipped chain link",
+    "requirements": [
+      "REQ-GOV-003"
+    ],
+    "evidence": [
+      "governance/audits/WP-002/S2-report.md",
+      "governance/audits/WP-002/S2-findings.json",
+      "tools/check_wp001_delivery.py",
+      "tests/test_wp_002_s3_chain.py"
+    ],
+    "disposition": "S3: approved .json evidence that is unreadable, or schema-invalid but has superseded_files, now fails closed instead of being skipped. Raised by S2 report governance/audits/WP-002/S2-report.md at 522a9692cade171c4878d61673784d5712ffb9af. PENDING independent verification (S3 delta review); not closed",
+    "blocking_gate": "WP-002",
+    "approval_ref": ""
+  },
+  {
+    "id": "FIND-WP002-S2-005",
+    "category": "FINDING",
+    "status": "PENDING",
+    "severity": "D3",
+    "owner": "Michael Maillet",
+    "summary": "The delivery checker judges supersessions of itself; no oracle outside the chain",
+    "requirements": [
+      "REQ-GOV-003"
+    ],
+    "evidence": [
+      "governance/audits/WP-002/S2-report.md",
+      "governance/audits/WP-002/S2-findings.json",
+      "tests/test_wp_002_s3_oracle.py"
+    ],
+    "disposition": "S3: oracle that does not import the checker: pinned known-good digests for the chain subjects, records and seal, and a git-history test that each authority record and the seal has exactly one commit (its adding commit) with matching bytes. Raised by S2 report governance/audits/WP-002/S2-report.md at 522a9692cade171c4878d61673784d5712ffb9af. PENDING independent verification (S3 delta review); not closed",
+    "blocking_gate": "WP-002",
+    "approval_ref": ""
+  },
+  {
+    "id": "FIND-WP002-S2-006",
+    "category": "FINDING",
+    "status": "PENDING",
+    "severity": "D3",
+    "owner": "Michael Maillet",
+    "summary": "A rollback to earlier approved bytes cannot be recorded without rewriting history",
+    "requirements": [
+      "REQ-GOV-003"
+    ],
+    "evidence": [
+      "governance/audits/WP-002/S2-report.md",
+      "governance/audits/WP-002/S2-findings.json",
+      "tools/check_wp001_delivery.py",
+      "schemas/wp001-supersessions.schema.json",
+      "schemas/wp001-supersessions-0.2.schema.json",
+      "tests/test_wp_002_s3_chain.py"
+    ],
+    "disposition": "S3 under DEC-013: supersessions schema 0.3 (0.2 bytes kept) adds rollback:true links that must restore a digest seen earlier; other repeats still fail. Raised by S2 report governance/audits/WP-002/S2-report.md at 522a9692cade171c4878d61673784d5712ffb9af. PENDING independent verification (S3 delta review); not closed",
+    "blocking_gate": "WP-002",
+    "approval_ref": ""
+  },
+  {
+    "id": "FIND-WP002-S2-007",
+    "category": "FINDING",
+    "status": "PENDING",
+    "severity": "D3",
+    "owner": "Michael Maillet",
+    "summary": "Untestable-wording check misses the words the brief names and several real register wordings",
+    "requirements": [
+      "REQ-TRACE-004"
+    ],
+    "evidence": [
+      "governance/audits/WP-002/S2-report.md",
+      "governance/audits/WP-002/S2-findings.json",
+      "src/axiomlint/traceability.py",
+      "governance/requirements/ambiguity-review.md",
+      "tests/test_wp_002_s3_clauses.py"
+    ],
+    "disposition": "S3: lexicon extended (brief words and S2 examples, inflections), statement/acceptance/verification scanned, two defined phrases exempted with sources; AMB-020..023 opened for the four rows found. Residual risk recorded: a lexicon cannot be complete. Raised by S2 report governance/audits/WP-002/S2-report.md at 522a9692cade171c4878d61673784d5712ffb9af. PENDING independent verification (S3 delta review); not closed",
+    "blocking_gate": "WP-002",
+    "approval_ref": ""
+  },
+  {
+    "id": "FIND-WP002-S2-008",
+    "category": "FINDING",
+    "status": "PENDING",
+    "severity": "D3",
+    "owner": "Michael Maillet",
+    "summary": "Timeout verification uses the current code constant, so historical 0.5 runs stop verifying after any timeout change",
+    "requirements": [
+      "REQ-LOCAL-001",
+      "REQ-EVID-003"
+    ],
+    "evidence": [
+      "governance/audits/WP-002/S2-report.md",
+      "governance/audits/WP-002/S2-findings.json",
+      "tools/verify_local_run.py",
+      "tests/test_wp_002_s3_gate.py",
+      "tests/test_wp_002_dec011.py"
+    ],
+    "disposition": "S3: verifier checks the timeout recorded in each 0.5 manifest against a per-schema-version maximum (MAX_TIMEOUTS) and wall time against the recorded timeout; no dependency on the current constant. Raised by S2 report governance/audits/WP-002/S2-report.md at 522a9692cade171c4878d61673784d5712ffb9af. PENDING independent verification (S3 delta review); not closed",
+    "blocking_gate": "WP-002",
+    "approval_ref": ""
+  },
+  {
+    "id": "FIND-WP002-S2-009",
+    "category": "FINDING",
+    "status": "PENDING",
+    "severity": "D4",
+    "owner": "Michael Maillet",
+    "summary": "The 300 s stop rule is not enforced by any tool and its test is tautological",
+    "requirements": [
+      "REQ-LOCAL-001"
+    ],
+    "evidence": [
+      "governance/audits/WP-002/S2-report.md",
+      "governance/audits/WP-002/S2-findings.json",
+      "tools/local_check.py",
+      "tools/verify_local_run.py",
+      "tests/test_wp_002_s3_gate.py"
+    ],
+    "disposition": "S3: gate fails with STOP_RULE_EXCEEDED when the tests step exceeds 300 s, and the verifier rejects such a manifest; tautological test removed, behavioural tests added. Raised by S2 report governance/audits/WP-002/S2-report.md at 522a9692cade171c4878d61673784d5712ffb9af. PENDING independent verification (S3 delta review); not closed",
+    "blocking_gate": "WP-002",
+    "approval_ref": ""
+  },
+  {
+    "id": "FIND-WP002-S2-010",
+    "category": "FINDING",
+    "status": "PENDING",
+    "severity": "D4",
+    "owner": "Michael Maillet",
+    "summary": "REQ-FUNC-006 turns the plan's open list of abstention reasons into a closed list",
+    "requirements": [
+      "REQ-FUNC-006"
+    ],
+    "evidence": [
+      "governance/audits/WP-002/S2-report.md",
+      "governance/audits/WP-002/S2-findings.json",
+      "governance/requirements/requirements.json",
+      "tests/test_wp_002_s3_clauses.py"
+    ],
+    "disposition": "S3: REQ-FUNC-006 now requires at least one reason from an extensible registry that initially holds the five plan reasons; additions by recorded decision. Raised by S2 report governance/audits/WP-002/S2-report.md at 522a9692cade171c4878d61673784d5712ffb9af. PENDING independent verification (S3 delta review); not closed",
+    "blocking_gate": "WP-002",
+    "approval_ref": ""
   }
 ]

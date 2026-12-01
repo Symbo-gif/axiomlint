@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:axiomlint:governance:wp001-supersessions:0.2",
+  "title": "Ratified post-closure changes to WP-001 S1 snapshot files; the S1 snapshot itself is never rewritten",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "kind", "snapshot", "entries"],
+  "properties": {
+    "schema_version": {"const": "0.2"},
+    "kind": {"const": "WP001_S1_POST_CLOSURE_SUPERSESSIONS"},
+    "snapshot": {"const": "governance/execution/WP-001/S1/artifacts.json"},
+    "entries": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["path", "s1_sha256", "s1_bytes", "current_sha256", "current_bytes",
+                     "authority", "reason"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "s1_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "s1_bytes": {"type": "integer", "minimum": 0},
+          "current_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "current_bytes": {"type": "integer", "minimum": 0},
+          "authority": {"type": "string", "minLength": 1},
+          "reason": {"type": "string", "minLength": 1},
+          "chain": {
+            "description": "Append-only supersession chain, oldest link first; the last link is this entry's authority and current digest. Absent means one link from the S1 snapshot.",
+            "type": "array", "minItems": 2,
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["authority", "previous_authority", "previous_sha256", "new_sha256"],
+              "properties": {
+                "authority": {"type": "string", "minLength": 1},
+                "previous_authority": {"type": "string", "minLength": 1},
+                "previous_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                "new_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

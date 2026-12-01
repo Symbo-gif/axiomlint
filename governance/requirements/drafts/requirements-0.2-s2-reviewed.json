@@ -1,0 +1,3429 @@
+[
+  {
+    "id": "REQ-GOV-001",
+    "title": "S1-S4 order and independent audit",
+    "package": "WP-001",
+    "source": "Plan: Governing profile, Work-package rules, Audit independence",
+    "rationale": "No self-review or fabricated closure",
+    "owner": "Michael Maillet",
+    "status": "IMPLEMENTED",
+    "verification": "Schema/semantic mutation tests plus later independent audit",
+    "evidence": [
+      "src/axiomlint/governance.py",
+      "tests/test_governance.py"
+    ],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "Every work package passes S1, S2, S3 and S4 in order, each with a distinct state record and commit, and S2 is performed by a context separate from S1.",
+    "verification_method": "TEST",
+    "acceptance": "Governance validator mutation tests reject skipped, merged or self-audited sessions; S2 report from a separate context.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Governing profile",
+      "Work-package rules",
+      "Audit independence"
+    ]
+  },
+  {
+    "id": "REQ-GOV-002",
+    "title": "Only one active package with declared dependencies",
+    "package": "WP-001",
+    "source": "Plan: Work-package rules",
+    "rationale": "Prevent undeclared parallel advancement",
+    "owner": "Michael Maillet",
+    "status": "IMPLEMENTED",
+    "verification": "Dependency and active-count mutation tests",
+    "evidence": [
+      "src/axiomlint/governance.py",
+      "tests/test_governance.py"
+    ],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "At most one work package is ACTIVE or AUDIT_PENDING at a time unless an approved parallel-work decision exists, and a package activates only after its declared dependencies are CLOSED.",
+    "verification_method": "TEST",
+    "acceptance": "Validator tests for active-count and dependency-closure mutations.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Work-package rules"
+    ]
+  },
+  {
+    "id": "REQ-GOV-003",
+    "title": "Approvals remain explicit, source-bound and role-separated",
+    "package": "WP-001",
+    "source": "Plan: Authority hierarchy",
+    "rationale": "An agent cannot self-ratify governance",
+    "owner": "Michael Maillet",
+    "status": "IMPLEMENTED",
+    "verification": "Premature-closure negative tests and maintainer review",
+    "evidence": [
+      "governance/charter/CHARTER.md",
+      "tests/test_governance.py",
+      "governance/approvals/APR-001-constitutional-ratification.json",
+      "governance/approvals/APR-002-wp001-s1-scope.md",
+      "governance/execution/WP-001/S1/record.json"
+    ],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "Approvals are explicit records bound to the reviewed source digest, name the decider, and are never created by the context whose work they approve.",
+    "verification_method": "TEST",
+    "acceptance": "Premature-closure and self-approval negative tests; approval records citing reviewed digests.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Authority hierarchy"
+    ]
+  },
+  {
+    "id": "REQ-LOCAL-001",
+    "title": "No hosted checks or network during foundation tests",
+    "package": "WP-004",
+    "source": "User instruction 2026-10-20",
+    "rationale": "Respect authorized local-only scope",
+    "owner": "Michael Maillet",
+    "status": "IMPLEMENTED",
+    "verification": "Policy/hygiene checks; inspect actual local commands",
+    "evidence": [
+      "tools/hygiene_check.py",
+      "tests/test_gate.py"
+    ],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "Verification runs only on an authorized local host (AMD-001, AMD-003); no hosted CI, and gate commands make no network calls.",
+    "verification_method": "TEST",
+    "acceptance": "Hygiene/policy checks and inspection of the recorded local gate command inventory.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Work-package rules"
+    ]
+  },
+  {
+    "id": "REQ-EVID-001",
+    "title": "Schema subset rejects malformed and unsupported records",
+    "package": "WP-005",
+    "source": "Plan: WP-005",
+    "rationale": "Prevent permissive false-validity",
+    "owner": "Michael Maillet",
+    "status": "IMPLEMENTED",
+    "verification": "Positive, negative, duplicate and unsupported-keyword fixtures",
+    "evidence": [
+      "src/axiomlint/schema.py",
+      "tests/test_schema.py"
+    ],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "The schema validator rejects malformed records, unsupported keywords and duplicate keys rather than accepting them permissively.",
+    "verification_method": "TEST",
+    "acceptance": "Positive, negative, duplicate-key and unsupported-keyword fixtures pass and fail as specified.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-005 — Schemas and immutable evidence store"
+    ]
+  },
+  {
+    "id": "REQ-EVID-002",
+    "title": "Content-addressed evidence rejects corruption and unsafe paths",
+    "package": "WP-005",
+    "source": "Plan: WP-005",
+    "rationale": "Tie evidence bytes to stable content identity",
+    "owner": "Michael Maillet",
+    "status": "IMPLEMENTED",
+    "verification": "Digest, corruption, missing, symlink and idempotence tests",
+    "evidence": [
+      "src/axiomlint/evidence/store.py",
+      "tests/test_store.py"
+    ],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "The content-addressed store rejects corrupted bytes, missing objects, symlinks and unsafe paths, and storing identical bytes is idempotent.",
+    "verification_method": "TEST",
+    "acceptance": "Digest, corruption, missing-object, symlink and idempotence tests.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-005 — Schemas and immutable evidence store"
+    ]
+  },
+  {
+    "id": "REQ-EVID-003",
+    "title": "Bind local logs to exact commit and source tree",
+    "package": "WP-004",
+    "source": "Plan: Required record fields; AMD-001",
+    "rationale": "Prevent stale or dirty acceptance",
+    "owner": "Michael Maillet",
+    "status": "IMPLEMENTED",
+    "verification": "Fingerprint/dirty-state tests and actual local-run manifest",
+    "evidence": [
+      "tools/local_check.py",
+      "tests/test_gate.py"
+    ],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "Every local gate run records the exact commit, dirty state and source-tree fingerprint, and acceptance runs refuse a dirty tree.",
+    "verification_method": "TEST",
+    "acceptance": "Fingerprint and dirty-state tests plus a retained local-run manifest.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Required record fields"
+    ]
+  },
+  {
+    "id": "REQ-SAFE-001",
+    "title": "Subject execution disabled without audited sandbox",
+    "package": "WP-006",
+    "source": "Plan: WP-006 and hostile-code policy",
+    "rationale": "Avoid executing hostile input on host",
+    "owner": "Michael Maillet",
+    "status": "IMPLEMENTED",
+    "verification": "Runner refuses all calls; capability tests",
+    "evidence": [
+      "src/axiomlint/runner/__init__.py",
+      "tests/test_intake_cli.py"
+    ],
+    "category": "SAFETY",
+    "obligation": "MANDATORY",
+    "statement": "Subject-code execution stays disabled until an audited sandbox package closes; the runner refuses every execution request.",
+    "verification_method": "TEST",
+    "acceptance": "Runner refusal and capability tests.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-006 — Safe runner",
+      "Sandbox and hostile-code policy"
+    ]
+  },
+  {
+    "id": "REQ-INTAKE-001",
+    "title": "Inventory never imports or runs source",
+    "package": "WP-007",
+    "source": "Plan: WP-007; bootstrap scope",
+    "rationale": "Nonexecuting maintainer-controlled metadata only",
+    "owner": "Michael Maillet",
+    "status": "IMPLEMENTED",
+    "verification": "Malicious top-level side-effect fixture remains unexecuted",
+    "evidence": [
+      "src/axiomlint/intake/static.py",
+      "tests/test_intake_cli.py"
+    ],
+    "category": "FUNCTIONAL",
+    "obligation": "MANDATORY",
+    "statement": "Source inventory parses files without importing or executing them.",
+    "verification_method": "TEST",
+    "acceptance": "A fixture with top-level side effects remains unexecuted after inventory.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-007 — Intake and source model"
+    ]
+  },
+  {
+    "id": "REQ-CLAIM-001",
+    "title": "Unavailable checks never imply NO_FINDING or proof",
+    "package": "WP-009",
+    "source": "Plan: Product claims and soundness discipline",
+    "rationale": "Preserve epistemic boundaries",
+    "owner": "Michael Maillet",
+    "status": "IMPLEMENTED",
+    "verification": "CLI status/inventory tests; future per-adapter conformance",
+    "evidence": [
+      "src/axiomlint/cli.py",
+      "tests/test_intake_cli.py"
+    ],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "An unavailable, failed or skipped check never yields NO_FINDING or any proof wording.",
+    "verification_method": "TEST",
+    "acceptance": "CLI status/inventory tests; per-adapter conformance in WP-008.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Product claims",
+      "Soundness discipline"
+    ]
+  },
+  {
+    "id": "REQ-SEM-001",
+    "title": "Formal claims require declared semantics and correspondence",
+    "package": "WP-010",
+    "source": "Plan: Semantic correspondence",
+    "rationale": "A model theorem is not a source theorem",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Later translator conformance and independent correspondence review",
+    "evidence": [
+      "docs/supported-semantics/PyRS-0.md"
+    ],
+    "category": "SEMANTICS",
+    "obligation": "MANDATORY",
+    "statement": "Every formal result carries a declared semantic subset and one correspondence status (DIRECT, TESTED_TRANSLATION, REVIEWED_TRANSLATION, UNSUPPORTED or ASSUMED).",
+    "verification_method": "REVIEW",
+    "acceptance": "Translator conformance suite and independent correspondence review.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Semantic correspondence"
+    ]
+  },
+  {
+    "id": "REQ-PRIV-001",
+    "title": "No telemetry, environment snapshots or remote model calls",
+    "package": "WP-003",
+    "source": "Plan: Privacy and licensing",
+    "rationale": "Prevent unintended source/credential disclosure",
+    "owner": "Michael Maillet",
+    "status": "IMPLEMENTED",
+    "verification": "Allowlisted child environment and disabled-capability tests",
+    "evidence": [
+      "governance/standards/security-and-privacy.md",
+      "tests/test_gate.py"
+    ],
+    "category": "PRIVACY",
+    "obligation": "MANDATORY",
+    "statement": "The product sends no telemetry, captures no full environment snapshots and makes no remote model calls by default.",
+    "verification_method": "TEST",
+    "acceptance": "Allowlisted child-environment and disabled-capability tests.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Privacy and licensing"
+    ]
+  },
+  {
+    "id": "REQ-BENCH-001",
+    "title": "Freeze experimental protocol before outcome access",
+    "package": "WP-026",
+    "source": "Plan: Benchmark protocol and E0-E6",
+    "rationale": "Avoid leakage and post-hoc thresholds",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Later independent preregistration and frozen protocol digest",
+    "evidence": [
+      "governance/standards/methodology.md",
+      "governance/templates/preregistration.md"
+    ],
+    "category": "BENCHMARK",
+    "obligation": "MANDATORY",
+    "statement": "Hypotheses, metrics, thresholds, seeds, denominators, exclusions and decision rules are frozen in a preregistration before any confirmatory outcome is accessed.",
+    "verification_method": "REVIEW",
+    "acceptance": "Independent preregistration review with a frozen protocol digest predating outcome data.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Benchmark protocol",
+      "Acceptance decision"
+    ]
+  },
+  {
+    "id": "REQ-LIC-001",
+    "title": "FOSS-only mandatory core with per-artifact license review",
+    "package": "WP-001",
+    "source": "Plan: Free/open-source stack and exclusions",
+    "rationale": "Avoid mandatory restricted engines/rules",
+    "owner": "Michael Maillet",
+    "status": "IMPLEMENTED",
+    "verification": "License/tool inventory review before each adoption",
+    "evidence": [
+      "LICENSE",
+      "governance/standards/security-and-privacy.md",
+      "governance/standards/license-policy.md",
+      "governance/licenses/foundation-materials.json",
+      "tests/test_wp_001_delivery.py"
+    ],
+    "category": "LICENSING",
+    "obligation": "MANDATORY",
+    "statement": "Every mandatory core component is free/open source, and each adopted artifact has a recorded license review before use.",
+    "verification_method": "INSPECTION",
+    "acceptance": "License/tool inventory reviewed before each adoption.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Free/open-source stack",
+      "Important exclusions"
+    ]
+  },
+  {
+    "id": "REQ-ENV-001",
+    "title": "Pinned reproducible Linux and supported-platform environments",
+    "package": "WP-004",
+    "source": "Plan: WP-004",
+    "rationale": "A stdlib smoke run is not a locked environment",
+    "owner": "Michael Maillet",
+    "status": "DEFERRED",
+    "verification": "Later local locks, Nix/OCI and fresh-checkout reproduction",
+    "evidence": [
+      "environments/README.md"
+    ],
+    "category": "REPRODUCIBILITY",
+    "obligation": "MANDATORY",
+    "statement": "Development, test and release environments are pinned so a fresh Linux clone reproduces tool versions and test results.",
+    "verification_method": "DEMONSTRATION",
+    "acceptance": "Locked Nix/OCI definitions and a fresh-clone reproduction record.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-004 — Repository and environment bootstrap"
+    ]
+  },
+  {
+    "id": "REQ-RELEASE-001",
+    "title": "No release before independent audit and complete acceptance",
+    "package": "WP-036",
+    "source": "Plan: G8 and WP-036",
+    "rationale": "Prevent release readiness by assertion",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Release checklist, signed artifacts and independent approval",
+    "evidence": [
+      "governance/templates/release-checklist.md"
+    ],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "No release is published before an independent audit verdict and acceptance of every release criterion.",
+    "verification_method": "REVIEW",
+    "acceptance": "Release checklist, signed artifacts and independent approval record.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-036 — Release candidate and independent audit",
+      "Phase gates"
+    ]
+  },
+  {
+    "id": "REQ-FUNC-001",
+    "title": "Initial target is small deterministic typed Python units",
+    "package": "WP-007",
+    "source": "Plan: Executive decision; Immediate starting set",
+    "rationale": "Keeps the first milestone narrow enough to audit",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Intake fixtures for supported and unsupported inputs",
+    "evidence": [],
+    "category": "FUNCTIONAL",
+    "obligation": "MANDATORY",
+    "statement": "The initial milestone accepts only small, deterministic, typed Python functions and compact patches; other inputs are rejected with an UNSUPPORTED status.",
+    "verification_method": "TEST",
+    "acceptance": "Unsupported-language and repository-scale fixtures receive UNSUPPORTED, not a verdict.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Executive decision",
+      "Immediate starting set"
+    ]
+  },
+  {
+    "id": "REQ-FUNC-002",
+    "title": "No generation, patching or repair in the initial milestone",
+    "package": "WP-035",
+    "source": "Plan: Executive decision; Deferred roadmap",
+    "rationale": "These are later campaigns needing their own authorization",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "CLI surface inspection and negative tests",
+    "evidence": [],
+    "category": "FUNCTIONAL",
+    "obligation": "MANDATORY",
+    "statement": "The initial milestone exposes no code generation, automatic patching, repair or multi-language analysis command.",
+    "verification_method": "INSPECTION",
+    "acceptance": "CLI help and command inventory list no generation, patch or repair action.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Executive decision",
+      "Deferred roadmap"
+    ]
+  },
+  {
+    "id": "REQ-FUNC-003",
+    "title": "Normalize candidate findings from tools and LLM reviewers",
+    "package": "WP-009",
+    "source": "Plan: Executive decision; System architecture",
+    "rationale": "One schema lets evidence be compared and replayed",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Golden normalization fixtures",
+    "evidence": [],
+    "category": "FUNCTIONAL",
+    "obligation": "MANDATORY",
+    "statement": "Findings from deterministic tools and LLM reviewers are normalized into one native finding schema with source tool, location and evidence level.",
+    "verification_method": "TEST",
+    "acceptance": "Each adapter's golden output maps to schema-valid normalized findings.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Executive decision",
+      "System architecture"
+    ]
+  },
+  {
+    "id": "REQ-CLAIM-002",
+    "title": "Finding claims carry location, failure mode, impact, evidence and remedy",
+    "package": "WP-009",
+    "source": "Plan: Product claims",
+    "rationale": "Plan definition of a finding claim",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Schema required fields and reporter fixtures",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "Every reported finding includes source location, failure mode, impact, evidence reference and proposed remedy.",
+    "verification_method": "TEST",
+    "acceptance": "A finding missing any of the five fields fails validation.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Product claims"
+    ]
+  },
+  {
+    "id": "REQ-CLAIM-003",
+    "title": "NO_FINDING means only that configured checks found nothing",
+    "package": "WP-025",
+    "source": "Plan: Product claims; Soundness discipline",
+    "rationale": "Prevents absence of findings being read as proof",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Reporter wording tests",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "A NO_FINDING verdict lists the checks that ran and states that it is not a correctness claim.",
+    "verification_method": "TEST",
+    "acceptance": "NO_FINDING reports contain the executed-check list and the fixed disclaimer.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Product claims",
+      "Soundness discipline"
+    ]
+  },
+  {
+    "id": "REQ-CLAIM-004",
+    "title": "SMT claims state SAT, UNSAT or UNKNOWN under a declared model",
+    "package": "WP-014",
+    "source": "Plan: Product claims",
+    "rationale": "Plan definition of an SMT claim",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Solver adapter fixtures",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "Every SMT claim records exactly one of SAT, UNSAT or UNKNOWN together with the declared logical model it was obtained under.",
+    "verification_method": "TEST",
+    "acceptance": "Claims without a status or model reference fail schema validation.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Product claims"
+    ]
+  },
+  {
+    "id": "REQ-CLAIM-005",
+    "title": "CAS claims name the pinned backend and domain conditions",
+    "package": "WP-016",
+    "source": "Plan: Product claims",
+    "rationale": "Plan definition of a CAS claim",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "CAS adapter fixtures",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "Every CAS claim records the pinned backend, version, assumptions and domain conditions under which the result was obtained.",
+    "verification_method": "TEST",
+    "acceptance": "A CAS claim lacking backend version or domain fails validation.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Product claims"
+    ]
+  },
+  {
+    "id": "REQ-CLAIM-006",
+    "title": "Lean claims require kernel acceptance without trust escapes",
+    "package": "WP-019",
+    "source": "Plan: Product claims",
+    "rationale": "Plan definition of a Lean claim",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Proof-policy scanner fixtures",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "A Lean claim is emitted only when the pinned Lean kernel accepts the theorem and the scanner finds no prohibited declaration or unexpected axiom.",
+    "verification_method": "TEST",
+    "acceptance": "Fixtures using sorry, admit or extra axioms produce no Lean claim.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Product claims"
+    ]
+  },
+  {
+    "id": "REQ-CLAIM-007",
+    "title": "Correspondence claims are bounded to a reviewed subset",
+    "package": "WP-022",
+    "source": "Plan: Product claims; Semantic correspondence",
+    "rationale": "Plan definition of a correspondence claim",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Correspondence record review",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "A correspondence claim names the source fragment, the formal model, the bounded semantic subset and the review record connecting them.",
+    "verification_method": "REVIEW",
+    "acceptance": "Each correspondence claim cites a review record and subset version.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Product claims",
+      "Semantic correspondence"
+    ]
+  },
+  {
+    "id": "REQ-CLAIM-008",
+    "title": "Counterexample claims pin implementation and environment",
+    "package": "WP-012",
+    "source": "Plan: Product claims",
+    "rationale": "Plan definition of a counterexample claim",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Counterexample replay fixtures",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "A counterexample claim records the concrete input, the violated property, the implementation digest and the environment manifest.",
+    "verification_method": "TEST",
+    "acceptance": "Replaying the recorded input under the recorded environment reproduces the violation.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Product claims"
+    ]
+  },
+  {
+    "id": "REQ-GOV-004",
+    "title": "Authority conflicts fail closed",
+    "package": "WP-001",
+    "source": "Plan: Authority hierarchy",
+    "rationale": "Plan authority precedence",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Validator and brief-protocol checks",
+    "evidence": [],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "When two governing sources conflict, affected work stops and records the conflict instead of choosing the lower-precedence source.",
+    "verification_method": "TEST",
+    "acceptance": "A conflicting-authority fixture yields a blocking error.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Authority hierarchy"
+    ]
+  },
+  {
+    "id": "REQ-GOV-005",
+    "title": "Baselines identify owner, scope, version, approval and replacement rules",
+    "package": "WP-002",
+    "source": "Plan: Authority hierarchy; Specification lifecycle",
+    "rationale": "Plan baseline-control model",
+    "owner": "Michael Maillet",
+    "status": "IMPLEMENTED",
+    "verification": "Baseline-history checker",
+    "evidence": [
+      "src/axiomlint/traceability.py",
+      "tests/test_wp_002_baseline.py",
+      "governance/requirements/baseline-history.json"
+    ],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "Every approved requirement baseline records owner, scope, version or commit, approval reference, content digest and replacement rule.",
+    "verification_method": "TEST",
+    "acceptance": "baseline-history.json validates and its digests match the stored baselines.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Authority hierarchy",
+      "Specification lifecycle"
+    ]
+  },
+  {
+    "id": "REQ-SEC-001",
+    "title": "Module trust positions are declared",
+    "package": "WP-003",
+    "source": "Plan: System architecture; Core modules",
+    "rationale": "Plan core-module trust table",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Threat model inspection",
+    "evidence": [],
+    "category": "SECURITY",
+    "obligation": "MANDATORY",
+    "statement": "Each core module has a declared trust position (trusted boundary, untrusted/advisory, evidence-producing, security-critical or trusted gate) recorded in the threat model.",
+    "verification_method": "INSPECTION",
+    "acceptance": "The threat model lists every core module with one trust position.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "System architecture",
+      "Core modules"
+    ]
+  },
+  {
+    "id": "REQ-SEC-002",
+    "title": "LLM output is untrusted and cannot set evidence levels",
+    "package": "WP-023",
+    "source": "Plan: Core modules; Soundness discipline",
+    "rationale": "Plan: never let an LLM assign its own evidence level",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Adapter negative tests",
+    "evidence": [],
+    "category": "SECURITY",
+    "obligation": "MANDATORY",
+    "statement": "LLM reviewer output is treated as untrusted hypothesis input and cannot assign or raise any evidence level.",
+    "verification_method": "TEST",
+    "acceptance": "An LLM response claiming E3 or higher is stored as E0.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Core modules",
+      "Soundness discipline"
+    ]
+  },
+  {
+    "id": "REQ-INTEROP-001",
+    "title": "Emit SARIF 2.1.0 alongside native JSON",
+    "package": "WP-009",
+    "source": "Plan: Core modules; Required foundation",
+    "rationale": "SARIF is the interchange format; native JSON holds the full chain",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "SARIF schema validation of reporter output",
+    "evidence": [],
+    "category": "INTEROPERABILITY",
+    "obligation": "MANDATORY",
+    "statement": "The reporter emits SARIF 2.1.0 documents that validate against the OASIS SARIF 2.1.0 schema, in addition to the native JSON evidence record.",
+    "verification_method": "TEST",
+    "acceptance": "Reporter fixtures validate against the pinned SARIF 2.1.0 schema.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Core modules",
+      "Required foundation"
+    ]
+  },
+  {
+    "id": "REQ-INTEROP-002",
+    "title": "Reporter output is deterministic",
+    "package": "WP-009",
+    "source": "Plan: Core modules",
+    "rationale": "Plan: reporter must be deterministic",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Snapshot tests",
+    "evidence": [],
+    "category": "INTEROPERABILITY",
+    "obligation": "MANDATORY",
+    "statement": "Given identical inputs the reporter produces byte-identical JSON, SARIF and Markdown output.",
+    "verification_method": "TEST",
+    "acceptance": "Two runs over the same evidence produce identical digests.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Core modules"
+    ]
+  },
+  {
+    "id": "REQ-FUNC-004",
+    "title": "SpecIR represents numeric semantics explicitly",
+    "package": "WP-013",
+    "source": "Plan: Core modules",
+    "rationale": "SpecIR is security-critical",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "SpecIR schema and type-checker fixtures",
+    "evidence": [],
+    "category": "FUNCTIONAL",
+    "obligation": "MANDATORY",
+    "statement": "SpecIR distinguishes integer, real and floating-point semantics, exceptions and assumptions as separate typed constructs.",
+    "verification_method": "TEST",
+    "acceptance": "A spec mixing integer and float semantics without an explicit conversion is rejected.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Core modules"
+    ]
+  },
+  {
+    "id": "REQ-EVID-004",
+    "title": "Replay validator re-runs evidence from clean artifacts",
+    "package": "WP-021",
+    "source": "Plan: Core modules; Evidence ladder",
+    "rationale": "The replay validator is the trusted gate",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Replay fixtures",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "The replay validator re-executes tests, models, CAS queries and proofs from stored artifacts in a fresh workspace before an item counts at its claimed level.",
+    "verification_method": "TEST",
+    "acceptance": "An artifact that fails fresh replay is downgraded and opens a finding.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Core modules",
+      "Evidence ladder"
+    ]
+  },
+  {
+    "id": "REQ-EVID-100",
+    "title": "E0 Hypothesis wording and minimum evidence",
+    "package": "WP-023",
+    "source": "Plan: Evidence ladder",
+    "rationale": "Plan evidence ladder",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Evidence-level wording tests",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "An item is labelled E0 only when its plan-defined minimum evidence is present, and its report wording uses exactly \"Suspected\".",
+    "verification_method": "TEST",
+    "acceptance": "Fixtures without E0 minimum evidence cannot carry the E0 label or wording.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Evidence ladder"
+    ]
+  },
+  {
+    "id": "REQ-EVID-101",
+    "title": "E1 Static corroboration wording and minimum evidence",
+    "package": "WP-008",
+    "source": "Plan: Evidence ladder",
+    "rationale": "Plan evidence ladder",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Evidence-level wording tests",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "An item is labelled E1 only when its plan-defined minimum evidence is present, and its report wording uses exactly \"Tool detected\".",
+    "verification_method": "TEST",
+    "acceptance": "Fixtures without E1 minimum evidence cannot carry the E1 label or wording.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Evidence ladder"
+    ]
+  },
+  {
+    "id": "REQ-EVID-102",
+    "title": "E2 Dynamic counterexample wording and minimum evidence",
+    "package": "WP-011",
+    "source": "Plan: Evidence ladder",
+    "rationale": "Plan evidence ladder",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Evidence-level wording tests",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "An item is labelled E2 only when its plan-defined minimum evidence is present, and its report wording uses exactly \"Reproduced failure\".",
+    "verification_method": "TEST",
+    "acceptance": "Fixtures without E2 minimum evidence cannot carry the E2 label or wording.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Evidence ladder"
+    ]
+  },
+  {
+    "id": "REQ-EVID-103",
+    "title": "E3 Solver result wording and minimum evidence",
+    "package": "WP-014",
+    "source": "Plan: Evidence ladder",
+    "rationale": "Plan evidence ladder",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Evidence-level wording tests",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "An item is labelled E3 only when its plan-defined minimum evidence is present, and its report wording uses exactly \"Under this SMT model\".",
+    "verification_method": "TEST",
+    "acceptance": "Fixtures without E3 minimum evidence cannot carry the E3 label or wording.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Evidence ladder"
+    ]
+  },
+  {
+    "id": "REQ-EVID-104",
+    "title": "E4 Symbolic result wording and minimum evidence",
+    "package": "WP-016",
+    "source": "Plan: Evidence ladder",
+    "rationale": "Plan evidence ladder",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Evidence-level wording tests",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "An item is labelled E4 only when its plan-defined minimum evidence is present, and its report wording uses exactly \"Symbolically established under assumptions\".",
+    "verification_method": "TEST",
+    "acceptance": "Fixtures without E4 minimum evidence cannot carry the E4 label or wording.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Evidence ladder"
+    ]
+  },
+  {
+    "id": "REQ-EVID-105",
+    "title": "E5 Kernel-checked theorem wording and minimum evidence",
+    "package": "WP-019",
+    "source": "Plan: Evidence ladder",
+    "rationale": "Plan evidence ladder",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Evidence-level wording tests",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "An item is labelled E5 only when its plan-defined minimum evidence is present, and its report wording uses exactly \"Proved about this formal model\".",
+    "verification_method": "TEST",
+    "acceptance": "Fixtures without E5 minimum evidence cannot carry the E5 label or wording.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Evidence ladder"
+    ]
+  },
+  {
+    "id": "REQ-EVID-106",
+    "title": "E6 Source-linked assurance wording and minimum evidence",
+    "package": "WP-022",
+    "source": "Plan: Evidence ladder",
+    "rationale": "Plan evidence ladder",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Evidence-level wording tests",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "An item is labelled E6 only when its plan-defined minimum evidence is present, and its report wording uses exactly \"Established for this source fragment within the declared semantics\".",
+    "verification_method": "TEST",
+    "acceptance": "Fixtures without E6 minimum evidence cannot carry the E6 label or wording.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Evidence ladder"
+    ]
+  },
+  {
+    "id": "REQ-EVID-005",
+    "title": "No automatic evidence upgrades; non-success outcomes are first-class",
+    "package": "WP-005",
+    "source": "Plan: Evidence ladder; Soundness discipline",
+    "rationale": "Plan evidence ladder",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Schema and fusion tests",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "No evidence level upgrades another automatically, and unknown, timeout, unsupported, translation failure, CAS inconsistency and unproved goals are stored as distinct non-success outcomes.",
+    "verification_method": "TEST",
+    "acceptance": "Each non-success outcome round-trips as itself and never maps to a success status.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Evidence ladder",
+      "Soundness discipline"
+    ]
+  },
+  {
+    "id": "REQ-REPRO-001",
+    "title": "Run manifests record identity, environment and resource fields",
+    "package": "WP-005",
+    "source": "Plan: Required record fields",
+    "rationale": "Plan required record fields",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Run-manifest schema required fields",
+    "evidence": [],
+    "category": "REPRODUCIBILITY",
+    "obligation": "MANDATORY",
+    "statement": "Each run manifest records run ID, source SHA, dirty state, task/specification ID, reviewed diff, OS, architecture, CPU/GPU, memory limits, runtime, tool versions, dependency lock, environment allowlist and seeds.",
+    "verification_method": "TEST",
+    "acceptance": "A manifest missing any listed field fails validation.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Required record fields"
+    ]
+  },
+  {
+    "id": "REQ-REPRO-002",
+    "title": "Adapter invocations record command, exit, time, memory and output digests",
+    "package": "WP-006",
+    "source": "Plan: Required record fields",
+    "rationale": "Plan required record fields",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Tool-invocation schema and runner tests",
+    "evidence": [],
+    "category": "REPRODUCIBILITY",
+    "obligation": "MANDATORY",
+    "statement": "Each adapter invocation records command, exit code, wall and CPU time, peak memory, stdout/stderr digests and timeout reason.",
+    "verification_method": "TEST",
+    "acceptance": "Runner fixtures produce invocation records with every listed field.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Required record fields"
+    ]
+  },
+  {
+    "id": "REQ-EVID-006",
+    "title": "Findings link parent and child records",
+    "package": "WP-009",
+    "source": "Plan: Required record fields",
+    "rationale": "Plan required record fields",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Finding schema and evidence-graph tests",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "Finding records carry ID, location, taxonomy, severity, confidence, evidence level, assumptions, limitations, reproduction command and links among candidate, corroboration, contradiction, remediation and closure records.",
+    "verification_method": "TEST",
+    "acceptance": "A finding with a dangling parent/child link fails validation.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Required record fields"
+    ]
+  },
+  {
+    "id": "REQ-EVID-007",
+    "title": "Every artifact has size and cryptographic digest",
+    "package": "WP-005",
+    "source": "Plan: Required record fields",
+    "rationale": "Plan required record fields",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Manifest verification tests",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "Every stored artifact is listed with its byte size and SHA-256 digest.",
+    "verification_method": "TEST",
+    "acceptance": "Changing one artifact byte makes manifest verification fail.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Required record fields"
+    ]
+  },
+  {
+    "id": "REQ-LIC-002",
+    "title": "Wolfram is never a mandatory backend",
+    "package": "WP-016",
+    "source": "Plan: Important exclusions; WP-016 — SymPy backend",
+    "rationale": "Core must be entirely FOSS",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Dependency and gate inventory inspection",
+    "evidence": [],
+    "category": "LICENSING",
+    "obligation": "MANDATORY",
+    "statement": "No mandatory gate, test or shipped configuration depends on Wolfram Engine/API; a proprietary adapter may exist only behind the generic CASBackend interface and is excluded from FOSS claims.",
+    "verification_method": "INSPECTION",
+    "acceptance": "The gate command inventory and lockfile contain no Wolfram component.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Important exclusions",
+      "WP-016 — SymPy backend"
+    ]
+  },
+  {
+    "id": "REQ-LIC-003",
+    "title": "CodeQL CLI is not a required component",
+    "package": "WP-008",
+    "source": "Plan: Important exclusions",
+    "rationale": "CodeQL CLI terms are not unrestricted open source",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Dependency inventory inspection",
+    "evidence": [],
+    "category": "LICENSING",
+    "obligation": "MANDATORY",
+    "statement": "CodeQL CLI is not required by any gate or default configuration.",
+    "verification_method": "INSPECTION",
+    "acceptance": "No required adapter or lockfile entry names CodeQL CLI.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Important exclusions"
+    ]
+  },
+  {
+    "id": "REQ-LIC-004",
+    "title": "Strict FOSS mode uses only self-authored or OSI-licensed Semgrep rules",
+    "package": "WP-008",
+    "source": "Plan: Important exclusions; Required foundation",
+    "rationale": "Registry rule licensing must be verified, not assumed",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Rule-license manifest check",
+    "evidence": [],
+    "category": "LICENSING",
+    "obligation": "MANDATORY",
+    "statement": "In strict FOSS mode the Semgrep profile loads only self-authored rules or rules whose OSI-approved license is recorded per rule file.",
+    "verification_method": "TEST",
+    "acceptance": "A rule without a recorded OSI license makes the profile check fail.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Important exclusions",
+      "Required foundation"
+    ]
+  },
+  {
+    "id": "REQ-FUNC-005",
+    "title": "Core operates with no LLM or a local OpenAI-compatible adapter",
+    "package": "WP-023",
+    "source": "Plan: Important exclusions",
+    "rationale": "Commercial APIs are benchmark subjects, not dependencies",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "LLM-disabled end-to-end test",
+    "evidence": [],
+    "category": "FUNCTIONAL",
+    "obligation": "MANDATORY",
+    "statement": "The full deterministic and formal pipeline runs with the LLM disabled, and the only built-in model path is a local OpenAI-compatible endpoint.",
+    "verification_method": "TEST",
+    "acceptance": "End-to-end fixture completes with LLM disabled and makes no network call.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Important exclusions"
+    ]
+  },
+  {
+    "id": "REQ-REPRO-003",
+    "title": "Model runs record weights, license, quantization and prompt identity",
+    "package": "WP-023",
+    "source": "Plan: Important exclusions",
+    "rationale": "Plan exclusion clause for LLMs",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Model manifest schema",
+    "evidence": [],
+    "category": "REPRODUCIBILITY",
+    "obligation": "MANDATORY",
+    "statement": "Each model-backed run records model weights identity, license, quantization, backend, sampling configuration, prompt hash and context-assembly digest.",
+    "verification_method": "TEST",
+    "acceptance": "A model run missing any listed field fails validation.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Important exclusions"
+    ]
+  },
+  {
+    "id": "REQ-LIC-005",
+    "title": "cvc5 GPL-linked features stay disabled unless approved",
+    "package": "WP-015",
+    "source": "Plan: Required foundation; WP-015 — Solver diversity",
+    "rationale": "cvc5 license depends on build features",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Build manifest inspection",
+    "evidence": [],
+    "category": "LICENSING",
+    "obligation": "MANDATORY",
+    "statement": "cvc5 builds used by AxiomLint record their license variant, and GPL-linked optional features remain disabled unless a recorded approval enables them.",
+    "verification_method": "INSPECTION",
+    "acceptance": "The recorded cvc5 build lists its license variant and enabled features.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Required foundation",
+      "WP-015 — Solver diversity"
+    ]
+  },
+  {
+    "id": "REQ-INTEROP-003",
+    "title": "SBOM in SPDX or CycloneDX",
+    "package": "WP-034",
+    "source": "Plan: Required foundation; Privacy and licensing",
+    "rationale": "Plan SBOM/SCA stack",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "SBOM generation and schema validation",
+    "evidence": [],
+    "category": "INTEROPERABILITY",
+    "obligation": "MANDATORY",
+    "statement": "Release builds produce an SBOM in SPDX or CycloneDX format whose specification version is recorded.",
+    "verification_method": "TEST",
+    "acceptance": "The generated SBOM validates against the declared SPDX or CycloneDX schema version.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Required foundation",
+      "Privacy and licensing"
+    ]
+  },
+  {
+    "id": "REQ-INTEROP-004",
+    "title": "Provenance as in-toto/SLSA attestations",
+    "package": "WP-034",
+    "source": "Plan: Required foundation; WP-034 — Security and supply-chain hardening",
+    "rationale": "Plan provenance stack",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Attestation structure validation",
+    "evidence": [],
+    "category": "INTEROPERABILITY",
+    "obligation": "MANDATORY",
+    "statement": "Release provenance is expressed as in-toto attestations with a SLSA provenance predicate that links outputs to builder, recipe, source and materials.",
+    "verification_method": "TEST",
+    "acceptance": "Release provenance parses as an in-toto Statement naming subject digests and the SLSA predicate type.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Required foundation",
+      "WP-034 — Security and supply-chain hardening"
+    ]
+  },
+  {
+    "id": "REQ-REPRO-004",
+    "title": "Nix flake and rootless OCI image",
+    "package": "WP-004",
+    "source": "Plan: Required foundation; Reproducibility",
+    "rationale": "Plan reproducibility stack",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Fresh-clone environment build",
+    "evidence": [],
+    "category": "REPRODUCIBILITY",
+    "obligation": "MANDATORY",
+    "statement": "The project provides a Nix flake and a rootless OCI image that pin the development toolchain.",
+    "verification_method": "DEMONSTRATION",
+    "acceptance": "Both environments build from the lockfile and report the pinned tool versions.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Required foundation",
+      "Reproducibility"
+    ]
+  },
+  {
+    "id": "REQ-REPRO-005",
+    "title": "ReproZip is optional for campaigns",
+    "package": "WP-031",
+    "source": "Plan: Required foundation; Reproducibility",
+    "rationale": "Plan marks ReproZip optional",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Gate inventory inspection",
+    "evidence": [],
+    "category": "REPRODUCIBILITY",
+    "obligation": "OPTIONAL",
+    "statement": "Campaign capture may use ReproZip; no gate requires it.",
+    "verification_method": "INSPECTION",
+    "acceptance": "No gate command depends on ReproZip.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Required foundation",
+      "Reproducibility"
+    ]
+  },
+  {
+    "id": "REQ-SEC-003",
+    "title": "OpenSSF Scorecard is posture feedback, not correctness",
+    "package": "WP-034",
+    "source": "Plan: Required foundation",
+    "rationale": "Scorecard evaluates heuristics, not correctness",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Report wording inspection",
+    "evidence": [],
+    "category": "SECURITY",
+    "obligation": "MANDATORY",
+    "statement": "OpenSSF Scorecard results are reported as repository-practice feedback and never as code-correctness evidence.",
+    "verification_method": "INSPECTION",
+    "acceptance": "Scorecard output is labelled posture feedback in every report.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Required foundation"
+    ]
+  },
+  {
+    "id": "REQ-SEM-002",
+    "title": "PyRS defines supported and prohibited constructs",
+    "package": "WP-010",
+    "source": "Plan: Semantic correspondence",
+    "rationale": "Mistranslation is the largest soundness risk",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Document inspection and conformance fixtures",
+    "evidence": [],
+    "category": "SEMANTICS",
+    "obligation": "MANDATORY",
+    "statement": "The Python Review Subset document lists supported types, mutation, exceptions, integer semantics, recursion, collections, nondeterminism and prohibited constructs, with a version.",
+    "verification_method": "REVIEW",
+    "acceptance": "Each listed construct class has a PyRS entry and at least one fixture.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Semantic correspondence"
+    ]
+  },
+  {
+    "id": "REQ-SPEC-001",
+    "title": "Specifications have requirement IDs, assumptions and vacuity checks",
+    "package": "WP-010",
+    "source": "Plan: Specification lifecycle",
+    "rationale": "Formal tools prove bad specifications too",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Specification lint fixtures",
+    "evidence": [],
+    "category": "SEMANTICS",
+    "obligation": "MANDATORY",
+    "statement": "Each specification links requirement IDs and assumption-register entries and passes a vacuity check before its results are reported.",
+    "verification_method": "TEST",
+    "acceptance": "A vacuous specification fixture is rejected.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Specification lifecycle"
+    ]
+  },
+  {
+    "id": "REQ-SPEC-002",
+    "title": "Positive and negative witnesses \"where meaningful\"",
+    "package": "WP-011",
+    "source": "Plan: Specification lifecycle",
+    "rationale": "Plan specification lifecycle",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Specification mutation tests",
+    "evidence": [],
+    "category": "SEMANTICS",
+    "obligation": "MANDATORY",
+    "statement": "Each specification has at least one positive and one negative witness \"where meaningful\", and weakening or removing each key clause is tested for a change in the obligation.",
+    "verification_method": "TEST",
+    "acceptance": "Pending human decision on when witnesses are meaningful.",
+    "human_decision": "REQUIRED",
+    "source_sections": [
+      "Specification lifecycle"
+    ]
+  },
+  {
+    "id": "REQ-SEC-004",
+    "title": "Machine-readable TCB manifest",
+    "package": "WP-003",
+    "source": "Plan: Trust inventory",
+    "rationale": "Plan trust inventory",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "TCB manifest schema and claim cross-check",
+    "evidence": [],
+    "category": "SECURITY",
+    "obligation": "MANDATORY",
+    "statement": "A machine-readable TCB manifest lists Python, OS/container runtime, parser, translation code, solver binaries, Lean kernel/build, mathlib, CAS, native libraries and benchmark scorer, and each assurance claim names the TCB subset it relies on.",
+    "verification_method": "TEST",
+    "acceptance": "An assurance claim naming an unknown TCB entry fails validation.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Trust inventory"
+    ]
+  },
+  {
+    "id": "REQ-EVID-008",
+    "title": "Z3 and cvc5 cross-check \"when practical\"",
+    "package": "WP-015",
+    "source": "Plan: Differential validation",
+    "rationale": "Plan differential validation",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Differential solver runs",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "Portable SMT-LIB obligations run on both Z3 and cvc5 \"when practical\".",
+    "verification_method": "TEST",
+    "acceptance": "Pending human decision on which obligations must be cross-checked.",
+    "human_decision": "REQUIRED",
+    "source_sections": [
+      "Differential validation"
+    ]
+  },
+  {
+    "id": "REQ-EVID-009",
+    "title": "Backend disagreement opens a finding, no majority voting",
+    "package": "WP-015",
+    "source": "Plan: Differential validation; WP-015 — Solver diversity",
+    "rationale": "Plan differential validation",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Disagreement fixtures",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "Any disagreement between solver or CAS backends lowers confidence, opens a finding and blocks high-assurance wording; results are never decided by majority vote.",
+    "verification_method": "TEST",
+    "acceptance": "A seeded disagreement yields an open finding and no E3/E4 high-assurance wording.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Differential validation",
+      "WP-015 — Solver diversity"
+    ]
+  },
+  {
+    "id": "REQ-SAFE-002",
+    "title": "Sandbox defaults deny network and credentials",
+    "package": "WP-006",
+    "source": "Plan: Sandbox and hostile-code policy",
+    "rationale": "Analyzed code may be adversarial",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Sandbox escape and abuse fixtures",
+    "evidence": [],
+    "category": "SAFETY",
+    "obligation": "MANDATORY",
+    "statement": "By default subject execution has no network, read-only source, writable scratch only, a non-root user, CPU/memory/process/file-size/time limits, a sanitized environment and no host credentials.",
+    "verification_method": "TEST",
+    "acceptance": "Each default is exercised by a fixture that fails if the limit is absent.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Sandbox and hostile-code policy"
+    ]
+  },
+  {
+    "id": "REQ-SAFE-003",
+    "title": "Static-only mode",
+    "package": "WP-006",
+    "source": "Plan: Sandbox and hostile-code policy; WP-006 — Safe runner",
+    "rationale": "Plan sandbox policy",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Static-only mode tests",
+    "evidence": [],
+    "category": "SAFETY",
+    "obligation": "MANDATORY",
+    "statement": "A static-only mode performs no subject execution and is selected whenever execution is disabled or unsafe.",
+    "verification_method": "TEST",
+    "acceptance": "With execution disabled the pipeline completes without spawning subject processes.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Sandbox and hostile-code policy",
+      "WP-006 — Safe runner"
+    ]
+  },
+  {
+    "id": "REQ-BENCH-002",
+    "title": "Versioned corpus with controls, traps and holdouts",
+    "package": "WP-026",
+    "source": "Plan: Benchmark corpus governance",
+    "rationale": "Plan corpus governance",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Corpus manifest inspection",
+    "evidence": [],
+    "category": "BENCHMARK",
+    "obligation": "MANDATORY",
+    "statement": "The corpus is versioned and includes clean controls, single- and multi-defect tasks, ambiguous-spec tasks, unsupported-semantics tasks, false-positive traps and a private holdout.",
+    "verification_method": "INSPECTION",
+    "acceptance": "The corpus manifest counts each task class and the holdout separately.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Benchmark corpus governance"
+    ]
+  },
+  {
+    "id": "REQ-BENCH-003",
+    "title": "Corpus provenance, licenses, dedup hashes and adjudication",
+    "package": "WP-027",
+    "source": "Plan: Benchmark corpus governance",
+    "rationale": "Plan corpus governance",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Corpus record schema",
+    "evidence": [],
+    "category": "BENCHMARK",
+    "obligation": "MANDATORY",
+    "statement": "Every corpus task records provenance, license, deduplication hash, defect taxonomy, independent labels and adjudication record.",
+    "verification_method": "TEST",
+    "acceptance": "A task missing any listed field fails validation.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Benchmark corpus governance"
+    ]
+  },
+  {
+    "id": "REQ-BENCH-004",
+    "title": "Confidence is empirically calibrated",
+    "package": "WP-025",
+    "source": "Plan: Calibration and abstention",
+    "rationale": "Plan calibration and abstention",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Calibration analysis review",
+    "evidence": [],
+    "category": "BENCHMARK",
+    "obligation": "MANDATORY",
+    "statement": "Reported confidence values come from a calibration model fitted on held-out data and reported with reliability curves or Brier score; no confidence is generated as prose.",
+    "verification_method": "ANALYSIS",
+    "acceptance": "Calibration report cites the held-out set and the fitted metric.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Calibration and abstention"
+    ]
+  },
+  {
+    "id": "REQ-FUNC-006",
+    "title": "Abstention reasons are enumerated",
+    "package": "WP-024",
+    "source": "Plan: Calibration and abstention",
+    "rationale": "Plan calibration and abstention",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Abstention schema tests",
+    "evidence": [],
+    "category": "FUNCTIONAL",
+    "obligation": "MANDATORY",
+    "statement": "Every abstention records one reason from: unsupported semantics, insufficient specification, conflicting evidence, timeout or untrusted execution.",
+    "verification_method": "TEST",
+    "acceptance": "An abstention without an enumerated reason fails validation.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Calibration and abstention"
+    ]
+  },
+  {
+    "id": "REQ-PERF-001",
+    "title": "Resource telemetry for each run",
+    "package": "WP-028",
+    "source": "Plan: Cost and operational telemetry",
+    "rationale": "Plan cost telemetry",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Telemetry schema and harness tests",
+    "evidence": [],
+    "category": "PERFORMANCE",
+    "obligation": "MANDATORY",
+    "statement": "Each run records wall time, CPU time, peak RAM, solver calls, proof attempts, model tokens, cache hits and artifact volume.",
+    "verification_method": "TEST",
+    "acceptance": "Harness fixtures produce telemetry records with every listed field.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Cost and operational telemetry"
+    ]
+  },
+  {
+    "id": "REQ-PERF-002",
+    "title": "Energy proxy \"where available\"",
+    "package": "WP-028",
+    "source": "Plan: Cost and operational telemetry",
+    "rationale": "Plan cost telemetry",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Telemetry inspection",
+    "evidence": [],
+    "category": "PERFORMANCE",
+    "obligation": "MANDATORY",
+    "statement": "Runs record an energy proxy \"where available\".",
+    "verification_method": "INSPECTION",
+    "acceptance": "Pending human decision on the energy proxy and platforms.",
+    "human_decision": "REQUIRED",
+    "source_sections": [
+      "Cost and operational telemetry"
+    ]
+  },
+  {
+    "id": "REQ-PERF-003",
+    "title": "Accuracy reported against latency and resource budgets",
+    "package": "WP-029",
+    "source": "Plan: Cost and operational telemetry",
+    "rationale": "Plan cost telemetry",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Analysis output inspection",
+    "evidence": [],
+    "category": "PERFORMANCE",
+    "obligation": "MANDATORY",
+    "statement": "Benchmark reports show accuracy metrics alongside latency and resource consumption against the preregistered budgets.",
+    "verification_method": "INSPECTION",
+    "acceptance": "Each accuracy table has matching latency and resource columns.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Cost and operational telemetry"
+    ]
+  },
+  {
+    "id": "REQ-PRIV-002",
+    "title": "Offline mode and telemetry off by default",
+    "package": "WP-035",
+    "source": "Plan: Privacy and licensing",
+    "rationale": "Plan privacy and licensing",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Offline end-to-end test",
+    "evidence": [],
+    "category": "PRIVACY",
+    "obligation": "MANDATORY",
+    "statement": "The CLI runs fully offline and has telemetry disabled by default.",
+    "verification_method": "TEST",
+    "acceptance": "An end-to-end run with networking blocked completes and emits no telemetry.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Privacy and licensing"
+    ]
+  },
+  {
+    "id": "REQ-PRIV-003",
+    "title": "Source-redaction policy",
+    "package": "WP-003",
+    "source": "Plan: Privacy and licensing",
+    "rationale": "Plan privacy and licensing",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Policy review and redaction fixtures",
+    "evidence": [],
+    "category": "PRIVACY",
+    "obligation": "MANDATORY",
+    "statement": "A documented source-redaction policy defines which source and evidence fields are redacted before any artifact leaves the local host.",
+    "verification_method": "TEST",
+    "acceptance": "Redaction fixtures remove the policy-listed fields.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Privacy and licensing"
+    ]
+  },
+  {
+    "id": "REQ-LIC-006",
+    "title": "Corpus license manifest and model allowlist",
+    "package": "WP-026",
+    "source": "Plan: Privacy and licensing",
+    "rationale": "Plan privacy and licensing",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Harness admission tests",
+    "evidence": [],
+    "category": "LICENSING",
+    "obligation": "MANDATORY",
+    "statement": "A corpus license manifest and a model/license allowlist exist, and tasks or models outside them are rejected by the harness.",
+    "verification_method": "TEST",
+    "acceptance": "A task or model absent from the manifest is refused.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Privacy and licensing"
+    ]
+  },
+  {
+    "id": "REQ-LIC-007",
+    "title": "Generated-output licensing review",
+    "package": "WP-034",
+    "source": "Plan: Privacy and licensing",
+    "rationale": "Plan privacy and licensing",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Release checklist inspection",
+    "evidence": [],
+    "category": "LICENSING",
+    "obligation": "MANDATORY",
+    "statement": "Generated reports and artifacts receive a recorded licensing review before release.",
+    "verification_method": "INSPECTION",
+    "acceptance": "The release checklist cites the output licensing review record.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Privacy and licensing"
+    ]
+  },
+  {
+    "id": "REQ-GOV-006",
+    "title": "Packages use the template fields",
+    "package": "WP-001",
+    "source": "Plan: Work-package rules",
+    "rationale": "Plan work-package rules",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Declaration structure check",
+    "evidence": [],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "Every work-package declaration contains status, owner, approval, dependencies, objective, governing requirements, scope, non-goals, acceptance criteria with evidence, risks, test/evidence plan, documentation impact, rollback and S1-S4 outputs.",
+    "verification_method": "INSPECTION",
+    "acceptance": "Each declaration has every template section.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Work-package rules"
+    ]
+  },
+  {
+    "id": "REQ-TEST-001",
+    "title": "Changed behavior has tests, including negative and inconclusive paths",
+    "package": "WP-004",
+    "source": "Plan: Work-package rules",
+    "rationale": "Plan mandatory acceptance rules",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Targeted suite runner",
+    "evidence": [],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "Every package's changed behavior is covered by executable tests, including its negative and inconclusive paths, and the package-specific suite is nonempty.",
+    "verification_method": "TEST",
+    "acceptance": "run_wp_tests.py fails on a missing, empty or all-skipped package suite.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Work-package rules"
+    ]
+  },
+  {
+    "id": "REQ-TEST-002",
+    "title": "Machine-readable artifacts validate against pinned schemas",
+    "package": "WP-005",
+    "source": "Plan: Work-package rules",
+    "rationale": "Plan mandatory acceptance rules",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Governance check",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "Every committed machine-readable governance and evidence artifact validates against a pinned schema.",
+    "verification_method": "TEST",
+    "acceptance": "The governance check fails on a schema-invalid register or record.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Work-package rules"
+    ]
+  },
+  {
+    "id": "REQ-GOV-007",
+    "title": "Every finding is fixed, amended or carried under policy",
+    "package": "WP-001",
+    "source": "Plan: Work-package rules",
+    "rationale": "Plan mandatory acceptance rules",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Closure validator",
+    "evidence": [],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "Before closure each finding is fixed, formally amended or explicitly carried under a recorded policy decision.",
+    "verification_method": "TEST",
+    "acceptance": "Closure with an OPEN uncarried finding fails.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Work-package rules"
+    ]
+  },
+  {
+    "id": "REQ-GOV-008",
+    "title": "Reproduction commands and digests committed before closure",
+    "package": "WP-001",
+    "source": "Plan: Work-package rules",
+    "rationale": "Plan mandatory acceptance rules",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Closure manifest check",
+    "evidence": [],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "Reproduction commands and artifact digests are committed before a package closes.",
+    "verification_method": "TEST",
+    "acceptance": "Closure without a committed manifest digest fails.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Work-package rules"
+    ]
+  },
+  {
+    "id": "REQ-GOV-009",
+    "title": "Charter, authority map, license policy, glossary and amendment rules",
+    "package": "WP-001",
+    "source": "Plan: WP-001 — Charter and authority",
+    "rationale": "Plan WP-001 acceptance",
+    "owner": "Michael Maillet",
+    "status": "IMPLEMENTED",
+    "verification": "WP-001 closure record",
+    "evidence": [
+      "governance/charter/CHARTER.md",
+      "governance/decisions/authority-map.md",
+      "governance/standards/license-policy.md",
+      "governance/standards/claim-glossary.md",
+      "governance/standards/amendments-and-exceptions.md",
+      "governance/closures/WP-001.md"
+    ],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "WP-001 delivers an approved charter, authority map, license policy, claim glossary, amendment and exception rules, initialized registers and a passing governance validator.",
+    "verification_method": "REVIEW",
+    "acceptance": "WP-001 closure dossier cites each listed artifact.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-001 — Charter and authority"
+    ]
+  },
+  {
+    "id": "REQ-TRACE-001",
+    "title": "Requirement register fields",
+    "package": "WP-002",
+    "source": "Plan: WP-002 — Requirements and standards crosswalk; Mandatory registers",
+    "rationale": "WP-002 acceptance evidence",
+    "owner": "Michael Maillet",
+    "status": "IMPLEMENTED",
+    "verification": "Requirement schema 0.2 and traceability checker",
+    "evidence": [
+      "schemas/requirement.schema.json",
+      "src/axiomlint/traceability.py",
+      "tests/test_wp_002_traceability.py"
+    ],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "Every requirement records source, rationale, verification method, owner, owning package, status and acceptance evidence.",
+    "verification_method": "TEST",
+    "acceptance": "Rows missing any field, or with a placeholder owner, fail the check.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-002 — Requirements and standards crosswalk",
+      "Mandatory registers"
+    ]
+  },
+  {
+    "id": "REQ-TRACE-002",
+    "title": "Bidirectional traceability",
+    "package": "WP-002",
+    "source": "Plan: WP-002 — Requirements and standards crosswalk; Mandatory registers",
+    "rationale": "WP-002 acceptance evidence",
+    "owner": "Michael Maillet",
+    "status": "IMPLEMENTED",
+    "verification": "Traceability checker",
+    "evidence": [
+      "governance/requirements/traceability.json",
+      "src/axiomlint/traceability.py",
+      "tests/test_wp_002_traceability.py"
+    ],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "Requirements link forward to plan sections, package and evidence, and traceability.json links each plan section, package and evidence path back to exactly the requirements that cite it.",
+    "verification_method": "TEST",
+    "acceptance": "A forward link without its reverse link, or the reverse, fails the check.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-002 — Requirements and standards crosswalk",
+      "Mandatory registers"
+    ]
+  },
+  {
+    "id": "REQ-TRACE-003",
+    "title": "No orphan mandatory requirements",
+    "package": "WP-002",
+    "source": "Plan: WP-002 — Requirements and standards crosswalk",
+    "rationale": "WP-002 acceptance evidence",
+    "owner": "Michael Maillet",
+    "status": "IMPLEMENTED",
+    "verification": "Traceability checker",
+    "evidence": [
+      "src/axiomlint/traceability.py",
+      "tests/test_wp_002_traceability.py"
+    ],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "Every mandatory requirement has at least one plan source section, an owning package that exists, a verification method and acceptance text.",
+    "verification_method": "TEST",
+    "acceptance": "An orphan mandatory fixture fails the check.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-002 — Requirements and standards crosswalk"
+    ]
+  },
+  {
+    "id": "REQ-TRACE-004",
+    "title": "Ambiguous requirements need a human decision",
+    "package": "WP-002",
+    "source": "Plan: WP-002 — Requirements and standards crosswalk; Specification lifecycle",
+    "rationale": "WP-002 acceptance evidence: independent ambiguity audit",
+    "owner": "Michael Maillet",
+    "status": "IMPLEMENTED",
+    "verification": "Traceability checker and ambiguity review",
+    "evidence": [
+      "governance/requirements/ambiguity-review.md",
+      "src/axiomlint/traceability.py",
+      "tests/test_wp_002_traceability.py"
+    ],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "A requirement containing listed vague wording stays DRAFT with human_decision REQUIRED and an open AMB entry until a recorded human decision resolves it.",
+    "verification_method": "TEST",
+    "acceptance": "Vague wording without an open AMB entry, or on a non-DRAFT row, fails the check.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-002 — Requirements and standards crosswalk",
+      "Specification lifecycle"
+    ]
+  },
+  {
+    "id": "REQ-TRACE-005",
+    "title": "Prior baseline and rejected drafts retained",
+    "package": "WP-002",
+    "source": "Plan: WP-002 — Requirements and standards crosswalk",
+    "rationale": "WP-002 rollback rule",
+    "owner": "Michael Maillet",
+    "status": "IMPLEMENTED",
+    "verification": "Baseline-history checker",
+    "evidence": [
+      "governance/requirements/baselines/requirements-0.1.json",
+      "governance/requirements/baseline-history.json",
+      "src/axiomlint/traceability.py",
+      "tests/test_wp_002_baseline.py"
+    ],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "Replacing the requirement baseline keeps the prior baseline bytes and its decision history, and every added, modified or retired ID is declared.",
+    "verification_method": "TEST",
+    "acceptance": "Silent drops, silent edits, ID reuse and undeclared evidence removal fail the check.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-002 — Requirements and standards crosswalk"
+    ]
+  },
+  {
+    "id": "REQ-TRACE-006",
+    "title": "Versioned standards crosswalk",
+    "package": "WP-002",
+    "source": "Plan: WP-002 — Requirements and standards crosswalk",
+    "rationale": "WP-002 scope",
+    "owner": "Michael Maillet",
+    "status": "IMPLEMENTED",
+    "verification": "Crosswalk inspection",
+    "evidence": [
+      "docs/assurance-case/standards-crosswalk.md"
+    ],
+    "category": "INTEROPERABILITY",
+    "obligation": "MANDATORY",
+    "statement": "The standards crosswalk names an exact version and primary-source URL for SSDF, SARIF, SLSA, in-toto, SPDX, CycloneDX and ASVS, labels drafts and optional standards, and claims no compliance.",
+    "verification_method": "INSPECTION",
+    "acceptance": "Each standard row has a version, URL and status; no row says compliant.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-002 — Requirements and standards crosswalk"
+    ]
+  },
+  {
+    "id": "REQ-TRACE-007",
+    "title": "Governing SLSA version",
+    "package": "WP-002",
+    "source": "Plan: WP-002 — Requirements and standards crosswalk; Privacy and licensing",
+    "rationale": "APR-006 ruling 4",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Crosswalk inspection",
+    "evidence": [],
+    "category": "INTEROPERABILITY",
+    "obligation": "MANDATORY",
+    "statement": "The crosswalk maps SLSA v1.2 as the governing target and v1.1 as the retired version the plan cites, pending the principal's confirmation.",
+    "verification_method": "REVIEW",
+    "acceptance": "Pending human decision on the governing SLSA version (AMB entry).",
+    "human_decision": "REQUIRED",
+    "source_sections": [
+      "WP-002 — Requirements and standards crosswalk",
+      "Privacy and licensing"
+    ]
+  },
+  {
+    "id": "REQ-SEC-005",
+    "title": "Threat model covers the plan's threat classes",
+    "package": "WP-003",
+    "source": "Plan: WP-003 — Threat model and trust case",
+    "rationale": "Plan WP-003",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Threat model review",
+    "evidence": [],
+    "category": "SECURITY",
+    "obligation": "MANDATORY",
+    "statement": "The threat model covers hostile source, compromised dependencies/tools, prompt injection, evidence tampering, semantic mistranslation, benchmark leakage and malicious artifacts, each with mitigations and tests.",
+    "verification_method": "REVIEW",
+    "acceptance": "Each listed threat class maps to mitigations and tests.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-003 — Threat model and trust case"
+    ]
+  },
+  {
+    "id": "REQ-SEC-006",
+    "title": "Residual-risk register is approved",
+    "package": "WP-003",
+    "source": "Plan: WP-003 — Threat model and trust case",
+    "rationale": "Plan WP-003",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Register inspection",
+    "evidence": [],
+    "category": "SECURITY",
+    "obligation": "MANDATORY",
+    "statement": "Residual risks from the threat model are recorded with an owner and an approval decision.",
+    "verification_method": "INSPECTION",
+    "acceptance": "Each residual risk has an approval reference.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-003 — Threat model and trust case"
+    ]
+  },
+  {
+    "id": "REQ-SAFE-004",
+    "title": "Rollback disables execution and remote models",
+    "package": "WP-003",
+    "source": "Plan: WP-003 — Threat model and trust case",
+    "rationale": "Plan WP-003 rollback",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Configuration test",
+    "evidence": [],
+    "category": "SAFETY",
+    "obligation": "MANDATORY",
+    "statement": "The rollback for WP-003 disables all execution and remote-model adapters while keeping static-only analysis.",
+    "verification_method": "TEST",
+    "acceptance": "The rollback configuration fixture leaves only static adapters enabled.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-003 — Threat model and trust case"
+    ]
+  },
+  {
+    "id": "REQ-ENV-002",
+    "title": "Windows compatibility \"where supported\"",
+    "package": "WP-004",
+    "source": "Plan: WP-004 — Repository and environment bootstrap",
+    "rationale": "Plan WP-004",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Host runs",
+    "evidence": [],
+    "category": "REPRODUCIBILITY",
+    "obligation": "MANDATORY",
+    "statement": "Windows compatibility is documented and exercised \"where supported\".",
+    "verification_method": "DEMONSTRATION",
+    "acceptance": "Pending human decision on Windows support scope (DEFER-006).",
+    "human_decision": "REQUIRED",
+    "source_sections": [
+      "WP-004 — Repository and environment bootstrap"
+    ]
+  },
+  {
+    "id": "REQ-ENV-003",
+    "title": "Environment manifest and SBOM generated",
+    "package": "WP-004",
+    "source": "Plan: WP-004 — Repository and environment bootstrap",
+    "rationale": "Plan WP-004",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Bootstrap output inspection",
+    "evidence": [],
+    "category": "REPRODUCIBILITY",
+    "obligation": "MANDATORY",
+    "statement": "Bootstrap generates an environment manifest and an SBOM for the development environment.",
+    "verification_method": "INSPECTION",
+    "acceptance": "Both files exist and validate.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-004 — Repository and environment bootstrap"
+    ]
+  },
+  {
+    "id": "REQ-LOCAL-002",
+    "title": "No undeclared network dependency during tests",
+    "package": "WP-004",
+    "source": "Plan: WP-004 — Repository and environment bootstrap",
+    "rationale": "Plan WP-004",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Network-denied test run",
+    "evidence": [],
+    "category": "SECURITY",
+    "obligation": "MANDATORY",
+    "statement": "The test suite makes no network connection that is not declared in the environment manifest.",
+    "verification_method": "TEST",
+    "acceptance": "The full suite passes with networking blocked.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-004 — Repository and environment bootstrap"
+    ]
+  },
+  {
+    "id": "REQ-EVID-010",
+    "title": "Canonical schemas and serialization",
+    "package": "WP-005",
+    "source": "Plan: WP-005 — Schemas and immutable evidence store",
+    "rationale": "Plan WP-005",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Positive/negative schema fixtures",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "Run manifest, tool invocation, finding, evidence, proof, model, CAS result, correspondence, benchmark task/result, adjudication and closure have JSON Schemas, stable IDs and canonical serialization.",
+    "verification_method": "TEST",
+    "acceptance": "Each schema has positive and negative fixtures.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-005 — Schemas and immutable evidence store"
+    ]
+  },
+  {
+    "id": "REQ-EVID-011",
+    "title": "Schema migration policy; accepted evidence never rewritten",
+    "package": "WP-005",
+    "source": "Plan: WP-005 — Schemas and immutable evidence store",
+    "rationale": "Plan WP-005 rollback",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Migration tests",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "Schema versions follow a migration policy, older records are read through a compatibility adapter, and accepted evidence is never rewritten in place.",
+    "verification_method": "TEST",
+    "acceptance": "Reading a prior-version record succeeds without modifying its bytes.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-005 — Schemas and immutable evidence store"
+    ]
+  },
+  {
+    "id": "REQ-SAFE-005",
+    "title": "Runner abuse fixtures",
+    "package": "WP-006",
+    "source": "Plan: WP-006 — Safe runner",
+    "rationale": "Plan WP-006",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Escape/abuse fixtures",
+    "evidence": [],
+    "category": "SAFETY",
+    "obligation": "MANDATORY",
+    "statement": "The runner is tested against fork bombs, excessive output, timeout, path traversal, symlinks, environment secrets and network attempts, and cleanup is verified.",
+    "verification_method": "TEST",
+    "acceptance": "Each listed fixture is contained and scratch is removed afterwards.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-006 — Safe runner"
+    ]
+  },
+  {
+    "id": "REQ-SAFE-006",
+    "title": "Deterministic locale/timezone and audit log",
+    "package": "WP-006",
+    "source": "Plan: WP-006 — Safe runner",
+    "rationale": "Plan WP-006",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Runner tests",
+    "evidence": [],
+    "category": "SAFETY",
+    "obligation": "MANDATORY",
+    "statement": "Runner executions set a fixed locale and timezone and write an audit log entry per execution.",
+    "verification_method": "TEST",
+    "acceptance": "Executions under different host locales produce identical recorded locale/timezone.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-006 — Safe runner"
+    ]
+  },
+  {
+    "id": "REQ-INTAKE-002",
+    "title": "Intake handles hard repository cases",
+    "package": "WP-007",
+    "source": "Plan: WP-007 — Intake and source model",
+    "rationale": "Plan WP-007",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Intake fixtures",
+    "evidence": [],
+    "category": "FUNCTIONAL",
+    "obligation": "MANDATORY",
+    "statement": "Intake handles renames, deleted lines, syntax errors, generated files, symlinks, submodules, dirty trees and Unicode paths with a defined outcome for each.",
+    "verification_method": "TEST",
+    "acceptance": "Each listed case has a fixture with an asserted outcome.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-007 — Intake and source model"
+    ]
+  },
+  {
+    "id": "REQ-INTAKE-003",
+    "title": "Reviewed SHA appears in every artifact",
+    "package": "WP-007",
+    "source": "Plan: WP-007 — Intake and source model",
+    "rationale": "Plan WP-007",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Artifact schema check",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "Every artifact produced from a review records the exact reviewed commit SHA.",
+    "verification_method": "TEST",
+    "acceptance": "An artifact without the reviewed SHA fails validation.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-007 — Intake and source model"
+    ]
+  },
+  {
+    "id": "REQ-FUNC-007",
+    "title": "Adapters distinguish clean from partial or error",
+    "package": "WP-008",
+    "source": "Plan: WP-008 — Deterministic analyzer adapters",
+    "rationale": "Plan WP-008",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Golden adapter fixtures",
+    "evidence": [],
+    "category": "FUNCTIONAL",
+    "obligation": "MANDATORY",
+    "statement": "An adapter reports zero findings only when its scan executed successfully; partial and tool-error states are distinct statuses.",
+    "verification_method": "TEST",
+    "acceptance": "A crashed tool fixture yields TOOL_ERROR, not clean.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-008 — Deterministic analyzer adapters"
+    ]
+  },
+  {
+    "id": "REQ-FUNC-008",
+    "title": "Adapter raw output preserved and faulty adapters quarantined",
+    "package": "WP-008",
+    "source": "Plan: WP-008 — Deterministic analyzer adapters",
+    "rationale": "Plan WP-008",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Adapter tests",
+    "evidence": [],
+    "category": "FUNCTIONAL",
+    "obligation": "MANDATORY",
+    "statement": "Each adapter preserves raw tool output, and a faulty adapter can be quarantined without disabling the others.",
+    "verification_method": "TEST",
+    "acceptance": "Quarantining one adapter leaves the others' results unchanged.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-008 — Deterministic analyzer adapters"
+    ]
+  },
+  {
+    "id": "REQ-FUNC-009",
+    "title": "Fusion preserves disagreement and provenance",
+    "package": "WP-009",
+    "source": "Plan: WP-009 — Finding fusion and reporting",
+    "rationale": "Plan WP-009",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Fusion fixtures",
+    "evidence": [],
+    "category": "FUNCTIONAL",
+    "obligation": "MANDATORY",
+    "statement": "Finding fusion keeps reversible links to raw evidence, represents contradictory findings explicitly and separates severity from confidence.",
+    "verification_method": "TEST",
+    "acceptance": "Contradictory inputs yield a contradiction record, not a merged finding.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-009 — Finding fusion and reporting"
+    ]
+  },
+  {
+    "id": "REQ-FUNC-010",
+    "title": "Suppression and waiver records",
+    "package": "WP-009",
+    "source": "Plan: WP-009 — Finding fusion and reporting",
+    "rationale": "Plan WP-009 and mandatory registers",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Suppression schema",
+    "evidence": [],
+    "category": "FUNCTIONAL",
+    "obligation": "MANDATORY",
+    "statement": "Suppressions and waivers are explicit records with owner, reason and expiry.",
+    "verification_method": "TEST",
+    "acceptance": "A suppression without expiry fails validation.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-009 — Finding fusion and reporting"
+    ]
+  },
+  {
+    "id": "REQ-SPEC-003",
+    "title": "Specification language covers listed contract forms",
+    "package": "WP-010",
+    "source": "Plan: WP-010 — Contract and property model",
+    "rationale": "Plan WP-010",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "SpecIR parser fixtures",
+    "evidence": [],
+    "category": "SEMANTICS",
+    "obligation": "MANDATORY",
+    "statement": "The specification language covers preconditions, postconditions, invariants, frame conditions, exceptions, purity, input generators, mathematical domains, overflow/float policy and requirement links.",
+    "verification_method": "TEST",
+    "acceptance": "Each listed form has an accepted example; contradictory specs are rejected.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-010 — Contract and property model"
+    ]
+  },
+  {
+    "id": "REQ-SPEC-004",
+    "title": "Specification language is \"practical\"",
+    "package": "WP-010",
+    "source": "Plan: WP-010 — Contract and property model",
+    "rationale": "Plan WP-010 objective",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "User study or review",
+    "evidence": [],
+    "category": "SEMANTICS",
+    "obligation": "MANDATORY",
+    "statement": "The specification language is \"practical\" for small Python units.",
+    "verification_method": "REVIEW",
+    "acceptance": "Pending human decision on how practicality is judged.",
+    "human_decision": "REQUIRED",
+    "source_sections": [
+      "WP-010 — Contract and property model"
+    ]
+  },
+  {
+    "id": "REQ-EVID-012",
+    "title": "Minimized counterexamples replay seed-independently",
+    "package": "WP-011",
+    "source": "Plan: WP-011 — Hypothesis and mutation validation",
+    "rationale": "Plan WP-011",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Replay tests",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "Saved Hypothesis examples replay without the original seed, inputs are minimized, and a pre-fix failure/post-fix pass protocol is recorded.",
+    "verification_method": "TEST",
+    "acceptance": "Replaying a saved example with a different seed reproduces the failure.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-011 — Hypothesis and mutation validation"
+    ]
+  },
+  {
+    "id": "REQ-CLAIM-009",
+    "title": "Mutation results are never correctness proof",
+    "package": "WP-011",
+    "source": "Plan: WP-011 — Hypothesis and mutation validation; Soundness discipline",
+    "rationale": "Plan WP-011",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Reporter wording tests",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "Mutation-testing results are reported as test-adequacy measures and never as correctness proof.",
+    "verification_method": "TEST",
+    "acceptance": "Mutation reports carry the adequacy label and no proof wording.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-011 — Hypothesis and mutation validation",
+      "Soundness discipline"
+    ]
+  },
+  {
+    "id": "REQ-EVID-013",
+    "title": "CrossHair counterexamples reproduced concretely",
+    "package": "WP-012",
+    "source": "Plan: WP-012 — CrossHair symbolic execution",
+    "rationale": "Plan WP-012",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "CrossHair fixtures",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "Every CrossHair counterexample is reproduced by concrete execution before reporting, and unsupported constructs abstain.",
+    "verification_method": "TEST",
+    "acceptance": "Unreproduced counterexamples are not reported; unsupported fixtures abstain.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-012 — CrossHair symbolic execution"
+    ]
+  },
+  {
+    "id": "REQ-SEM-003",
+    "title": "SMT translation semantics are explicit and reviewed",
+    "package": "WP-013",
+    "source": "Plan: WP-013 — SpecIR-to-SMT semantics",
+    "rationale": "Plan WP-013",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Translation conformance suite",
+    "evidence": [],
+    "category": "SEMANTICS",
+    "obligation": "MANDATORY",
+    "statement": "The SpecIR-to-SMT translation covers the listed theories with hand-reviewed mappings, a conformance suite, metamorphic tests and a model-to-source value decoder; unsupported semantics are rejected.",
+    "verification_method": "TEST",
+    "acceptance": "Unsupported-semantics fixtures are rejected with a reason.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-013 — SpecIR-to-SMT semantics"
+    ]
+  },
+  {
+    "id": "REQ-EVID-014",
+    "title": "Z3 results are replayable with status and reason",
+    "package": "WP-014",
+    "source": "Plan: WP-014 — Z3 backend",
+    "rationale": "Plan WP-014",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Z3 adapter fixtures",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "Z3 results preserve status and reason, models are replayed concretely, malformed/timeout/unknown cases are covered, and each query has an independent replay command.",
+    "verification_method": "TEST",
+    "acceptance": "No result is a bare boolean; each has a replay command.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-014 — Z3 backend"
+    ]
+  },
+  {
+    "id": "REQ-EVID-015",
+    "title": "Unsat cores and proofs \"where supported\"",
+    "package": "WP-014",
+    "source": "Plan: WP-014 — Z3 backend",
+    "rationale": "Plan WP-014",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Artifact inspection",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "The Z3 backend archives unsat-core/proof artifacts \"where supported\".",
+    "verification_method": "INSPECTION",
+    "acceptance": "Pending human decision on required proof artifacts.",
+    "human_decision": "REQUIRED",
+    "source_sections": [
+      "WP-014 — Z3 backend"
+    ]
+  },
+  {
+    "id": "REQ-EVID-016",
+    "title": "Solver agreement matrix",
+    "package": "WP-015",
+    "source": "Plan: WP-015 — Solver diversity",
+    "rationale": "Plan WP-015",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Diversity run",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "Solver diversity produces an agreement matrix and an expected-divergence corpus, with license/build variants recorded.",
+    "verification_method": "TEST",
+    "acceptance": "Agreement matrix covers every shared-subset obligation.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-015 — Solver diversity"
+    ]
+  },
+  {
+    "id": "REQ-EVID-017",
+    "title": "SymPy results keep domains and unevaluated forms",
+    "package": "WP-016",
+    "source": "Plan: WP-016 — SymPy backend",
+    "rationale": "Plan WP-016",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Exact-result fixtures",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "SymPy results retain domain restrictions, preserve unevaluated or conditional results and are replayable by script; numerical spot checks are secondary.",
+    "verification_method": "TEST",
+    "acceptance": "A conditional result fixture keeps its condition in the stored record.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-016 — SymPy backend"
+    ]
+  },
+  {
+    "id": "REQ-EVID-018",
+    "title": "Cross-check \"higher-risk\" CAS claims",
+    "package": "WP-017",
+    "source": "Plan: WP-017 — Sage/Maxima diversity adapter",
+    "rationale": "Plan WP-017",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Cross-backend corpus",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "Sage/Maxima cross-check \"higher-risk\" CAS claims through an isolated process adapter.",
+    "verification_method": "TEST",
+    "acceptance": "Pending human decision defining higher-risk CAS claims.",
+    "human_decision": "REQUIRED",
+    "source_sections": [
+      "WP-017 — Sage/Maxima diversity adapter"
+    ]
+  },
+  {
+    "id": "REQ-LIC-008",
+    "title": "Sage/Maxima license isolation decision",
+    "package": "WP-017",
+    "source": "Plan: WP-017 — Sage/Maxima diversity adapter",
+    "rationale": "Plan WP-017",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Decision record inspection",
+    "evidence": [],
+    "category": "LICENSING",
+    "obligation": "OPTIONAL",
+    "statement": "Use of GPL Sage/Maxima is preceded by a recorded license-isolation decision, and the adapter runs as a separate process.",
+    "verification_method": "INSPECTION",
+    "acceptance": "A license-isolation decision exists before the adapter is enabled.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-017 — Sage/Maxima diversity adapter"
+    ]
+  },
+  {
+    "id": "REQ-SEM-004",
+    "title": "Real-number proofs do not transfer to IEEE floats",
+    "package": "WP-018",
+    "source": "Plan: WP-018 — Dimensional and numerical analysis; Soundness discipline",
+    "rationale": "Plan WP-018",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Floating-point corpus",
+    "evidence": [],
+    "category": "SEMANTICS",
+    "obligation": "MANDATORY",
+    "statement": "No real-number result is reported as holding for IEEE floating-point behavior without an explicit, recorded bridge argument.",
+    "verification_method": "TEST",
+    "acceptance": "Adversarial float fixtures expose exact-versus-machine differences.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-018 — Dimensional and numerical analysis",
+      "Soundness discipline"
+    ]
+  },
+  {
+    "id": "REQ-SEM-005",
+    "title": "Interval/high-precision checks \"where applicable\"",
+    "package": "WP-018",
+    "source": "Plan: WP-018 — Dimensional and numerical analysis",
+    "rationale": "Plan WP-018",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Numerical fixtures",
+    "evidence": [],
+    "category": "SEMANTICS",
+    "obligation": "MANDATORY",
+    "statement": "Numerical analysis runs interval/high-precision checks \"where applicable\".",
+    "verification_method": "TEST",
+    "acceptance": "Pending human decision on applicability.",
+    "human_decision": "REQUIRED",
+    "source_sections": [
+      "WP-018 — Dimensional and numerical analysis"
+    ]
+  },
+  {
+    "id": "REQ-EVID-019",
+    "title": "Lean project builds offline from lock",
+    "package": "WP-019",
+    "source": "Plan: WP-019 — Lean project and proof policy",
+    "rationale": "Plan WP-019",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Offline build",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "The Lean project builds offline from its lockfile, and proof artifacts record theorem statement, imports, axioms and digest.",
+    "verification_method": "DEMONSTRATION",
+    "acceptance": "Offline build succeeds; artifact records carry the listed fields.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-019 — Lean project and proof policy"
+    ]
+  },
+  {
+    "id": "REQ-SEM-006",
+    "title": "Lean translation exposes all assumptions",
+    "package": "WP-020",
+    "source": "Plan: WP-020 — SpecIR-to-Lean translation",
+    "rationale": "Plan WP-020",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Translation golden suite",
+    "evidence": [],
+    "category": "SEMANTICS",
+    "obligation": "MANDATORY",
+    "statement": "Generated Lean theorems state every assumption in the theorem context and carry source-map comments and requirement IDs.",
+    "verification_method": "TEST",
+    "acceptance": "A generated theorem missing a declared assumption fails the golden suite.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-020 — SpecIR-to-Lean translation"
+    ]
+  },
+  {
+    "id": "REQ-SEM-007",
+    "title": "Round-trip structural checks \"where possible\"",
+    "package": "WP-020",
+    "source": "Plan: WP-020 — SpecIR-to-Lean translation",
+    "rationale": "Plan WP-020",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Round-trip tests",
+    "evidence": [],
+    "category": "SEMANTICS",
+    "obligation": "MANDATORY",
+    "statement": "Lean translation output has round-trip structural checks \"where possible\".",
+    "verification_method": "TEST",
+    "acceptance": "Pending human decision on round-trip scope.",
+    "human_decision": "REQUIRED",
+    "source_sections": [
+      "WP-020 — SpecIR-to-Lean translation"
+    ]
+  },
+  {
+    "id": "REQ-EVID-020",
+    "title": "Only kernel-accepted artifacts reach E5",
+    "package": "WP-021",
+    "source": "Plan: WP-021 — Proof construction and replay",
+    "rationale": "Plan WP-021",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Proof replay fixtures",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "Only kernel-accepted proof artifacts reach E5, failed goals stay failed, proof-search logs are stored apart from accepted proofs, and replay runs in a fresh worker.",
+    "verification_method": "TEST",
+    "acceptance": "A failed proof fixture never appears at E5.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-021 — Proof construction and replay"
+    ]
+  },
+  {
+    "id": "REQ-GOV-010",
+    "title": "E6 requires two-person approval",
+    "package": "WP-022",
+    "source": "Plan: WP-022 — Source correspondence pilot",
+    "rationale": "Plan WP-022",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Approval record inspection",
+    "evidence": [],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "An E6 claim requires two-person approval, pinned proof and source, and an explicit list of excluded language features.",
+    "verification_method": "REVIEW",
+    "acceptance": "Each E6 claim cites two distinct approvers.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-022 — Source correspondence pilot"
+    ]
+  },
+  {
+    "id": "REQ-SEC-007",
+    "title": "LLM adapter injection and exfiltration fixtures",
+    "package": "WP-023",
+    "source": "Plan: WP-023 — LLM reviewer adapter",
+    "rationale": "Plan WP-023",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Adapter fixtures",
+    "evidence": [],
+    "category": "SECURITY",
+    "obligation": "MANDATORY",
+    "statement": "The LLM adapter is tested with malformed-output, prompt-injection, data-exfiltration, nondeterminism and refusal fixtures and makes no hidden network calls.",
+    "verification_method": "TEST",
+    "acceptance": "Each fixture class has a passing containment test.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-023 — LLM reviewer adapter"
+    ]
+  },
+  {
+    "id": "REQ-FUNC-011",
+    "title": "Planner selects the \"cheapest appropriate\" verifier",
+    "package": "WP-024",
+    "source": "Plan: WP-024 — Evidence-guided review planner",
+    "rationale": "Plan WP-024",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Routing trace review",
+    "evidence": [],
+    "category": "FUNCTIONAL",
+    "obligation": "MANDATORY",
+    "statement": "The review planner selects the \"cheapest appropriate\" verifier for each candidate claim.",
+    "verification_method": "TEST",
+    "acceptance": "Pending human decision on the cost and appropriateness criteria.",
+    "human_decision": "REQUIRED",
+    "source_sections": [
+      "WP-024 — Evidence-guided review planner"
+    ]
+  },
+  {
+    "id": "REQ-FUNC-012",
+    "title": "Routing is traced and budget exhaustion is inconclusive",
+    "package": "WP-024",
+    "source": "Plan: WP-024 — Evidence-guided review planner",
+    "rationale": "Plan WP-024",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Planner fixtures",
+    "evidence": [],
+    "category": "FUNCTIONAL",
+    "obligation": "MANDATORY",
+    "statement": "Each routing decision is traced, a deterministic policy mode exists, budget exhaustion yields INCONCLUSIVE, and no unsupported backend is selected.",
+    "verification_method": "TEST",
+    "acceptance": "Budget-exhaustion fixture yields INCONCLUSIVE.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-024 — Evidence-guided review planner"
+    ]
+  },
+  {
+    "id": "REQ-FUNC-013",
+    "title": "Evidence level and severity are never conflated",
+    "package": "WP-025",
+    "source": "Plan: WP-025 — Calibrated verdict engine",
+    "rationale": "Plan WP-025",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Verdict engine fixtures",
+    "evidence": [],
+    "category": "FUNCTIONAL",
+    "obligation": "MANDATORY",
+    "statement": "Reports present evidence level and severity as separate fields, the false-positive budget is configurable and explanations link to raw replay.",
+    "verification_method": "TEST",
+    "acceptance": "Severity changes leave evidence level unchanged.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-025 — Calibrated verdict engine"
+    ]
+  },
+  {
+    "id": "REQ-FUNC-014",
+    "title": "\"Useful\" review reports",
+    "package": "WP-025",
+    "source": "Plan: WP-025 — Calibrated verdict engine",
+    "rationale": "Plan WP-025 objective",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "User evaluation",
+    "evidence": [],
+    "category": "FUNCTIONAL",
+    "obligation": "MANDATORY",
+    "statement": "The verdict engine produces \"useful\" review reports.",
+    "verification_method": "REVIEW",
+    "acceptance": "Pending human decision on usefulness criteria.",
+    "human_decision": "REQUIRED",
+    "source_sections": [
+      "WP-025 — Calibrated verdict engine"
+    ]
+  },
+  {
+    "id": "REQ-BENCH-005",
+    "title": "Taxonomy and scoring defined before task selection",
+    "package": "WP-026",
+    "source": "Plan: WP-026 — Corpus policy and taxonomy",
+    "rationale": "Plan WP-026",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Approval record and timestamps",
+    "evidence": [],
+    "category": "BENCHMARK",
+    "obligation": "MANDATORY",
+    "statement": "The taxonomy, scoring rules, corpus datasheet, leakage policy, clean-control ratio, deduplication method and private-holdout protocol are approved before tasks are selected.",
+    "verification_method": "REVIEW",
+    "acceptance": "Approval of the listed documents predates task selection.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-026 — Corpus policy and taxonomy"
+    ]
+  },
+  {
+    "id": "REQ-BENCH-006",
+    "title": "Concurrency category \"where supported\"",
+    "package": "WP-026",
+    "source": "Plan: WP-026 — Corpus policy and taxonomy",
+    "rationale": "Plan WP-026",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Taxonomy review",
+    "evidence": [],
+    "category": "BENCHMARK",
+    "obligation": "MANDATORY",
+    "statement": "The taxonomy includes concurrency defects \"where supported\".",
+    "verification_method": "REVIEW",
+    "acceptance": "Pending human decision on concurrency scope.",
+    "human_decision": "REQUIRED",
+    "source_sections": [
+      "WP-026 — Corpus policy and taxonomy"
+    ]
+  },
+  {
+    "id": "REQ-BENCH-007",
+    "title": "Two independent labels plus adjudication",
+    "package": "WP-027",
+    "source": "Plan: WP-027 — Seed corpus and oracle creation",
+    "rationale": "Plan WP-027",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Corpus record schema",
+    "evidence": [],
+    "category": "BENCHMARK",
+    "obligation": "MANDATORY",
+    "statement": "Each task has two independent labels plus adjudication, an executable oracle or formal rationale, exact changed lines, license and origin, and a hidden oracle separated from runner input.",
+    "verification_method": "TEST",
+    "acceptance": "A task with fewer than two labels fails validation.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-027 — Seed corpus and oracle creation"
+    ]
+  },
+  {
+    "id": "REQ-BENCH-008",
+    "title": "\"Defensible\" ground truth",
+    "package": "WP-027",
+    "source": "Plan: WP-027 — Seed corpus and oracle creation",
+    "rationale": "Plan WP-027 objective",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Adjudication review",
+    "evidence": [],
+    "category": "BENCHMARK",
+    "obligation": "MANDATORY",
+    "statement": "Seed tasks have \"defensible\" ground truth.",
+    "verification_method": "REVIEW",
+    "acceptance": "Pending human decision on the ground-truth standard.",
+    "human_decision": "REQUIRED",
+    "source_sections": [
+      "WP-027 — Seed corpus and oracle creation"
+    ]
+  },
+  {
+    "id": "REQ-BENCH-009",
+    "title": "Harness matches conditions and randomizes order",
+    "package": "WP-028",
+    "source": "Plan: WP-028 — Benchmark harness",
+    "rationale": "Plan WP-028",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Harness self-tests",
+    "evidence": [],
+    "category": "BENCHMARK",
+    "obligation": "MANDATORY",
+    "statement": "The harness runs all systems under matched device, code, prompt, context and budget, randomizes/counterbalances order, captures raw output and scores blind.",
+    "verification_method": "TEST",
+    "acceptance": "Dummy systems expose seeded scoring flaws; resume causes no duplicates.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-028 — Benchmark harness"
+    ]
+  },
+  {
+    "id": "REQ-BENCH-010",
+    "title": "Scorer is independent of AxiomLint",
+    "package": "WP-028",
+    "source": "Plan: WP-028 — Benchmark harness; Audit independence",
+    "rationale": "Plan WP-028 and audit independence",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Code and access review",
+    "evidence": [],
+    "category": "BENCHMARK",
+    "obligation": "MANDATORY",
+    "statement": "The benchmark scorer shares no code or prompt with AxiomLint product logic and labels are reachable only through controlled adjudication.",
+    "verification_method": "REVIEW",
+    "acceptance": "Dependency analysis shows no import between scorer and product.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-028 — Benchmark harness",
+      "Audit independence"
+    ]
+  },
+  {
+    "id": "REQ-BENCH-011",
+    "title": "Metrics predefined and tested against hand calculations",
+    "package": "WP-029",
+    "source": "Plan: WP-029 — Metrics and statistics",
+    "rationale": "Plan WP-029",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Analysis tests",
+    "evidence": [],
+    "category": "BENCHMARK",
+    "obligation": "MANDATORY",
+    "statement": "Analysis code is versioned and tested against hand-calculated fixtures, metrics are not changed after results, and raw-to-table lineage plus effect sizes with uncertainty are reported.",
+    "verification_method": "TEST",
+    "acceptance": "Hand-calculated fixtures match analysis output exactly.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-029 — Metrics and statistics"
+    ]
+  },
+  {
+    "id": "REQ-BENCH-012",
+    "title": "Component validation precedes comparative claims",
+    "package": "WP-030",
+    "source": "Plan: WP-030 — Internal component validation",
+    "rationale": "Plan WP-030",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Gate review",
+    "evidence": [],
+    "category": "BENCHMARK",
+    "obligation": "MANDATORY",
+    "statement": "No comparative conclusion is drawn until high-severity harness defects are closed and the preregistered replay-success target is met.",
+    "verification_method": "REVIEW",
+    "acceptance": "WP-030 closure precedes any comparative report.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-030 — Internal component validation"
+    ]
+  },
+  {
+    "id": "REQ-BENCH-013",
+    "title": "Ablation arms and immutable records",
+    "package": "WP-031",
+    "source": "Plan: WP-031 — Ablation campaign",
+    "rationale": "Plan WP-031",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Campaign record review",
+    "evidence": [],
+    "category": "BENCHMARK",
+    "obligation": "MANDATORY",
+    "statement": "The ablation campaign runs every listed arm with paired task assignments and preregistered stopping and exclusion rules, publishes negative and null outcomes and keeps records immutable.",
+    "verification_method": "REVIEW",
+    "acceptance": "Each arm has E0-E6 campaign records.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-031 — Ablation campaign"
+    ]
+  },
+  {
+    "id": "REQ-BENCH-014",
+    "title": "Comparison with \"leading\" systems",
+    "package": "WP-032",
+    "source": "Plan: WP-032 — Leading-system comparison",
+    "rationale": "Plan WP-032",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Comparator selection review",
+    "evidence": [],
+    "category": "BENCHMARK",
+    "obligation": "MANDATORY",
+    "statement": "AxiomLint is compared with selected \"leading\" LLMs and coding/review agents.",
+    "verification_method": "REVIEW",
+    "acceptance": "Pending human decision on the comparator set.",
+    "human_decision": "REQUIRED",
+    "source_sections": [
+      "WP-032 — Leading-system comparison"
+    ]
+  },
+  {
+    "id": "REQ-BENCH-015",
+    "title": "Fairness matrix and stratified devices",
+    "package": "WP-032",
+    "source": "Plan: WP-032 — Leading-system comparison; Required controls",
+    "rationale": "Plan WP-032",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Campaign record review",
+    "evidence": [],
+    "category": "BENCHMARK",
+    "obligation": "MANDATORY",
+    "statement": "System comparison records a fairness matrix, identical task visibility, no oracle leakage, stratified external API/device differences and blinded scoring.",
+    "verification_method": "REVIEW",
+    "acceptance": "Fairness matrix covers every arm.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-032 — Leading-system comparison",
+      "Required controls"
+    ]
+  },
+  {
+    "id": "REQ-SEC-008",
+    "title": "Adversarial campaign and D1/D2 security treatment",
+    "package": "WP-033",
+    "source": "Plan: WP-033 — Robustness and adversarial campaign",
+    "rationale": "Plan WP-033",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Campaign record review",
+    "evidence": [],
+    "category": "SECURITY",
+    "obligation": "MANDATORY",
+    "statement": "The robustness campaign preregisters metamorphic invariance expectations, treats security failures as D1/D2 and reports degradation and abstention curves.",
+    "verification_method": "REVIEW",
+    "acceptance": "Each listed perturbation has a preregistered expectation.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-033 — Robustness and adversarial campaign"
+    ]
+  },
+  {
+    "id": "REQ-SEC-009",
+    "title": "Supply-chain controls before release",
+    "package": "WP-034",
+    "source": "Plan: WP-034 — Security and supply-chain hardening",
+    "rationale": "Plan WP-034",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Release audit",
+    "evidence": [],
+    "category": "SECURITY",
+    "obligation": "MANDATORY",
+    "statement": "Before release there is no unaddressed blocking security finding, an SBOM and vulnerability report exist, provenance is signed and checkable, and the build comes from a verified clean revision.",
+    "verification_method": "REVIEW",
+    "acceptance": "Release checklist cites each listed artifact.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-034 — Security and supply-chain hardening"
+    ]
+  },
+  {
+    "id": "REQ-SEC-010",
+    "title": "Incident response path",
+    "package": "WP-034",
+    "source": "Plan: WP-034 — Security and supply-chain hardening",
+    "rationale": "Plan WP-034",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Document inspection",
+    "evidence": [],
+    "category": "SECURITY",
+    "obligation": "MANDATORY",
+    "statement": "A documented incident-response path covers release revocation, advisory/erratum publication and restoring the last accepted build.",
+    "verification_method": "INSPECTION",
+    "acceptance": "The incident-response document lists the three actions.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-034 — Security and supply-chain hardening"
+    ]
+  },
+  {
+    "id": "REQ-A11Y-001",
+    "title": "Accessibility of reports",
+    "package": "WP-035",
+    "source": "Plan: WP-035 — Usability and integration",
+    "rationale": "Plan WP-035",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Accessibility review",
+    "evidence": [],
+    "category": "ACCESSIBILITY",
+    "obligation": "MANDATORY",
+    "statement": "Reports meet an accessibility target to be chosen (for example a WCAG 2.2 level for HTML/Markdown output).",
+    "verification_method": "REVIEW",
+    "acceptance": "Pending human decision on the accessibility target.",
+    "human_decision": "REQUIRED",
+    "source_sections": [
+      "WP-035 — Usability and integration"
+    ]
+  },
+  {
+    "id": "REQ-A11Y-002",
+    "title": "No UI-only evidence",
+    "package": "WP-035",
+    "source": "Plan: WP-035 — Usability and integration",
+    "rationale": "Plan WP-035",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Reporter tests",
+    "evidence": [],
+    "category": "ACCESSIBILITY",
+    "obligation": "MANDATORY",
+    "statement": "Every piece of evidence shown in any interface is also available in native JSON and plain-text Markdown.",
+    "verification_method": "TEST",
+    "acceptance": "Each UI field maps to a JSON/Markdown field.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-035 — Usability and integration"
+    ]
+  },
+  {
+    "id": "REQ-FUNC-015",
+    "title": "Failure messages are \"actionable\"",
+    "package": "WP-035",
+    "source": "Plan: WP-035 — Usability and integration",
+    "rationale": "Plan WP-035",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Walkthrough review",
+    "evidence": [],
+    "category": "FUNCTIONAL",
+    "obligation": "MANDATORY",
+    "statement": "CLI failure messages are \"actionable\".",
+    "verification_method": "REVIEW",
+    "acceptance": "Pending human decision on message criteria.",
+    "human_decision": "REQUIRED",
+    "source_sections": [
+      "WP-035 — Usability and integration"
+    ]
+  },
+  {
+    "id": "REQ-FUNC-016",
+    "title": "Config validation, exit codes and neutral SARIF artifacts",
+    "package": "WP-035",
+    "source": "Plan: WP-035 — Usability and integration",
+    "rationale": "Plan WP-035",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "CLI tests",
+    "evidence": [],
+    "category": "FUNCTIONAL",
+    "obligation": "MANDATORY",
+    "statement": "Configuration is validated before a run, exit codes are documented and distinct per outcome class, and SARIF artifacts contain no platform-specific extensions.",
+    "verification_method": "TEST",
+    "acceptance": "Invalid configuration fixtures fail before analysis with a documented exit code.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-035 — Usability and integration"
+    ]
+  },
+  {
+    "id": "REQ-RELEASE-002",
+    "title": "Release candidate audit content",
+    "package": "WP-036",
+    "source": "Plan: WP-036 — Release candidate and independent audit",
+    "rationale": "Plan WP-036",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Independent audit",
+    "evidence": [],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "The release candidate has a full requirements trace, clean-room install/replay, documentation, security and license audits, benchmark synthesis and a known-limitations registry.",
+    "verification_method": "REVIEW",
+    "acceptance": "Audit verdict cites each listed item.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-036 — Release candidate and independent audit"
+    ]
+  },
+  {
+    "id": "REQ-RELEASE-003",
+    "title": "Release verified on an authorized local host",
+    "package": "WP-036",
+    "source": "Plan: WP-036 — Release candidate and independent audit; Work-package rules",
+    "rationale": "AMD-001 replacement of the authoritative CI clause",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Local gate record",
+    "evidence": [],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "The release SHA passes the full local gate on an authorized local host; the plan's hosted-CI clause is replaced by AMD-001.",
+    "verification_method": "TEST",
+    "acceptance": "An acceptance-candidate run on the release SHA passes.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "WP-036 — Release candidate and independent audit",
+      "Work-package rules"
+    ]
+  },
+  {
+    "id": "REQ-GOV-011",
+    "title": "Gates are evidence-based and criteria are not diluted",
+    "package": "WP-001",
+    "source": "Plan: Phase gates",
+    "rationale": "Plan phase gates",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Gate validator",
+    "evidence": [],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "A phase gate passes only when its listed packages are closed with evidence; splitting a package does not dilute its acceptance criteria without an approved amendment.",
+    "verification_method": "TEST",
+    "acceptance": "A gate with an unclosed package fails.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Phase gates"
+    ]
+  },
+  {
+    "id": "REQ-BENCH-016",
+    "title": "Primary metric and comparator are preregistered",
+    "package": "WP-029",
+    "source": "Plan: Primary question; Acceptance decision",
+    "rationale": "Plan primary question",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Preregistration review",
+    "evidence": [],
+    "category": "BENCHMARK",
+    "obligation": "MANDATORY",
+    "statement": "The primary metric, the strongest matched comparator and the false-positive, latency and resource budgets are fixed in E1 preregistration.",
+    "verification_method": "REVIEW",
+    "acceptance": "Preregistration digest predates confirmatory data.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Primary question",
+      "Acceptance decision"
+    ]
+  },
+  {
+    "id": "REQ-BENCH-017",
+    "title": "Secondary questions are analysed and reported",
+    "package": "WP-031",
+    "source": "Plan: Secondary questions",
+    "rationale": "Plan secondary questions",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Report inspection",
+    "evidence": [],
+    "category": "BENCHMARK",
+    "obligation": "MANDATORY",
+    "statement": "Each secondary question is mapped to a preregistered analysis and reported including null results.",
+    "verification_method": "INSPECTION",
+    "acceptance": "Each secondary question has a results section.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Secondary questions"
+    ]
+  },
+  {
+    "id": "REQ-BENCH-018",
+    "title": "Required benchmark controls",
+    "package": "WP-028",
+    "source": "Plan: Required controls",
+    "rationale": "Plan required controls",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Campaign design review",
+    "evidence": [],
+    "category": "BENCHMARK",
+    "obligation": "MANDATORY",
+    "statement": "Campaigns include clean tasks, unsupported tasks, conventional-only and no-LLM arms, matched conditions, separate local-model and remote-API strata, blinded adjudication, paired comparisons and a private holdout unused for tuning.",
+    "verification_method": "REVIEW",
+    "acceptance": "Design record lists each control.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Required controls"
+    ]
+  },
+  {
+    "id": "REQ-BENCH-019",
+    "title": "\"Practically meaningful\" gain",
+    "package": "WP-031",
+    "source": "Plan: Acceptance decision",
+    "rationale": "Plan acceptance decision",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Preregistered analysis",
+    "evidence": [],
+    "category": "BENCHMARK",
+    "obligation": "MANDATORY",
+    "statement": "The full system shows a \"practically meaningful\", statistically supported gain over the strongest matched comparator.",
+    "verification_method": "ANALYSIS",
+    "acceptance": "Pending human decision on the effect-size threshold.",
+    "human_decision": "REQUIRED",
+    "source_sections": [
+      "Acceptance decision"
+    ]
+  },
+  {
+    "id": "REQ-BENCH-020",
+    "title": "Unsupported cases abstain at an \"acceptable\" rate",
+    "package": "WP-033",
+    "source": "Plan: Acceptance decision",
+    "rationale": "Plan acceptance decision",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Preregistered analysis",
+    "evidence": [],
+    "category": "BENCHMARK",
+    "obligation": "MANDATORY",
+    "statement": "Unsupported cases abstain at an \"acceptable\" rate rather than receiving fabricated assurance.",
+    "verification_method": "ANALYSIS",
+    "acceptance": "Pending human decision on the abstention rate threshold.",
+    "human_decision": "REQUIRED",
+    "source_sections": [
+      "Acceptance decision"
+    ]
+  },
+  {
+    "id": "REQ-BENCH-021",
+    "title": "Audited high-assurance items replay; clean tasks non-inferior",
+    "package": "WP-031",
+    "source": "Plan: Acceptance decision",
+    "rationale": "Plan acceptance decision",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Preregistered analysis and audit",
+    "evidence": [],
+    "category": "BENCHMARK",
+    "obligation": "MANDATORY",
+    "statement": "Every audited E2-E6 item replays cleanly, clean-task performance stays within the preregistered non-inferiority margin, ablation attributes the gain, and no D1/D2 security, evidence, licensing or validity finding is open.",
+    "verification_method": "ANALYSIS",
+    "acceptance": "Each condition is evaluated against its frozen threshold.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Acceptance decision"
+    ]
+  },
+  {
+    "id": "REQ-GOV-012",
+    "title": "Repository layout follows the plan",
+    "package": "WP-004",
+    "source": "Plan: Repository layout",
+    "rationale": "Plan repository layout",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Layout inspection",
+    "evidence": [],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "The repository uses the plan's top-level layout, and raw benchmark data too large for Git lives in content-addressed storage with committed manifests.",
+    "verification_method": "INSPECTION",
+    "acceptance": "Each plan top-level directory exists or has a recorded deferral.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Repository layout"
+    ]
+  },
+  {
+    "id": "REQ-PRIV-004",
+    "title": "No secrets or restricted outputs in public history",
+    "package": "WP-034",
+    "source": "Plan: Repository layout",
+    "rationale": "Plan repository layout",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Secret scanning of history",
+    "evidence": [],
+    "category": "PRIVACY",
+    "obligation": "MANDATORY",
+    "statement": "Secrets, proprietary benchmark answers and restricted model outputs never enter public Git history.",
+    "verification_method": "TEST",
+    "acceptance": "History scan reports zero secrets.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Repository layout"
+    ]
+  },
+  {
+    "id": "REQ-GOV-013",
+    "title": "Mandatory registers exist",
+    "package": "WP-001",
+    "source": "Plan: Mandatory registers",
+    "rationale": "Plan mandatory registers",
+    "owner": "Michael Maillet",
+    "status": "IMPLEMENTED",
+    "verification": "Governance check",
+    "evidence": [
+      "src/axiomlint/governance.py",
+      "tests/test_governance.py"
+    ],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "The project keeps each plan-listed register: requirements/traceability, packages/sessions, findings/deviations, risks/assumptions, decisions/amendments, tools/models/datasets/licenses, TCB, corpus provenance/leakage, suppressions/waivers with expiry, evidence manifest, benchmark runs/exclusions and releases/errata.",
+    "verification_method": "TEST",
+    "acceptance": "The governance check fails if a register file is missing.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Mandatory registers"
+    ]
+  },
+  {
+    "id": "REQ-GOV-014",
+    "title": "Audits review the contract before the diff and pin the head",
+    "package": "WP-001",
+    "source": "Plan: Audit independence",
+    "rationale": "Plan audit independence",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Audit report inspection",
+    "evidence": [],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "Audits review the governing contract before the diff, pin the reviewed head, and give location, failure mode, impact, reasoning/reproduction and expected correction for each finding that requires a correction.",
+    "verification_method": "INSPECTION",
+    "acceptance": "Each audit report pins a head and each finding has the five fields.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Audit independence"
+    ]
+  },
+  {
+    "id": "REQ-CLAIM-010",
+    "title": "Generated tests are not independent evidence of their own claim",
+    "package": "WP-021",
+    "source": "Plan: Soundness discipline",
+    "rationale": "Plan soundness discipline",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Evidence fusion tests",
+    "evidence": [],
+    "category": "EVIDENCE",
+    "obligation": "MANDATORY",
+    "statement": "Tests generated by the same model that produced the claim and oracle are not counted as independent evidence without external validation.",
+    "verification_method": "TEST",
+    "acceptance": "Same-model test evidence is not counted as corroboration.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Soundness discipline"
+    ]
+  },
+  {
+    "id": "REQ-REPRO-006",
+    "title": "Host constraints recorded; container equality is not hardware equality",
+    "package": "WP-004",
+    "source": "Plan: Reproducibility",
+    "rationale": "Plan reproducibility",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Manifest inspection",
+    "evidence": [],
+    "category": "REPRODUCIBILITY",
+    "obligation": "MANDATORY",
+    "statement": "Run records state host hardware and constraints and never treat container equality as hardware equality.",
+    "verification_method": "INSPECTION",
+    "acceptance": "Run manifests include host hardware fields.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Reproducibility"
+    ]
+  },
+  {
+    "id": "REQ-GOV-015",
+    "title": "Deferred campaigns need new authorization",
+    "package": "WP-036",
+    "source": "Plan: Deferred roadmap",
+    "rationale": "Plan deferred roadmap",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "Governance check of package index",
+    "evidence": [],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "No deferred-roadmap capability starts before G8 closes and a charter amendment or campaign authorization, new packages and preregistered criteria exist.",
+    "verification_method": "INSPECTION",
+    "acceptance": "No package for a deferred capability is ACTIVE before G8.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Deferred roadmap"
+    ]
+  },
+  {
+    "id": "REQ-FUNC-017",
+    "title": "First vertical slice",
+    "package": "WP-030",
+    "source": "Plan: Immediate starting set",
+    "rationale": "Plan immediate starting set",
+    "owner": "Michael Maillet",
+    "status": "DRAFT",
+    "verification": "End-to-end slice",
+    "evidence": [],
+    "category": "FUNCTIONAL",
+    "obligation": "MANDATORY",
+    "statement": "The first vertical slice ingests one pure typed function, runs deterministic checks, accepts a hand-written contract, replays a Hypothesis or CrossHair counterexample, emits one Z3 model, verifies one SymPy identity with domains, checks one Lean theorem and produces JSON/SARIF/Markdown plus a manifest.",
+    "verification_method": "DEMONSTRATION",
+    "acceptance": "A fresh independent environment reproduces every slice artifact from the pinned revision.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Immediate starting set"
+    ]
+  },
+  {
+    "id": "REQ-GOV-016",
+    "title": "Sequential constitution packages",
+    "package": "WP-001",
+    "source": "Plan: Immediate starting set",
+    "rationale": "Plan immediate starting set",
+    "owner": "Michael Maillet",
+    "status": "IMPLEMENTED",
+    "verification": "Package index check",
+    "evidence": [
+      "src/axiomlint/governance.py",
+      "tests/test_governance.py"
+    ],
+    "category": "GOVERNANCE",
+    "obligation": "MANDATORY",
+    "statement": "WP-001 activates first, and WP-002 and WP-003 run sequentially after it closes.",
+    "verification_method": "TEST",
+    "acceptance": "The governance check rejects a second active package.",
+    "human_decision": "NONE",
+    "source_sections": [
+      "Immediate starting set"
+    ]
+  }
+]

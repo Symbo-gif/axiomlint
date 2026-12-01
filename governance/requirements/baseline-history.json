@@ -22,17 +22,19 @@
     {
       "version": "0.2",
       "path": "governance/requirements/requirements.json",
-      "sha256": "cb7e7ca6736f1c786bea0a8c3c6c07486dc9f8da14b35b60401c2eee8af8b209",
-      "bytes": 133372,
+      "sha256": "eedf90cd0ea902e029706f93746b1b4740fb112593d8e6d4f5657044b3338b35",
+      "bytes": 192041,
       "status": "DRAFT",
       "source_commit": "",
       "superseded_by": "",
       "owner": "Michael Maillet",
-      "scope": "WP-002 S1 author derivation from every plan section; new rows DRAFT unless evidence cited; not approved",
+      "scope": "WP-002 S1 author derivation from every plan section; new rows DRAFT unless evidence cited; not approved; S3 finding-only remediation (APR-007) added and modified rows per FIND-WP002-S2-001/007/010; the S2-reviewed draft bytes are kept at governance/requirements/drafts/requirements-0.2-s2-reviewed.json",
       "approval_ref": "",
       "replacement_rule": "Becomes APPROVED only by a recorded S4/closure decision after independent S2; any edit before then updates this entry and the 0.1->0.2 change list",
       "decision_refs": [
-        "governance/approvals/APR-006-wp002-s1-scope.md"
+        "governance/approvals/APR-006-wp002-s1-scope.md",
+        "governance/approvals/APR-007-wp002-s3-scope.md",
+        "governance/audits/WP-002/S2-report.md"
       ]
     }
   ],
@@ -41,7 +43,8 @@
       "from_version": "0.1",
       "to_version": "0.2",
       "decision_refs": [
-        "governance/approvals/APR-006-wp002-s1-scope.md"
+        "governance/approvals/APR-006-wp002-s1-scope.md",
+        "governance/approvals/APR-007-wp002-s3-scope.md"
       ],
       "changes": [
         {
@@ -64,8 +67,8 @@
           "id": "REQ-GOV-003",
           "change": "MODIFIED",
           "prior_sha256": "7fd695a8b4b320902b348fb2454191149f7553913fe9d2eb91867ec11e0728da",
-          "current_sha256": "eebc0b8e08b30337d2199dd86e0f9ad27225991fe61d23e1084142d4f988a73b",
-          "reason": "Schema 0.2 fields added (category, obligation, statement, verification_method, acceptance, human_decision, source_sections); 0.1 field values unchanged",
+          "current_sha256": "f7f10d5177bac93dbee26276c08491d32ae8ecee7c941b663582e29054451203",
+          "reason": "Schema 0.2 fields added (category, obligation, statement, verification_method, acceptance, human_decision, source_sections); 0.1 field values unchanged; S3 FIND-WP002-S2-001: source_sections gain Product claims (clause-level carriage)",
           "evidence_removed": []
         },
         {
@@ -128,8 +131,8 @@
           "id": "REQ-SEM-001",
           "change": "MODIFIED",
           "prior_sha256": "c41bb2afd9d043aa5d90dc54fc815dfd4634ac55d0348d99a3bd574776d83756",
-          "current_sha256": "08414dcc3c6a8911654d17753f0ce92702844dbedff2f611cf2f4f125b50f5b8",
-          "reason": "Schema 0.2 fields added (category, obligation, statement, verification_method, acceptance, human_decision, source_sections); 0.1 field values unchanged",
+          "current_sha256": "658ff4ab85ab3ba1c971ab7f8a4271b09c326a9b2fae85326ca9d9d25691ea65",
+          "reason": "Schema 0.2 fields added (category, obligation, statement, verification_method, acceptance, human_decision, source_sections); 0.1 field values unchanged; S3 FIND-WP002-S2-001: source_sections gain WP-022 — Source correspondence pilot, Soundness discipline (clause-level carriage)",
           "evidence_removed": []
         },
         {
@@ -144,16 +147,16 @@
           "id": "REQ-BENCH-001",
           "change": "MODIFIED",
           "prior_sha256": "c15004657fe0962cb8f805ca975bb1332afadae9ba2f7086c56bc60b6f1f0c69",
-          "current_sha256": "222524843464b5a5b8a972d1f935b274563fc019ac34ac52519cbf20a711406e",
-          "reason": "Schema 0.2 fields added (category, obligation, statement, verification_method, acceptance, human_decision, source_sections); 0.1 field values unchanged",
+          "current_sha256": "2e838e4bfe6bab228cb387e6a62418dea308d88db36fe8243eecf4e0c1a1277d",
+          "reason": "Schema 0.2 fields added (category, obligation, statement, verification_method, acceptance, human_decision, source_sections); 0.1 field values unchanged; S3 FIND-WP002-S2-001: source_sections gain Governing profile, Authority hierarchy (clause-level carriage)",
           "evidence_removed": []
         },
         {
           "id": "REQ-LIC-001",
           "change": "MODIFIED",
           "prior_sha256": "09241c78e5655d8b6f9baf858657dcb0e45985b96764ceffd4567a80b903a495",
-          "current_sha256": "6f9ad476c5ce471cc9f55b2adbe3162844028a5e032cea48be6769f385c5b434",
-          "reason": "Schema 0.2 fields added (category, obligation, statement, verification_method, acceptance, human_decision, source_sections); 0.1 field values unchanged",
+          "current_sha256": "8338460a586a2703a8875235ee7669fb1dc0204b2b24efc63bd2e336cc4f997b",
+          "reason": "Schema 0.2 fields added (category, obligation, statement, verification_method, acceptance, human_decision, source_sections); 0.1 field values unchanged; S3 FIND-WP002-S2-001: source_sections gain Executive decision (clause-level carriage)",
           "evidence_removed": []
         },
         {
@@ -176,8 +179,8 @@
           "id": "REQ-FUNC-001",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "8842a5205d76d48a20baf8980502dfb3a1932be107b63cfc718dcea36cb14956",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "ab6ec3900e2c76b58f509f91119030811d37628c3d0877dccee8a4cb975aa289",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-007: vague wording now listed; human decision REQUIRED with open AMB-020",
           "evidence_removed": []
         },
         {
@@ -192,8 +195,8 @@
           "id": "REQ-FUNC-003",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "79666c9fd2408d708e93df46c5e204eae057ca08913b07aa28bf2057b37d0731",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "bd6dcb4e76291fc6e6813a6fe1a265af95ae0a4e641d896dd376f061210e6271",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain WP-008 — Deterministic analyzer adapters (clause-level carriage)",
           "evidence_removed": []
         },
         {
@@ -208,8 +211,8 @@
           "id": "REQ-CLAIM-003",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "72e41b491c51d56b2f46b5057562ea842c944f34d15ae9eee6586d2b1e84c9b6",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "df9d71f61508cbb88f622a8418d12499c0f43bfd283425d611a1535f1d3a9489",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain Executive decision (clause-level carriage)",
           "evidence_removed": []
         },
         {
@@ -232,8 +235,8 @@
           "id": "REQ-CLAIM-006",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "ef1df4c5492e6b0f4e9997026254331fd1918192fcaa8593ba1414089e42bb66",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "be5556ba9123914a5628b7fb481710386ecaf46e0679f8a3ce47d0f66b6f573a",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain WP-019 — Lean project and proof policy (clause-level carriage)",
           "evidence_removed": []
         },
         {
@@ -280,40 +283,40 @@
           "id": "REQ-SEC-002",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "4be3cc27b9b928b5e85775801faec3675ab9622e28ea4ca9210e47dc1907940a",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "6c5bba538716fe686915890e7a7943013f31028d163f9804dda7bd5f3e3dc359",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain WP-023 — LLM reviewer adapter (clause-level carriage)",
           "evidence_removed": []
         },
         {
           "id": "REQ-INTEROP-001",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "503fb9922defa2586e979886316c490d0f6c243277f8d04d437674245d4a5554",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "c83c2d7b3733766f972fdc7f7206ff7e0cfc6ac183a042f2b9702d1bf0029ae1",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain WP-009 — Finding fusion and reporting (clause-level carriage)",
           "evidence_removed": []
         },
         {
           "id": "REQ-INTEROP-002",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "138a94ea5b5a08e3f1bdd392aa8404d4e1a426526bee116b360bda9e0ccbd857",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "4e58337816bb95650c20d6b215ee77785214fa8ce87c0330553764bd9ce8c13b",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain WP-009 — Finding fusion and reporting (clause-level carriage)",
           "evidence_removed": []
         },
         {
           "id": "REQ-FUNC-004",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "968175cd253c40c2235916cd6330cc916046dd9171eed282321cdd5135d3c96a",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "3a53411fbf3e40b7b7fb6b62a971659ec33b0a74255e3ce6366935e0c3e96f16",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain WP-010 — Contract and property model (clause-level carriage)",
           "evidence_removed": []
         },
         {
           "id": "REQ-EVID-004",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "c097bb4cac55a15143499e7e4a075a274c3a03f92f6d8e8a41a3eedb3020a0ba",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "2e3a862cdd14e4a483eb3245d86ef2cfe0f84e115eb60e279f77656d4f53e6e6",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain Executive decision (clause-level carriage)",
           "evidence_removed": []
         },
         {
@@ -440,16 +443,16 @@
           "id": "REQ-FUNC-005",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "7c3815c41af2abea0c93e3bbec4c2e0c5b5566f567e12e4d986a40101072e832",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "9829260b99a8f01fa32a66da8028c9ac33427b2179cb75a8d0099d32ba603b28",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain WP-023 — LLM reviewer adapter (clause-level carriage)",
           "evidence_removed": []
         },
         {
           "id": "REQ-REPRO-003",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "a9a55532f004d9b7b72b063de0604252e0b81637e4d4cbe324628fcee5ab7ab5",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "bcf0dcf63b1287773885f74c2e57d8728cbd0697ee3f5a8eb279a84de9bcd3d6",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain WP-023 — LLM reviewer adapter (clause-level carriage)",
           "evidence_removed": []
         },
         {
@@ -496,8 +499,8 @@
           "id": "REQ-SEC-003",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "596ee316597ee950e6905b3ee351a265f4d0ed0b55b4f372fbc6e3e338ea728a",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "d781f1d218831948aef0c9ec34c6d8901cb9160b322e3799b6e83c571c1c6862",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain WP-034 — Security and supply-chain hardening (clause-level carriage)",
           "evidence_removed": []
         },
         {
@@ -528,8 +531,8 @@
           "id": "REQ-SEC-004",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "236b57073c5633a9428263224bab90c4e505345de9e221721f09271881fcb031",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "b8efbc9b393f38ea3544ebc6a65158c41e8730345810973b0faac4b58b7eca5c",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain WP-003 — Threat model and trust case (clause-level carriage)",
           "evidence_removed": []
         },
         {
@@ -544,24 +547,24 @@
           "id": "REQ-EVID-009",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "3a3e150bfae7ad7edb496eee2dab74575fd0d5767e0fb74ff733b12f3d287b2d",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "5b631f5695e0d0d8910ea5f0e5feaa649433a288a792e2b27c583d656d254066",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain WP-017 — Sage/Maxima diversity adapter (clause-level carriage)",
           "evidence_removed": []
         },
         {
           "id": "REQ-SAFE-002",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "01e6f9acf72ebb026716b54f36dff8e2319245aff3596973d0359bafd286ed0d",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "70eabf0fc5cd383758501c7b5363c1b0c0a167806fdbe59056c6dab4363e1fa5",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: plan clause on syscall/container policy carried; S3 FIND-WP002-S2-001: source_sections gain WP-006 — Safe runner (clause-level carriage)",
           "evidence_removed": []
         },
         {
           "id": "REQ-SAFE-003",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "75414226fca475e79637abe2d99e5f1ad9783e85565b40ce83aec54b31f94aa4",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "3474f8b782efa12cb7881a8b370af10af341e597e3b172ce4954a3440ccb6188",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-007: vague wording now listed; human decision REQUIRED with open AMB-021",
           "evidence_removed": []
         },
         {
@@ -584,16 +587,16 @@
           "id": "REQ-BENCH-004",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "8c41116cf1664396860845c041e3725d9b817d484ec33cb2de5bb84874b3d7da",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "621570c0d254abb5d938bc869fc8bd15c908df2d023c2970fea534e722a23c69",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain WP-025 — Calibrated verdict engine (clause-level carriage)",
           "evidence_removed": []
         },
         {
           "id": "REQ-FUNC-006",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "6f151f57e0902122cd13e59b7cb349f475c5848cea67fdaf3cbce03085b534a9",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "c1480ba182ef58579d92807f2e4115439e80c863751f3a341d50c43f8744a26b",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-010: plan lists reasons \"such as\"; closed enumeration replaced by an extensible registry; S3 FIND-WP002-S2-001: source_sections gain WP-025 — Calibrated verdict engine (clause-level carriage)",
           "evidence_removed": []
         },
         {
@@ -760,8 +763,8 @@
           "id": "REQ-SEC-005",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "847404972ecae4f963a8e9da8298b69eb8ce737dbc6673bccbd5ba615b0aa64c",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "887226e4cdee1cc25a9fbda16e02fa90877d050160faf8abcc16957d1376eca8",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: WP-003 acceptance artifacts carried",
           "evidence_removed": []
         },
         {
@@ -832,8 +835,8 @@
           "id": "REQ-SAFE-006",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "f378033c4ba9930e9a71e178d3cb8956a01c2ce4de1a402b7df213503f6c5ff6",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "6ebd7d096ddb99fd581e3b8371cada95efc52f4b68f950fc608d4cf57043dbab",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: plan clause on signal handling carried",
           "evidence_removed": []
         },
         {
@@ -848,16 +851,16 @@
           "id": "REQ-INTAKE-003",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "73b04024ac0449cd8ae8dfb175cdbea7988ed9bb552c324967d3d54689f79f48",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "29f8be954536f1dee5c10a660efe4b9c7d04c12ab4aad27be11bf4198557303a",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain Core modules (clause-level carriage)",
           "evidence_removed": []
         },
         {
           "id": "REQ-FUNC-007",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "5c0847e4dca6ee7755256d0746043f37d841c8d58f164647143eaa8fb4762243",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "7f110785965e7ebea3b9842424aa6848a9ce591b8f40e784dc389e53840ab119",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain Core modules (clause-level carriage)",
           "evidence_removed": []
         },
         {
@@ -872,16 +875,16 @@
           "id": "REQ-FUNC-009",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "5f829b605d0b0061436e982253775d442ce2d460839576cc61b667d667d0aaba",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "4687618390c1e1245af7c74caf6ebbdf0deb373f9b8e5615672c71226886cfe8",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain Core modules (clause-level carriage)",
           "evidence_removed": []
         },
         {
           "id": "REQ-FUNC-010",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "57c58de9baf67420a6ea1036f144bf721bd5f0eb55f1b91fd8aa251a3aa20c5d",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "43809c03b3406e2a861b383d64524d43474031dfe636f32e8e1450e7282ecbf3",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain WP-035 — Usability and integration, Mandatory registers (clause-level carriage)",
           "evidence_removed": []
         },
         {
@@ -904,8 +907,8 @@
           "id": "REQ-EVID-012",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "df74c0f9b0ca15d483f94f5a4484d8013427b55dd507889e3f9f0bfacb99f951",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "8dbc17f916fbd9531bb353ed896e468d555f441ec94766d660578cece99e62c8",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain Required foundation (clause-level carriage)",
           "evidence_removed": []
         },
         {
@@ -920,8 +923,8 @@
           "id": "REQ-EVID-013",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "54c6ec5caffb47269737130b795979903acc6a16c4c8498fef0c89032c9a0516",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "4d0dbe9bdc4ebad3010771ea4aa09d15a3eb6ba08b32444beb5677620afe574c",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: WP-012 wording clause carried; S3 FIND-WP002-S2-001: source_sections gain Required foundation (clause-level carriage)",
           "evidence_removed": []
         },
         {
@@ -936,8 +939,8 @@
           "id": "REQ-EVID-014",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "5af8f6c0fd7a5df82b11850cac308d9f66539c5d9b36e1eb41ce6442c184f3ae",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "256623a7bbe68fd39a6de6d2348836f1c1437a8e917f76fa2113694e382b5db3",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain Core modules, Required foundation (clause-level carriage)",
           "evidence_removed": []
         },
         {
@@ -952,32 +955,32 @@
           "id": "REQ-EVID-016",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "8a1b18b9d0d3517bd20c1706f38440a6eec94973f20d0091f96c2f2b1b1ec3cd",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "855291ec0ac2ac42a2f78599f476bf8adae0dda42d90bfec683ba58948fb6ca2",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain Required foundation (clause-level carriage)",
           "evidence_removed": []
         },
         {
           "id": "REQ-EVID-017",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "05e9432e35ac868bc83c84507473e8ecfac3d9f276d37ef415389f31fdf81eb4",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "0ffc41c7eddd308fdc49724c00812a66bc5377e0e6e8e0b8bcdbfd50ff8fabb8",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain Core modules, Required foundation (clause-level carriage)",
           "evidence_removed": []
         },
         {
           "id": "REQ-EVID-018",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "83546bc2edcd49e9e401298f5c7447daa102c39b89f9f10cf5281b0914a3dad5",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "48037cc2076e7bfd67ca24d00f85c64bcc09e4933d645e649735324786ed15e6",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain Differential validation (clause-level carriage)",
           "evidence_removed": []
         },
         {
           "id": "REQ-LIC-008",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "71f89069bc0164768c2442f9baf8d0a7f9ddc062f37ebf7cf1ba0bcc6e640541",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "08fff617c39240401843a412ddc0ac15444aabb170d0b7b8af337ef64d3d2810",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain Required foundation (clause-level carriage)",
           "evidence_removed": []
         },
         {
@@ -1000,16 +1003,16 @@
           "id": "REQ-EVID-019",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "373ec1cc843092d81e003548155987fc3fc48a149672621405be2f88c2281af6",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "a18d6191ad2a78a530ea5349e27e4a670b6a36d8b8562054da79f6d69669e144",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain Required foundation (clause-level carriage)",
           "evidence_removed": []
         },
         {
           "id": "REQ-SEM-006",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "0d9a06479b9f9a7b26ed9733263b3b544fbf6a665bd77bfbf6948e68bfd9af1f",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "9d005a58b53d584aed1e08473f5d070f5fce0aed388059ad4e395f58889bbd7f",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: WP-020 acceptance clauses carried",
           "evidence_removed": []
         },
         {
@@ -1024,16 +1027,16 @@
           "id": "REQ-EVID-020",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "0722e76b531e247f460421741500c3bd2377033ed729b242f83f35c9e761a806",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "7889669e7a254e04cb50d7f1f074b4692b1610285b98cde446f9504e6b2b3c9f",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain Core modules, Differential validation (clause-level carriage)",
           "evidence_removed": []
         },
         {
           "id": "REQ-GOV-010",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "65f621138c771eef16216d67c036250fc16c27c47905c18c0a5aa4e06e936357",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "a85a1c7bde57859b27259ab874aa5dca94a2d2b9cddce164d7f21f16b9a78f89",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: WP-022 acceptance clause carried",
           "evidence_removed": []
         },
         {
@@ -1112,16 +1115,16 @@
           "id": "REQ-BENCH-009",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "0a803e48830d66bcca7b7a81549412170e7bc103fff947810aaf79d4d436ebb4",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "2dd19e07372026b182020beb2fca26bbcc5352b6aeecca8050e8b7e8e3210557",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: WP-028 acceptance clauses carried; S3 FIND-WP002-S2-001: source_sections gain Core modules (clause-level carriage)",
           "evidence_removed": []
         },
         {
           "id": "REQ-BENCH-010",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "82621c5408aa64e8f047e9a631500b2bde4128027ea5ed4dd63b1afccdc22484",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "928f28a226ef36dfeb078a1528a4862c12d08115f8f96528eb087db762a85aa8",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain Core modules (clause-level carriage)",
           "evidence_removed": []
         },
         {
@@ -1144,8 +1147,8 @@
           "id": "REQ-BENCH-013",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "6382ea4472e592f2ef286ce16cebd155b53790b8b7ba817650c56af7e9f86150",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "74cd94aac201e848752fba07055aeac322a29e9fad30ecfe056f85a2177f1315",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: WP-031 value-versus-cost clause carried",
           "evidence_removed": []
         },
         {
@@ -1160,8 +1163,8 @@
           "id": "REQ-BENCH-015",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "f9d7fc6718499b5e7c07c881a2c9bd2acc62a466a435fb5a07ceef30816c86b7",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "0f123521cc4a9827d94b1ad781d47a6dd7c3049ff52bd789a280f3f03a373c5e",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: WP-032 raw-artifact clause carried",
           "evidence_removed": []
         },
         {
@@ -1176,8 +1179,8 @@
           "id": "REQ-SEC-009",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "38295a8783f4e260bd257cbdf4286715bd569d02d0beedf977ff8abc0d6cc749",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "e94dc0df8a5e3060a711070e4ed3c130a01ae9433c9b59e12ed687dedb2b1f57",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain Privacy and licensing (clause-level carriage)",
           "evidence_removed": []
         },
         {
@@ -1248,8 +1251,8 @@
           "id": "REQ-BENCH-016",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "eef7a89c02e79684cf8116f8ba33e74b2a88454cf41f809f1be69218ade943f0",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "5853c07c6e3d560ba561938cd81bad0a6b70ea60d8a68c3d3bb99385a974d378",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-007: vague wording now listed; human decision REQUIRED with open AMB-023",
           "evidence_removed": []
         },
         {
@@ -1272,8 +1275,8 @@
           "id": "REQ-BENCH-019",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "56cd8b839ea291b3ca314a3fd90a88382885dca52e87eb7d557d8204ade2e244",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "6231510c34c3bd6baf85ec2118094e2b42e3cb0846dcc02646bd5d62afe500fd",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain Primary question (clause-level carriage)",
           "evidence_removed": []
         },
         {
@@ -1296,8 +1299,8 @@
           "id": "REQ-GOV-012",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "25b2dce661e7720aa2adc4c7c93c44ec71e7c6c768e052c1026e2aa3a9f316b1",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "23e4b9781965a948125ceea90767e0d5e2c46a1f914101e31df54285c3138dc2",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-007: vague wording now listed; human decision REQUIRED with open AMB-022",
           "evidence_removed": []
         },
         {
@@ -1320,8 +1323,8 @@
           "id": "REQ-GOV-014",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "b801d25775d0a9b24cba7c1eecfb3cf823cbe21111ec175b2681546e1e43ee36",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "7358cf262393dbb8ddb39f25b67e6dafb138d340a51aaff786d618d37a376b61",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: source_sections gain Product claims (clause-level carriage)",
           "evidence_removed": []
         },
         {
@@ -1344,16 +1347,16 @@
           "id": "REQ-GOV-015",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "7c5d6c480a6d0f7c3d3999b9e2a5d7a3a32b3b9d1709d38f1f24528ae34370c3",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "3e0ae3812e2f17a19540c909176b27180b3ce4859bee9d3d3250f648e0f95803",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: deferred-roadmap clauses carried",
           "evidence_removed": []
         },
         {
           "id": "REQ-FUNC-017",
           "change": "ADDED",
           "prior_sha256": "",
-          "current_sha256": "687aaef130f911c1a853efcc62576d1fa140c1944f3aa6706d594bab433bf016",
-          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "current_sha256": "bebbf25a25ebbef5a46792ea9e212e2977b99c1b9365d02c05e496e5f60e4850",
+          "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited; S3 FIND-WP002-S2-001: vertical-slice report clause carried",
           "evidence_removed": []
         },
         {
@@ -1362,6 +1365,494 @@
           "prior_sha256": "",
           "current_sha256": "b0926599aae01841d594f7a490cfb16315cba47eb731981db1a5602bdf88444a",
           "reason": "Derived from the plan section(s) in source_sections during WP-002 S1; DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GOV-017",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "bff061039d7d36d91100da4a866f7f7dea6c5f26782d5ee3e973bbeb0d03d151",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-001",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "e6b1edca3d0d7d21d5bb9d5e15c4a40f5f7eb547ea7eae5cceb623f7d3021325",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-002",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "b5432a037ac7c3f9ad4c6a2be0348cabd62ed573ce9b5b29962ffe70336688c1",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-004",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "466849db48695cfc9e93c9718ae4c65aae11c9b6b7e6ed8f71f6443262506b1f",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-005",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "845b595d5e1876813d46f104bd9a06c1111f37fa35f454213df48ba44eff0fcb",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-006",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "8b7dd0ff7bc9b7375c59ada53ad2afd11c18d94aece1f9267a3c332d410d3317",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-007",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "6ed0cf0587ebc692946253e6f9e051255e1700270c6d5c7042fa51f4903be83f",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-008",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "516de200d1da9832995a17700cb653fa4762962c97809229de249b263c588192",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-009",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "060cfe50a41060d26c648eaa18c4f3bdb424419343f19131423f113bc145e8a2",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-010",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "c9711a385f6364583fde9c1942b4fc6358aea5c033c7051824972b9349133e5d",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-011",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "2887b25a6f9d7bdf4fa03dca1e8c345b114cf957140af6523b31d44e4073517e",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-012",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "e0d276dca9bc86d75fe3a7ee8a49320fd299942d9dde8673bc503ceb655325a4",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-013",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "9c0ac73863d27503baa28fa4b2ce4a069e22ec57d21ceda911cd25bd8e5d3c36",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-014",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "ada5eaaa6809861b5d9cedc716c39b1f49375bd25bb85a3ea7b10ce2bd292508",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-015",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "171cf2b4ccff083ec7f8655aed9b08e4e61c7b008f36ae290359af7ed022129c",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-016",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "54ae80801fa6a78532e157266d98226d0e64dc0bd815d312fbdda17514c52542",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-017",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "a8a8b3fc3231bb7e9bf804123120fba4dd3e2aff7a9607c49db55d31086d22ec",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-018",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "75e21849f2b6ad025893a62d1d7d377b325b2296ed9d2bc9c3cc12cdc2516eee",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-019",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "6c35f452c6466da200a4325d42c48b436fba21137493e1bde7b0d015e5ad810d",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-020",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "37c0bab6c804b793dc1b58d35b0d2c984d96709361127790737083cb515fa3bc",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-021",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "d286de33c5a3d07f27051996a3db57e3ec299350bb8401ba5678c5c8813a6935",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-022",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "d254eaaaed0bdb3098851da4f0af0952800622d235516a995d1d1f8a3cae8872",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-023",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "19ddd8834ad3ad7872ca64b36accbf3f973c4b209b3c38156339146a4871da7c",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-024",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "cef6b85bc62a26cfb93304f955965d1972149d569964192c4a274bfe217a4bb8",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-025",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "992df068e02497b03ace0d7b4b6d6fdb01a9bf408eb732b97400701bc3008076",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-026",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "c2bdd97c16faed1918e3bbdd3c35c97a7c75d3b29428a1facbf206d0d62c9340",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-027",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "db935aa21456cd05aa44ba2436bda05d0e0325194b1f4db9aa5d751d2002d690",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-028",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "eac562a8d89040b3f1d780b956aba741d03ebc7e216de518fda04e053a7a23f3",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-029",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "162d706960bb3ac7955e72db51e4ec5edb0800f23b90f75d561ab1f7b3b33dc3",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-030",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "4bea384e36d2eb7b6d3e297b3d8fc94fc4620f54712a25cdbdde997ef4f94615",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-031",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "3c4f630e28a2bfe1dd3a40f4d8769fa468d203d990e9db594305c901f1c2eea0",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-032",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "71ea3b1f94c70b9f4d7dda70abf34eb556269c1e12ed1771e13f2d29ada1e0b5",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-033",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "438feee5659fcaf1c1bfbe3ac0ee12069826bcdc1a462087d069f606081f90c9",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-034",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "42c846feb70805316180bf8a0fd31d6b8adba1768915d4d3bcd8f2e5ff642b9a",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-035",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "c8e42722f865d84dd87a6398e349b9e2d5a46d451042e8a6b800652682fa5b42",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ROLLBACK-036",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "b9f0c6e171008327bc426a5df34e1dadba066804bc73a3f9560fddde124a1660",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GATE-000",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "552550d6962756c4bd392a786582cc853163e173a9c2e7207d7a2a32ea4a5187",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GATE-001",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "f9fdd3f31fa577bed228d5276db653949c0deca3ab4a03703e2b864c4f5ac8ca",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GATE-002",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "34cf77fcb8802926da6a38f9bd1e111b79f55bb21ae2cd3629257c414e556ec3",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GATE-003",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "8bd5d625d9805f0b4a87d46c69bb3d599dfaeccb8652c2ed48880138f6a7a20f",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GATE-004",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "210edacb117acac38258d8d037ccc4dce1a4c0a46e167e6889f43dbb644cbd42",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GATE-005",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "f22407113ea2e979dd91f33d17e6a831f6649f315989bf2012325207cab1db5b",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GATE-006",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "3bba24bb96d47fbf84f1624655e72763109ba280ea5b434f5d92656481c8efd9",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GATE-007",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "faae01febfcc87d1fc2ed9788da5af69474e18108666fb51f50febd121736f5c",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GATE-008",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "ec64903adce53ec787457caa837f63786e82278a58bebea2e7307bcf45a6fef6",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GOV-018",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "7c88c5a9f3a7c3fba7e07d4ac1bcadf71fedd3d59b9588080ae76fb48b972399",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GOV-019",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "32e50cae6f95b5e1f1cb3ee32200acebea58813155594438df7d72528150046c",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GOV-020",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "1242b0420a59b80a7d9fd6b94ef714ca21b1e1568c9024857bece71f37922072",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-GOV-021",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "bfeb57f565e24c999fd55098525caee4aff6f8118d82cf7311793e66c7a2ce7b",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-CLAIM-011",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "aa768f65a00484d91b23283a53bcd1157aa9b464c075e504789e8d66099b1165",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-022",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "292e557daea5bfb31492229ce89e314778800352b114f5ccbeb11c4f9e58b5e9",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-023",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "9e6473f8e8df2ea356845a22276dec58cee9ac67dc1eecfdd50d07ff0f035208",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-024",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "ed49f5efa9da0ec92661fcf03401ffc9c46580bfa9dbcb7a9e1a8f474fc719e3",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-BENCH-025",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "bcacbfd712892213be191b1df7b5f2d7d60692d0e362d3f326ae24d9945dc916",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-021",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "73ab019e69ab9ad8078c3726e0457610c96e3cfed47682ee2e80df16af8f075a",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-EVID-022",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "284e5792e38a07eac8648555d82d68266580fcfcc6b8a083ac4f2aab9e45c79d",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-ENV-004",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "140bd11cb1869efae4edacddf2c87951b887daf8920bad6621c1eaced0afa66d",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-TRACE-008",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "ddc716edb4a37adb2c36ff59694dfbedd8d3b8cf49c51e8093d7840da16c9f76",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-FUNC-018",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "1d491882fd0498a94af34b7f5f46aee951bbc7053e1b2afd7825e5d058bc698d",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-PRIV-005",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "d862fff0b042fd0a919fc1cbb123fd3602c1649df52838e30c73a4d8b9b69888",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
+          "evidence_removed": []
+        },
+        {
+          "id": "REQ-RELEASE-004",
+          "change": "ADDED",
+          "prior_sha256": "",
+          "current_sha256": "046dadf2ba381edff4347ab3b90631c0a9479dd322f6b28349117440697c64d7",
+          "reason": "Added in WP-002 S3 for FIND-WP002-S2-001 (clause-level plan coverage); DRAFT unless evidence cited",
           "evidence_removed": []
         }
       ]

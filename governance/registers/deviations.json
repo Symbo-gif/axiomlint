@@ -57,7 +57,7 @@
   {
     "id": "DEV-004",
     "category": "DEVIATION",
-    "status": "OPEN",
+    "status": "APPROVED",
     "severity": "D3",
     "owner": "Michael Maillet",
     "summary": "WP-002 baseline rules (owner, scope, version, approval, replacement) live in governance/requirements/baseline-history.json and are enforced by src/axiomlint/traceability.py, not written into the frozen governance/standards/requirements-and-baselines.md",
@@ -68,10 +68,11 @@
     "evidence": [
       "governance/approvals/APR-006-wp002-s1-scope.md",
       "governance/requirements/baseline-history.json",
-      "src/axiomlint/traceability.py"
+      "src/axiomlint/traceability.py",
+      "governance/decisions/DEC-012-dev004-disposition.md"
     ],
-    "disposition": "Location deviation directed by APR-006 ruling 1; recorded for S2 scrutiny. Not approved as a closure deviation",
+    "disposition": "Accepted by delegated decision DEC-012 (/root orchestrator context under AMD-002): rules stay in baseline-history.json; the frozen standards file gains no content in WP-002; revisit when the standards snapshot is next superseded. Originally a location deviation directed by APR-006 ruling 1",
     "blocking_gate": "G0",
-    "approval_ref": ""
+    "approval_ref": "governance/decisions/DEC-012-dev004-disposition.md"
   }
 ]

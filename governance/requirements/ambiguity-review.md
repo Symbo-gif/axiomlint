@@ -20,6 +20,26 @@ To resolve an entry: record the decision (an approval file), set the entry
 requirement statement without the vague wording, set `human_decision` to
 `NONE`, and record the row change in `baseline-history.json`.
 
+## S3 update (FIND-WP002-S2-007)
+
+S2 found that the lexicon missed words the brief lists and that only the
+statement field was scanned. In S3 the list gained safe, unsafe, rigorous,
+complete, calibrated, small, compact, "too large" and strongest; single words
+also match -ly, -er and -est forms; and the statement, acceptance and
+verification fields are all scanned. Two phrases that contain a listed word but
+have a recorded meaning are exempt and name their definition in
+`DEFINED_PHRASES`: "safe runner" (the WP-006 title) and "unsafe paths"
+(REQ-EVID-002, defined by `src/axiomlint/evidence/store.py`).
+
+The wider scan found four DRAFT rows with no entry: REQ-FUNC-001 (small,
+compact), REQ-SAFE-003 (unsafe), REQ-GOV-012 (too large) and REQ-BENCH-016
+(strongest). They are now `human_decision: REQUIRED` with AMB-020 to AMB-023.
+No option is picked for any of them.
+
+Residual risk: a word list cannot be complete. Wording that is vague but not
+listed still passes the check, so the independent ambiguity audit
+(REQ-TRACE-008) remains needed for every baseline change.
+
 ## Open decisions
 
 | ID | Requirement | Package | Term | Question | Options |
@@ -43,6 +63,10 @@ requirement statement without the vague wording, set `human_decision` to
 | AMB-017 | REQ-FUNC-015 | WP-035 | actionable | What makes a failure message actionable? | (1) Each message names the failed check, the file/field and a documented next step; (2) Each message has a stable code linked to documentation; (3) Both |
 | AMB-018 | REQ-BENCH-019 | WP-031 | practically meaningful | What effect size is practically meaningful on the primary metric? | (1) A minimum absolute gain fixed in E1 after the variance pilot; (2) A minimum relative gain fixed in E1; (3) Principal sets the threshold directly before E1 |
 | AMB-019 | REQ-BENCH-020 | WP-033 | acceptable | What abstention rate on unsupported cases is acceptable? | (1) A minimum abstention fraction fixed in E1 preregistration; (2) 100% abstention or explicit UNSUPPORTED on unsupported tasks; (3) Rate set by the principal before E1 |
+| AMB-020 | REQ-FUNC-001 | WP-007 | small, compact | What size bounds define a small function and a compact patch for the initial milestone? | (1) Fixed limits (lines, cyclomatic complexity, changed lines) set by the WP-007 declaration; (2) Limits derived from the PyRS supported-construct matrix only; (3) Principal sets the limits before WP-007 activates |
+| AMB-021 | REQ-SAFE-003 | WP-006 | unsafe | When is subject execution unsafe, so that static-only mode is selected? | (1) Whenever no audited sandbox package is closed (REQ-SAFE-001); (2) Whenever any REQ-SAFE-002 default cannot be enforced on the host; (3) Both of the above, plus any execution the threat model marks hostile |
+| AMB-022 | REQ-GOV-012 | WP-004 | too large | Above what size does raw benchmark data move to content-addressed storage? | (1) A fixed per-file byte limit set in the WP-026 corpus policy; (2) Any raw benchmark output, regardless of size; (3) The hosting provider's file-size limit |
+| AMB-023 | REQ-BENCH-016 | WP-029 | strongest | How is the strongest matched comparator chosen? | (1) The arm with the best pilot score on the primary metric, frozen in E1; (2) A comparator named by the principal in E1; (3) Each matched comparator is tested; the best one is reported as strongest |
 
 ## Other observations for S2
 

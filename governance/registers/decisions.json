@@ -198,5 +198,43 @@
     "disposition": "Supersedes the stop thresholds of APR-006 ruling 5 and DEC-010 ruling 3 only. Narrow exception to APR-006 ruling 2 limited to the LOCAL_RUN_SCHEMAS entries. DEC-008 not rewritten. Item 2 (traceability optimisation) authorized but not used: diagnostic run shows check_traceability about 0.08 s per call. Not approved: other timeouts, other governance.py changes, other frozen files, any S2, readiness, closure or G0 claim",
     "blocking_gate": "G1",
     "approval_ref": "governance/decisions/DEC-011-timeout-and-supersession-chain.md"
+  },
+  {
+    "id": "DEC-012",
+    "category": "DECISION",
+    "status": "APPROVED",
+    "severity": "NA",
+    "owner": "/root orchestrator context of conversation 65871d7d-a719-4d05-90b4-eec92002e7cc (delegate under AMD-002, separate from author and auditor)",
+    "summary": "Delegated decision: DEV-004 accepted; baseline/replacement rules live in governance/requirements/baseline-history.json rather than the frozen governance/standards/requirements-and-baselines.md; the standards file gains no content in WP-002; revisit when the standards snapshot is next superseded",
+    "requirements": [
+      "REQ-GOV-005",
+      "REQ-TRACE-005"
+    ],
+    "evidence": [
+      "governance/decisions/DEC-012-dev004-disposition.md",
+      "governance/approvals/APR-007-wp002-s3-scope.md"
+    ],
+    "disposition": "Disposes DEV-004 only. Not approved: S3 closure, readiness, G0, any frozen-file edit",
+    "blocking_gate": "G0",
+    "approval_ref": "governance/decisions/DEC-012-dev004-disposition.md"
+  },
+  {
+    "id": "DEC-013",
+    "category": "DECISION",
+    "status": "APPROVED",
+    "severity": "NA",
+    "owner": "/root orchestrator context of conversation 65871d7d-a719-4d05-90b4-eec92002e7cc (delegate under AMD-002, separate from author and S2 auditor)",
+    "summary": "Delegated decision: WP-001 S1 authority records sealed at first use (seal mismatch is a hard error; the seal is covered by the git-history oracle), supersessions schema 0.3 with approved rollback links, and a third chain link for tools/check_wp001_delivery.py",
+    "requirements": [
+      "REQ-GOV-003"
+    ],
+    "evidence": [
+      "governance/decisions/DEC-013-authority-seal-and-rollback.md",
+      "governance/decisions/DEC-013-authority-seal-and-rollback.json",
+      "governance/execution/WP-001/S1/authority-seal.json"
+    ],
+    "disposition": "Remediates FIND-WP002-S2-002, -005 (seal part) and -006 only. The seal is first-use-bound by the author context; flagged for S3 delta review. Not approved: other frozen-file edits, S3 closure, readiness, G0",
+    "blocking_gate": "G1",
+    "approval_ref": "governance/decisions/DEC-013-authority-seal-and-rollback.md"
   }
 ]

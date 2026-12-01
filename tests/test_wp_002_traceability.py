@@ -73,7 +73,7 @@ class RepositoryBaselineTests(unittest.TestCase):
         result = View().check()
         self.assertEqual(result.errors, ())
         self.assertEqual(result.verdict, "INCONCLUSIVE")
-        self.assertEqual(len(result.open_decisions), 19)
+        self.assertEqual(len(result.open_decisions), 23)
 
     def test_every_plan_heading_has_a_row(self):
         view = View()
@@ -243,6 +243,10 @@ class InconclusiveTests(unittest.TestCase):
         rid = amb["requirements"][0]
         row = next(r for r in self.rows if r["id"] == rid)
         row["statement"] = f"Resolved by the recorded decision for {amb['id']}; see its decision record."
+        # Acceptance and verification text are scanned too (FIND-WP002-S2-007).
+        row["acceptance"] = f"Meets the criterion fixed by the decision record for {amb['id']}."
+        if vague_terms(row["verification"]):
+            row["verification"] = "Per the decision record"
         row["human_decision"] = "NONE"
         amb.update(status="RESOLVED", resolution=amb["options"][0],
                    decision_ref="governance/approvals/APR-006-wp002-s1-scope.md")
@@ -277,7 +281,7 @@ class InconclusiveTests(unittest.TestCase):
         self.view.put_requirements(self.rows)
         result = self.view.check()
         self.assertEqual(result.errors, ())
-        self.assertEqual(len(result.open_decisions), 18)
+        self.assertEqual(len(result.open_decisions), 22)
         self.assertEqual(result.verdict, "INCONCLUSIVE")
 
     def test_all_resolutions_give_pass(self):
@@ -298,7 +302,7 @@ class CliTests(unittest.TestCase):
         report = json.loads(out.getvalue())
         self.assertEqual(report["traceability"], "INCONCLUSIVE")
         self.assertEqual(report["traceability_errors"], [])
-        self.assertEqual(len(report["open_human_decisions"]), 19)
+        self.assertEqual(len(report["open_human_decisions"]), 23)
         self.assertIs(report["approval_or_closure"], False)
         self.assertEqual(code, 1 if report["errors"] else 0)
 

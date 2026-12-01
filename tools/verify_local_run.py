@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from axiomlint.evidence.store import sha256  # noqa: E402
 from axiomlint.schema import InvalidRecord, load_json, validate  # noqa: E402
 from local_check import (  # noqa: E402
-    COMMAND_TIMEOUTS, LOCAL_RUN_SCHEMA_VERSION, SOURCE_IDENTITY_ALGORITHM, command_inventory,
+    LOCAL_RUN_SCHEMA_VERSION, SOURCE_IDENTITY_ALGORITHM, STOP_RULE_SECONDS, command_inventory,
     source_identity,
 )
 
@@ -22,7 +22,13 @@ from local_check import (  # noqa: E402
 # algorithm) remain byte-verifiable as history but cannot be compared with the
 # current source, because their fingerprint algorithm is no longer computed.
 # Manifests before 0.5 carry no per-command timeout (the gate used a fixed
-# 120 s); from 0.5 each row records it and it must equal COMMAND_TIMEOUTS.
+# 120 s). From 0.5 each row records the timeout it ran under; the verifier
+# checks that recorded value against a per-schema-version maximum fixed by
+# decision, not against the verifying checkout's constants, so retained runs
+# keep verifying after a later timeout change (FIND-WP002-S2-008).
+MAX_TIMEOUTS = {
+    "0.5": {"governance": 120, "hygiene": 120, "syntax": 120, "tests": 600},  # DEC-011
+}
 SCHEMAS = {
     "0.2": "schemas/local-run-0.2.schema.json",
     "0.3": "schemas/local-run-0.3.schema.json",
@@ -81,12 +87,16 @@ def verify(directory: Path, root: Path = ROOT, check_current: bool = False) -> l
                 errors.append(f"{name}: command argv mismatch")
             if command["exit_code"] != 0 or command["status"] != "PASS":
                 errors.append(f"{name}: unsuccessful command")
-            if version == LOCAL_RUN_SCHEMA_VERSION:
+            if version in MAX_TIMEOUTS:
                 timeout = command["timeout_seconds"]
-                if timeout != COMMAND_TIMEOUTS[name]:
-                    errors.append(f"{name}: timeout {timeout!r} s differs from the gate's {COMMAND_TIMEOUTS[name]} s")
+                limit = MAX_TIMEOUTS[version][name]
+                if timeout > limit:
+                    errors.append(f"{name}: recorded timeout {timeout!r} s exceeds the {limit} s maximum for schema {version}")
                 elif command["wall_seconds"] > timeout:
                     errors.append(f"{name}: wall time exceeds the recorded timeout")
+                if name in STOP_RULE_SECONDS and command["wall_seconds"] > STOP_RULE_SECONDS[name]:
+                    errors.append(f"{name}: STOP_RULE_EXCEEDED wall time {command['wall_seconds']} s is over "
+                                  f"the {STOP_RULE_SECONDS[name]} s stop rule (DEC-011)")
             for stream in ("stdout", "stderr"):
                 path = directory / f"{name}.{stream}.log"
                 if path.is_symlink() or not path.is_file():

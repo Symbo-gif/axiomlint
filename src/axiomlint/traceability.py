@@ -25,14 +25,22 @@ HISTORY = "governance/requirements/baseline-history.json"
 AMBIGUITY = "governance/requirements/ambiguity-review.md"
 INDEX = "governance/work-packages/index.json"
 CONFIG = "config/project.json"
+CLAUSES = "governance/requirements/clause-inventory.json"
+CLAUSE_ALGORITHM = "plan-clauses-v1"
 SCHEMAS = {
     "requirement": "schemas/requirement.schema.json",
     "traceability": "schemas/traceability.schema.json",
     "history": "schemas/baseline-history.schema.json",
+    "clauses": "schemas/clause-inventory.schema.json",
 }
 
 # Wording that cannot be tested without a further human decision. Matching is
 # case-insensitive on whole words, so "misleading" does not match "leading".
+# FIND-WP002-S2-007 added the brief's words and the register examples S2 found
+# (safe/unsafe, rigorous, complete, calibrated, small, compact, too large,
+# strongest), and single words also match common inflections (-ly, -er, -est).
+# A lexicon cannot be complete; the residual risk is recorded in the
+# ambiguity review and left to independent review.
 VAGUE_TERMS = (
     "appropriate", "adequate", "adequately", "sufficient", "sufficiently",
     "reasonable", "reasonably", "acceptable", "meaningful", "practical",
@@ -40,12 +48,43 @@ VAGUE_TERMS = (
     "where applicable", "where possible", "where meaningful", "as needed",
     "leading", "robust", "user-friendly", "easy", "fast", "useful",
     "defensible", "actionable", "higher-risk", "cheapest", "state-of-the-art",
+    "safe", "unsafe", "rigorous", "complete", "calibrated", "small", "compact",
+    "too large", "strongest",
 )
+# Phrases that contain a listed word but have a fixed meaning recorded
+# elsewhere; they are removed before matching. Each names its definition.
+DEFINED_PHRASES = {
+    "safe runner": "WP-006 package title; scope fixed by governance/work-packages/WP-006.md",
+    "unsafe paths": "src/axiomlint/evidence/store.py: object names that are not lowercase SHA-256 digests, "
+                    "or store paths that pass through a symlink (REQ-EVID-002 acceptance)",
+}
+
+
+def _inflections(term: str) -> set[str]:
+    forms = {term}
+    if " " in term or "-" in term:
+        return forms
+    if term.endswith("le"):
+        forms.add(term[:-1] + "y")
+    elif term.endswith("y"):
+        forms |= {term[:-1] + "ily", term[:-1] + "ier", term[:-1] + "iest"}
+    else:
+        forms.add(term + "ly")
+    if term.endswith("e"):
+        forms |= {term + "r", term + "st"}
+    elif not term.endswith("y"):
+        forms |= {term + "er", term + "est"}
+    return forms
+
+
+_FORMS = {form: term for term in VAGUE_TERMS for form in _inflections(term)}
 _VAGUE = re.compile(
-    r"(?<![A-Za-z-])(" + "|".join(re.escape(t) for t in sorted(VAGUE_TERMS, key=len, reverse=True))
+    r"(?<![A-Za-z-])(" + "|".join(re.escape(t) for t in sorted(_FORMS, key=len, reverse=True))
     + r")(?![A-Za-z-])",
     re.IGNORECASE,
 )
+_DEFINED = re.compile("|".join(re.escape(p) for p in sorted(DEFINED_PHRASES, key=len, reverse=True)),
+                      re.IGNORECASE)
 PLACEHOLDER_OWNERS = {"", "TBD", "TBA", "PENDING", "TODO", "UNASSIGNED", "NONE", "N/A", "?"}
 AMB_ID = re.compile(r"\bAMB-[0-9]{3}\b")
 
@@ -93,7 +132,44 @@ def row_digest(row: Any) -> str:
 
 
 def vague_terms(text: str) -> list[str]:
-    return sorted({m.group(1).lower() for m in _VAGUE.finditer(text)})
+    """Listed vague words (as matched, lower-case) outside defined phrases."""
+    return sorted({m.group(1).lower() for m in _VAGUE.finditer(_DEFINED.sub(" ", text))})
+
+
+_SENTENCE = re.compile(r"(?<=[.!?])(?:\[\^[0-9]+\])*\s+(?=[A-Z*`\[(])")
+
+
+def plan_clauses(text: str) -> list[tuple[str, str]]:
+    """Plan clauses (algorithm plan-clauses-v1) as (heading, text) pairs, in order.
+
+    Outside fenced code: each list item and each table row (except separator
+    rows) is one clause; every other non-blank, non-heading line is split into
+    sentences after '.', '!' or '?' (and any footnote markers) when the next
+    character starts a new sentence. A clause before the first heading has
+    heading "".
+    """
+    clauses: list[tuple[str, str]] = []
+    heading = ""
+    fenced = False
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("```"):
+            fenced = not fenced
+            continue
+        if fenced or not stripped:
+            continue
+        match = re.match(r"^(#{1,6})\s+(.+?)\s*#*\s*$", line)
+        if match:
+            heading = match.group(2)
+            continue
+        if re.fullmatch(r"\|?\s*:?-{3,}.*", stripped):
+            continue
+        if re.match(r"^([-*]|\d+\.)\s", stripped) or stripped.startswith("|"):
+            parts = [stripped]
+        else:
+            parts = [part.strip() for part in _SENTENCE.split(stripped) if part.strip()]
+        clauses.extend((heading, part) for part in parts)
+    return clauses
 
 
 def plan_headings(text: str) -> list[str]:
@@ -153,11 +229,12 @@ def check_model(read_file: ReadFile, file_exists: FileExists, pinned_plan_sha256
     packages = load(INDEX, "work-package index")
     trace = load(TRACE, "traceability")
     history = load(HISTORY, "baseline history")
+    inventory = load(CLAUSES, "clause inventory")
     if plan_bytes is None:
         fail(f"malformed: plan missing ({PLAN})")
     if amb_bytes is None:
         fail(f"malformed: ambiguity review missing ({AMBIGUITY})")
-    if None in (plan_bytes, req_bytes, amb_bytes, requirements, packages, trace, history):
+    if None in (plan_bytes, req_bytes, amb_bytes, requirements, packages, trace, history, inventory):
         return Result(tuple(errors), ())
 
     try:
@@ -167,6 +244,7 @@ def check_model(read_file: ReadFile, file_exists: FileExists, pinned_plan_sha256
             validate(row, schemas["requirement"], f"$.requirements[{row.get('id', '?') if isinstance(row, dict) else '?'}]")
         validate(trace, schemas["traceability"], "$.traceability")
         validate(history, schemas["history"], "$.history")
+        validate(inventory, schemas["clauses"], "$.clauses")
         for wp in packages:
             if not isinstance(wp, dict) or not isinstance(wp.get("id"), str) or not isinstance(wp.get("requirements"), list):
                 raise InvalidRecord("work-package index rows need id and requirements")
@@ -308,7 +386,9 @@ def check_model(read_file: ReadFile, file_exists: FileExists, pinned_plan_sha256
     for aid in sorted(mentioned - set(ambiguities)):
         fail(f"ambiguity: {AMBIGUITY} mentions unknown {aid}")
     for rid, row in reqs.items():
-        terms = vague_terms(row["statement"])
+        # Statement, acceptance and verification text are all scanned (FIND-WP002-S2-007).
+        terms = sorted(set(vague_terms(row["statement"])) | set(vague_terms(row["acceptance"]))
+                       | set(vague_terms(row["verification"])))
         pending = open_by_req.get(rid, [])
         if terms and not pending:
             fail(f"untestable: {rid} uses {terms} without an open ambiguity entry")
@@ -325,8 +405,78 @@ def check_model(read_file: ReadFile, file_exists: FileExists, pinned_plan_sha256
     # 7. Baseline change control.
     errors.extend(_check_history(history, requirements, req_bytes, read_file))
 
+    # 8. Clause-level plan coverage (FIND-WP002-S2-001).
+    errors.extend(_check_clauses(inventory, plan_clauses(plan_text), rows_by_heading, reqs,
+                                 pinned_plan_sha256, file_exists))
+
     open_decisions = tuple(sorted(aid for aid, a in ambiguities.items() if a["status"] == "OPEN_HUMAN_DECISION"))
     return Result(tuple(errors), open_decisions)
+
+
+def _check_clauses(inventory: dict[str, Any], extracted: list[tuple[str, str]],
+                   sections: dict[str, dict[str, Any]], reqs: dict[str, dict[str, Any]],
+                   pinned_plan_sha256: str, file_exists: FileExists) -> list[str]:
+    """Every plan clause is listed, in order, with a disposition; nothing is dropped.
+
+    The inventory must equal the clauses extracted from the pinned plan exactly.
+    A CARRIED clause names requirements that exist and cite its heading; a
+    NON_NORMATIVE clause gives a reason (and is the only option in a
+    non-normative section); a NOT_CARRIED clause needs a reason and an existing
+    decision record. Every mandatory requirement carries at least one clause.
+    """
+    errors: list[str] = []
+    fail = errors.append
+    if inventory["plan"] != {"path": PLAN, "sha256": pinned_plan_sha256}:
+        fail("clause-coverage: clause inventory plan identity differs from the pinned plan")
+    if inventory["algorithm"] != CLAUSE_ALGORITHM:
+        fail(f"clause-coverage: clause inventory algorithm is not {CLAUSE_ALGORITHM}")
+    rows = inventory["clauses"]
+    listed = [(row["heading"], row["text"]) for row in rows]
+    if listed != extracted:
+        index = next((i for i, (a, b) in enumerate(zip(listed, extracted)) if a != b),
+                     min(len(listed), len(extracted)))
+        missing = [c for c in extracted if c not in listed]
+        extra = [c for c in listed if c not in extracted]
+        detail = (f"first difference at clause {index + 1}; {len(missing)} plan clause(s) not listed, "
+                  f"{len(extra)} listed clause(s) not in the plan")
+        if missing:
+            detail += f"; e.g. missing {missing[0][0]!r}: {missing[0][1][:80]!r}"
+        fail(f"clause-coverage: clause inventory does not match the plan clauses ({detail})")
+    for cid in _duplicates([row["id"] for row in rows]):
+        fail(f"clause-coverage: duplicate clause ID {cid}")
+    carried: set[str] = set()
+    for row in rows:
+        cid, heading, kind = row["id"], row["heading"], row["disposition"]
+        section = sections.get(heading)
+        normative = section is not None and section["disposition"] == "NORMATIVE"
+        if len(set(row["requirements"])) != len(row["requirements"]):
+            fail(f"clause-coverage: {cid} lists a requirement twice")
+        if kind == "CARRIED":
+            if not normative:
+                fail(f"clause-coverage: {cid} is CARRIED but its section {heading!r} is not normative")
+            if not row["requirements"]:
+                fail(f"clause-coverage: CARRIED {cid} lists no requirement")
+            for rid in row["requirements"]:
+                if rid not in reqs:
+                    fail(f"clause-coverage: {cid} names unknown requirement {rid}")
+                elif heading not in reqs[rid]["source_sections"]:
+                    fail(f"clause-coverage: {cid} names {rid}, which does not cite {heading!r}")
+                else:
+                    carried.add(rid)
+        else:
+            if row["requirements"]:
+                fail(f"clause-coverage: {kind} {cid} must list no requirement")
+            if not row["reason"].strip():
+                fail(f"clause-coverage: {kind} {cid} gives no reason")
+            if kind == "NOT_CARRIED":
+                if not normative:
+                    fail(f"clause-coverage: {cid} is NOT_CARRIED but its section {heading!r} is not normative")
+                if not row["decision_ref"].strip() or not file_exists(row["decision_ref"]):
+                    fail(f"clause-coverage: NOT_CARRIED {cid} needs an existing decision record")
+    for rid, row in sorted(reqs.items()):
+        if row["obligation"] == "MANDATORY" and rid not in carried:
+            fail(f"clause-coverage: mandatory {rid} carries no plan clause")
+    return errors
 
 
 def _safe_relative(path: str) -> bool:

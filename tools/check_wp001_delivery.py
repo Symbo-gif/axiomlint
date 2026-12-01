@@ -76,9 +76,14 @@ AUTHORITY_SCHEMA = "schemas/supersession-authority.schema.json"
 # Supersession list schemas by version; 0.1 bytes are kept as history (DEC-011).
 SUPERSESSION_SCHEMAS = {
     "0.1": "schemas/wp001-supersessions-0.1.schema.json",
-    "0.2": "schemas/wp001-supersessions.schema.json",
+    "0.2": "schemas/wp001-supersessions-0.2.schema.json",
+    "0.3": "schemas/wp001-supersessions.schema.json",
 }
 DECISIONS = "governance/registers/decisions.json"
+# Sealed index of every supersession authority record's bytes, bound when the
+# record is first used (DEC-013 (a), FIND-WP002-S2-002).
+SEAL = f"{BASE}/authority-seal.json"
+SEAL_SCHEMA = "schemas/wp001-authority-seal.schema.json"
 
 
 def supersession_scope(root: Path, authority: str, cache: dict[str, dict]) -> dict[str, dict]:
@@ -115,8 +120,16 @@ def load_all_authorities(root: Path, scopes: dict[str, dict]) -> list[str]:
                 continue
             try:
                 record = load_json(checked_file(root, path))
+            except (InvalidRecord, OSError, ValueError) as exc:
+                # Fail closed (DEC-013 (b)): unreadable evidence of an
+                # APPROVED decision could be a hidden authority record.
+                errors.append(f"S1 supersession authority invalid: {path}: unreadable approved evidence: {exc}")
+                continue
+            try:
                 validate(record, schema)
-            except (InvalidRecord, OSError, ValueError):
+            except InvalidRecord as exc:
+                if isinstance(record, dict) and "superseded_files" in record:
+                    errors.append(f"S1 supersession authority invalid: {path}: {exc}")
                 continue  # not a supersession authority record
             try:
                 supersession_scope(root, path, scopes)
@@ -139,7 +152,13 @@ def chain_links(entry: dict) -> list[dict]:
 
 
 def chain_problem(entry: dict, links: list[dict]) -> str | None:
-    """Structural defect of an append-only chain, or None if it is well formed."""
+    """Structural defect of an append-only chain, or None if it is well formed.
+
+    A link marked ``"rollback": true`` (schema 0.3, DEC-013 (c)) must restore a
+    digest that appears earlier in the chain, including the S1 bytes; every
+    other link must reach a digest not seen before, so cycles and no-op links
+    without an explicit rollback still fail.
+    """
     first, last = links[0], links[-1]
     if (first["previous_authority"], first["previous_sha256"]) != (MANIFEST, entry["s1_sha256"]):
         return "does not start at the S1 snapshot bytes"
@@ -149,9 +168,14 @@ def chain_problem(entry: dict, links: list[dict]) -> str | None:
     authorities = [link["authority"] for link in links]
     if len(set(authorities)) != len(authorities):
         return "repeats an authority"
-    digests = [entry["s1_sha256"], *(link["new_sha256"] for link in links)]
-    if len(set(digests)) != len(digests):
-        return "is cyclic or has a no-op link"
+    seen = [entry["s1_sha256"]]
+    for link in links:
+        if link.get("rollback", False):
+            if link["new_sha256"] not in seen[:-1]:
+                return "has a rollback link that does not restore an earlier digest"
+        elif link["new_sha256"] in seen:
+            return "is cyclic or has a no-op link"
+        seen.append(link["new_sha256"])
     if (last["authority"], last["new_sha256"]) != (entry["authority"], entry["current_sha256"]):
         return "does not end at the entry's authority and current bytes"
     return None
@@ -193,7 +217,10 @@ def compare_snapshot(root: Path, manifest: dict, current: dict) -> list[str]:
     for row in current["files"]:
         old = frozen[row["path"]]
         entry = by_path.pop(row["path"], None)
-        if (old["sha256"], old["bytes"]) == (row["sha256"], row["bytes"]):
+        unchanged = (old["sha256"], old["bytes"]) == (row["sha256"], row["bytes"])
+        if unchanged and (entry is None or not chain_links(entry)[-1].get("rollback", False)):
+            # Only a chain whose last link is an approved rollback to the S1
+            # bytes may keep an entry for an unchanged file (DEC-013 (c)).
             if entry is not None:
                 errors.append(f"Stale S1 supersession entry for unchanged file: {row['path']}")
             continue
@@ -235,6 +262,43 @@ def compare_snapshot(root: Path, manifest: dict, current: dict) -> list[str]:
         for path in sorted(scope):
             if (authority, path) not in used:
                 errors.append(f"Authorizing record scope has no matching supersession: {path}")
+    errors.extend(seal_errors(root, sorted(scopes)))
+    return errors
+
+
+def seal_errors(root: Path, authorities: list[str]) -> list[str]:
+    """Hard errors (never warnings) where authority record bytes leave the seal.
+
+    Every loaded supersession authority must appear in the sealed index with
+    exactly its current SHA-256 and size, and the index may name nothing else.
+    Scope is still loaded from the record, so an in-place rewrite is reported
+    alongside every other error rather than masking them (DEC-013 (a), (1)).
+    """
+    try:
+        seal = load_json(checked_file(root, SEAL))
+        validate(seal, load_json(checked_file(root, SEAL_SCHEMA)))
+    except (InvalidRecord, OSError, ValueError) as exc:
+        return [f"S1 authority seal invalid or missing: {exc}"]
+    errors: list[str] = []
+    sealed: dict[str, dict] = {}
+    for item in seal["records"]:
+        if item["path"] in sealed:
+            errors.append(f"S1 authority seal lists a record twice: {item['path']}")
+        sealed[item["path"]] = item
+    for authority in authorities:
+        item = sealed.pop(authority, None)
+        if item is None:
+            errors.append(f"S1 authority record is not sealed: {authority}")
+            continue
+        try:
+            data = checked_file(root, authority).read_bytes()
+        except (InvalidRecord, OSError) as exc:
+            errors.append(f"S1 authority record unreadable for seal check: {authority}: {exc}")
+            continue
+        if (hashlib.sha256(data).hexdigest(), len(data)) != (item["sha256"], item["bytes"]):
+            errors.append(f"S1 authority record bytes differ from the seal (rewritten in place): {authority}")
+    for path in sorted(sealed):
+        errors.append(f"S1 authority seal names a record that is not a loaded authority: {path}")
     return errors
 
 

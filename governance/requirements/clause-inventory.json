@@ -1,0 +1,4417 @@
+{
+  "schema_version": "0.1",
+  "kind": "PLAN_CLAUSE_INVENTORY",
+  "plan": {
+    "path": "docs/reference/axiomlint-plan.md",
+    "sha256": "889bac243118ed4f614ee6a377af6bbde8d1653ab36c9c101f4a722bbf2470cd"
+  },
+  "algorithm": "plan-clauses-v1",
+  "clauses": [
+    {
+      "id": "CL-001",
+      "heading": "Executive decision",
+      "text": "**Project name: AxiomLint.** The name combines *axiom* (explicit assumptions and formally checkable claims) with *lint* (practical code review), and a GitHub repository-name search found no obvious exact-name collision at the time of research.",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Project name and its rationale; states no obligation",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-002",
+      "heading": "Executive decision",
+      "text": "AxiomLint should be built as a **local-first, free/open-source evidence-carrying review orchestrator**, not as another monolithic analyzer.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-FUNC-003",
+        "REQ-LIC-001"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-003",
+      "heading": "Executive decision",
+      "text": "Its job is to normalize candidate findings from conventional review tools and LLM reviewers, escalate tractable claims to property testing, symbolic execution, SMT, computer algebra, or theorem proving, independently replay the evidence, and emit a bounded verdict that never overstates what was established.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-FUNC-003",
+        "REQ-EVID-004",
+        "REQ-CLAIM-003"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-004",
+      "heading": "Executive decision",
+      "text": "The initial milestone is deliberately narrow: **auditing small, deterministic, typed Python functions and compact patches** under documented assumptions.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-FUNC-001"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-005",
+      "heading": "Executive decision",
+      "text": "Code generation, automatic patching, repair, repository-scale interprocedural analysis, and multi-language support are later campaigns and are non-goals for this plan.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-FUNC-002"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-006",
+      "heading": "Governing profile",
+      "text": "Adopt the repository's **Research profile** as the default and apply **High-assurance controls** to evidence validation, execution isolation, releases, and benchmark acceptance.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-018"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-007",
+      "heading": "Governing profile",
+      "text": "The governance framework says tailoring may change cost but not declaration, evidence, audit, finding closure, or authoritative CI; its Research profile adds E0-E6 preregistration and permanent evidence, while High Assurance adds threat modelling, formal checks, independent review, and tamper-evident retention.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-018"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-008",
+      "heading": "Governing profile",
+      "text": "Every implementation work package follows S1 implementation, S2 independent read-only audit, S3 finding-only remediation, and S4 documentation/closure.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-001"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-009",
+      "heading": "Governing profile",
+      "text": "Sessions may not be skipped, merged, or reordered; each must have a distinct state record and commit.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-001"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-010",
+      "heading": "Governing profile",
+      "text": "Benchmark packages additionally follow E0 authorization through E6 synthesis, freezing hypotheses and analysis rules before execution and preserving unexpected, negative, null, and inconclusive outcomes.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-001",
+        "REQ-BENCH-022"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-011",
+      "heading": "Product claims",
+      "text": "AxiomLint may eventually claim only the following, each with explicit scope:",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-CLAIM-011"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-012",
+      "heading": "Product claims",
+      "text": "- **Finding claim:** a potential defect was detected with source location, failure mode, impact, evidence, and remedy.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-CLAIM-002"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-013",
+      "heading": "Product claims",
+      "text": "- **Counterexample claim:** a concrete input violates a stated executable property under a pinned implementation and environment.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-CLAIM-008"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-014",
+      "heading": "Product claims",
+      "text": "- **SMT claim:** a formula was satisfiable, unsatisfiable, or unknown under a declared logical model.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-CLAIM-004"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-015",
+      "heading": "Product claims",
+      "text": "- **CAS claim:** a symbolic identity, simplification, exact result, or domain condition was obtained by a pinned computer-algebra backend.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-CLAIM-005"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-016",
+      "heading": "Product claims",
+      "text": "- **Lean claim:** a theorem formalizing a declared model was accepted by the pinned Lean kernel without prohibited trust escapes.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-CLAIM-006"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-017",
+      "heading": "Product claims",
+      "text": "- **Correspondence claim:** a separately reviewed translation connects a source fragment and formal model within an explicitly bounded semantic subset.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-CLAIM-007"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-018",
+      "heading": "Product claims",
+      "text": "- **Review verdict:** findings are deduplicated and prioritized; `NO_FINDING` means only that configured checks found nothing, never that the program is correct.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-CLAIM-011",
+        "REQ-CLAIM-003"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-019",
+      "heading": "Product claims",
+      "text": "The governance standard explicitly rejects authority by assertion and requires findings to be reproduced where feasible.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-003",
+        "REQ-GOV-014"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-020",
+      "heading": "Product claims",
+      "text": "Lean is appropriate for the highest evidence tier because it combines automated methods with fully specified axiomatic proofs, is open source under Apache 2.0, and checks formal claims within its proof framework.[^1]",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Rationale for choosing Lean; the Lean obligations are REQ-CLAIM-006 and REQ-EVID-019",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-021",
+      "heading": "Authority hierarchy",
+      "text": "Use this project-specific precedence:",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Lead-in to the numbered precedence list",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-022",
+      "heading": "Authority hierarchy",
+      "text": "1. Approved charter and amendments.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-019"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-023",
+      "heading": "Authority hierarchy",
+      "text": "2. Normative AxiomLint safety, evidence, and benchmark standards.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-019"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-024",
+      "heading": "Authority hierarchy",
+      "text": "3. Approved work-package and experiment declarations.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-019"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-025",
+      "heading": "Authority hierarchy",
+      "text": "4. Versioned specifications and semantic-subset definitions.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-019"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-026",
+      "heading": "Authority hierarchy",
+      "text": "5. Session briefs and implementation recipes.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-019"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-027",
+      "heading": "Authority hierarchy",
+      "text": "6. Raw evidence, reports, logs, and generated artifacts.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-019"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-028",
+      "heading": "Authority hierarchy",
+      "text": "7. LLM prompts, agent instructions, and model-generated explanations.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-019"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-029",
+      "heading": "Authority hierarchy",
+      "text": "Conflicts fail closed.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-004"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-030",
+      "heading": "Authority hierarchy",
+      "text": "Baselines identify owner, scope, version or commit, approval, and replacement rules; performance thresholds, hypotheses, seeds, denominators, and analysis methods cannot be changed after affected execution begins.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-005",
+        "REQ-BENCH-001"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-031",
+      "heading": "Authority hierarchy",
+      "text": "This applies the source framework's authority and baseline-control model directly to AxiomLint.",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "States where the model comes from; no obligation",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-032",
+      "heading": "Core modules",
+      "text": "| Module | Responsibility | Trust position |",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Table header row",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-033",
+      "heading": "Core modules",
+      "text": "| Intake | Pin source SHA, parse task contract, classify language/subset, copy into isolated workspace | Trusted boundary |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-001",
+        "REQ-INTAKE-003"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-034",
+      "heading": "Core modules",
+      "text": "| Baseline adapters | Run lint, type, test, SAST, secret, dependency, and license checks | Tool outputs require validation |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-001",
+        "REQ-FUNC-007"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-035",
+      "heading": "Core modules",
+      "text": "| Candidate reviewer | Produce structured hypotheses, properties, and suspected findings | Untrusted/advisory |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-001",
+        "REQ-SEC-002"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-036",
+      "heading": "Core modules",
+      "text": "| SpecIR | Typed intermediate representation for inputs, assumptions, invariants, postconditions, integer/real/float semantics, exceptions, and correspondence metadata | Security-critical |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-001",
+        "REQ-FUNC-004"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-037",
+      "heading": "Core modules",
+      "text": "| Z3 backend | Generate solver obligations and countermodels | Evidence-producing, not self-authorizing |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-001",
+        "REQ-EVID-014"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-038",
+      "heading": "Core modules",
+      "text": "| CAS backend | Exact algebra, domain analysis, symbolic equivalence, limits, recurrence and combinatorial checks | Evidence-producing |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-001",
+        "REQ-EVID-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-039",
+      "heading": "Core modules",
+      "text": "| Lean backend | Generate/check theorem statements and proofs for selected claims | Highest formal tier for model claims |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-001",
+        "REQ-EVID-020"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-040",
+      "heading": "Core modules",
+      "text": "| Replay validator | Re-run tests, models, CAS queries, and proofs from clean artifacts | Trusted gate |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-001",
+        "REQ-EVID-004"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-041",
+      "heading": "Core modules",
+      "text": "| Finding fusion | Normalize, deduplicate, relate corroborating/contradictory evidence, calibrate severity/confidence | Security-critical |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-001",
+        "REQ-FUNC-009"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-042",
+      "heading": "Core modules",
+      "text": "| Reporter | Emit JSON, SARIF, Markdown, manifests, digests, and reproduction commands | Must be deterministic |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-001",
+        "REQ-INTEROP-002"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-043",
+      "heading": "Core modules",
+      "text": "| Benchmark harness | Randomize/counterbalance runs, enforce budgets, preserve raw output, score blinded results | Independent from product logic |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-001",
+        "REQ-BENCH-009",
+        "REQ-BENCH-010"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-044",
+      "heading": "Core modules",
+      "text": "Use SARIF 2.1.0 as an interoperability output because it is an OASIS standard specifically designed to capture and exchange static-analysis results.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-INTEROP-001"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-045",
+      "heading": "Core modules",
+      "text": "Retain a richer native JSON evidence schema because SARIF alone cannot encode the full proof/model/correspondence chain.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-INTEROP-001"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-046",
+      "heading": "Evidence ladder",
+      "text": "| Level | Label | Minimum evidence | Permitted wording |",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Table header row",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-047",
+      "heading": "Evidence ladder",
+      "text": "| E0 | Hypothesis | LLM or heuristic explanation | “Suspected” |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-100"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-048",
+      "heading": "Evidence ladder",
+      "text": "| E1 | Static corroboration | Reproducible analyzer result | “Tool detected” |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-101"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-049",
+      "heading": "Evidence ladder",
+      "text": "| E2 | Dynamic counterexample | Failing regression/property test with minimized input | “Reproduced failure” |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-102"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-050",
+      "heading": "Evidence ladder",
+      "text": "| E3 | Solver result | Formula, assumptions, solver/version, model or UNSAT result, timeout status | “Under this SMT model” |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-103"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-051",
+      "heading": "Evidence ladder",
+      "text": "| E4 | Symbolic result | Exact expression, assumptions/domain, backend/version, replay | “Symbolically established under assumptions” |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-104"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-052",
+      "heading": "Evidence ladder",
+      "text": "| E5 | Kernel-checked theorem | Lean source, dependency lock, no prohibited declarations, clean replay | “Proved about this formal model” |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-105"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-053",
+      "heading": "Evidence ladder",
+      "text": "| E6 | Source-linked assurance | E5 plus reviewed translation/correspondence evidence for supported subset | “Established for this source fragment within the declared semantics” |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-106"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-054",
+      "heading": "Evidence ladder",
+      "text": "No evidence level automatically upgrades another.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-005"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-055",
+      "heading": "Evidence ladder",
+      "text": "Solver `unknown`, timeout, unsupported syntax, translation failure, inconsistent CAS outcomes, and unproved Lean goals are first-class results and cannot be rewritten as success.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-005"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-056",
+      "heading": "Required record fields",
+      "text": "Each run records:",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Lead-in to the list of recorded fields",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-057",
+      "heading": "Required record fields",
+      "text": "- Run ID, source SHA, dirty-state check, task/specification ID, and reviewed diff.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-REPRO-001",
+        "REQ-EVID-003"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-058",
+      "heading": "Required record fields",
+      "text": "- OS, architecture, CPU/GPU, memory limits, runtime/compiler, tool versions, dependency lock, environment allowlist, and seeds.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-REPRO-001"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-059",
+      "heading": "Required record fields",
+      "text": "- Adapter command, exit code, wall and CPU time, peak memory, stdout/stderr digests, and timeout reason.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-REPRO-002"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-060",
+      "heading": "Required record fields",
+      "text": "- Finding ID, location, taxonomy, severity, confidence, evidence level, assumptions, limitations, and reproduction command.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-006"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-061",
+      "heading": "Required record fields",
+      "text": "- Parent/child links among candidate, corroboration, contradiction, remediation, and closure records.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-006"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-062",
+      "heading": "Required record fields",
+      "text": "- Artifact sizes and cryptographic digests.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-007"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-063",
+      "heading": "Required record fields",
+      "text": "This directly implements the governance repository's reproducibility standard, which requires revision, environment, hardware, seeds, corpus identity, command, artifact manifest, workload protocol, uncertainty, timeout, and preserved raw observations.",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "States which external standard the list implements; no further obligation",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-064",
+      "heading": "Required foundation",
+      "text": "| Capability | Primary component | Role and rationale |",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Table header row",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-065",
+      "heading": "Required foundation",
+      "text": "| Orchestration | Python 3, Typer/Click, Pydantic, asyncio/subprocess | Fastest route to adapters and typed records |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ENV-004"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-066",
+      "heading": "Required foundation",
+      "text": "| Parsing | Python `ast`, LibCST | Semantic inspection plus source-preserving locations |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ENV-004"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-067",
+      "heading": "Required foundation",
+      "text": "| Lint/format | Ruff | Deterministic baseline hygiene |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ENV-004"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-068",
+      "heading": "Required foundation",
+      "text": "| Types | mypy and/or Pyright OSS | Type-contract defects and narrowing |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ENV-004"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-069",
+      "heading": "Required foundation",
+      "text": "| Tests | pytest, coverage.py | Executable regressions and baseline correctness |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ENV-004"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-070",
+      "heading": "Required foundation",
+      "text": "| Property testing | Hypothesis | Searches stated input domains for edge cases; its purpose is property-based testing rather than proof.[^4][^5] |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ENV-004",
+        "REQ-EVID-012"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-071",
+      "heading": "Required foundation",
+      "text": "| Symbolic execution | CrossHair | Calls typed Python functions with symbolic inputs and uses SMT to seek counterexamples.[^6] |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ENV-004",
+        "REQ-EVID-013"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-072",
+      "heading": "Required foundation",
+      "text": "| SMT | Z3 | Primary solver; MIT licensed, with Python bindings and broad verification use.[^7][^8] |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ENV-004",
+        "REQ-EVID-014"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-073",
+      "heading": "Required foundation",
+      "text": "| SMT diversity | cvc5, later Bitwuzla | Independent cross-checks; cvc5 is BSD-licensed and broad-theory, Bitwuzla is MIT-licensed and strong for bit-vectors/floating point.[^9][^10] |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ENV-004",
+        "REQ-EVID-016",
+        "REQ-LIC-005"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-074",
+      "heading": "Required foundation",
+      "text": "| Proof | Lean 4, Lake, mathlib | Kernel-checked formal claims; Apache 2.0 ecosystem.[^1] |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ENV-004",
+        "REQ-EVID-019"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-075",
+      "heading": "Required foundation",
+      "text": "| CAS | SymPy | Default exact symbolic backend, pure Python and BSD licensed.[^11][^12] |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ENV-004",
+        "REQ-EVID-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-076",
+      "heading": "Required foundation",
+      "text": "| Extended CAS | SageMath/Maxima, optional isolated adapter | Wider open mathematics capability; Sage integrates many FOSS packages under GPL and provides a Python-based interface.[^13][^14] |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ENV-004",
+        "REQ-LIC-008"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-077",
+      "heading": "Required foundation",
+      "text": "| SAST | Bandit; Semgrep CE with only OSI-compatible/self-authored rules | Security patterns; the Semgrep engine is LGPL, but rule licensing must be verified rather than assumed.[^15][^16] |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ENV-004",
+        "REQ-LIC-004"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-078",
+      "heading": "Required foundation",
+      "text": "| Secrets | Gitleaks CLI | Local scanning of source and history for credentials.[^17][^18] |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ENV-004"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-079",
+      "heading": "Required foundation",
+      "text": "| SBOM/SCA | Syft + Grype or Trivy | SPDX/CycloneDX inventory and vulnerability/license scans.[^19][^20][^21] |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ENV-004"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-080",
+      "heading": "Required foundation",
+      "text": "| Results | SARIF 2.1.0 + native JSON Schema | Interchange plus richer evidence model.[^2] |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ENV-004",
+        "REQ-INTEROP-001"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-081",
+      "heading": "Required foundation",
+      "text": "| Reproducibility | Nix flake plus OCI image; ReproZip optional for campaigns | Declarative pinned environments, isolated builds, and portable experiment capture.[^22][^23][^24] |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ENV-004",
+        "REQ-REPRO-004",
+        "REQ-REPRO-005"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-082",
+      "heading": "Required foundation",
+      "text": "| Provenance | in-toto/SLSA attestations, Sigstore Cosign | Link outputs to builder, recipe, source, and materials.[^25][^26] |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ENV-004",
+        "REQ-INTEROP-004"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-083",
+      "heading": "Required foundation",
+      "text": "| Repository posture | OpenSSF Scorecard | Supply-chain practice feedback; it evaluates automated security heuristics, not code correctness.[^27] |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ENV-004",
+        "REQ-SEC-003"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-084",
+      "heading": "Important exclusions",
+      "text": "- **Wolfram Engine/API cannot be a mandatory backend** because the requested package must be entirely free/open source. Replace its core role with SymPy and optionally SageMath/Maxima. Preserve a generic `CASBackend` interface so users may install a proprietary Wolfram adapter separately, but do not ship, test-gate, or claim it as part of the FOSS baseline.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-LIC-002"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-085",
+      "heading": "Important exclusions",
+      "text": "- **CodeQL CLI is not an unrestricted open-source dependency.** Its query repository is MIT-licensed, but the CLI/engine has separate terms and closed-source/private-repository limitations; therefore it should not be a required AxiomLint component.[^28][^29]",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-LIC-003"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-086",
+      "heading": "Important exclusions",
+      "text": "- **Semgrep registry rules require license review.** Strict FOSS mode must use self-authored or clearly OSI-licensed rules, not blindly import the full maintained ruleset.[^30][^15]",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-LIC-004"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-087",
+      "heading": "Important exclusions",
+      "text": "- **Commercial LLM APIs are benchmark subjects, not required dependencies.** The core must operate with no LLM or with an OpenAI-compatible local adapter. Record model weights/license, quantization, backend, sampling configuration, prompt hash, and context assembly.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-FUNC-005",
+        "REQ-REPRO-003"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-088",
+      "heading": "Missing components",
+      "text": "The initial concept names Z3, Lean 4, Wolfram-style mathematics, and ordinary review, but a complete auditable package also needs the following.",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Grouping heading; its sentence introduces the subsections",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-089",
+      "heading": "Semantic correspondence",
+      "text": "The largest soundness risk is not the solver; it is mistranslating source behavior into mathematics.",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Risk statement motivating the PyRS clauses that follow",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-090",
+      "heading": "Semantic correspondence",
+      "text": "Add a formally documented **Python Review Subset (PyRS)** covering supported types, mutation, exceptions, integer semantics, recursion, collections, nondeterminism, and prohibited constructs.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEM-002"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-091",
+      "heading": "Semantic correspondence",
+      "text": "Every formal result carries a correspondence status: `DIRECT`, `TESTED_TRANSLATION`, `REVIEWED_TRANSLATION`, `UNSUPPORTED`, or `ASSUMED`.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEM-001"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-092",
+      "heading": "Specification lifecycle",
+      "text": "Formal tools prove specifications, including bad ones.",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Risk statement motivating the clauses that follow",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-093",
+      "heading": "Specification lifecycle",
+      "text": "Add requirement IDs, assumption registers, ambiguity findings, specification mutation tests, and vacuity checks.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SPEC-001",
+        "REQ-SPEC-002",
+        "REQ-TRACE-004"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-094",
+      "heading": "Specification lifecycle",
+      "text": "Require at least one positive and one negative witness where meaningful, and test whether weakening/removing each key clause changes the obligation.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SPEC-002"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-095",
+      "heading": "Trust inventory",
+      "text": "Maintain a machine-readable trusted-computing-base manifest covering Python, OS/container runtime, parser, translation code, solver binaries, Lean kernel/build, mathlib, CAS, native libraries, and benchmark scorer.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-004"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-096",
+      "heading": "Trust inventory",
+      "text": "Each assurance claim must identify which TCB subset it relies on.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-004"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-097",
+      "heading": "Differential validation",
+      "text": "Run Z3 and cvc5 on portable SMT-LIB obligations when practical; compare SymPy with Sage/Maxima on selected exact mathematics; replay Lean artifacts in a clean environment.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-008",
+        "REQ-EVID-018",
+        "REQ-EVID-020"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-098",
+      "heading": "Differential validation",
+      "text": "Disagreement lowers confidence and opens a finding rather than triggering majority voting.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-009"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-099",
+      "heading": "Sandbox and hostile-code policy",
+      "text": "Analyzed code may be adversarial.",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Threat statement motivating the defaults that follow",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-100",
+      "heading": "Sandbox and hostile-code policy",
+      "text": "Default to no network, read-only source, writable scratch only, non-root user, CPU/memory/process/file-size/time limits, sanitized environment, no host credentials, and explicit syscall/container policy.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SAFE-002"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-101",
+      "heading": "Sandbox and hostile-code policy",
+      "text": "Static-only mode must be available when execution is unsafe.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SAFE-003"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-102",
+      "heading": "Benchmark corpus governance",
+      "text": "Create a versioned corpus with clean controls, single-defect tasks, multi-defect tasks, ambiguous-spec tasks, unsupported-semantics tasks, and adversarial false-positive traps.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-002"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-103",
+      "heading": "Benchmark corpus governance",
+      "text": "Maintain private holdouts, provenance/license records, deduplication hashes, defect taxonomies, independent labels, and adjudication records.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-002",
+        "REQ-BENCH-003"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-104",
+      "heading": "Calibration and abstention",
+      "text": "Confidence must be empirically calibrated, not generated as prose.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-004"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-105",
+      "heading": "Calibration and abstention",
+      "text": "Add reliability curves/Brier score or equivalent, plus abstention reasons such as unsupported semantics, insufficient specification, conflicting evidence, timeout, or untrusted execution.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-004",
+        "REQ-FUNC-006"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-106",
+      "heading": "Cost and operational telemetry",
+      "text": "Even FOSS has resource costs.",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Motivation for the telemetry clauses that follow",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-107",
+      "heading": "Cost and operational telemetry",
+      "text": "Record wall time, CPU time, peak RAM, solver calls, proof attempts, model tokens, energy proxy where available, cache hits, and artifact volume.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-PERF-001",
+        "REQ-PERF-002"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-108",
+      "heading": "Cost and operational telemetry",
+      "text": "Report accuracy against both latency and resource budgets.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-PERF-003"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-109",
+      "heading": "Privacy and licensing",
+      "text": "Add source-redaction policies, offline mode, telemetry-off default, corpus license manifest, model/license allowlist, SBOM, vulnerability scanning, and generated-output licensing review.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-PRIV-001",
+        "REQ-PRIV-002",
+        "REQ-PRIV-003",
+        "REQ-LIC-006",
+        "REQ-LIC-007",
+        "REQ-INTEROP-003",
+        "REQ-SEC-009"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-110",
+      "heading": "Privacy and licensing",
+      "text": "NIST SSDF treats secure development as practices integrated into the SDLC across preparation, protection, production, and vulnerability response.[^31][^32]",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Citation or descriptive background for the surrounding clauses; states no obligation",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-111",
+      "heading": "Work-package rules",
+      "text": "Every package uses the repository template fields: status, owner, approval, dependencies, objective, governing requirements, scope, non-goals, acceptance criteria with evidence, risks, test/evidence plan, documentation impact, rollback, and S1-S4 outputs.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-006"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-112",
+      "heading": "Work-package rules",
+      "text": "Only one package should normally be active; parallel work requires approval, disjoint scopes, distinct evidence, and separate audits.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-002",
+        "REQ-GOV-020"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-113",
+      "heading": "Work-package rules",
+      "text": "Use these mandatory acceptance rules for every package:",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Lead-in to the acceptance-rule list",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-114",
+      "heading": "Work-package rules",
+      "text": "- All changed behavior has tests.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-TEST-001"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-115",
+      "heading": "Work-package rules",
+      "text": "- All machine-readable artifacts validate against pinned schemas.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-TEST-002"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-116",
+      "heading": "Work-package rules",
+      "text": "- All negative and inconclusive paths are tested.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-TEST-001"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-117",
+      "heading": "Work-package rules",
+      "text": "- Fresh-clone local gates and authoritative CI pass against the same commit.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-LOCAL-001",
+        "REQ-RELEASE-003"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-118",
+      "heading": "Work-package rules",
+      "text": "- S2 is performed in a context independent from S1 and source remains read-only during audit.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-001",
+        "REQ-GOV-021"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-119",
+      "heading": "Work-package rules",
+      "text": "- Every finding is fixed, formally amended, or explicitly carried under policy.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-007"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-120",
+      "heading": "Work-package rules",
+      "text": "- Reproduction commands and artifact digests are committed before closure.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-008"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-121",
+      "heading": "WP-001 — Charter and authority",
+      "text": "**Objective:** Establish the project charter, scope, assurance vocabulary, decision rights, licensing policy, and authority hierarchy.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-122",
+      "heading": "WP-001 — Charter and authority",
+      "text": "**Scope:** Project purpose; PyRS-first boundary; FOSS-only core; Research/High-Assurance tailoring; human approver; prohibited claims; amendment process; release authority; independence definition.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-123",
+      "heading": "WP-001 — Charter and authority",
+      "text": "**Non-goals:** Implementation and benchmark execution.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-124",
+      "heading": "WP-001 — Charter and authority",
+      "text": "**Acceptance evidence:** Approved charter; authority map; license policy; claim glossary; amendment and exception rules; initialized decision/risk/finding/session registers; governance validator passing.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-009",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-125",
+      "heading": "WP-001 — Charter and authority",
+      "text": "**Rollback:** Revert charter adoption before dependent packages activate; once dependent work starts, supersede only by approved amendment.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-001",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-126",
+      "heading": "WP-002 — Requirements and standards crosswalk",
+      "text": "**Objective:** Convert goals into uniquely identified, testable requirements.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-127",
+      "heading": "WP-002 — Requirements and standards crosswalk",
+      "text": "**Scope:** Functional, security, evidence, privacy, accessibility, reproducibility, performance, interoperability, and benchmark requirements; crosswalk to repository standards, NIST SSDF, SARIF, SLSA/in-toto, SPDX/CycloneDX, and optional OWASP ASVS for any future web surface.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-TRACE-006",
+        "REQ-TRACE-007",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-128",
+      "heading": "WP-002 — Requirements and standards crosswalk",
+      "text": "OWASP ASVS provides structured technical security requirements and machine-readable lists for web applications.[^33]",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Citation or descriptive background inside the package section; states no obligation",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-129",
+      "heading": "WP-002 — Requirements and standards crosswalk",
+      "text": "**Acceptance evidence:** Requirement register with source, rationale, verification method, owner, status, and bidirectional traceability; no orphan mandatory requirements; independent ambiguity audit.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-TRACE-001",
+        "REQ-TRACE-002",
+        "REQ-TRACE-003",
+        "REQ-TRACE-008",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-130",
+      "heading": "WP-002 — Requirements and standards crosswalk",
+      "text": "**Rollback:** Restore previous requirement baseline and retain rejected drafts.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-002",
+        "REQ-TRACE-005",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-131",
+      "heading": "WP-003 — Threat model and trust case",
+      "text": "**Objective:** Model threats from hostile source, compromised dependencies/tools, prompt injection, evidence tampering, semantic mistranslation, benchmark leakage, and malicious artifacts.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-005",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-132",
+      "heading": "WP-003 — Threat model and trust case",
+      "text": "**Scope:** Assets, actors, trust boundaries, abuse cases, TCB inventory, security invariants, mitigations, residual risks, and fail-closed behaviors.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-004",
+        "REQ-SEC-006",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-133",
+      "heading": "WP-003 — Threat model and trust case",
+      "text": "**Acceptance evidence:** Threat model; attack-tree/data-flow diagrams; TCB manifest schema; mapped mitigations/tests; approved residual-risk register.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-005",
+        "REQ-SEC-006",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-134",
+      "heading": "WP-003 — Threat model and trust case",
+      "text": "**Rollback:** Disable all execution and remote-model adapters, retaining static-only analysis.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SAFE-004",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-135",
+      "heading": "WP-004 — Repository and environment bootstrap",
+      "text": "**Objective:** Create deterministic development, test, and release environments.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ENV-001",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-136",
+      "heading": "WP-004 — Repository and environment bootstrap",
+      "text": "**Scope:** `pyproject.toml`, lockfile, Nix flake, rootless OCI image, pre-commit, CI, branch protection documentation, pinned actions, conventional commit/release policy, governance subtree.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-137",
+      "heading": "WP-004 — Repository and environment bootstrap",
+      "text": "**Acceptance evidence:** Fresh Linux clone reproduces tool versions and test result; Windows compatibility documented and exercised where supported; environment manifest and SBOM generated; no undeclared network dependency during tests.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ENV-001",
+        "REQ-ENV-002",
+        "REQ-ENV-003",
+        "REQ-LOCAL-002",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-138",
+      "heading": "WP-004 — Repository and environment bootstrap",
+      "text": "**Rollback:** Restore last pinned lock/environment definitions.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-004",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-139",
+      "heading": "WP-005 — Schemas and immutable evidence store",
+      "text": "**Objective:** Define canonical records before analyzers produce data.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-140",
+      "heading": "WP-005 — Schemas and immutable evidence store",
+      "text": "**Scope:** JSON Schemas for run manifest, tool invocation, finding, evidence, proof, model, CAS result, correspondence, benchmark task/result, adjudication, and closure; content-addressed artifact layout.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-010",
+        "REQ-EVID-002",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-141",
+      "heading": "WP-005 — Schemas and immutable evidence store",
+      "text": "**Acceptance evidence:** Positive/negative schema fixtures; stable IDs; canonical serialization; SHA-256 verification; migration/version policy; corruption tests fail closed.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-001",
+        "REQ-EVID-002",
+        "REQ-EVID-010",
+        "REQ-EVID-011",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-142",
+      "heading": "WP-005 — Schemas and immutable evidence store",
+      "text": "**Rollback:** Read-only compatibility adapter to the prior schema; never rewrite accepted evidence in place.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-005",
+        "REQ-EVID-011",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-143",
+      "heading": "WP-006 — Safe runner",
+      "text": "**Objective:** Execute tools and subject code under resource and privilege controls.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SAFE-002",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-144",
+      "heading": "WP-006 — Safe runner",
+      "text": "**Scope:** Network deny, read-only source, isolated scratch, environment allowlist, timeout/process/memory/output caps, signal handling, deterministic locale/timezone, audit log.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SAFE-002",
+        "REQ-SAFE-006",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-145",
+      "heading": "WP-006 — Safe runner",
+      "text": "**Acceptance evidence:** Escape/abuse tests; fork-bomb, excessive output, timeout, path traversal, symlink, environment-secret, and network-attempt fixtures; static-only mode; cleanup verification.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SAFE-005",
+        "REQ-SAFE-003",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-146",
+      "heading": "WP-006 — Safe runner",
+      "text": "**Rollback:** Disable dynamic execution globally.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-006",
+        "REQ-SAFE-001",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-147",
+      "heading": "WP-007 — Intake and source model",
+      "text": "**Objective:** Ingest repositories, commits, diffs, and review contracts without ambiguity.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-148",
+      "heading": "WP-007 — Intake and source model",
+      "text": "**Scope:** Git identity checks, clean-state enforcement, file classification, Python AST/CST parsing, line mapping, dependency graph seed, unsupported-file handling.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-INTAKE-001",
+        "REQ-INTAKE-002",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-149",
+      "heading": "WP-007 — Intake and source model",
+      "text": "**Acceptance evidence:** Fixtures for renames, deleted lines, syntax errors, generated files, symlinks, submodules, dirty trees, and Unicode paths; exact reviewed SHA appears in every artifact.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-INTAKE-002",
+        "REQ-INTAKE-003",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-150",
+      "heading": "WP-007 — Intake and source model",
+      "text": "**Rollback:** Reject unsupported intake modes and accept explicit local directories only.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-007",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-151",
+      "heading": "WP-008 — Deterministic analyzer adapters",
+      "text": "**Objective:** Establish the non-LLM baseline.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-152",
+      "heading": "WP-008 — Deterministic analyzer adapters",
+      "text": "**Scope:** Ruff, mypy/Pyright, pytest, coverage, Bandit, FOSS-safe Semgrep profile, Gitleaks, Syft/Grype or Trivy; adapter contract and exit semantics.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ENV-004",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-153",
+      "heading": "WP-008 — Deterministic analyzer adapters",
+      "text": "**Acceptance evidence:** Golden fixtures per tool; zero-findings only when a scan executed successfully; partial/tool-error states distinguished from clean; normalized locations and taxonomies; raw output preserved.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-FUNC-007",
+        "REQ-FUNC-008",
+        "REQ-FUNC-003",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-154",
+      "heading": "WP-008 — Deterministic analyzer adapters",
+      "text": "**Rollback:** Quarantine a faulty adapter without disabling the rest of the pipeline.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-008",
+        "REQ-FUNC-008",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-155",
+      "heading": "WP-009 — Finding fusion and reporting",
+      "text": "**Objective:** Combine tool outputs without erasing provenance or disagreement.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-FUNC-009",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-156",
+      "heading": "WP-009 — Finding fusion and reporting",
+      "text": "**Scope:** Deduplication, fingerprints, severity/confidence separation, evidence graph, suppression/waiver records, Markdown/native JSON/SARIF output.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-FUNC-009",
+        "REQ-FUNC-010",
+        "REQ-INTEROP-001",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-157",
+      "heading": "WP-009 — Finding fusion and reporting",
+      "text": "**Acceptance evidence:** Stable output ordering; reversible links to raw evidence; contradictory findings represented; SARIF validates; reporter snapshots deterministic.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-FUNC-009",
+        "REQ-INTEROP-001",
+        "REQ-INTEROP-002",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-158",
+      "heading": "WP-009 — Finding fusion and reporting",
+      "text": "**Rollback:** Emit unfused per-tool reports plus native evidence.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-009",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-159",
+      "heading": "WP-010 — Contract and property model",
+      "text": "**Objective:** Define a practical specification language for small Python units.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SPEC-004",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-160",
+      "heading": "WP-010 — Contract and property model",
+      "text": "**Scope:** Preconditions, postconditions, invariants, frame conditions, exceptions, purity, input generators, mathematical domains, overflow/float policy, and requirement links.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SPEC-003",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-161",
+      "heading": "WP-010 — Contract and property model",
+      "text": "**Acceptance evidence:** SpecIR schema; parser/type checker; examples for integers, rationals, floats, strings, lists, dictionaries, recursion, and exception behavior; invalid/contradictory specs rejected.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SPEC-003",
+        "REQ-FUNC-004",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-162",
+      "heading": "WP-010 — Contract and property model",
+      "text": "**Rollback:** Accept handwritten Hypothesis/CrossHair adapters while freezing SpecIR evolution.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-010",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-163",
+      "heading": "WP-011 — Hypothesis and mutation validation",
+      "text": "**Objective:** Turn specifications and findings into minimized executable counterexamples and measure test adequacy.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-012",
+        "REQ-CLAIM-009",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-164",
+      "heading": "WP-011 — Hypothesis and mutation validation",
+      "text": "**Scope:** Hypothesis generation/shrinking; regression-test exporter; mutation testing through mutmut or equivalent; deterministic replay controls.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-012",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-165",
+      "heading": "WP-011 — Hypothesis and mutation validation",
+      "text": "**Acceptance evidence:** Seed-independent replay from saved examples; minimized inputs; pre-fix failure/post-fix pass protocol; mutation results never presented as correctness proof.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-012",
+        "REQ-CLAIM-009",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-166",
+      "heading": "WP-011 — Hypothesis and mutation validation",
+      "text": "**Rollback:** Preserve generated tests but disable automatic generation.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-011",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-167",
+      "heading": "WP-012 — CrossHair symbolic execution",
+      "text": "**Objective:** Explore typed Python paths with symbolic inputs for supported contracts.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-168",
+      "heading": "WP-012 — CrossHair symbolic execution",
+      "text": "**Scope:** CrossHair adapter, supported-syntax matrix, timeout/unknown handling, counterexample replay, symbolic-path telemetry.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-013",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-169",
+      "heading": "WP-012 — CrossHair symbolic execution",
+      "text": "**Acceptance evidence:** Known positive/negative fixtures; every symbolic counterexample reproduced concretely; unsupported constructs abstain; no “proved correct” wording.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-013",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-170",
+      "heading": "WP-012 — CrossHair symbolic execution",
+      "text": "CrossHair describes itself as repeatedly invoking functions with symbolic inputs to find counterexamples using SMT.[^6]",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Citation or descriptive background inside the package section; states no obligation",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-171",
+      "heading": "WP-012 — CrossHair symbolic execution",
+      "text": "**Rollback:** Remove from gates and retain advisory artifacts.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-012",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-172",
+      "heading": "WP-013 — SpecIR-to-SMT semantics",
+      "text": "**Objective:** Translate a bounded SpecIR subset to SMT-LIB with explicit semantics.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEM-003",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-173",
+      "heading": "WP-013 — SpecIR-to-SMT semantics",
+      "text": "**Scope:** Booleans, mathematical integers, fixed-width bit-vectors, rationals/reals, arrays, finite sequences, uninterpreted functions, quantifier policy, exceptional conditions.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEM-003",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-174",
+      "heading": "WP-013 — SpecIR-to-SMT semantics",
+      "text": "**Acceptance evidence:** Translation conformance suite; hand-reviewed mappings; metamorphic tests; model-to-source value decoder; unsupported semantics rejected.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEM-003",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-175",
+      "heading": "WP-013 — SpecIR-to-SMT semantics",
+      "text": "**Rollback:** Restrict translation to quantifier-free integer/bit-vector fragments.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-013",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-176",
+      "heading": "WP-014 — Z3 backend",
+      "text": "**Objective:** Produce replayable SAT/UNSAT/UNKNOWN evidence and concrete countermodels.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-014",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-177",
+      "heading": "WP-014 — Z3 backend",
+      "text": "**Scope:** Pinned solver, per-query budgets, seeds, SMT-LIB archive, model extraction, unsat-core/proof artifacts where supported, assumption labels.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-014",
+        "REQ-EVID-015",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-178",
+      "heading": "WP-014 — Z3 backend",
+      "text": "**Acceptance evidence:** Solver status and reason preserved; models concretely replayed; malformed/timeout/unknown cases covered; independent query replay command; no bare boolean verdicts.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-014",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-179",
+      "heading": "WP-014 — Z3 backend",
+      "text": "**Rollback:** Retain emitted SMT-LIB and route to alternate solvers.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-014",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-180",
+      "heading": "WP-015 — Solver diversity",
+      "text": "**Objective:** Detect backend-specific errors and modelling instability.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-181",
+      "heading": "WP-015 — Solver diversity",
+      "text": "**Scope:** cvc5 adapter for shared SMT-LIB subset; optional Bitwuzla for bit-vectors/floating point; result reconciliation.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-016",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-182",
+      "heading": "WP-015 — Solver diversity",
+      "text": "**Acceptance evidence:** Agreement matrix; expected-divergence corpus; disagreement opens a finding and blocks high-assurance wording; license/build variants recorded. cvc5 supports a broad SMT theory portfolio and is distributed under modified/BSD terms depending on build features; GPL-linked optional features must remain disabled unless deliberately approved.[^9][^34]",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-016",
+        "REQ-EVID-009",
+        "REQ-LIC-005",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-183",
+      "heading": "WP-015 — Solver diversity",
+      "text": "**Rollback:** Require Z3 only and label all solver results single-backend.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-015",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-184",
+      "heading": "WP-016 — SymPy backend",
+      "text": "**Objective:** Supply a fully FOSS exact-symbolic replacement for mandatory Wolfram capabilities.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-LIC-002",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-185",
+      "heading": "WP-016 — SymPy backend",
+      "text": "**Scope:** Simplification/equivalence, solving, calculus, exact arithmetic, polynomial/rational identities, matrices, combinatorics, assumptions, domains, and conversion to/from SpecIR.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-017",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-186",
+      "heading": "WP-016 — SymPy backend",
+      "text": "**Acceptance evidence:** Exact-result fixtures; domain restrictions retained; numerical spot checks are secondary; unevaluated/conditional results preserved; replayable scripts.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-017",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-187",
+      "heading": "WP-016 — SymPy backend",
+      "text": "SymPy represents mathematical objects exactly and is BSD-licensed open source.[^11]",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Citation or descriptive background inside the package section; states no obligation",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-188",
+      "heading": "WP-016 — SymPy backend",
+      "text": "**Rollback:** Restrict CAS to exact polynomial/rational operations.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-016",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-189",
+      "heading": "WP-017 — Sage/Maxima diversity adapter",
+      "text": "**Objective:** Cross-check higher-risk CAS claims and cover capabilities beyond SymPy.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-018",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-190",
+      "heading": "WP-017 — Sage/Maxima diversity adapter",
+      "text": "**Scope:** Isolated process adapter; canonical exchange format; selected algebra, number theory, combinatorics, and exact linear algebra cases.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-018",
+        "REQ-LIC-008",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-191",
+      "heading": "WP-017 — Sage/Maxima diversity adapter",
+      "text": "**Acceptance evidence:** License-isolation decision; cross-backend corpus; disagreement workflow; no opaque notebook-only results.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-LIC-008",
+        "REQ-EVID-018",
+        "REQ-EVID-009",
+        "REQ-EVID-021",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-192",
+      "heading": "WP-017 — Sage/Maxima diversity adapter",
+      "text": "SageMath is a GPL FOSS system that unifies SymPy, Maxima, GAP, FLINT, NumPy, SciPy, and other packages through a common Python-oriented environment.[^14]",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Citation or descriptive background inside the package section; states no obligation",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-193",
+      "heading": "WP-017 — Sage/Maxima diversity adapter",
+      "text": "**Rollback:** Keep Sage/Maxima optional and mark CAS evidence single-backend.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-017",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-194",
+      "heading": "WP-018 — Dimensional and numerical analysis",
+      "text": "**Objective:** Catch errors that pure algebraic equality misses.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-195",
+      "heading": "WP-018 — Dimensional and numerical analysis",
+      "text": "**Scope:** Unit/dimension checks, conditioning warnings, cancellation, overflow, NaN/infinity, signed zero, tolerance semantics, interval/high-precision checks where applicable.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEM-005",
+        "REQ-SEM-004",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-196",
+      "heading": "WP-018 — Dimensional and numerical analysis",
+      "text": "**Acceptance evidence:** Adversarial floating-point corpus; exact-versus-machine arithmetic distinctions; no transfer of real-number proof to IEEE behavior without an explicit bridge.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEM-004",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-197",
+      "heading": "WP-018 — Dimensional and numerical analysis",
+      "text": "**Rollback:** Emit advisory numerical-risk findings only.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-018",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-198",
+      "heading": "WP-019 — Lean project and proof policy",
+      "text": "**Objective:** Establish reproducible kernel-checked proof infrastructure.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-019",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-199",
+      "heading": "WP-019 — Lean project and proof policy",
+      "text": "**Scope:** Pinned Lean/Lake/mathlib; declaration policy; trusted axioms policy; scanner for `sorry`, `admit`, unsafe escapes, unexpected axioms, and unpinned dependencies; clean replay.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-019",
+        "REQ-CLAIM-006",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-200",
+      "heading": "WP-019 — Lean project and proof policy",
+      "text": "**Acceptance evidence:** Proof project builds offline from lock; deliberately unsound/incomplete fixtures fail; proof artifact records theorem statement, imports, axioms, and digest.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-019",
+        "REQ-CLAIM-006",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-201",
+      "heading": "WP-019 — Lean project and proof policy",
+      "text": "**Rollback:** Disable E5/E6 labels while keeping lower evidence tiers.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-019",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-202",
+      "heading": "WP-020 — SpecIR-to-Lean translation",
+      "text": "**Objective:** Generate auditable Lean definitions and theorem statements for the bounded subset.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEM-006",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-203",
+      "heading": "WP-020 — SpecIR-to-Lean translation",
+      "text": "**Scope:** Integers/naturals, finite lists, pure recursion, algebraic data, pre/postconditions, selected arithmetic; source-map comments and requirement IDs.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEM-006",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-204",
+      "heading": "WP-020 — SpecIR-to-Lean translation",
+      "text": "**Acceptance evidence:** Translation golden suite; round-trip structural checks where possible; human-readable output; independent semantic review; every assumption visible in theorem context.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEM-006",
+        "REQ-SEM-007",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-205",
+      "heading": "WP-020 — SpecIR-to-Lean translation",
+      "text": "**Rollback:** Hand-author Lean models and retain SpecIR only as metadata.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-020",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-206",
+      "heading": "WP-021 — Proof construction and replay",
+      "text": "**Objective:** Support manual, tactic, SMT/CAS-assisted, and optionally LLM-drafted proofs without confusing proof search with proof checking.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-020",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-207",
+      "heading": "WP-021 — Proof construction and replay",
+      "text": "**Scope:** Proof job protocol; diagnostics loop; tactic allowlist; imported theorem provenance; proof minimization; replay worker.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-020",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-208",
+      "heading": "WP-021 — Proof construction and replay",
+      "text": "**Acceptance evidence:** Only kernel-accepted artifacts reach E5; failed goals remain failed; proof search logs separated from accepted proof; fresh worker replay required.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-020",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-209",
+      "heading": "WP-021 — Proof construction and replay",
+      "text": "**Rollback:** Permit manual proofs only.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-021",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-210",
+      "heading": "WP-022 — Source correspondence pilot",
+      "text": "**Objective:** Earn the first E6 claim for a tiny source subset.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-010",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-211",
+      "heading": "WP-022 — Source correspondence pilot",
+      "text": "**Scope:** Pure Python functions over bounded integers/naturals/lists; translation contract; executable differential tests; reviewed simulation/refinement argument.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-010",
+        "REQ-SEM-001",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-212",
+      "heading": "WP-022 — Source correspondence pilot",
+      "text": "**Acceptance evidence:** Curated positive and mistranslation-negative cases; two-person approval for E6; proof and source pinned; explicit excluded language features.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-010",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-213",
+      "heading": "WP-022 — Source correspondence pilot",
+      "text": "**Rollback:** Downgrade all results to E5 “proved about model.”",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-022",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-214",
+      "heading": "WP-023 — LLM reviewer adapter",
+      "text": "**Objective:** Add model-generated hypotheses without making the model a trust anchor.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-002",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-215",
+      "heading": "WP-023 — LLM reviewer adapter",
+      "text": "**Scope:** Local OpenAI-compatible endpoint first; immutable prompt templates; structured JSON output; context budget; injection resistance; model/license/config manifest; optional external benchmark adapters.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-FUNC-005",
+        "REQ-REPRO-003",
+        "REQ-SEC-007",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-216",
+      "heading": "WP-023 — LLM reviewer adapter",
+      "text": "**Acceptance evidence:** Malformed-output, prompt-injection, data-exfiltration, nondeterminism, and refusal fixtures; tool cannot grant evidence levels; no hidden network calls.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-007",
+        "REQ-SEC-002",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-217",
+      "heading": "WP-023 — LLM reviewer adapter",
+      "text": "**Rollback:** Run deterministic/formal stack with LLM disabled.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-023",
+        "REQ-FUNC-005",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-218",
+      "heading": "WP-024 — Evidence-guided review planner",
+      "text": "**Objective:** Select the cheapest appropriate verifier for each candidate claim.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-FUNC-011",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-219",
+      "heading": "WP-024 — Evidence-guided review planner",
+      "text": "**Scope:** Rule-based routing by defect class and semantics; budgets; escalation; abstention; contradictory-evidence handling.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-FUNC-012",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-220",
+      "heading": "WP-024 — Evidence-guided review planner",
+      "text": "**Acceptance evidence:** Routing decision trace; deterministic policy mode; budget exhaustion is inconclusive; fixtures prove no unsupported backend is selected.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-FUNC-012",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-221",
+      "heading": "WP-024 — Evidence-guided review planner",
+      "text": "**Rollback:** Run a fixed backend sequence.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-024",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-222",
+      "heading": "WP-025 — Calibrated verdict engine",
+      "text": "**Objective:** Produce useful review reports while preserving epistemic boundaries.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-FUNC-014",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-223",
+      "heading": "WP-025 — Calibrated verdict engine",
+      "text": "**Scope:** Finding ranking, evidence weighting, severity, calibrated confidence, abstention, duplicate suppression, reviewer-facing explanation.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-FUNC-013",
+        "REQ-BENCH-004",
+        "REQ-FUNC-006",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-224",
+      "heading": "WP-025 — Calibrated verdict engine",
+      "text": "**Acceptance evidence:** Confidence calibrated only from held-out data; evidence level and severity never conflated; false-positive budget configurable; explanations link to raw replay.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-004",
+        "REQ-FUNC-013",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-225",
+      "heading": "WP-025 — Calibrated verdict engine",
+      "text": "**Rollback:** Remove aggregate confidence and display evidence/finding tables only.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-025",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-226",
+      "heading": "WP-026 — Corpus policy and taxonomy",
+      "text": "**Objective:** Define what “effective code review” means before selecting tasks.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-005",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-227",
+      "heading": "WP-026 — Corpus policy and taxonomy",
+      "text": "**Scope:** Correctness, security, API misuse, concurrency where supported, numerical, performance traps, maintainability-with-impact, evidence-integrity, clean controls, unsupported cases; inclusion/exclusion and licensing.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-006",
+        "REQ-BENCH-005",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-228",
+      "heading": "WP-026 — Corpus policy and taxonomy",
+      "text": "**Acceptance evidence:** Taxonomy, scoring rules, corpus datasheet, leakage policy, clean-control ratio, deduplication method, private-holdout protocol, independent approval.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-005",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-229",
+      "heading": "WP-026 — Corpus policy and taxonomy",
+      "text": "**Rollback:** Freeze corpus ingestion and retain only licensed audited tasks.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-026",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-230",
+      "heading": "WP-027 — Seed corpus and oracle creation",
+      "text": "**Objective:** Build small-code review tasks with defensible ground truth.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-008",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-231",
+      "heading": "WP-027 — Seed corpus and oracle creation",
+      "text": "**Scope:** Human-authored minimal cases, real fixed defects reduced to review units, clean twins, mutation-derived defects only when manually validated, ambiguous/inconclusive cases, provenance.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-007",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-232",
+      "heading": "WP-027 — Seed corpus and oracle creation",
+      "text": "**Acceptance evidence:** Two independent labels plus adjudication; executable oracle or formal rationale; exact changed lines; task license and origin; hidden oracle separated from runner input.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-007",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-233",
+      "heading": "WP-027 — Seed corpus and oracle creation",
+      "text": "**Rollback:** Quarantine disputed tasks without deleting records.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-027",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-234",
+      "heading": "WP-028 — Benchmark harness",
+      "text": "**Objective:** Run all systems under matched device, code, prompt, context, budgets, and environmental conditions.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-009",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-235",
+      "heading": "WP-028 — Benchmark harness",
+      "text": "**Scope:** Randomized/counterbalanced order; cold/warm cache policy; repetition; timeout; model temperature/seeds; concurrency isolation; raw capture; blind scoring; resource telemetry.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-009",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-236",
+      "heading": "WP-028 — Benchmark harness",
+      "text": "**Acceptance evidence:** Harness self-tests; dummy systems expose scoring flaws; resume without duplication; manifest completeness enforced; scorer independent from AxiomLint.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-009",
+        "REQ-BENCH-010",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-237",
+      "heading": "WP-028 — Benchmark harness",
+      "text": "**Rollback:** Invalidate affected runs and preserve them as excluded evidence with reason.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-028",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-238",
+      "heading": "WP-029 — Metrics and statistics",
+      "text": "**Objective:** Predefine decision-relevant metrics and uncertainty.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-011",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-239",
+      "heading": "WP-029 — Metrics and statistics",
+      "text": "**Scope:** Finding-level precision/recall/F1; task success; false positives per clean task/KLOC; severity-weighted recall; localization accuracy; evidence validity; calibration; abstention coverage; latency; CPU/RAM/tokens; paired comparisons; confidence intervals and multiplicity policy.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-011",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-240",
+      "heading": "WP-029 — Metrics and statistics",
+      "text": "**Acceptance evidence:** Versioned analysis code tested against hand-calculated fixtures; no post-result metric changes; raw-to-table lineage; effect sizes reported with uncertainty.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-011",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-241",
+      "heading": "WP-029 — Metrics and statistics",
+      "text": "**Rollback:** Mark analysis exploratory and rerun only under a new preregistration.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-029",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-242",
+      "heading": "WP-030 — Internal component validation",
+      "text": "**Objective:** Establish that adapters and evidence replay work before comparative claims.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-012",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-243",
+      "heading": "WP-030 — Internal component validation",
+      "text": "**Scope:** Per-backend conformance, failure injection, schema/provenance checks, repeated-run stability, resource limits.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-012",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-244",
+      "heading": "WP-030 — Internal component validation",
+      "text": "**Acceptance evidence:** All high-severity harness defects closed; replay success target preregistered; no benchmark conclusions yet.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-012",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-245",
+      "heading": "WP-030 — Internal component validation",
+      "text": "**Rollback:** Return failing component to its originating package.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-030",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-246",
+      "heading": "WP-031 — Ablation campaign",
+      "text": "**Objective:** Measure which components add value.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-013",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-247",
+      "heading": "WP-031 — Ablation campaign",
+      "text": "**Arms:** Conventional only; LLM only; conventional+LLM; +Hypothesis/CrossHair; +Z3; +CAS; +Lean; all components; formal stack without LLM; alternate solver/CAS checks.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-013",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-248",
+      "heading": "WP-031 — Ablation campaign",
+      "text": "**Acceptance evidence:** E0-E6 campaign records; paired task assignments; preregistered stopping and exclusion rules; negative/null outcomes published; component value measured against added cost.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-013",
+        "REQ-BENCH-022",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-249",
+      "heading": "WP-031 — Ablation campaign",
+      "text": "**Rollback:** None for results—accepted experiment records are immutable; corrections use errata.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-031",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-250",
+      "heading": "WP-032 — Leading-system comparison",
+      "text": "**Objective:** Compare AxiomLint with selected leading LLMs and coding/review agents under same code, device where locally runnable, prompts/context, and budgets.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-014",
+        "REQ-BENCH-015",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-251",
+      "heading": "WP-032 — Leading-system comparison",
+      "text": "**Scope:** Matched-harness track for scientific comparability; native-agent track separately for ecological validity; model/version snapshots; contamination caveats.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-015",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-252",
+      "heading": "WP-032 — Leading-system comparison",
+      "text": "**Acceptance evidence:** Fairness matrix; identical task visibility; no oracle leakage; external API/device differences explicitly stratified; blinded scoring; complete raw artifacts subject to license/privacy limits.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-015",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-253",
+      "heading": "WP-032 — Leading-system comparison",
+      "text": "**Rollback:** Withdraw incomparable arms rather than normalize them misleadingly.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-032",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-254",
+      "heading": "WP-033 — Robustness and adversarial campaign",
+      "text": "**Objective:** Test whether apparent gains survive hostile and shifted conditions.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-008",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-255",
+      "heading": "WP-033 — Robustness and adversarial campaign",
+      "text": "**Scope:** Prompt injection in code/comments, misleading tests, inconsistent specs, dead code, renamed identifiers, formatting changes, larger functions, timeout pressure, poisoned dependencies, tool disagreement.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-008",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-256",
+      "heading": "WP-033 — Robustness and adversarial campaign",
+      "text": "**Acceptance evidence:** Metamorphic invariance expectations preregistered; security failures receive D1/D2 treatment; performance degradation and abstention curves reported.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-008",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-257",
+      "heading": "WP-033 — Robustness and adversarial campaign",
+      "text": "**Rollback:** Disable affected capability until a corrective package closes.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-033",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-258",
+      "heading": "WP-034 — Security and supply-chain hardening",
+      "text": "**Objective:** Satisfy the governance repository's required SAST, SCA, secret, license, container/IaC, pinning, least-privilege, provenance, SBOM, and signing controls.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-009",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-259",
+      "heading": "WP-034 — Security and supply-chain hardening",
+      "text": "**Scope:** Threat-model retest; dependency review; Syft/Grype or Trivy; Gitleaks; FOSS rule scans; OpenSSF Scorecard; pinned CI; signed provenance and release artifacts.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-009",
+        "REQ-SEC-003",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-260",
+      "heading": "WP-034 — Security and supply-chain hardening",
+      "text": "**Acceptance evidence:** No unaddressed blocking security finding; SBOM and vulnerability report; signed/checkable provenance; release build from verified clean revision; incident response path.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-009",
+        "REQ-SEC-010",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-261",
+      "heading": "WP-034 — Security and supply-chain hardening",
+      "text": "**Rollback:** Revoke release, publish advisory/erratum, and restore last accepted build.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-034",
+        "REQ-SEC-010",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-262",
+      "heading": "WP-035 — Usability and integration",
+      "text": "**Objective:** Make rigorous review usable from CLI and CI without weakening evidence.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-FUNC-016",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-263",
+      "heading": "WP-035 — Usability and integration",
+      "text": "**Scope:** Configuration profiles, baseline/suppression workflow, exit codes, GitHub/GitLab-neutral SARIF artifacts, documentation, sample repositories, accessibility of reports.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-FUNC-016",
+        "REQ-FUNC-010",
+        "REQ-A11Y-001",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-264",
+      "heading": "WP-035 — Usability and integration",
+      "text": "**Acceptance evidence:** End-to-end novice and expert walkthroughs; config validation; failure messages actionable; offline mode documented; no UI-only evidence.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-FUNC-018",
+        "REQ-FUNC-015",
+        "REQ-FUNC-016",
+        "REQ-PRIV-005",
+        "REQ-A11Y-002",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-265",
+      "heading": "WP-035 — Usability and integration",
+      "text": "**Rollback:** Support CLI/native JSON only.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-035",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-266",
+      "heading": "WP-036 — Release candidate and independent audit",
+      "text": "**Objective:** Determine whether the code-review milestone is ready for a public versioned release.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-RELEASE-001",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-267",
+      "heading": "WP-036 — Release candidate and independent audit",
+      "text": "**Scope:** Full requirements trace, clean-room install/replay, documentation audit, benchmark synthesis, security audit, license audit, known-limitations registry.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-RELEASE-002",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-268",
+      "heading": "WP-036 — Release candidate and independent audit",
+      "text": "**Acceptance evidence:** Independent audit verdict; all D1/D2 findings closed; authoritative CI green on release SHA; signed release, SBOM, provenance, reproducibility instructions, and benchmark report; maintainer approval.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-RELEASE-004",
+        "REQ-RELEASE-001",
+        "REQ-RELEASE-003",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-269",
+      "heading": "WP-036 — Release candidate and independent audit",
+      "text": "**Rollback:** No release; reopen failed requirement packages.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-ROLLBACK-036",
+        "REQ-GOV-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-270",
+      "heading": "Phase gates",
+      "text": "| Gate | Required closure |",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Table header row",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-271",
+      "heading": "Phase gates",
+      "text": "| G0 Constitution | WP-001 through WP-003 closed; charter, requirements method, and threat model approved |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GATE-000",
+        "REQ-GOV-011"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-272",
+      "heading": "Phase gates",
+      "text": "| G1 Reproducible core | WP-004 through WP-006 closed; clean environment and safe runner independently reproduced |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GATE-001",
+        "REQ-GOV-011"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-273",
+      "heading": "Phase gates",
+      "text": "| G2 Baseline reviewer | WP-007 through WP-009 closed; deterministic review emits validated evidence and SARIF |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GATE-002",
+        "REQ-GOV-011"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-274",
+      "heading": "Phase gates",
+      "text": "| G3 Executable contracts | WP-010 through WP-012 closed; saved counterexamples replay and unsupported cases abstain |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GATE-003",
+        "REQ-GOV-011"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-275",
+      "heading": "Phase gates",
+      "text": "| G4 Formal backend | WP-013 through WP-022 closed; E3-E5 operational and first narrowly scoped E6 pilot independently accepted |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GATE-004",
+        "REQ-GOV-011"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-276",
+      "heading": "Phase gates",
+      "text": "| G5 Review intelligence | WP-023 through WP-025 closed; LLM remains optional/untrusted and verdicts calibrated/abstaining |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GATE-005",
+        "REQ-GOV-011"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-277",
+      "heading": "Phase gates",
+      "text": "| G6 Benchmark ready | WP-026 through WP-029 closed before comparative data is inspected |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GATE-006",
+        "REQ-GOV-011"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-278",
+      "heading": "Phase gates",
+      "text": "| G7 Effectiveness shown | WP-030 through WP-033 accepted under E0-E6 experiment governance |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GATE-007",
+        "REQ-GOV-011"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-279",
+      "heading": "Phase gates",
+      "text": "| G8 Milestone release | WP-034 through WP-036 closed with independent audit and signed provenance |",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GATE-008",
+        "REQ-GOV-011",
+        "REQ-RELEASE-001"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-280",
+      "heading": "Phase gates",
+      "text": "A gate is evidence-based, not time-based.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-011"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-281",
+      "heading": "Phase gates",
+      "text": "Packages may be split if they cease to be the smallest coherent advancement, but their acceptance criteria may not be diluted without an approved amendment.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-011"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-282",
+      "heading": "Primary question",
+      "text": "Does the complete AxiomLint configuration increase defect detection and actionable precision over the strongest matched baseline while staying within preregistered false-positive, latency, and resource budgets?",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-016",
+        "REQ-BENCH-019",
+        "REQ-BENCH-023"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-283",
+      "heading": "Secondary questions",
+      "text": "- Which component produces the incremental gain?",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-284",
+      "heading": "Secondary questions",
+      "text": "- Does formal evidence improve reviewer trustworthiness or merely runtime?",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-285",
+      "heading": "Secondary questions",
+      "text": "- How often do SMT/CAS/Lean expose incorrect LLM claims versus confirm them?",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-286",
+      "heading": "Secondary questions",
+      "text": "- What task classes benefit, fail, or trigger abstention?",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-287",
+      "heading": "Secondary questions",
+      "text": "- Are results robust to formatting, naming, prompt injection, ambiguous specifications, and solver diversity?",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-288",
+      "heading": "Required controls",
+      "text": "- Clean tasks to estimate hallucinated findings.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-018"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-289",
+      "heading": "Required controls",
+      "text": "- Unsupported tasks to test honest abstention.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-018"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-290",
+      "heading": "Required controls",
+      "text": "- Conventional-only and no-LLM arms.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-018"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-291",
+      "heading": "Required controls",
+      "text": "- Same task text, repository state, dependency cache policy, device allocation, concurrency, and resource budget.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-018",
+        "REQ-BENCH-015"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-292",
+      "heading": "Required controls",
+      "text": "- Separate local-model and remote-API strata rather than pretending devices are identical.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-018",
+        "REQ-BENCH-015"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-293",
+      "heading": "Required controls",
+      "text": "- Blinded adjudication and task-level paired comparisons.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-018"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-294",
+      "heading": "Required controls",
+      "text": "- Private holdout not used for prompts, routing, calibration, or acceptance thresholds.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-018"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-295",
+      "heading": "Acceptance decision",
+      "text": "The initial milestone passes only if all of the following preregistered conditions hold:",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-021",
+        "REQ-BENCH-001"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-296",
+      "heading": "Acceptance decision",
+      "text": "- The full system produces a practically meaningful, statistically supported gain over the strongest matched comparator on the primary metric.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-019"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-297",
+      "heading": "Acceptance decision",
+      "text": "- It remains within the false-positive and resource budgets.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-023"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-298",
+      "heading": "Acceptance decision",
+      "text": "- Every E2-E6 item selected for audit replays cleanly; any non-replayable high-assurance artifact is a blocking integrity finding.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-021",
+        "REQ-EVID-022"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-299",
+      "heading": "Acceptance decision",
+      "text": "- Clean-task performance does not degrade beyond the non-inferiority margin.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-021"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-300",
+      "heading": "Acceptance decision",
+      "text": "- Ablation evidence attributes the gain; the result is not solely prompt/model variance.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-021",
+        "REQ-BENCH-024"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-301",
+      "heading": "Acceptance decision",
+      "text": "- Unsupported cases abstain at an acceptable rate rather than receiving fabricated assurance.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-020"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-302",
+      "heading": "Acceptance decision",
+      "text": "- No unresolved D1/D2 security, evidence-integrity, licensing, or benchmark-validity finding remains.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-021"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-303",
+      "heading": "Acceptance decision",
+      "text": "Exact thresholds must be specified in E1 preregistration after a pilot used solely to estimate variance; they must not be chosen after viewing confirmatory outcomes.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-001",
+        "REQ-BENCH-016",
+        "REQ-BENCH-025"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-304",
+      "heading": "Acceptance decision",
+      "text": "The governing experiment cycle prohibits changing thresholds, seeds, denominators, exclusions, or decision rules during execution.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-001"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-305",
+      "heading": "Repository layout",
+      "text": "Raw benchmark data should live in immutable release artifacts or content-addressed storage when too large for Git, with manifests and hashes committed.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-012"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-306",
+      "heading": "Repository layout",
+      "text": "Secrets, proprietary benchmark answers, and restricted model outputs must not enter public history.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-PRIV-004"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-307",
+      "heading": "Mandatory registers",
+      "text": "- Requirement and traceability register.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-013",
+        "REQ-TRACE-002"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-308",
+      "heading": "Mandatory registers",
+      "text": "- Work-package/session register.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-013"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-309",
+      "heading": "Mandatory registers",
+      "text": "- Finding/deviation register.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-013"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-310",
+      "heading": "Mandatory registers",
+      "text": "- Risk and assumption register.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-013"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-311",
+      "heading": "Mandatory registers",
+      "text": "- Decision/amendment register.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-013"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-312",
+      "heading": "Mandatory registers",
+      "text": "- Tool, model, dataset, and license register.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-013"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-313",
+      "heading": "Mandatory registers",
+      "text": "- Trusted-computing-base register.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-013"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-314",
+      "heading": "Mandatory registers",
+      "text": "- Corpus provenance and leakage register.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-013"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-315",
+      "heading": "Mandatory registers",
+      "text": "- Suppression/waiver register with expiry.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-013",
+        "REQ-FUNC-010"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-316",
+      "heading": "Mandatory registers",
+      "text": "- Evidence and artifact manifest.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-013"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-317",
+      "heading": "Mandatory registers",
+      "text": "- Benchmark run and exclusion register.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-013"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-318",
+      "heading": "Mandatory registers",
+      "text": "- Release and errata register.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-013"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-319",
+      "heading": "Soundness discipline",
+      "text": "- Never conflate absence of a counterexample with proof.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-CLAIM-001",
+        "REQ-CLAIM-003"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-320",
+      "heading": "Soundness discipline",
+      "text": "- Never conflate an SMT UNSAT result with source correctness unless translation correspondence is justified.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEM-001"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-321",
+      "heading": "Soundness discipline",
+      "text": "- Never conflate exact-real algebra with IEEE floating-point behavior.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEM-004"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-322",
+      "heading": "Soundness discipline",
+      "text": "- Never let an LLM assign its own evidence level.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-SEC-002"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-323",
+      "heading": "Soundness discipline",
+      "text": "- Never discard unknown, timeout, conflict, unsupported, or negative outcomes.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-EVID-005"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-324",
+      "heading": "Soundness discipline",
+      "text": "- Never accept generated tests as independent evidence if the same model generated the claim and oracle without external validation.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-CLAIM-010"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-325",
+      "heading": "Audit independence",
+      "text": "S2 must use a separate agent context or human reviewer with no unexamined reliance on S1 summaries.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-001"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-326",
+      "heading": "Audit independence",
+      "text": "Benchmark labels and scorer logic must be isolated from product prompts and accessible only through controlled adjudication.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-BENCH-010"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-327",
+      "heading": "Audit independence",
+      "text": "The repository's audit standard requires reviewing the governing contract before the diff, pinning the reviewed head, and including location, failure mode, impact, reasoning/reproduction, and expected correction for every actionable finding.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-014"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-328",
+      "heading": "Reproducibility",
+      "text": "Use both a Nix development environment and rootless OCI image initially.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-REPRO-004"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-329",
+      "heading": "Reproducibility",
+      "text": "Nix offers declarative reproducible environments, isolated builds, auditability, and rollback, while ReproZip may later capture Linux command executions and dependencies into portable experiment bundles.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-REPRO-004",
+        "REQ-REPRO-005"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-330",
+      "heading": "Reproducibility",
+      "text": "Record host constraints honestly; container equality is not hardware equality.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-REPRO-006"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-331",
+      "heading": "Deferred roadmap",
+      "text": "Only after G8 closes should new campaigns begin, one capability at a time:",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-015"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-332",
+      "heading": "Deferred roadmap",
+      "text": "1. **Suggestion-only:** propose non-mutating fixes, measure acceptance and correctness.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-015",
+        "REQ-FUNC-002"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-333",
+      "heading": "Deferred roadmap",
+      "text": "2. **Test generation:** generate regression/property tests, independently validate oracles.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-015",
+        "REQ-FUNC-002"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-334",
+      "heading": "Deferred roadmap",
+      "text": "3. **Patch generation:** produce patches but require full baseline/formal replay and human approval.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-015",
+        "REQ-FUNC-002"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-335",
+      "heading": "Deferred roadmap",
+      "text": "4. **Automated repair:** bounded iterative repair with rollback, patch minimization, and independent audit.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-015",
+        "REQ-FUNC-002"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-336",
+      "heading": "Deferred roadmap",
+      "text": "5. **Evidence-guided generation:** generate code from explicit contracts, then test and prove selected properties.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-015",
+        "REQ-FUNC-002"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-337",
+      "heading": "Deferred roadmap",
+      "text": "6. **Repository-scale analysis:** interprocedural/dataflow models, incremental caching, multiple languages.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-015",
+        "REQ-FUNC-002"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-338",
+      "heading": "Deferred roadmap",
+      "text": "7. **Higher assurance:** verified translators, proof-producing SMT paths, richer refinement proofs, and reproducible releases across independent builders.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-015",
+        "REQ-FUNC-002"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-339",
+      "heading": "Deferred roadmap",
+      "text": "Each step requires a new charter amendment or campaign authorization, new work packages, a benchmark extension, preregistered acceptance criteria, and proof that prior milestone quality does not regress.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-015"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-340",
+      "heading": "Immediate starting set",
+      "text": "Activate only **WP-001** first.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-016"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-341",
+      "heading": "Immediate starting set",
+      "text": "On closure, execute WP-002 and WP-003 sequentially, then bootstrap implementation.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-GOV-016"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-342",
+      "heading": "Immediate starting set",
+      "text": "The first technical vertical slice should not attempt every backend: it should ingest one pure typed Python function, run deterministic checks, accept a hand-written contract, find/replay a Hypothesis or CrossHair counterexample, emit one Z3 model, verify one SymPy identity with domains, check one Lean theorem about the model, and produce native JSON/SARIF/Markdown plus a complete manifest.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-FUNC-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-343",
+      "heading": "Immediate starting set",
+      "text": "That slice is successful only when a fresh independent environment can reproduce every artifact from the pinned revision and when the report accurately distinguishes counterexample, model result, theorem result, and source correspondence.",
+      "disposition": "CARRIED",
+      "requirements": [
+        "REQ-FUNC-017"
+      ],
+      "reason": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-344",
+      "heading": "References",
+      "text": "1. [leanprover.github.io › theorem_proving_in_lean4Introduction - leanprover.github.io](https://leanprover.github.io/theorem_proving_in_lean4//Introduction/) - The Lean source code, and instructions for building Lean, are available at https://github.com/leanpr...",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-345",
+      "heading": "References",
+      "text": "2. [docs.oasis-open.org › sarif › sarifStatic Analysis Results Interchange Format (SARIF) Version 2.1.0](https://docs.oasis-open.org/sarif/sarif/v2.1.0/os/sarif-v2.1.0-os.html) - This document defines a standard format for the output of",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-346",
+      "heading": "References",
+      "text": "static analysis tools.",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-347",
+      "heading": "References",
+      "text": "3. [Static Analysis Results Interchange Format (SARIF) ...](https://www.oasis-open.org/standard/sarifv2-1-os/) - SARIF (https://www.oasis-open.org/standard/sarifv2-1-os/) defines a standard format for the output o...",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-348",
+      "heading": "References",
+      "text": "4. [hypothesis.readthedocs.io › en › latestHypothesis 6.168.3 documentation](https://hypothesis.readthedocs.io/en/latest/index.html) - Hypothesis is the property-based testing library for Python.",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-349",
+      "heading": "References",
+      "text": "With Hypothesis, you write tests which ...",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-350",
+      "heading": "References",
+      "text": "5. [hypothesis · PyPI](https://pypi.org/project/hypothesis/) - Hypothesis is the property-based testing library for Python.",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-351",
+      "heading": "References",
+      "text": "With Hypothesis, you write tests which ...",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-352",
+      "heading": "References",
+      "text": "6. [github.com › pschanely › CrossHairGitHub - pschanely/CrossHair: An analysis tool for Python ...](https://github.com/pschanely/CrossHair) - An analysis tool for Python that blurs the line between testing and",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-353",
+      "heading": "References",
+      "text": "type systems.",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-354",
+      "heading": "References",
+      "text": "7. [www.microsoft.com · en-us · researchZ3 - Microsoft Research: Tools](https://www.microsoft.com/en-us/research/project/z3-3/tools/) - Z3 can be built using Visual Studio, a Makefile or using CMake.",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-355",
+      "heading": "References",
+      "text": "8. [Z3: an efficient SMT solver - Microsoft Research](https://www.microsoft.com/en-us/research/publication/z3-an-efficient-smt-solver/) - Z3 is a theorem prover from Microsoft Research.",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-356",
+      "heading": "References",
+      "text": "It is licensed under the MIT license.",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-357",
+      "heading": "References",
+      "text": "9. [CVC5 at the SMT Competition 2021](https://smt-comp.github.io/2021/system-descriptions/cvc5.pdf) - The source code of CVC5 is open and available to students, researchers, software companies, and ever...",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-358",
+      "heading": "References",
+      "text": "10. [Bitwuzla ⋆ - Stanford Computer Science](https://cs.stanford.edu/~preiner/publications/2023/NiemetzP-CAV23.pdf) - Bitwuzla is available on GitHub [28] under the",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-359",
+      "heading": "References",
+      "text": "11. [Introduction¶](https://docs.sympy.org/latest/tutorials/intro-tutorial/intro.html) - liberal BSD license, so you can modify the source code and even sell it if you",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-360",
+      "heading": "References",
+      "text": "12. [SymPy](https://www.sympy.org/en/index.html) - - **Free:** Licensed under BSD, SymPy is free both as in speech and as in beer.",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-361",
+      "heading": "References",
+      "text": "13. [Press Kit - SageMath](https://www.sagemath.org/library-press.html) - Its license is the well known GNU Public License (GPL) and everyone is allowed to download it, insta...",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-362",
+      "heading": "References",
+      "text": "14. [SageMath - Open-Source Mathematical Software System](https://www.sagemath.org/) - SageMath is a free open-source mathematics software system licensed under the GPL. It builds on top ...",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-363",
+      "heading": "References",
+      "text": "15. [Semgrep Community Edition in CI](https://docs.semgrep.dev/deployment/oss-deployment) - This setup uses only the **LGPL 2.1** Semgrep CLI tool.",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-364",
+      "heading": "References",
+      "text": "16. [Licensing](https://docs.semgrep.dev/licensing) - Semgrep Community Edition (CE) The Semgrep CE engine is an open source project licensed under LGPL 2...",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-365",
+      "heading": "References",
+      "text": "17. [About Us - Gitleaks](https://gitleaks.org/about-us/) - **Gitleaks** is a fast, flexible, and reliable secrets scanner designed to help developers and secur...",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-366",
+      "heading": "References",
+      "text": "18. [Gitleaks - GitHub](https://github.com/gitleaks) - Gitleaks is a SAST tool for detecting and preventing hardcoded secrets like passwords, api keys, and...",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-367",
+      "heading": "References",
+      "text": "19. [Grype by Anchore: The Open Source Vulnerability Scanner](https://anchore.com/grype/) - Syft first generates an SBOM, creating a complete inventory of all packages in containers, source co...",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-368",
+      "heading": "References",
+      "text": "20. [Syft by Anchore: The Open Source SBOM Generator](https://anchore.com/syft/) - Grype is a vulnerability scanner that identifies and prioritizes known vulnerabilities from an SBOM,...",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-369",
+      "heading": "References",
+      "text": "21. [trivy.dev › docs › latestSBOM scanning - trivy.dev](https://trivy.dev/docs/latest/guide/target/sbom/) - Trivy can take the following SBOM formats as an input and scan for vulnerabilities and licenses.",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-370",
+      "heading": "References",
+      "text": "......",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-371",
+      "heading": "References",
+      "text": "22. [NixOS/nix: Nix, the purely functional package manager](https://github.com/nixos/nix) - Nix is a powerful package manager for Linux and other Unix systems that makes package",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-372",
+      "heading": "References",
+      "text": "management rel...",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-373",
+      "heading": "References",
+      "text": "23. [nix.devWelcome to nix.dev — nix.dev documentation](https://nix.dev/) - nix.dev is the home of official documentation for the Nix ecosystem.",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-374",
+      "heading": "References",
+      "text": "24. [Full computational reproducibility!](https://www.reprozip.org/) - The development of ReproZip has always been open source and free to use since the project began in 2...",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-375",
+      "heading": "References",
+      "text": "25. [attestation/spec/predicates/provenance.md at main · in-toto/attestation](https://github.com/in-toto/attestation/blob/main/spec/predicates/provenance.md) - Type URI: https://slsa.dev/provenance",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-376",
+      "heading": "References",
+      "text": "...",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-377",
+      "heading": "References",
+      "text": "Please visit the SLSA Provenance spec for information on p...",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-378",
+      "heading": "References",
+      "text": "26. [SLSA • Provenance](https://slsa.dev/spec/v0.1/provenance) - This document defines the following predicate type within the in-toto attestation framework:",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-379",
+      "heading": "References",
+      "text": "27. [OpenSSF Scorecard - Security health metrics for Open ...](https://github.com/ossf/scorecard) - Scorecard is an automated tool that assesses a number of important heuristics",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-380",
+      "heading": "References",
+      "text": "28. [CodeQL: the libraries and queries that power security ...](https://github.com/github/codeql) - This open source repository contains the standard CodeQL libraries and queries that power GitHub Adv...",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-381",
+      "heading": "References",
+      "text": "29. [Intellisense](https://docs.github.com/en/enterprise-server@3.22/code-security/concepts/code-scanning/codeql/codeql-for-vs-code) - **License notice:** If you don’t have a license for GitHub Code Security then, by installing this pr...",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-382",
+      "heading": "References",
+      "text": "30. [Important updates to Semgrep OSS](https://semgrep.dev/blog/2024/important-updates-to-semgrep-oss/) - Community Edition rules are Semgrep-maintained rules that are now governed by the **Semgrep Rules Li...",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-383",
+      "heading": "References",
+      "text": "31. [Secure Software Development Framework (SSDF)](https://csrc.nist.gov/projects/ssdf) - NIST Special Publication (SP) 800-218, *Secure Software Development Framework (SSDF) Version 1.1: Re...",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-384",
+      "heading": "References",
+      "text": "32. [SP 800-218, Secure Software Development Framework ...](https://csrc.nist.gov/pubs/sp/800/218/final) - by M Souppaya · 2022 · Cited by 266 — NIST SP 800-218. Secure Software Development Framework (SSDF) ...",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-385",
+      "heading": "References",
+      "text": "33. [OWASP Application Security Verification Standard (ASVS)](https://owasp.org/projects/asvs) - The OWASP Application Security Verification Standard (ASVS) Project provides a basis for testing web...",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-386",
+      "heading": "References",
+      "text": "34. [FM](https://cs.stanford.edu/~preiner/publications/2024/BarrettTBNPRZ-FM24.pdf) - cvc5 is distributed under the BSD 3-clause license.",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    },
+    {
+      "id": "CL-387",
+      "heading": "References",
+      "text": "35. [ReproZip’s Documentation¶](http://docs.reprozip.org/en/latest/) - ReproZip is a tool aimed at simplifying the process of creating reproducible experiments from *comma...",
+      "disposition": "NON_NORMATIVE",
+      "requirements": [],
+      "reason": "Non-normative section: Citation list; informative",
+      "decision_ref": ""
+    }
+  ]
+}

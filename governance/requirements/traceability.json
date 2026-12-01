@@ -18,7 +18,10 @@
       "requirements": [
         "REQ-FUNC-001",
         "REQ-FUNC-002",
-        "REQ-FUNC-003"
+        "REQ-FUNC-003",
+        "REQ-LIC-001",
+        "REQ-CLAIM-003",
+        "REQ-EVID-004"
       ],
       "reason": ""
     },
@@ -26,7 +29,10 @@
       "heading": "Governing profile",
       "disposition": "NORMATIVE",
       "requirements": [
-        "REQ-GOV-001"
+        "REQ-GOV-001",
+        "REQ-BENCH-001",
+        "REQ-GOV-018",
+        "REQ-BENCH-022"
       ],
       "reason": ""
     },
@@ -41,7 +47,10 @@
         "REQ-CLAIM-005",
         "REQ-CLAIM-006",
         "REQ-CLAIM-007",
-        "REQ-CLAIM-008"
+        "REQ-CLAIM-008",
+        "REQ-GOV-003",
+        "REQ-GOV-014",
+        "REQ-CLAIM-011"
       ],
       "reason": ""
     },
@@ -51,7 +60,9 @@
       "requirements": [
         "REQ-GOV-003",
         "REQ-GOV-004",
-        "REQ-GOV-005"
+        "REQ-GOV-005",
+        "REQ-BENCH-001",
+        "REQ-GOV-019"
       ],
       "reason": ""
     },
@@ -73,7 +84,15 @@
         "REQ-INTEROP-001",
         "REQ-INTEROP-002",
         "REQ-FUNC-004",
-        "REQ-EVID-004"
+        "REQ-EVID-004",
+        "REQ-INTAKE-003",
+        "REQ-FUNC-007",
+        "REQ-FUNC-009",
+        "REQ-EVID-014",
+        "REQ-EVID-017",
+        "REQ-EVID-020",
+        "REQ-BENCH-009",
+        "REQ-BENCH-010"
       ],
       "reason": ""
     },
@@ -130,7 +149,15 @@
         "REQ-INTEROP-004",
         "REQ-REPRO-004",
         "REQ-REPRO-005",
-        "REQ-SEC-003"
+        "REQ-SEC-003",
+        "REQ-EVID-012",
+        "REQ-EVID-013",
+        "REQ-EVID-014",
+        "REQ-EVID-016",
+        "REQ-EVID-017",
+        "REQ-LIC-008",
+        "REQ-EVID-019",
+        "REQ-ENV-004"
       ],
       "reason": ""
     },
@@ -187,7 +214,9 @@
       "disposition": "NORMATIVE",
       "requirements": [
         "REQ-EVID-008",
-        "REQ-EVID-009"
+        "REQ-EVID-009",
+        "REQ-EVID-018",
+        "REQ-EVID-020"
       ],
       "reason": ""
     },
@@ -239,7 +268,8 @@
         "REQ-PRIV-003",
         "REQ-LIC-006",
         "REQ-LIC-007",
-        "REQ-TRACE-007"
+        "REQ-TRACE-007",
+        "REQ-SEC-009"
       ],
       "reason": ""
     },
@@ -255,7 +285,9 @@
         "REQ-TEST-002",
         "REQ-GOV-007",
         "REQ-GOV-008",
-        "REQ-RELEASE-003"
+        "REQ-RELEASE-003",
+        "REQ-GOV-020",
+        "REQ-GOV-021"
       ],
       "reason": ""
     },
@@ -269,7 +301,9 @@
       "heading": "WP-001 — Charter and authority",
       "disposition": "NORMATIVE",
       "requirements": [
-        "REQ-GOV-009"
+        "REQ-GOV-009",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-001"
       ],
       "reason": ""
     },
@@ -283,7 +317,10 @@
         "REQ-TRACE-004",
         "REQ-TRACE-005",
         "REQ-TRACE-006",
-        "REQ-TRACE-007"
+        "REQ-TRACE-007",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-002",
+        "REQ-TRACE-008"
       ],
       "reason": ""
     },
@@ -293,7 +330,9 @@
       "requirements": [
         "REQ-SEC-005",
         "REQ-SEC-006",
-        "REQ-SAFE-004"
+        "REQ-SAFE-004",
+        "REQ-SEC-004",
+        "REQ-GOV-017"
       ],
       "reason": ""
     },
@@ -310,7 +349,9 @@
         "REQ-ENV-001",
         "REQ-ENV-002",
         "REQ-ENV-003",
-        "REQ-LOCAL-002"
+        "REQ-LOCAL-002",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-004"
       ],
       "reason": ""
     },
@@ -321,7 +362,9 @@
         "REQ-EVID-001",
         "REQ-EVID-002",
         "REQ-EVID-010",
-        "REQ-EVID-011"
+        "REQ-EVID-011",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-005"
       ],
       "reason": ""
     },
@@ -332,7 +375,10 @@
         "REQ-SAFE-001",
         "REQ-SAFE-003",
         "REQ-SAFE-005",
-        "REQ-SAFE-006"
+        "REQ-SAFE-006",
+        "REQ-SAFE-002",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-006"
       ],
       "reason": ""
     },
@@ -348,7 +394,9 @@
       "requirements": [
         "REQ-INTAKE-001",
         "REQ-INTAKE-002",
-        "REQ-INTAKE-003"
+        "REQ-INTAKE-003",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-007"
       ],
       "reason": ""
     },
@@ -357,7 +405,11 @@
       "disposition": "NORMATIVE",
       "requirements": [
         "REQ-FUNC-007",
-        "REQ-FUNC-008"
+        "REQ-FUNC-008",
+        "REQ-FUNC-003",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-008",
+        "REQ-ENV-004"
       ],
       "reason": ""
     },
@@ -366,7 +418,11 @@
       "disposition": "NORMATIVE",
       "requirements": [
         "REQ-FUNC-009",
-        "REQ-FUNC-010"
+        "REQ-FUNC-010",
+        "REQ-INTEROP-001",
+        "REQ-INTEROP-002",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-009"
       ],
       "reason": ""
     },
@@ -381,7 +437,10 @@
       "disposition": "NORMATIVE",
       "requirements": [
         "REQ-SPEC-003",
-        "REQ-SPEC-004"
+        "REQ-SPEC-004",
+        "REQ-FUNC-004",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-010"
       ],
       "reason": ""
     },
@@ -390,7 +449,9 @@
       "disposition": "NORMATIVE",
       "requirements": [
         "REQ-EVID-012",
-        "REQ-CLAIM-009"
+        "REQ-CLAIM-009",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-011"
       ],
       "reason": ""
     },
@@ -398,7 +459,9 @@
       "heading": "WP-012 — CrossHair symbolic execution",
       "disposition": "NORMATIVE",
       "requirements": [
-        "REQ-EVID-013"
+        "REQ-EVID-013",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-012"
       ],
       "reason": ""
     },
@@ -412,7 +475,9 @@
       "heading": "WP-013 — SpecIR-to-SMT semantics",
       "disposition": "NORMATIVE",
       "requirements": [
-        "REQ-SEM-003"
+        "REQ-SEM-003",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-013"
       ],
       "reason": ""
     },
@@ -421,7 +486,9 @@
       "disposition": "NORMATIVE",
       "requirements": [
         "REQ-EVID-014",
-        "REQ-EVID-015"
+        "REQ-EVID-015",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-014"
       ],
       "reason": ""
     },
@@ -431,7 +498,9 @@
       "requirements": [
         "REQ-LIC-005",
         "REQ-EVID-009",
-        "REQ-EVID-016"
+        "REQ-EVID-016",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-015"
       ],
       "reason": ""
     },
@@ -446,7 +515,9 @@
       "disposition": "NORMATIVE",
       "requirements": [
         "REQ-LIC-002",
-        "REQ-EVID-017"
+        "REQ-EVID-017",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-016"
       ],
       "reason": ""
     },
@@ -455,7 +526,11 @@
       "disposition": "NORMATIVE",
       "requirements": [
         "REQ-EVID-018",
-        "REQ-LIC-008"
+        "REQ-LIC-008",
+        "REQ-EVID-009",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-017",
+        "REQ-EVID-021"
       ],
       "reason": ""
     },
@@ -464,7 +539,9 @@
       "disposition": "NORMATIVE",
       "requirements": [
         "REQ-SEM-004",
-        "REQ-SEM-005"
+        "REQ-SEM-005",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-018"
       ],
       "reason": ""
     },
@@ -478,7 +555,10 @@
       "heading": "WP-019 — Lean project and proof policy",
       "disposition": "NORMATIVE",
       "requirements": [
-        "REQ-EVID-019"
+        "REQ-EVID-019",
+        "REQ-CLAIM-006",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-019"
       ],
       "reason": ""
     },
@@ -487,7 +567,9 @@
       "disposition": "NORMATIVE",
       "requirements": [
         "REQ-SEM-006",
-        "REQ-SEM-007"
+        "REQ-SEM-007",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-020"
       ],
       "reason": ""
     },
@@ -495,7 +577,9 @@
       "heading": "WP-021 — Proof construction and replay",
       "disposition": "NORMATIVE",
       "requirements": [
-        "REQ-EVID-020"
+        "REQ-EVID-020",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-021"
       ],
       "reason": ""
     },
@@ -503,7 +587,10 @@
       "heading": "WP-022 — Source correspondence pilot",
       "disposition": "NORMATIVE",
       "requirements": [
-        "REQ-GOV-010"
+        "REQ-GOV-010",
+        "REQ-SEM-001",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-022"
       ],
       "reason": ""
     },
@@ -517,7 +604,12 @@
       "heading": "WP-023 — LLM reviewer adapter",
       "disposition": "NORMATIVE",
       "requirements": [
-        "REQ-SEC-007"
+        "REQ-SEC-007",
+        "REQ-SEC-002",
+        "REQ-FUNC-005",
+        "REQ-REPRO-003",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-023"
       ],
       "reason": ""
     },
@@ -526,7 +618,9 @@
       "disposition": "NORMATIVE",
       "requirements": [
         "REQ-FUNC-011",
-        "REQ-FUNC-012"
+        "REQ-FUNC-012",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-024"
       ],
       "reason": ""
     },
@@ -535,7 +629,11 @@
       "disposition": "NORMATIVE",
       "requirements": [
         "REQ-FUNC-013",
-        "REQ-FUNC-014"
+        "REQ-FUNC-014",
+        "REQ-BENCH-004",
+        "REQ-FUNC-006",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-025"
       ],
       "reason": ""
     },
@@ -550,7 +648,9 @@
       "disposition": "NORMATIVE",
       "requirements": [
         "REQ-BENCH-005",
-        "REQ-BENCH-006"
+        "REQ-BENCH-006",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-026"
       ],
       "reason": ""
     },
@@ -559,7 +659,9 @@
       "disposition": "NORMATIVE",
       "requirements": [
         "REQ-BENCH-007",
-        "REQ-BENCH-008"
+        "REQ-BENCH-008",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-027"
       ],
       "reason": ""
     },
@@ -568,7 +670,9 @@
       "disposition": "NORMATIVE",
       "requirements": [
         "REQ-BENCH-009",
-        "REQ-BENCH-010"
+        "REQ-BENCH-010",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-028"
       ],
       "reason": ""
     },
@@ -576,7 +680,9 @@
       "heading": "WP-029 — Metrics and statistics",
       "disposition": "NORMATIVE",
       "requirements": [
-        "REQ-BENCH-011"
+        "REQ-BENCH-011",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-029"
       ],
       "reason": ""
     },
@@ -590,7 +696,9 @@
       "heading": "WP-030 — Internal component validation",
       "disposition": "NORMATIVE",
       "requirements": [
-        "REQ-BENCH-012"
+        "REQ-BENCH-012",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-030"
       ],
       "reason": ""
     },
@@ -598,7 +706,10 @@
       "heading": "WP-031 — Ablation campaign",
       "disposition": "NORMATIVE",
       "requirements": [
-        "REQ-BENCH-013"
+        "REQ-BENCH-013",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-031",
+        "REQ-BENCH-022"
       ],
       "reason": ""
     },
@@ -607,7 +718,9 @@
       "disposition": "NORMATIVE",
       "requirements": [
         "REQ-BENCH-014",
-        "REQ-BENCH-015"
+        "REQ-BENCH-015",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-032"
       ],
       "reason": ""
     },
@@ -615,7 +728,9 @@
       "heading": "WP-033 — Robustness and adversarial campaign",
       "disposition": "NORMATIVE",
       "requirements": [
-        "REQ-SEC-008"
+        "REQ-SEC-008",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-033"
       ],
       "reason": ""
     },
@@ -631,7 +746,10 @@
       "requirements": [
         "REQ-INTEROP-004",
         "REQ-SEC-009",
-        "REQ-SEC-010"
+        "REQ-SEC-010",
+        "REQ-SEC-003",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-034"
       ],
       "reason": ""
     },
@@ -642,7 +760,12 @@
         "REQ-A11Y-001",
         "REQ-A11Y-002",
         "REQ-FUNC-015",
-        "REQ-FUNC-016"
+        "REQ-FUNC-016",
+        "REQ-FUNC-010",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-035",
+        "REQ-FUNC-018",
+        "REQ-PRIV-005"
       ],
       "reason": ""
     },
@@ -652,7 +775,10 @@
       "requirements": [
         "REQ-RELEASE-001",
         "REQ-RELEASE-002",
-        "REQ-RELEASE-003"
+        "REQ-RELEASE-003",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-036",
+        "REQ-RELEASE-004"
       ],
       "reason": ""
     },
@@ -661,7 +787,16 @@
       "disposition": "NORMATIVE",
       "requirements": [
         "REQ-RELEASE-001",
-        "REQ-GOV-011"
+        "REQ-GOV-011",
+        "REQ-GATE-000",
+        "REQ-GATE-001",
+        "REQ-GATE-002",
+        "REQ-GATE-003",
+        "REQ-GATE-004",
+        "REQ-GATE-005",
+        "REQ-GATE-006",
+        "REQ-GATE-007",
+        "REQ-GATE-008"
       ],
       "reason": ""
     },
@@ -677,7 +812,9 @@
       "heading": "Primary question",
       "disposition": "NORMATIVE",
       "requirements": [
-        "REQ-BENCH-016"
+        "REQ-BENCH-016",
+        "REQ-BENCH-019",
+        "REQ-BENCH-023"
       ],
       "reason": ""
     },
@@ -706,7 +843,11 @@
         "REQ-BENCH-016",
         "REQ-BENCH-019",
         "REQ-BENCH-020",
-        "REQ-BENCH-021"
+        "REQ-BENCH-021",
+        "REQ-BENCH-023",
+        "REQ-BENCH-024",
+        "REQ-BENCH-025",
+        "REQ-EVID-022"
       ],
       "reason": ""
     },
@@ -725,7 +866,8 @@
       "requirements": [
         "REQ-TRACE-001",
         "REQ-TRACE-002",
-        "REQ-GOV-013"
+        "REQ-GOV-013",
+        "REQ-FUNC-010"
       ],
       "reason": ""
     },
@@ -745,7 +887,8 @@
         "REQ-EVID-005",
         "REQ-CLAIM-009",
         "REQ-SEM-004",
-        "REQ-CLAIM-010"
+        "REQ-CLAIM-010",
+        "REQ-SEM-001"
       ],
       "reason": ""
     },
@@ -811,7 +954,12 @@
         "REQ-GOV-011",
         "REQ-GOV-013",
         "REQ-GOV-014",
-        "REQ-GOV-016"
+        "REQ-GOV-016",
+        "REQ-ROLLBACK-001",
+        "REQ-GOV-018",
+        "REQ-GOV-019",
+        "REQ-GOV-020",
+        "REQ-GOV-021"
       ],
       "governing": [
         "REQ-GOV-001",
@@ -830,7 +978,10 @@
         "REQ-TRACE-004",
         "REQ-TRACE-005",
         "REQ-TRACE-006",
-        "REQ-TRACE-007"
+        "REQ-TRACE-007",
+        "REQ-GOV-017",
+        "REQ-ROLLBACK-002",
+        "REQ-TRACE-008"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -845,7 +996,8 @@
         "REQ-PRIV-003",
         "REQ-SEC-005",
         "REQ-SEC-006",
-        "REQ-SAFE-004"
+        "REQ-SAFE-004",
+        "REQ-GATE-000"
       ],
       "governing": [
         "REQ-PRIV-001"
@@ -863,7 +1015,9 @@
         "REQ-ENV-003",
         "REQ-LOCAL-002",
         "REQ-GOV-012",
-        "REQ-REPRO-006"
+        "REQ-REPRO-006",
+        "REQ-ROLLBACK-004",
+        "REQ-ENV-004"
       ],
       "governing": [
         "REQ-LOCAL-001",
@@ -881,7 +1035,8 @@
         "REQ-EVID-007",
         "REQ-TEST-002",
         "REQ-EVID-010",
-        "REQ-EVID-011"
+        "REQ-EVID-011",
+        "REQ-ROLLBACK-005"
       ],
       "governing": [
         "REQ-EVID-001",
@@ -896,7 +1051,9 @@
         "REQ-SAFE-002",
         "REQ-SAFE-003",
         "REQ-SAFE-005",
-        "REQ-SAFE-006"
+        "REQ-SAFE-006",
+        "REQ-ROLLBACK-006",
+        "REQ-GATE-001"
       ],
       "governing": [
         "REQ-SAFE-001"
@@ -908,7 +1065,8 @@
         "REQ-INTAKE-001",
         "REQ-FUNC-001",
         "REQ-INTAKE-002",
-        "REQ-INTAKE-003"
+        "REQ-INTAKE-003",
+        "REQ-ROLLBACK-007"
       ],
       "governing": [
         "REQ-INTAKE-001"
@@ -921,7 +1079,8 @@
         "REQ-LIC-003",
         "REQ-LIC-004",
         "REQ-FUNC-007",
-        "REQ-FUNC-008"
+        "REQ-FUNC-008",
+        "REQ-ROLLBACK-008"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -937,7 +1096,10 @@
         "REQ-INTEROP-002",
         "REQ-EVID-006",
         "REQ-FUNC-009",
-        "REQ-FUNC-010"
+        "REQ-FUNC-010",
+        "REQ-ROLLBACK-009",
+        "REQ-GATE-002",
+        "REQ-CLAIM-011"
       ],
       "governing": [
         "REQ-CLAIM-001"
@@ -950,7 +1112,8 @@
         "REQ-SEM-002",
         "REQ-SPEC-001",
         "REQ-SPEC-003",
-        "REQ-SPEC-004"
+        "REQ-SPEC-004",
+        "REQ-ROLLBACK-010"
       ],
       "governing": [
         "REQ-SEM-001"
@@ -962,7 +1125,8 @@
         "REQ-EVID-102",
         "REQ-SPEC-002",
         "REQ-EVID-012",
-        "REQ-CLAIM-009"
+        "REQ-CLAIM-009",
+        "REQ-ROLLBACK-011"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -972,7 +1136,9 @@
       "package": "WP-012",
       "owned": [
         "REQ-CLAIM-008",
-        "REQ-EVID-013"
+        "REQ-EVID-013",
+        "REQ-ROLLBACK-012",
+        "REQ-GATE-003"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -982,7 +1148,8 @@
       "package": "WP-013",
       "owned": [
         "REQ-FUNC-004",
-        "REQ-SEM-003"
+        "REQ-SEM-003",
+        "REQ-ROLLBACK-013"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -994,7 +1161,8 @@
         "REQ-CLAIM-004",
         "REQ-EVID-103",
         "REQ-EVID-014",
-        "REQ-EVID-015"
+        "REQ-EVID-015",
+        "REQ-ROLLBACK-014"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -1006,7 +1174,8 @@
         "REQ-LIC-005",
         "REQ-EVID-008",
         "REQ-EVID-009",
-        "REQ-EVID-016"
+        "REQ-EVID-016",
+        "REQ-ROLLBACK-015"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -1018,7 +1187,8 @@
         "REQ-CLAIM-005",
         "REQ-EVID-104",
         "REQ-LIC-002",
-        "REQ-EVID-017"
+        "REQ-EVID-017",
+        "REQ-ROLLBACK-016"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -1028,7 +1198,9 @@
       "package": "WP-017",
       "owned": [
         "REQ-EVID-018",
-        "REQ-LIC-008"
+        "REQ-LIC-008",
+        "REQ-ROLLBACK-017",
+        "REQ-EVID-021"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -1038,7 +1210,8 @@
       "package": "WP-018",
       "owned": [
         "REQ-SEM-004",
-        "REQ-SEM-005"
+        "REQ-SEM-005",
+        "REQ-ROLLBACK-018"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -1049,7 +1222,8 @@
       "owned": [
         "REQ-CLAIM-006",
         "REQ-EVID-105",
-        "REQ-EVID-019"
+        "REQ-EVID-019",
+        "REQ-ROLLBACK-019"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -1059,7 +1233,8 @@
       "package": "WP-020",
       "owned": [
         "REQ-SEM-006",
-        "REQ-SEM-007"
+        "REQ-SEM-007",
+        "REQ-ROLLBACK-020"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -1070,7 +1245,8 @@
       "owned": [
         "REQ-EVID-004",
         "REQ-EVID-020",
-        "REQ-CLAIM-010"
+        "REQ-CLAIM-010",
+        "REQ-ROLLBACK-021"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -1081,7 +1257,9 @@
       "owned": [
         "REQ-CLAIM-007",
         "REQ-EVID-106",
-        "REQ-GOV-010"
+        "REQ-GOV-010",
+        "REQ-ROLLBACK-022",
+        "REQ-GATE-004"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -1094,7 +1272,8 @@
         "REQ-EVID-100",
         "REQ-FUNC-005",
         "REQ-REPRO-003",
-        "REQ-SEC-007"
+        "REQ-SEC-007",
+        "REQ-ROLLBACK-023"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -1105,7 +1284,8 @@
       "owned": [
         "REQ-FUNC-006",
         "REQ-FUNC-011",
-        "REQ-FUNC-012"
+        "REQ-FUNC-012",
+        "REQ-ROLLBACK-024"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -1117,7 +1297,9 @@
         "REQ-CLAIM-003",
         "REQ-BENCH-004",
         "REQ-FUNC-013",
-        "REQ-FUNC-014"
+        "REQ-FUNC-014",
+        "REQ-ROLLBACK-025",
+        "REQ-GATE-005"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -1130,7 +1312,9 @@
         "REQ-BENCH-002",
         "REQ-LIC-006",
         "REQ-BENCH-005",
-        "REQ-BENCH-006"
+        "REQ-BENCH-006",
+        "REQ-ROLLBACK-026",
+        "REQ-BENCH-022"
       ],
       "governing": [
         "REQ-BENCH-001"
@@ -1141,7 +1325,8 @@
       "owned": [
         "REQ-BENCH-003",
         "REQ-BENCH-007",
-        "REQ-BENCH-008"
+        "REQ-BENCH-008",
+        "REQ-ROLLBACK-027"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -1154,7 +1339,8 @@
         "REQ-PERF-002",
         "REQ-BENCH-009",
         "REQ-BENCH-010",
-        "REQ-BENCH-018"
+        "REQ-BENCH-018",
+        "REQ-ROLLBACK-028"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -1165,7 +1351,9 @@
       "owned": [
         "REQ-PERF-003",
         "REQ-BENCH-011",
-        "REQ-BENCH-016"
+        "REQ-BENCH-016",
+        "REQ-ROLLBACK-029",
+        "REQ-GATE-006"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -1175,7 +1363,8 @@
       "package": "WP-030",
       "owned": [
         "REQ-BENCH-012",
-        "REQ-FUNC-017"
+        "REQ-FUNC-017",
+        "REQ-ROLLBACK-030"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -1188,7 +1377,12 @@
         "REQ-BENCH-013",
         "REQ-BENCH-017",
         "REQ-BENCH-019",
-        "REQ-BENCH-021"
+        "REQ-BENCH-021",
+        "REQ-ROLLBACK-031",
+        "REQ-BENCH-023",
+        "REQ-BENCH-024",
+        "REQ-BENCH-025",
+        "REQ-EVID-022"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -1198,7 +1392,8 @@
       "package": "WP-032",
       "owned": [
         "REQ-BENCH-014",
-        "REQ-BENCH-015"
+        "REQ-BENCH-015",
+        "REQ-ROLLBACK-032"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -1208,7 +1403,9 @@
       "package": "WP-033",
       "owned": [
         "REQ-SEC-008",
-        "REQ-BENCH-020"
+        "REQ-BENCH-020",
+        "REQ-ROLLBACK-033",
+        "REQ-GATE-007"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -1223,7 +1420,8 @@
         "REQ-LIC-007",
         "REQ-SEC-009",
         "REQ-SEC-010",
-        "REQ-PRIV-004"
+        "REQ-PRIV-004",
+        "REQ-ROLLBACK-034"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -1237,7 +1435,10 @@
         "REQ-A11Y-001",
         "REQ-A11Y-002",
         "REQ-FUNC-015",
-        "REQ-FUNC-016"
+        "REQ-FUNC-016",
+        "REQ-ROLLBACK-035",
+        "REQ-FUNC-018",
+        "REQ-PRIV-005"
       ],
       "governing": [
         "REQ-GOV-001"
@@ -1249,7 +1450,10 @@
         "REQ-RELEASE-001",
         "REQ-RELEASE-002",
         "REQ-RELEASE-003",
-        "REQ-GOV-015"
+        "REQ-GOV-015",
+        "REQ-ROLLBACK-036",
+        "REQ-GATE-008",
+        "REQ-RELEASE-004"
       ],
       "governing": [
         "REQ-RELEASE-001"
@@ -1519,6 +1723,12 @@
       "path": "tools/local_check.py",
       "requirements": [
         "REQ-EVID-003"
+      ]
+    },
+    {
+      "path": "tests/test_wp_002_s3_clauses.py",
+      "requirements": [
+        "REQ-GOV-017"
       ]
     }
   ],
@@ -1821,6 +2031,70 @@
         "A minimum abstention fraction fixed in E1 preregistration",
         "100% abstention or explicit UNSUPPORTED on unsupported tasks",
         "Rate set by the principal before E1"
+      ],
+      "status": "OPEN_HUMAN_DECISION",
+      "resolution": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "AMB-020",
+      "requirements": [
+        "REQ-FUNC-001"
+      ],
+      "term": "small, compact",
+      "question": "What size bounds define a small function and a compact patch for the initial milestone?",
+      "options": [
+        "Fixed limits (lines, cyclomatic complexity, changed lines) set by the WP-007 declaration",
+        "Limits derived from the PyRS supported-construct matrix only",
+        "Principal sets the limits before WP-007 activates"
+      ],
+      "status": "OPEN_HUMAN_DECISION",
+      "resolution": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "AMB-021",
+      "requirements": [
+        "REQ-SAFE-003"
+      ],
+      "term": "unsafe",
+      "question": "When is subject execution unsafe, so that static-only mode is selected?",
+      "options": [
+        "Whenever no audited sandbox package is closed (REQ-SAFE-001)",
+        "Whenever any REQ-SAFE-002 default cannot be enforced on the host",
+        "Both of the above, plus any execution the threat model marks hostile"
+      ],
+      "status": "OPEN_HUMAN_DECISION",
+      "resolution": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "AMB-022",
+      "requirements": [
+        "REQ-GOV-012"
+      ],
+      "term": "too large",
+      "question": "Above what size does raw benchmark data move to content-addressed storage?",
+      "options": [
+        "A fixed per-file byte limit set in the WP-026 corpus policy",
+        "Any raw benchmark output, regardless of size",
+        "The hosting provider's file-size limit"
+      ],
+      "status": "OPEN_HUMAN_DECISION",
+      "resolution": "",
+      "decision_ref": ""
+    },
+    {
+      "id": "AMB-023",
+      "requirements": [
+        "REQ-BENCH-016"
+      ],
+      "term": "strongest",
+      "question": "How is the strongest matched comparator chosen?",
+      "options": [
+        "The arm with the best pilot score on the primary metric, frozen in E1",
+        "A comparator named by the principal in E1",
+        "Each matched comparator is tested; the best one is reported as strongest"
       ],
       "status": "OPEN_HUMAN_DECISION",
       "resolution": "",
